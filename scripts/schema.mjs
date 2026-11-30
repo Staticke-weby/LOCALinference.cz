@@ -79,8 +79,8 @@ export const dgxSparkOem = z
     vyrobce: z.string().min(1),
     pamet_gb: z.number().positive(),
     uloziste_gb: z.number().positive(),
-    cena_czk_s_dph: z.number().positive(),
-    cena_czk_bez_dph: z.number().positive(),
+    cena_czk_s_dph: z.number().positive().nullable(),
+    cena_czk_bez_dph: z.number().positive().nullable(),
       sleva_procent: z.number().min(0).max(100).nullable().optional(),
     dostupnost: z.string().min(1),
     prodejce: z.string().min(1),
@@ -96,9 +96,12 @@ export const dgxSparkOem = z
     slabe: z.array(z.string()).optional(),
     kdy_ne: z.string().optional(),
   })
-  .refine((v) => v.cena_czk_bez_dph < v.cena_czk_s_dph, {
-    message: 'cena bez DPH musí být nižší než cena s DPH',
-  });
+  .refine(
+    (v) =>
+      (v.cena_czk_s_dph == null && v.cena_czk_bez_dph == null) ||
+      (v.cena_czk_s_dph != null && v.cena_czk_bez_dph != null && v.cena_czk_bez_dph < v.cena_czk_s_dph),
+    { message: 'ceny musí být obě, nebo žádná; cena bez DPH musí být nižší než s DPH' },
+  );
 
 export const strixHaloOem = z
   .object({

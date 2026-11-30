@@ -88,8 +88,8 @@ export type DgxSparkOem = {
   vyrobce: string;
   pamet_gb: number;
   uloziste_gb: number;
-  cena_czk_s_dph: number;
-  cena_czk_bez_dph: number;
+  cena_czk_s_dph: number | null;
+  cena_czk_bez_dph: number | null;
   puvodni_cena_czk?: number | null;
   sleva_procent?: number | null;
   dostupnost: string;
@@ -330,7 +330,9 @@ export function getVideaZarizeni(id: string): VideoZaznam[] {
 
 export function getDgxSparkOem(): DgxSparkOem[] {
   return (load<DgxSparkOem[]>('dgx-spark-oem.yaml') ?? []).sort(
-    (a, b) => a.cena_czk_s_dph - b.cena_czk_s_dph || b.uloziste_gb - a.uloziste_gb,
+    (a, b) =>
+      (a.cena_czk_s_dph ?? Number.POSITIVE_INFINITY) - (b.cena_czk_s_dph ?? Number.POSITIVE_INFINITY) ||
+      b.uloziste_gb - a.uloziste_gb,
   );
 }
 

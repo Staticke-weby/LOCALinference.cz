@@ -101,7 +101,7 @@ const historie = getHistorieCen(sku.id);
 <StarlightPage
   frontmatter={{
     title,
-    description: sku.description ?? `${sku.nazev} s ${sku.pamet_gb} GB paměti a ${sku.uloziste_gb / 1024} TB úložiště. Cena ${cena} vč. DPH, dostupnost a co na stroji poběží.`,
+    description: sku.description ?? `${sku.nazev} s ${sku.pamet_gb} GB paměti a ${sku.uloziste_gb / 1024} TB úložiště. ${sku.cena_czk_s_dph != null ? `Cena ${cena} vč. DPH, dostupnost a co na stroji poběží.` : 'Cena zatím není stanovena; dostupnost a co na stroji poběží.'}`,
   }}
 >
   <p class="li-verdict">
