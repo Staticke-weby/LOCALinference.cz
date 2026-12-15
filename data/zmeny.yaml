@@ -4,6 +4,62 @@
 # stránky a pojmy. Technické záznamy o stavbě webu (build, sitemap,
 # hreflang, menu, opravy odkazů) sem nepatří.
 
+- datum: 2026-12-15
+  typ: mereni
+  titulek: "vllm-for-rtx-spark: 116,65 tok/s kód / 72,41 próza na ProArt P14"
+  co_se_zmenilo: "Aktuální README portu v0.2.2 uvádí nové sparkDash benchmarky na ASUS ProArt P14: profil DFlash2 + MTP (performance) 116,65 tok/s kód ×1 a 72,41 tok/s próza ×1, pět proudů agregát 266,05 / 182,88 tok/s; výchozí profil 115,78 / 74,41. Starší měření 70,44 tok/s z 31. 10. 2026 bylo jiné měření starší verze (SPEED-Bench coding, 80 konverzací). Dopsány tři záznamy do data/mereni.yaml, aktualizována stránka notebooku, mini, téma RTX Spark, proc-MOE a návod (včetně nových konfiguračních souborů gpu-96gb-dflash2-mtp*.yaml)."
+  dotcene_stranky: [navody/rtx-spark, zarizeni/rtx-spark-notebook, zarizeni/rtx-spark-mini, temata/rtx-spark, modely/proc-moe, zdroje/mereni]
+  zdroj: https://github.com/devjeonghwan/vllm-for-rtx-spark
+
+- datum: 2026-12-15
+  typ: zdroj
+  titulek: "vllm-for-rtx-spark v0.2.2 a výchozí DFlash2 + MTP preset"
+  co_se_zmenilo: "Návod pro RTX Spark cituje aktuální release komunitního portu vLLM v0.2.2 (15. 12. 2026): kolo vllm-0.32.0+rtx_spark.0.2.2 pro Python 3.13 win_arm64, ZIP a Install.cmd. V0.2.1 přidala one-click installer, desktopový monitor a výchozí Qwen preset DFlash2 + MTP; v0.2.2 opravuje teplé Qwen prefixy při volbě DFlash2/MTP, CUDA graph capture pro pevnou hloubku MTP a UTF-8 čtení b12x kernelů. V registru zdrojů odstraněna duplicitní položka stejného repozitáře."
+  dotcene_stranky: [navody/rtx-spark, zdroje/zdroje]
+  zdroj: https://github.com/devjeonghwan/vllm-for-rtx-spark/releases/tag/v0.2.2
+
+- datum: 2026-12-15
+  typ: mereni
+  titulek: "Qwen3.8 na RTX Spark mini: TTFT, prefill, 128k a pět proudů; Strix Halo TTFT a 1M kontext"
+  co_se_zmenilo: "Na stránky a do data/mereni.yaml přibyly nové veřejné výsledky Qwen3.8 Flash Next. RTX Spark mini (ASUS ProArt GR1X, TensorFold 1.2.7, NVFP4, 262K ctx / FP8 KV, komunitní měření 22. 11. 2026): decode 68,2 tok/s próza / 98,6 kód, TTFT 107 ms, cold prefill 3 197 → 2 504 tok/s na 2k → 128k, 128k TTFT ~52,5 s, 5-way agregát 162,9 / 211,1 tok/s. Strix Halo: AMD HIP EP 0.5.3 oficiálně měří TTFT 8,19 / 11,42 / 34,44 s na 128 / 2 048 / 16 384 tokenech (decode 31,93 / 31,16 / 30,67 tok/s); GEEKOM na 128K vstupu naměřil 15,45 tok/s; komunitní fork llama.cpp zvládl 1M kontext (prefill step 329 tok/s, 0→1M 41,4 min, decode 35,5 tok/s). DGX Spark: veloGB10 0.7.0 dal 137 tok/s single na kódu (EXL3 3.05 bpw, preview)."
+  dotcene_stranky: [zarizeni/rtx-spark-mini, zarizeni/rtx-spark-notebook, temata/rtx-spark, zarizeni/strix-halo, data/qwen3-8-flash-next-strix-halo, zarizeni/dgx-spark, modely/qwen3-8-flash-next, zdroje/mereni]
+  zdroj: https://forums.developer.nvidia.com/t/99-tok-s-native-windows-arm64-inference-on-rtx-spark-qwen3-8-flash-next-fp4-recipe-one-click-release/389832
+
+- datum: 2026-12-15
+  typ: model
+  titulek: "Unsloth Dynamic v3.1 GGUF: UD-IQ4_XS 93,7 GB a UD-Q4_K_XL 111 GB"
+  co_se_zmenilo: "Model page a data kvantizací doplněny o Unsloth Dynamic v3.1 (4. 11. 2026): UD-IQ4_XS 93,7 GB, UD-Q4_K_XL 111 GB. Vydavatel uvádí +15 % přesnost, o 50 % menší spotřebu tokenů a o 5–8 % rychlejší inferenci proti jiným kvantizacím stejné velikosti; jsou to vlastní měření, ne nezávislý test."
+  dotcene_stranky: [modely/qwen3-8-flash-next]
+  zdroj: https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF
+
+- datum: 2026-12-15
+  typ: obsah
+  titulek: "61 videí dostalo český popis do popis_cs"
+  co_se_zmenilo: "Videa, která už měla český popis v poli popis, ale chyběl popis_cs, se přepsala do popis_cs (a české hodnocení do nazor_cs). Na stránkách zařízení se tak nově zobrazuje 61 videí; 92 videí s kvalitou 4–5 na český popis stále čeká."
+  dotcene_stranky: [zarizeni/dgx-spark, zarizeni/rtx-spark-mini, zarizeni/rtx-spark-notebook, zarizeni/strix-halo, zarizeni/mac-studio, zarizeni/macbook-pro, zarizeni/gorgon-halo]
+  zdroj: https://www.localinference.cz/zarizeni/dgx-spark/
+
+- datum: 2026-12-15
+  typ: cena
+  titulek: "GIGABYTE ATOM a Lenovo Yoga zdražily, Dell 4TB a Surface jsou skladem"
+  co_se_zmenilo: "Kontrola Alza.cz v prohlížeči 15. 12. 2026 přes objednací kódy (14 GB10 SKU, 6 notebooků s RTX Spark, 3 stolní RTX Spark, 3 Strix Halo, 3 konfigurace Mac Studia a MacBook Pro). GIGABYTE AI TOP ATOM 4TB zdražil z 179 990 na 184 990 Kč, nejlevnější GB10 tak zůstává Lenovo ThinkStation PGX 1TB za 179 990 Kč. Lenovo Yoga Pro 9 128GB/2TB zdražil ze 139 989 na 144 989 Kč a přešel z „očekáváme 27. 1. 2027“ na skladem více než 5 ks u dodavatele. Dell Pro Max s GB10 4TB je nově skladem 1 ks u dodavatele (249 990 Kč), 2TB zůstává nedostupné. Surface Laptop Ultra s adaptérem (170 990 Kč) je skladem 1 ks u dodavatele, verze bez adaptéru (168 990 Kč) zůstává na objednávku. ASUS ProArt P14 je skladem 1 ks, ASUS Ascent GX10 4TB skladem 5 ks. Acemagic A10A má nový termín dodání 30. 12. 2026 místo 14. 12. 2026. Ceny ostatních SKU a Mac Studia beze změny."
+  dotcene_stranky: [zarizeni/dgx-spark, temata/dgx-spark, zarizeni/rtx-spark-notebook, zarizeni/strix-halo, temata/strix-halo, vyber/rozpocet, kde-koupit, temata/cena-lokalni-ai]
+  zdroj: https://www.alza.cz/ai-pc/18907789.htm
+
+- datum: 2026-12-15
+  typ: cena
+  titulek: "MacBook Pro 16\" 128GB/8TB zdražil na 300 490 Kč, akce skončila"
+  co_se_zmenilo: "Kontrola Alza.cz v prohlížeči 15. 12. 2026: 14\" MacBook Pro 128GB/2TB zůstává na 197 490 Kč (s výkupním bonusem 194 990 Kč, na objednávku). 16\" 128GB/8TB už není v akci: místo 282 610 Kč stojí 300 490 Kč (s výkupním bonusem 297 990 Kč) a je na objednávku. Rozpětí 128GB konfigurací se mění na 197 490–300 490 Kč; rozdíl proti Mac Studiu se stejnou pamětí a diskem zůstává 25 500 Kč."
+  dotcene_stranky: [zarizeni/macbook-pro, vyber/stolni-vs-notebook, temata/cena-lokalni-ai]
+  zdroj: https://www.alza.cz/macbook-pro/18900520.htm
+
+- datum: 2026-12-15
+  typ: zdroj
+  titulek: "Kurz ČNB k 15. 12. 2026: 1 USD = 22,815 Kč"
+  co_se_zmenilo: "Nový kurz ČNB (22,815 Kč/USD, 24,490 Kč/EUR) a ECB (1,0754 USD/EUR). Odhady cen v CZK z USD se po přepočtu mírně zvyšují: Gorgon Halo od 141 430 Kč, DGX Spark 159 tis. Kč, Strix Halo od 79 tis. Kč, RTX Spark notebook od 135 tis. Kč; rozsahy v přehledu cen odpovídají novému kurzu. Datum kurzu aktualizováno na stránkách, které ho citují."
+  dotcene_stranky: [zarizeni/gorgon-halo, zarizeni/dgx-spark, zarizeni/strix-halo, zarizeni/rtx-spark-notebook, vyber/rozpocet, zaciname/co-je-lokalni-ai]
+  zdroj: https://www.cnb.cz/en/financial-markets/foreign-exchange-market/central-bank-exchange-rate-fixing/central-bank-exchange-rate-fixing/daily.txt
+
 - datum: 2026-12-07
   typ: cena
   titulek: "Dell Pro Max s GB10 a ASUS ProArt P16 nejsou dostupné, ceny se nemění"

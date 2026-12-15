@@ -1,7 +1,7 @@
 ---
 title: "RTX Spark mini 128 GB: cena, výkon a recenze"
 description: "Stolní RTX Spark s 128 GB unified paměti. Česká cena 194 990 Kč vč. DPH, naměřený výkon z recenzí, hluk, porty a co na něm poběží z Qwen3.8 Flash Next."
-last_verified: 2026-12-07
+last_verified: 2026-12-15
 typ: zarizeni
 id: rtx-spark-mini
 sidebar:
@@ -38,9 +38,9 @@ Windows po první chat s modelem.
 
 > **Toto jsou převzatá data, ne naše měření.** Specifikace jsou
 > z oficiální dokumentace a z nabídky prodejce, čísla výkonu z recenzí
-> z 18.–19. 11. 2026. Kde měření pro Qwen3.8 Flash Next chybí (dlouhý
-> kontext, souběžnost, TTFT), je to označené. Podrobnosti v
-> [metodice](/o-webu/metodika/).
+> z 18.–19. 11. 2026 a z komunitního měření TensorFold z 22. 11. 2026.
+> Kde měření pro Qwen3.8 Flash Next chybí (kvalita na 262k, nezávislý
+> test), je to označené. Podrobnosti v [metodice](/o-webu/metodika/).
 
 <RozcestnikZarizeni navod="/navody/rtx-spark/" />
 
@@ -50,7 +50,7 @@ Windows po první chat s modelem.
   v kanceláři, kde nechcete notebook.
 - **Kolik lidí obslouží:** 1–4 uživatele; na víc přidejte box.
 - **Co to stojí:** 194 990 Kč vč. DPH za ASUS ProArt GR1X 128GB/2TB
-  (7. 12. 2026, na objednávku). V USA stolní RTX Spark začínají
+  (15. 12. 2026, na objednávku). V USA stolní RTX Spark začínají
   na 4 399 USD bez DPH a dopravy.
 - **Kde narazíte:** cena je v ČR vyšší než u DGX Spark a porty jsou
   jen USB-C.
@@ -102,42 +102,56 @@ Grace, GPU Blackwell RTX s 6 144 jádry a 128 GB LPDDR5X-9400
 a CUDA. Decode u Qwen3.8 Flash Next proto nemá důvod být jiný:
 rozhoduje propustnost paměti a engine, ne skříň.
 
-**Notebook má veřejná čísla:** **35,37 tok/s** v llama.cpp
-(NVIDIA recipe) a **70,44 tok/s** v komunitním vLLM portu pro Windows
-ARM64. Stejný port je stavěný na stejný čip a systém, takže běží
-i na mini; na mini to ale zatím nikdo veřejně nezměřil. Bereme to jako
-očekávání z identického hardwaru, ne jako měření.
+**Měření přímo z mini (22. 11. 2026):** autor receptu cho zveřejnil
+výsledky na ASUS ProArt GR1X 128 GB s Windows 11 ARM64, TensorFold
+1.2.7, oficiálním NVIDIA NVFP4 checkpointem a 262K kontextem / FP8 KV.
+Decode je **68,2 tok/s v próze a 98,6 tok/s v kódu**, TTFT **107 ms**,
+cold prefill **3 197 tok/s na 2k a 2 504 tok/s na 128k** (TTFT na 128k
+zhruba 52,5 s). Při pěti souběžných proudech dal agregát **162,9 tok/s**
+v próze a 211,1 tok/s v kódu
+([NVIDIA forum](https://forums.developer.nvidia.com/t/99-tok-s-native-windows-arm64-inference-on-rtx-spark-qwen3-8-flash-next-fp4-recipe-one-click-release/389832)).
+Majitelé ProArt P16 a P14 ve stejném vlákně hlásí téměř stejné výsledky,
+ale čísla nezveřejnili. Je to jeden komunitní uživatel a jeden harness,
+ne nezávislý laboratorní test.
 
-**Jediné číslo přímo z mini** je ~30 tok/s z recenze ASUS ProArt GR1X:
-Qwen3.8 FN v IQ4 přes Hermes, krátký chat. Jiná kvantizace, jiný
-engine a agentní nástroj nad tím — proto je níž než notebookových
-35 tok/s v llama.cpp a o rychlosti stroje neříká nic
-([ifeng/差评](https://tech.ifeng.com/c/8yAEYHt7q3u), 18. 11. 2026).
+**Notebook má veřejná čísla:** **35,37 tok/s** v llama.cpp
+(NVIDIA recipe) a podle README komunitního vLLM portu v0.2.2 na ProArt
+P14 **116,65 tok/s v kódu / 72,41 tok/s v próze** (DFlash2 + MTP
+performance, sparkDash ×1; 5 proudů 266,05 / 182,88 agregát). Starší
+test portu dal 70,44 tok/s. Dřívější jediné číslo přímo z mini bylo
+~30 tok/s z recenze
+ASUS ProArt GR1X (Qwen3.8 FN v IQ4 přes Hermes, krátký chat)
+([ifeng/差评](https://tech.ifeng.com/c/8yAEYHt7q3u), 18. 11. 2026);
+jiný engine a kvantizace, takže s TensorFold čísly není srovnatelné.
 
 **Co se na mini liší:** trvalý výkon. 140 W a větší chladič drží
 clocky; u Qwen3.8 27B dal stolní N1X při 8 požadavcích 40,0 tok/s
 proti 33,8 a 31,9 u notebooků (StorageReview). Na jednoho uživatele
 je rozdíl do 6 %, s frontou 18–25 %.
 
-**Co z toho plyne:** pro plánování použijte čísla notebooku
-(35 a 70 tok/s) i pro mini. Co na mini nikdo nezměřil, je TTFT,
-prefill a chování na dlouhém kontextu — tam zůstává `[DOPLNIT]`.
+**Co z toho plyne:** pro plánování použij **spodní hranici** — 68 tok/s
+v próze (TensorFold), případně konzervativních 35 tok/s z llama.cpp.
+TTFT, prefill, 128k i pět souběžných proudů už pro mini změřené jsou;
+chybí nezávislý laboratorní test a kvalita odpovědí na 128k/262k.
 Postup je stejný jako u notebooku: [návod k vLLM na RTX Spark](/navody/rtx-spark/).
 
 ## Jak rychle běží Qwen3.8 Flash Next na RTX Spark mini
 
 | Co | Mini | Notebook | Poznámka |
 |---|---|---|---|
-| llama.cpp, NVIDIA recipe | očekává se stejně | 35,37 tok/s | stejný čip, paměť i engine; na mini nezměřeno |
-| vLLM Windows ARM64 port | očekává se stejně | 70,44 tok/s | stejný port; na mini nezměřeno |
+| TensorFold 1.2.7, NVFP4, próza / kód | 68,2 / 98,6 tok/s | ~stejně (uživatelé, bez čísel) | GR1X, 262K ctx / FP8 KV; jeden komunitní zdroj |
+| TensorFold, TTFT / prefill | 107 ms; 3 197 → 2 504 tok/s (2k → 128k) | neuvedeno | TTFT na 128k ~52,5 s |
+| TensorFold, 5 souběžných proudů | 162,9 tok/s próza / 211,1 kód | neuvedeno | agregát, ne c=4/8 |
+| llama.cpp, NVIDIA recipe | očekává se stejně | 35,37 tok/s | stejný čip, paměť i engine; na mini nezměřeno zvlášť |
+| vLLM Windows ARM64 port v0.2.2 | očekává se stejně | 116,65 kód / 72,41 próza tok/s | ProArt P14, DFlash2+MTP performance, sparkDash ×1; na mini nezměřeno zvlášť |
 | Qwen3.8 FN v IQ4 přes Hermes | ~30 tok/s | — | jiný engine a kvantizace, není srovnatelné |
 | Qwen3.8 27B, 1/4/8 požadavků | 13,1 / 31,4 / 40,0 tok/s | 12,6 / 28,1 / 33,8 tok/s | jiný model; stolní chlazení drží víc |
-| TTFT, prefill, dlouhý kontext na FN | `[DOPLNIT: TTFT]` | `[DOPLNIT: TTFT]` | nezměřeno ani na jednom |
 
-**Důvěryhodnost:** čísla notebooku jsou komunitní měření (nízká
-důvěryhodnost), přenos na mini je odvození z identického čipu a paměti,
-ne měření. Číslo ~30 tok/s je jeden krátký chat bez uvedené
-konfigurace. Konkrétní rozptyl `[DOPLNIT: měření]`.
+**Důvěryhodnost:** TensorFold čísla jsou jedno komunitní měření
+(nízká důvěryhodnost), TTFT a prefill na 128k jsou navíc přibližné.
+Čísla notebooku jsou komunitní měření bez vlastního měření na mini.
+Číslo ~30 tok/s je jeden krátký chat bez uvedené konfigurace.
+Konkrétní rozptyl opakovaných běhů nikdo neuvedl.
 
 ## Jak si rychlost změřit sám
 
@@ -201,8 +215,10 @@ systém a aplikace, proto je dlouhý kontext vždy kompromis.
 | 262k | maximum modelu; na 128GB stroji jen s malou KV cache a jedním streamem |
 
 Maximum není doporučení. Windows navíc dělí paměť na část pro GPU
-a část pro systém a podíl se nastavuje ručně; konkrétní chování
-Qwen3.8 FN na 128k a 262k je `[DOPLNIT: měření]`.
+a část pro systém a podíl se nastavuje ručně. Na 128k je změřený
+jen cold prefill **2 504 tok/s** a TTFT asi **52,5 s** (TensorFold,
+GR1X, 262K ctx / FP8 KV); kvalita odpovědí na 128k proti 262k veřejně
+změřená není.
 
 ## Co od RTX Spark mini čekat
 
@@ -256,7 +272,7 @@ Qwen3.8 FN na 128k a 262k je `[DOPLNIT: měření]`.
 V českém maloobchodě od listopadu 2026. ASUS ProArt GR1X 128GB/2TB
 stojí **194 990 Kč vč. DPH** a je na objednávku; 64GB varianta
 129 990 Kč. MSI EdgeMesa N AI+ je v kategorii bez ceny a nedostupná.
-Ceny jsou bez dopravy, k 7. 12. 2026.
+Ceny jsou bez dopravy, k 15. 12. 2026.
 
 <AlzaCena kategorie="rtx-spark-pocitace" />
 
@@ -292,8 +308,10 @@ Ceny jsou bez dopravy, k 7. 12. 2026.
   testy AI nástrojů a kompatibilita Arm (18. 11. 2026).
 - [NeoTeo — souhrn recenzí GR1X](https://www.neoteo.com/en/asus-proart-gr1x-review-local-ai-results-and-trade-offs) —
   hluk, teploty a porty (19. 11. 2026).
-- [ifeng/差评 — ASUS ProArt GR1X](https://tech.ifeng.com/c/8yAEYHt7q3u) —
+- [ifeng/差评 - ASUS ProArt GR1X](https://tech.ifeng.com/c/8yAEYHt7q3u) -
   Qwen3.8 Flash Next v IQ4, první veřejné číslo (18. 11. 2026).
+- [NVIDIA forum - TensorFold na ASUS ProArt GR1X](https://forums.developer.nvidia.com/t/99-tok-s-native-windows-arm64-inference-on-rtx-spark-qwen3-8-flash-next-fp4-recipe-one-click-release/389832) -
+  TTFT, prefill, 128k a pět souběžných proudů (22. 11. 2026).
 - [NVIDIA RTX Spark](https://www.nvidia.com/en-us/products/rtx-spark/)
 - [NVIDIA RTX Spark porting guide](https://docs.nvidia.com/rtx-spark/rtx-spark-porting-guide/latest/overview.html)
 - [BetterClaw — RTX Spark vs DGX Spark](https://www.betterclaw.io/blog/rtx-spark-vs-dgx-spark)

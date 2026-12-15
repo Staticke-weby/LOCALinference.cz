@@ -1,7 +1,7 @@
 ---
 title: "Qwen3.8 Flash Next: výkon na 128 GB, kontext a provoz"
 description: "Referenční MoE model s 180B / 6B aktivních parametrů, 262k kontextem a vision. Co umí, kolik potřebuje paměti a jak rychle běží."
-last_verified: 2026-11-09
+last_verified: 2026-12-15
 sidebar:
   label: Qwen3.8 Flash Next
   order: 1
@@ -77,7 +77,7 @@ v malé firmě se tím nic nemění.
   tvrzení výrobce.
 - **Čeština:** `[DOPLNIT: vlastní nebo komunitní test]`. Model je
   multilingvní, ale to není totéž jako dobrá čeština na vašich úkolech.
-  Veřejný český test k 18. 11. 2026 neexistuje: model card jazyky
+  Veřejný český test k 15. 12. 2026 neexistuje: model card jazyky
   vůbec neuvádí a čeští testeři píšou, že vlastní měření nemají.
 
 ## Software pro Qwen3.8 Flash Next: vLLM, llama.cpp, Ollama
@@ -98,9 +98,17 @@ a opravy v vLLM, llama.cpp a Ollama. Změny se zapisují do
 | Kvantizace | Váhy | Minimální zařízení | Poznámka |
 |---|---|---|---|
 | NVFP4 | ~101 GB | 128 GB | vLLM, DGX Spark |
-| GGUF Q4_K_M | ~95 GB | 128 GB | llama.cpp |
+| Unsloth UD-IQ4_XS | 93,7 GB | 128 GB | llama.cpp, Dynamic v3.1 |
+| Unsloth UD-Q4_K_XL | 111 GB | 128 GB | llama.cpp, Dynamic v3.1 |
 
-Na 128GB zařízení zbývá po načtení zhruba 27 GB na KV cache a aktivace.
+Unsloth Dynamic v3.1 (4. 11. 2026) uvádí u svých GGUF o 15 % vyšší přesnost,
+o 50 % menší spotřebu tokenů a o 5–8 % rychlejší inferenci než jiné kvantizace
+stejné velikosti ([model card](https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF)).
+Jsou to vlastní měření vydavatele, ne nezávislý test. Pro 128GB box je
+rozumný výchozí bod UD-IQ4_XS (93,7 GB); UD-Q4_K_XL (111 GB) nechává méně
+místa na KV cache.
+
+Na 128GB zařízení zbývá po načtení zhruba 27–34 GB na KV cache a aktivace.
 To stačí na krátký a střední kontext, ne na mnoho dlouhých streamů najednou.
 
 ## Jak rychle běží Qwen3.8 Flash Next
@@ -149,4 +157,6 @@ naměřeného rozsahu, ne marketingové maximum.
 - [CORSAIR — DGX Spark llama.cpp](https://www.corsair.com/us/en/explorer/corsair-pro/software/qwen38-flash-next-dgx-spark-tutorial/)
 - [llamaperf — Strix Halo 128GB](https://llamaperf.com/gpu/strix-halo-128gb)
 - [NVIDIA forum — native vLLM on RTX Spark](https://forums.developer.nvidia.com/t/native-vllm-on-rtx-spark-windows-arm64-2x-faster-than-nvidias-llama-cpp-recipe/387530)
+- [Unsloth — Qwen3.8 Flash Next GGUF (Dynamic v3.1)](https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF)
+- [AMD HIP EP — benchmarky Strix Halo](https://rocm.github.io/hip-ep/docs/benchmarks/)
 

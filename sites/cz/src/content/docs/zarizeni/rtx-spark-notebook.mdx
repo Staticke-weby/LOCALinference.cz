@@ -1,7 +1,7 @@
 ---
 title: "RTX Spark notebook 128 GB skladem: cena a kde koupit"
 description: "Notebook se 128 GB unified a 300 GB/s. Co o RTX Spark notebook víme, vLLM pod Windows ARM64, zkušenosti a recenze."
-last_verified: 2026-12-07
+last_verified: 2026-12-15
 typ: zarizeni
 id: rtx-spark-notebook
 sidebar:
@@ -47,7 +47,7 @@ Windows po první chat s modelem.
   u klienta, kde data nesmí opustit stroj.
 - **Kolik lidí obslouží:** jednoho náročného uživatele; není to sdílený
   server.
-- **Co to stojí:** od 128 tis. Kč (5 899,99 USD, odhad) bez DPH; nižší
+- **Co to stojí:** od 135 tis. Kč (5 899,99 USD, odhad) bez DPH; nižší
   ceny jsou 24GB konfigurace, které Qwen3.8 neunesou.
 - **Kde narazíte:** throttling, spánek, hluk a vyšší cena za mobilitu.
 
@@ -56,9 +56,9 @@ Windows po první chat s modelem.
 <RychlaFakta id="rtx-spark-notebook" />
 
 **Cena:** česká maloobchodní cena začíná na **125 990 Kč vč. DPH**
-(ASUS ProArt P14 128GB/1TB); Lenovo Yoga Pro 9 139 989 Kč; Surface
-Laptop Ultra 168 990 Kč. V USA je cena 5 899,99–6 999 USD (128–152 tis. Kč, odhad). Ceny jsou bez
-dopravy, k 7. 12. 2026. Přehled variant je v
+(ASUS ProArt P14 128GB/1TB); Lenovo Yoga Pro 9 144 989 Kč; Surface
+Laptop Ultra 168 990–170 990 Kč. V USA je cena 5 899,99-6 999 USD (135-160 tis. Kč, odhad). Ceny jsou bez
+dopravy, k 15. 12. 2026. Přehled variant je v
 přehledu variant níže.
 
 ## Konfigurace
@@ -69,7 +69,7 @@ navíc rozhoduje throttling: dlouhý 128k běh není totéž co krátký chat.
 
 ## Ceny a varianty: 7 notebooků
 
-Česká nabídka k 7. 12. 2026, včetně DPH. Všechny mají 128 GB a liší se
+Česká nabídka k 15. 12. 2026, včetně DPH. Všechny mají 128 GB a liší se
 displejem, úložištěm, zárukou a tím, jestli je adaptér v balení.
 
 <TabulkaRtxNotebookOem />
@@ -83,10 +83,14 @@ displejem, úložištěm, zárukou a tím, jestli je adaptér v balení.
 
 <TabulkaMereni zarizeni="rtx-spark-notebook" />
 
-**Kontext měření:** SPEED-Bench coding, 80 konverzací, jeden RTX Spark N1X
-128 GB, jeden uživatel. Není to próza ani dlouhý kontext. Raná verze portu
-naměřila 53,2 tok/s; po optimalizaci 70,44 tok/s. Berte to jako proof of
-concept, ne jako univerzální číslo.
+**Kontext měření:** starší test z 31. 10. 2026 byl SPEED-Bench coding,
+80 konverzací, jeden RTX Spark N1X 128 GB, jeden uživatel: raná verze
+portu 53,2 tok/s, po optimalizaci 70,44 tok/s. Aktuální README portu
+v0.2.2 (15. 12. 2026) uvádí na ASUS ProArt P14 v sparkDash s profilem
+DFlash2 + MTP (performance) **116,65 tok/s v kódu / 72,41 tok/s v próze**
+(×1, medián 3 běhů) a **266,05 / 182,88 tok/s** při pěti souběžných
+proudech (agregát); výchozí profil 115,78 / 74,41 a v SPEED-Bench coding
+65,83 tok/s. Jsou to vlastní čísla autorů portu, ne nezávislý test.
 
 **Co to mění:** nativní vLLM na Windows ARM64 existuje a nepotřebuje WSL.
 Je to ale **komunitní port**, ne oficiální Windows podpora vLLM. Podporuje
@@ -111,9 +115,13 @@ cituje Artificial Analysis, podle kterého je 128GB notebook do 8 % od DGX
 Spark v jejich lokálním agentním testu. Není to tok/s a není to náš test;
 bereme to jako signál, ne jako číslo do tabulky.
 
-**Co ještě chybí:** TTFT, prefill, próza, dlouhý kontext a chování při
-4+ souběžných. Port sám uvádí až 16 requestů, ale bez veřejného měření
-na dlouhém kontextu to nebereme jako potvrzené.
+**Co ještě chybí:** vlastní zveřejněná čísla pro notebook (TTFT, prefill,
+próza, dlouhý kontext a 4+ souběžných). Port sám uvádí až 16 requestů,
+ale bez veřejného měření na dlouhém kontextu to nebereme jako potvrzené.
+Na stolním ProArt GR1X dal TensorFold 1.2.7 s NVFP4 68,2 tok/s v próze,
+TTFT 107 ms a cold prefill 3 197 → 2 504 tok/s na 2k → 128k
+([NVIDIA forum](https://forums.developer.nvidia.com/t/99-tok-s-native-windows-arm64-inference-on-rtx-spark-qwen3-8-flash-next-fp4-recipe-one-click-release/389832));
+majitelé P16 a P14 hlásí téměř stejné výsledky, ale čísla nezveřejnili.
 
 ## Kontext a souběžnost na RTX Spark notebook
 
@@ -169,7 +177,7 @@ chování je `[DOPLNIT: měření]`.
   další karanténní třída.
 - **Audit:** logy žijí na jednom disku. Bez registru verzí a telemetrie
   nevíte, který model a s jakými daty běžel.
-- **Cena:** 128GB konfigurace začíná kolem 128 tis. Kč (5 900 USD, odhad), ne na 57 tis. Kč (2 599 USD).
+- **Cena:** 128GB konfigurace začíná kolem 135 tis. Kč (5 900 USD, odhad), ne na 59 tis. Kč (2 599 USD).
   Nižší ceny jsou 24GB modely, které Qwen3.8 Flash Next neunesou.
 
 ## Pro koho je RTX Spark notebook 128 GB
@@ -187,14 +195,15 @@ chování je `[DOPLNIT: měření]`.
 <TabulkaZarizeni filtr={["rtx-spark-notebook", "rtx-spark-mini"]} />
 
 Stejná paměť, bandwidth i systém, takže decode Qwen3.8 FN je stejný:
-35,37 tok/s v llama.cpp a 70,44 tok/s v komunitním vLLM portu (obojí
-naměřeno na notebooku). Rozhoduje forma a trvalý výkon: notebook
+35,37 tok/s v llama.cpp a podle README vLLM portu v0.2.2 až 116,65 tok/s
+v kódu / 72,41 tok/s v próze na ProArt P14 (oba extrémy na notebooku;
+na mini nezměřeno zvlášť). Rozhoduje forma a trvalý výkon: notebook
 vyhraje na cestách, mini drží clocky při dlouhém běhu. Konkrétní
 rozdíl v trvalém výkonu `[DOPLNIT: měření]`.
 
 ## Kde koupit
 
-Na Alza.cz k 7. 12. 2026: ASUS ProArt P14 skladem, Lenovo Yoga Pro 9 s dodáním 27. 1. 2027, MSI Prestige N16 skladem 2 kusy, Surface Laptop Ultra na objednávku, ASUS ProArt P16 momentálně nedostupné. Cena od 125 990 Kč vč. DPH.
+Na Alza.cz k 15. 12. 2026: ASUS ProArt P14 skladem 1 ks, Lenovo Yoga Pro 9 skladem více než 5 ks u dodavatele (144 989 Kč), MSI Prestige N16 skladem 2 kusy, Surface Laptop Ultra 168 990 Kč na objednávku a 170 990 Kč skladem 1 ks u dodavatele, ASUS ProArt P16 momentálně nedostupné. Cena od 125 990 Kč vč. DPH.
 
 <AlzaCena kategorie="notebooky" />
 
@@ -233,7 +242,7 @@ Na Alza.cz k 7. 12. 2026: ASUS ProArt P14 skladem, Lenovo Yoga Pro 9 s dodáním
 - [NeoTeo — jak Windows dělí unified paměť](https://www.neoteo.com/en/nvidia-rtx-spark-review-how-windows-divides-unified-memory) —
   GPU carveout a shared paměť (11/2026).
 - [První ceny RTX Spark notebook](https://news.qq.com/rain/a/20261008A04Z5W00) —
-  ASUS ProArt P14 128GB za 141 tis. Kč (6 499 USD, odhad; 10/2026).
+  ASUS ProArt P14 128GB za 148 tis. Kč (6 499 USD, odhad; 10/2026).
 - [Presenc AI — RTX Spark local LLM benchmarks](https://presenc.ai/research/nvidia-rtx-spark-local-llm-benchmarks-2026) —
   proč zatím nejsou veřejná měření.
 - [CTOL — RTX Spark laptop vs DGX Spark](https://www.ctol.digital/news/nvidia-rtx-spark-laptop-within-8-percent-of-dgx-spark-speed) —

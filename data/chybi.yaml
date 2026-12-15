@@ -226,23 +226,23 @@ polozky:
   - id: D01
     oblast: data
     titulek: "RTX Spark mini: první veřejné měření Qwen3.8"
-    co_chybi: "Stránka nemá TTFT, prefill ani chování na 128k pro Qwen3.8 Flash Next na stolním N1X. Jediné veřejné číslo je krátký chat v IQ4."
+    co_chybi: "Doplněno 22. 11. 2026: komunitní měření na ASUS ProArt GR1X 128 GB (TensorFold 1.2.7, NVFP4, 262K ctx / FP8 KV) dává TTFT 107 ms, prefill 3 197 → 2 504 tok/s (2k → 128k), 128k TTFT ~52,5 s, decode 68,2 tok/s próza / 98,6 kód a 5-way agregát 162,9 / 211,1 tok/s."
     kde:
       - zarizeni/rtx-spark-mini
       - zarizeni/rtx-spark-notebook
       - temata/rtx-spark
     priorita: P0
-    stav: hleda-se
+    stav: hotovo
     davka: 2
     hledat: "NVIDIA forum, llamaperf, Reddit, GitHub benchmarky"
-    poznamka: "21. 11. 2026: Chaping (ifeng) naměřil na ASUS ProArt GR1X 128 GB Qwen3.8 Flash Next v IQ4 přes Hermes ~30 tok/s, krátký chat, konfigurace neuvedena (v datech jako nízka důvěryhodnost). Jiný engine a kvantizace, takže to není srovnatelné s notebookem. Čip, paměť i Windows ARM64 jsou u mini a notebooku shodné, proto se čísla notebooku (35,37 llama.cpp, 70,44 vLLM port) berou i pro mini; na mini je nikdo neověřil. StorageReview dal na Qwen3.8 27B 13,1 / 31,4 / 40,0 tok/s při 1 / 4 / 8 požadavcích. Chybí FN na dlouhém kontextu, TTFT a prefill."
-    zdroj: https://tech.ifeng.com/c/8yAEYHt7q3u
-    overeno: 2026-11-21
+    poznamka: "22. 11. 2026: autor receptu cho zveřejnil na NVIDIA fóru výsledky TensorFold 1.2.7 na ASUS ProArt GR1X 128 GB (Windows 11 ARM64, NVFP4 QAD, 262K ctx / FP8 KV). TTFT 107 ms @1x próza, prefill cold 3 197 tok/s @2k → 2 504 tok/s @128k, 128k TTFT ~52,5 s; decode 68,2 próza / 98,6 kód; 5-way agregát 162,9 próza / 211,1 kód. Uživatelé P16/P14 hlásí téměř stejné, čísla nezveřejnili. Je to jedno komunitní měření (nízká důvěryhodnost), ne nezávislý test; kvalita na 128k/262k a vlastní čísla notebooku zůstávají otevřené (D04, Z01, D03)."
+    zdroj: https://forums.developer.nvidia.com/t/99-tok-s-native-windows-arm64-inference-on-rtx-spark-qwen3-8-flash-next-fp4-recipe-one-click-release/389832
+    overeno: 2026-12-15
 
   - id: D02
     oblast: data
     titulek: "DGX Spark a Strix Halo: TTFT a prefill na jednotném promptu"
-    co_chybi: "DGX Spark je hotový: TTFT 201–236 ms (krátké prompty) a prefill 1 825 tok/s na 32 791tokovém dokumentu (madeye, 10. 9. 2026). Chybí TTFT u Strix Halo — prefill tam je 770–2 372 tok/s podle enginu — a TTFT i prefill u RTX Spark mini a notebooku. Pořád chybí stejný prompt napříč zařízeními."
+    co_chybi: "Doplněno: DGX Spark TTFT 201–236 ms a prefill 1 825 tok/s (madeye); Strix Halo TTFT 8,19 / 11,42 / 34,44 s na 128 / 2 048 / 16 384 tokenech a decode 31,93 / 31,16 / 30,67 tok/s (AMD HIP EP 0.5.3); RTX Spark mini TTFT 107 ms a prefill 3 197 → 2 504 tok/s (TensorFold). Chybí vlastní TTFT a prefill notebooku a hlavně stejný prompt napříč zařízeními."
     kde:
       - zarizeni/dgx-spark
       - zarizeni/strix-halo
@@ -251,14 +251,14 @@ polozky:
     stav: hleda-se
     davka: 2
     hledat: "madeye, llamaperf, SMF, SparkLab, GitHub"
-    poznamka: "DGX Spark hotovy (TTFT 201-236 ms, prefill 1 825 tok/s). Strix Halo: TTFT na Flash Next nikdo nezmeril; na Qwen3.6-35B Q4_K_M (Vulkan b9049) 1,9 s na 2k a 34 s na 32k, na Qwen3.8-27B cold 16k ~41 s (ROCm). RTX Spark: prefill 7 103 tok/s (OmniBook, RAG), TTFT 24,3 s pri c=8 na 8K promptu, jiny model."
-    zdroj: null
-    overeno: null
+    poznamka: "DGX Spark hotovy (TTFT 201-236 ms, prefill 1 825 tok/s). Strix Halo: AMD HIP EP v0.5.3 (Windows, gfx1151, ONNX/OGA) dává TTFT 8,19 s @128, 11,42 s @2048, 34,44 s @16384 a TPS 31,93 / 31,16 / 30,67; jiný engine než llama.cpp. RTX Spark mini: TensorFold 1.2.7 TTFT 107 ms, prefill 3 197 @2k → 2 504 tok/s @128k (NVIDIA forum 389832); notebook vlastní čísla nemá, uživatelé P16/P14 hlásí podobné. Stále chybí stejný prompt napříč zařízeními."
+    zdroj: https://rocm.github.io/hip-ep/docs/benchmarks/
+    overeno: 2026-12-15
 
   - id: D03
     oblast: data
     titulek: "Souběžnost 4+ na všech zařízeních"
-    co_chybi: "DGX Spark má 4 souběžné prompty 100,2 tok/s agregát a 6 streamů 91,9 tok/s, oboje na krátkých promptech. Chybí 4+ souběžně na Strix Halo, RTX Spark a Macu a kdekoli na dlouhém kontextu."
+    co_chybi: "DGX Spark má 4 souběžné prompty 100,2 tok/s agregát a 6 streamů 91,9 tok/s; RTX Spark mini má 5 souběžných proudů 162,9 tok/s (próza) / 211,1 tok/s (kód) v TensorFoldu. Chybí 4+ souběžně na Strix Halo, na Macu, vlastní čísla notebooku a kdekoli na dlouhém kontextu."
     kde:
       - zarizeni/dgx-spark
       - zarizeni/strix-halo
@@ -270,14 +270,14 @@ polozky:
     stav: otevreno
     davka: 2
     hledat: "vLLM a SGLang benchmarky, fóra, InferenceX"
-    poznamka: "RTX Spark 128 GB: 12,6 / 28,1 (c=4) / 33,8 (c=8) tok/s pri 8192 in a 1024 out (StorageReview, Qwen3.8-27B). DGX Spark: 35,2 tok/s na request pri c=8 (gpuwerk, vLLM, AWQ). Strix Halo: ~33 tok/s pri c=4 (AGmind, ITL 30 ms). Mac: chybi."
-    zdroj: null
-    overeno: null
+    poznamka: "RTX Spark 128 GB: 12,6 / 28,1 (c=4) / 33,8 (c=8) tok/s pri 8192 in a 1024 out (StorageReview, Qwen3.8-27B). RTX Spark mini Qwen3.8 FN: 5-way agregát 162,9 tok/s próza / 211,1 kód (TensorFold 1.2.7, GR1X, 262K ctx / FP8 KV, forum 389832, 22. 11. 2026). DGX Spark: 35,2 tok/s na request pri c=8 (gpuwerk, vLLM, AWQ). Strix Halo: ~33 tok/s pri c=4 (AGmind, ITL 30 ms). Mac: chybi."
+    zdroj: https://forums.developer.nvidia.com/t/99-tok-s-native-windows-arm64-inference-on-rtx-spark-qwen3-8-flash-next-fp4-recipe-one-click-release/389832
+    overeno: 2026-12-15
 
   - id: D04
     oblast: data
     titulek: "128k a 262k kontext: rychlost i kvalita"
-    co_chybi: "Maximum v datasheetu nic neříká o praxi. Chybí rychlost a kvalita na dlouhém kontextu pro Qwen3.8."
+    co_chybi: "Rychlost na dlouhém kontextu je doplněná: RTX Spark mini 128k cold prefill 2 504 tok/s a TTFT ~52,5 s (TensorFold), Strix Halo 15,45 tok/s decode na 128K vstupu (GEEKOM) a 1M kontext ve forku llama.cpp (vahpetr), DGX Spark prefill 1 825 tok/s na 32k (madeye). Chybí hlavně kvalita odpovědí 32k vs 128k vs 262k na konkrétním zařízení."
     kde:
       - zarizeni/dgx-spark
       - zarizeni/strix-halo
@@ -286,9 +286,9 @@ polozky:
     stav: otevreno
     davka: 2
     hledat: "llamaperf, MRCR a needle testy, komunitní reporty"
-    poznamka: "DGX Spark: 86,3 tok/s na 4k, 78,8 na 50k, 31,5 na 100k (SparkBench, Qwen3.6-35B, NVFP4, MTP3). Strix Halo: prefill klesa na polovinu pri kazdem zdvojnasobeni (317 tok/s na 6k, 168 na 35k). Kvalita 32k vs 128k na zarizeni zmerena neni; RULER model-level 99,84 vs 99,81."
-    zdroj: null
-    overeno: null
+    poznamka: "DGX Spark: 86,3 tok/s na 4k, 78,8 na 50k, 31,5 na 100k (SparkBench, Qwen3.6-35B, NVFP4, MTP3) a prefill 1 825 tok/s na 32 791 tokenech (madeye, Qwen3.8). Strix Halo: prefill klesá na polovinu při každém zdvojnásobení; HIP EP TTFT 34,44 s na 16k; GEEKOM 15,45 tok/s decode na 128K vstupu (UD-Q4_K_XL s MTP draftem) proti 32,43 na krátkém; fork vahpetr zvládl 1M kontext (prefill step 329 tok/s, 0→1M 41,4 min, decode 35,5 tok/s). RTX Spark mini: 128k cold prefill 2 504 tok/s, TTFT ~52,5 s (TensorFold 1.2.7, GR1X). Kvalita 32k vs 128k na zařízení změřená není; RULER model-level 99,84 vs 99,81."
+    zdroj: https://github.com/ggml-org/llama.cpp/discussions/30282
+    overeno: 2026-12-15
 
   - id: D05
     oblast: data
@@ -347,9 +347,9 @@ polozky:
     stav: hleda-se
     davka: 3
     hledat: "komunitní testy, OpenWork zkušenosti, veřejné české benchmarky"
-    poznamka: "K 18. 11. 2026 verejny cesky test neexistuje: model card jazyky neuvadi, cesky katalog vibecoding.cz pise, ze vlastni mereni cestiny nema. Multilingvni agregaty (MGSM 89,33, MMMLU 84,86) o cestine nevypovidaji."
+    poznamka: "K 15. 12. 2026 veřejný český test neexistuje: model card jazyky neuvádí, český katalog vibecoding.cz píše, že vlastní měření češtiny nemá; cílené hledání nenašlo komunitní český benchmark. Multilingvní agregáty (MGSM 89,33, MMMLU 84,86) o češtině nevypovídají."
     zdroj: null
-    overeno: null
+    overeno: 2026-12-15
 
   - id: D11
     oblast: kvalita
@@ -475,9 +475,9 @@ polozky:
     stav: otevreno
     davka: 4
     hledat: "Alza.cz produkt MSI EdgeMesa N AI+, MSI CZ, další čeští prodejci"
-    poznamka: "Obě 128GB varianty (2TB a 4TB) jsou v datech s null cenou. Americká MSRP 128GB/4TB je 7 499 USD."
+    poznamka: "Obě 128GB varianty (2TB a 4TB) jsou v datech s null cenou. Kontrola Alza.cz 15. 12. 2026: obě stále bez ceny a momentálně nedostupné. Americká MSRP 128GB/4TB je 7 499 USD; české ceny ani termínu se najít nepodařilo."
     zdroj: https://www.alza.cz/pocitace-s-nvidia-rtx-spark/18925089.htm
-    overeno: 2026-11-21
+    overeno: 2026-12-15
 
   - id: C06
     oblast: ceny
@@ -527,17 +527,17 @@ polozky:
   - id: O03
     oblast: obsah
     titulek: "Windows 11 na homepage"
-    co_chybi: "Chybí karta nebo přepínač „chci to jako počítač“; zatím to řeší až srovnání a téma."
+    co_chybi: "Hotovo: homepage má kartu „Windows 11 a lokální AI“ s odkazem na téma /temata/lokalni-ai-na-windows-11/."
     kde:
       - index
       - temata/lokalni-ai-na-windows-11
     priorita: P2
-    stav: otevreno
+    stav: hotovo
     davka: 5
     hledat: "interní návrh"
-    poznamka: "Rozhodnout, jestli to patří na homepage, nebo stačí téma."
-    zdroj: null
-    overeno: null
+    poznamka: "Karta přidána 15. 12. 2026 do přehledu „Co na webu najdete“; nahrazuje nutnost hledat Windows téma přes srovnání."
+    zdroj: https://www.localinference.cz/
+    overeno: 2026-12-15
 
   - id: O04
     oblast: obsah

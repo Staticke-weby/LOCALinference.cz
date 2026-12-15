@@ -38,8 +38,8 @@ polozky:
     nazev: "veloGB10 v0.7.0: Qwen3.8 FN 137 tok/s na jednom GB10"
     url: https://forums.developer.nvidia.com/t/velogb10-v0-7-0-release-qwen3-8-flash-next-tp-2-186-tok-sec-single-at-137-tok-sec-on-code/384765
     proc: "Komunitní měření na GB10: 137 tok/s single a 186 tok/s při TP=2. Ověřit konfiguraci a zda jde o DGX Spark nebo RTX Spark."
-    stav: novy
-    poznamka: "TP=2 je mimo katalog (pool dvou boxů); single číslo by šlo zařadit po ověření."
+    stav: prevzato
+    poznamka: "15. 12. 2026 ověřeno: kategorie DGX Spark/GB10, veloGB10 v0.7.0, EXL3 3.05 bpw, code workload, TP=1. Zařazeno do data/mereni.yaml s nízkou důvěryhodností; TP=2 (186 tok/s) je mimo katalog. Vision v této verzi chybělo."
 
   - id: O-005
     datum: 2026-11-06
@@ -47,8 +47,8 @@ polozky:
     nazev: "Unsloth GGUF v3.1 pro Qwen3.8 Flash Next"
     url: https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF
     proc: "Aktualizované GGUF z 4. 11. 2026 s vyšší přesností kvantizace. Může změnit doporučenou kvantizaci na llama.cpp."
-    stav: novy
-    poznamka: "Ověřit čísla z model cardu a porovnat s dosavadní UD-IQ4_XS."
+    stav: prevzato
+    poznamka: "15. 12. 2026 ověřeno na Hugging Face model cardu: Dynamic v3.1 uvádí +15 % přesnost, -50 % tokenů a +5-8 % rychlost proti jiným kvantizacím stejné velikosti. Velikosti: UD-IQ4_XS 93,7 GB, UD-Q4_K_XL 111 GB. Dopsáno do model page; hodnoty jsou vlastní měření vydavatele."
 
   - id: O-006
     datum: 2026-11-23

@@ -1,7 +1,7 @@
 ---
 title: "RTX Spark: cena, výkon a kdy se vyplatí"
 description: "RTX Spark mini a notebook 128 GB: české ceny od 125 990 Kč, Qwen3.8 Flash Next ve vLLM, CUDA na Windows ARM64 a kde jsou limity."
-last_verified: 2026-12-07
+last_verified: 2026-12-15
 sidebar:
   label: RTX Spark cena
   order: 5
@@ -57,29 +57,44 @@ i než DGX Spark. Rozhoduje tedy software a forma, ne cena.
 ## Jak rychle běží Qwen3.8 Flash Next
 
 Notebook a mini mají stejný čip, paměť i systém, takže decode je
-stejný: **35,37 tok/s** v llama.cpp a **70,44 tok/s** v komunitním
-vLLM portu. Naměřeno je to na notebooku; na mini to nikdo veřejně
-nezopakoval, ale není důvod, proč by to mělo být jiné. Rozdíl je
-v konfiguraci (MTP, CUDA graphs, počet requestů, teplota) a v trvalém
-výkonu — tam má mini navrch.
+stejný: **35,37 tok/s** v llama.cpp. Komunitní vLLM port se posunul:
+README v0.2.2 (15. 12. 2026) uvádí na ProArt P14 s profilem DFlash2 +
+MTP (performance) **116,65 tok/s v kódu a 72,41 tok/s v próze** při
+jednom proudu a **266,05 / 182,88 tok/s** při pěti proudech (agregát);
+starší test z 31. 10. dal 70,44 tok/s v SPEED-Bench coding. Jsou to
+vlastní měření autorů portu, ne nezávislý test. Na mini to nikdo
+veřejně nezopakoval, ale stejný čip a paměť dávají důvod očekávat
+podobné hodnoty. Rozdíl je v konfiguraci a v trvalém výkonu — tam má
+mini navrch.
 
-Jediné číslo přímo z mini je **~30 tok/s** pro Qwen3.8 FN v IQ4 přes
-Hermes, krátký chat bez uvedené konfigurace. Jiný engine a kvantizace,
-tedy není srovnatelné s 35 tok/s v llama.cpp. Na jiném modelu
-(Qwen3.8 27B, Q4_K_M) dal stolní N1X 13,1 / 31,4 / 40,0 tok/s při
-1 / 4 / 8 požadavcích, zatímco notebooky 12,6 / 28,1 / 33,8 a 12,4 /
-27,5 / 31,9.
+**Měření přímo z mini (22. 11. 2026):** na ASUS ProArt GR1X 128 GB
+s Windows 11 ARM64, TensorFold 1.2.7, NVIDIA NVFP4 a 262K kontextem /
+FP8 KV dal model **68,2 tok/s v próze a 98,6 tok/s v kódu**, TTFT
+**107 ms**, cold prefill **3 197 tok/s na 2k a 2 504 tok/s na 128k**
+(TTFT na 128k ~52,5 s) a při pěti souběžných proudech agregát
+**162,9 tok/s** v próze / 211,1 v kódu. Jeden komunitní uživatel;
+majitelé P16 a P14 hlásí téměř stejné výsledky
+([NVIDIA forum](https://forums.developer.nvidia.com/t/99-tok-s-native-windows-arm64-inference-on-rtx-spark-qwen3-8-flash-next-fp4-recipe-one-click-release/389832)).
+Dřívější číslo ~30 tok/s (IQ4 přes Hermes) bylo jiný engine a kvantizace.
+Na jiném modelu (Qwen3.8 27B, Q4_K_M) dal stolní N1X 13,1 / 31,4 / 40,0
+tok/s při 1 / 4 / 8 požadavcích, zatímco notebooky 12,6 / 28,1 / 33,8 a
+12,4 / 27,5 / 31,9.
 
 | Konfigurace | Decode | Poznámka |
 |---|---:|---|
+| TensorFold 1.2.7, NVFP4, próza / kód (mini) | 68,2 / 98,6 tok/s | GR1X; TTFT 107 ms; prefill 3 197 → 2 504 tok/s (2k → 128k) |
+| TensorFold, 5 souběžných proudů (mini) | 162,9 tok/s próza | agregát; kód 211,1 tok/s |
 | llama.cpp (notebook i mini) | 35,37 tok/s | naměřeno na notebooku; stejný čip a paměť |
-| vLLM port (notebook i mini) | 70,44 tok/s | naměřeno na notebooku; stejný build pro Windows ARM64 |
+| vLLM port v0.2.2, DFlash2+MTP performance (P14) | 116,65 kód / 72,41 próza tok/s | sparkDash ×1, medián 3 běhů; 5 proudů 266,05 / 182,88 tok/s agregát |
+| vLLM port, starší test 31. 10. | 70,44 tok/s | SPEED-Bench coding, starší verze portu |
 | Mini, Qwen3.8 FN v IQ4 přes Hermes | ~30 tok/s | jiný engine a kvantizace, není srovnatelné |
 | Mini vs. notebook, 27B, 8 požadavků | 40,0 vs. 31,9–33,8 tok/s | jiný model; stolní chlazení drží víc |
 
-Pro plánování berte **spodní hranici**. 70 tok/s není výchozí stav
-a na baterii nebo při throttlingu může být nižší. U obou strojů chybí
-TTFT, prefill a dlouhý kontext na Qwen3.8 FN.
+Pro plánování berte **spodní hranici**. 116,65 tok/s je kód v
+performance presetu na ProArt P14, ne próza ani dlouhý kontext; v próze
+je to 72,41 tok/s a na baterii nebo při throttlingu může být níže.
+Pro mini je veřejné měření TTFT, prefillu a 128k z TensorFoldu; vlastní
+zveřejněná čísla pro notebook a kvalita na 128k/262k ještě chybí.
 
 ## Windows ARM64 a CUDA
 
@@ -227,7 +242,7 @@ Když některý krok nefunguje, počítejte s časem na práci.
 - **Windows a CUDA** jsou hlavní argument.
 - **35,37 tok/s** je baseline, 70 je optimalizovaný port.
 - **ARM64 a throttling** jsou limity.
-- **Mini nemá veřejné měření.**
+- **Mini má jedno komunitní měření (TensorFold), nezávislé chybí.**
 
 ## Kudy dál
 

@@ -1,7 +1,7 @@
 ---
 title: "Strix Halo 128 GB skladem: cena a kde koupit"
-description: "128 GB unified od 75 tis. Kč (3 449 USD, odhad). Co na Strix Halo běží, jak rychle, zkušenosti majitelů a recenze."
-last_verified: 2026-12-07
+description: "128 GB unified od 79 tis. Kč (3 449 USD, odhad). Co na Strix Halo běží, jak rychle, zkušenosti majitelů a recenze."
+last_verified: 2026-12-15
 sidebar:
   label: Strix Halo
   order: 4
@@ -42,7 +42,7 @@ Windows nebo Linuxu po první chat s modelem.
 - **Pro jaké úlohy:** dokumenty, chat, kód, RAG a agenti, kde nechcete
   platit CUDA daň a nevadí vám slabší prefill.
 - **Kolik lidí obslouží:** 1–4 uživatele; na víc přidejte box.
-- **Co to stojí:** od 75 tis. Kč (3 449 USD, odhad) bez DPH; česká
+- **Co to stojí:** od 79 tis. Kč (3 449 USD, odhad) bez DPH; česká
   maloobchodní cena 128GB/2TB je 119 990 Kč vč. DPH.
 - **Kde narazíte:** [ROCm](/slovnik/software/rocm/) není tak zralý jako [CUDA](/slovnik/software/cuda/), prefill je slabší
   a paměť je připájená.
@@ -63,7 +63,7 @@ přehledu variant níže.
 
 ## Ceny a varianty
 
-Česká nabídka k 7. 12. 2026, včetně DPH. Acemagic A10A a Acer Veriton RA110
+Česká nabídka k 15. 12. 2026, včetně DPH. Acemagic A10A a Acer Veriton RA110
 mají stejný čip Ryzen AI Max+ 395 a 128 GB; liší se tělem a zárukou.
 
 <TabulkaStrixHaloOem />
@@ -80,6 +80,12 @@ mají stejný čip Ryzen AI Max+ 395 a 128 GB; liší se tělem a zárukou.
 **Co z toho plyne:** decode se v reportech pohybuje zhruba 36–63 tok/s
 podle enginu a kvantizace. Prefill je 0,5–2,4 tis. tok/s a s délkou promptu
 klesá. Na 32k prompt to může být 16–40 s před prvním tokenem.
+Oficiální AMD benchmark HIP EP v0.5.3 dává TTFT **8,19 s na 128 tokenech,
+11,42 s na 2 048 a 34,44 s na 16 384**, s decode 31,93 / 31,16 / 30,67
+tok/s. Je to jiný engine než llama.cpp, takže čísla nejde srovnat 1:1,
+ale TTFT pro Strix Halo je jím změřené. Na 128K vstupu GEEKOM naměřil
+15,45 tok/s (UD-Q4_K_XL s MTP draftem) proti 32,43 tok/s na krátkém
+vstupu.
 
 ## Co na něm poběží z generativních modelů
 
@@ -89,8 +95,11 @@ klesá. Na 32k prompt to může být 16–40 s před prvním tokenem.
 
 - **Chat:** 40–60 tok/s je pohodlné čtení.
 - **Agent:** na krátkém kontextu použitelné; na 128k+ počítejte s nižší
-  rychlostí a delším TTFT.
-- **Dlouhé dokumenty:** prefill je hlavní limit, ne decode.
+  rychlostí (GEEKOM 15,45 tok/s) a delším TTFT (HIP EP 34,4 s na 16k).
+- **Dlouhé dokumenty:** prefill je hlavní limit, ne decode. Upravený
+  fork llama.cpp (Vulkan, QSA + MTP) zvládl 1M kontext: prefill step
+  k 1M 329 tok/s, cold 32k 501 tok/s a 0→1M 41,4 min; decode 35,5 tok/s
+  na 1M. Je to jeden komunitní fork, ne upstream.
 - **Souběžnost:** většina reportů je single-stream; 4+ je `[DOPLNIT]`.
 
 ## Co NPU skutečně umí
@@ -131,7 +140,7 @@ ne jako cestu, jak zrychlit hlavní práci.
 
 ## Kde koupit
 
-Na Alza.cz k 7. 12. 2026: Acemagic A10A je na cestě, očekáváme 14. 12. 2026; Acer Veriton RA110 s dodáním 29. 1. 2027. Cena 119 990 Kč vč. DPH.
+Na Alza.cz k 15. 12. 2026: Acemagic A10A je na cestě, očekáváme 30. 12. 2026; Acer Veriton RA110 s dodáním 29. 1. 2027. Cena 119 990 Kč vč. DPH.
 
 <AlzaCena kategorie="boxy" />
 
@@ -158,6 +167,12 @@ Na Alza.cz k 7. 12. 2026: Acemagic A10A je na cestě, očekáváme 14. 12. 2026;
 - [Compute Market — Strix Halo ceny](https://www.compute-market.com/blog/strix-halo-mini-pc-local-ai-2026)
 - [AMD Ryzen AI Max+ 395](https://www.amd.com/en/products/processors/laptop/ryzen/ai-300-series/amd-ryzen-ai-max-plus-395.html)
 - [llamaperf — Strix Halo 128GB](https://llamaperf.com/gpu/strix-halo-128gb)
+- [AMD HIP EP — benchmarky](https://rocm.github.io/hip-ep/docs/benchmarks/) —
+  TTFT a decode Qwen3.8 Flash-Next na Strix Halo (v0.5.3, 15. 12. 2026).
+- [GEEKOM — Qwen benchmarky na Strix Halo](https://huggingface.co/Qwen/Qwen3.8-Flash-Next/discussions/78) —
+  32,43 tok/s na 128 tokenech, 15,45 tok/s na 128K vstupu.
+- [llama.cpp discussion — 1M kontext na Strix Halo](https://github.com/ggml-org/llama.cpp/discussions/30282) —
+  komunitní fork vahpetr, prefill a decode podle hloubky.
 - [AMD — ROCm kompatibilita (gfx1151)](https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html)
 - [AMD — Ryzen AI Software pro Linux (NPU)](https://ryzenai.docs.amd.com/en/latest/linux.html)
 - [FastFlowLM — NPU na Linuxu](https://fastflowlm.com/docs/install_lin)

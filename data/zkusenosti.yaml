@@ -38,9 +38,10 @@
   chybi: "Chybí nezávislé měření hluku v dB pro OEM varianty; čísla výše platí pro Founders Edition."
 
 - zarizeni: rtx-spark-mini
-  souhrn: "Stolní RTX Spark drží výkon lépe než notebook: v recenzích se po 30 minutách zátěže nesnížil a zůstal pod 90 °C. Hlavní výtky jsou cena a porty. Qwen3.8 Flash Next na mini nikdo veřejně neměřil, ale čip, paměť i Windows ARM64 jsou stejné jako u notebooku, takže platí jeho čísla (35,37 tok/s llama.cpp, 70,44 tok/s vLLM port)."
+  souhrn: "Stolní RTX Spark drží výkon lépe než notebook: v recenzích se po 30 minutách zátěže nesnížil a zůstal pod 90 °C. Hlavní výtky jsou cena a porty. První komunitní měření Qwen3.8 Flash Next přímo na mini (ASUS ProArt GR1X, TensorFold 1.2.7, NVFP4) dalo 68,2 tok/s v próze a 98,6 tok/s v kódu, TTFT 107 ms a prefill 3 197 → 2 504 tok/s na 2k → 128k."
   opakuje:
-    - "Stejný čip, paměť i systém: decode Qwen3.8 FN je stejný jako u notebooku; mini přidává jen trvalý výkon a ticho."
+    - "Stejný čip, paměť i systém: decode Qwen3.8 FN je blízko notebooku; mini přidává trvalý výkon a ticho."
+    - "TensorFold na GR1X: 5 souběžných proudů 162,9 tok/s próza / 211,1 kód, 128k cold prefill 2 504 tok/s; jeden komunitní uživatel, ne nezávislý test."
     - "Stolní chlazení je znát: trvalý výkon je o 5–12 % vyšší než u notebooku se stejným čipem a teploty jsou o 14 °C nižší. Notebooky v testu skóre neztratily, jen jely na teplotním stropu."
     - "128 GB je hlavní důvod koupě, ne hrubý výkon; paměť je připájená a rozšiřuje se jen SSD."
     - "Výhoda roste se souběžností: při 8 požadavcích je stolní stroj o 18–25 % rychlejší než notebook."
@@ -107,7 +108,12 @@
       datum: 2026-10-15
       typ: nezavisle
       text: "Výchozí rozdělení 128 GB je 64 GB pro GPU a 64 GB pro systém; pro větší model se musí poměr změnit ručně. Autor to považuje za hlavní praktickou komplikaci."
-  chybi: "Chybí veřejné měření Qwen3.8 Flash Next přímo na stolním RTX Spark: čísla notebooku platí podle shodného čipu a paměti, ale na mini je nikdo neověřil. Chybí TTFT, prefill a dlouhý kontext na obou strojích. Hluk uvádějí dva zdroje různě (pod 55 dB vs. 57 dBA proti tichu 30 dBA) a chybí reporty českých majitelů."
+    - kde: "NVIDIA forum — cho (ASUS ProArt GR1X, TensorFold)"
+      url: "https://forums.developer.nvidia.com/t/99-tok-s-native-windows-arm64-inference-on-rtx-spark-qwen3-8-flash-next-fp4-recipe-one-click-release/389832"
+      datum: 2026-11-22
+      typ: komunita
+      text: "Qwen3.8 Flash Next FP4 QAD na GR1X přes TensorFold 1.2.7: 68,2 tok/s próza / 98,6 kód, TTFT 107 ms, prefill 3 197 → 2 504 tok/s (2k → 128k), 128k TTFT ~52,5 s, 5-way agregát 162,9 / 211,1 tok/s. Majitelé P16 a P14 hlásí téměř stejné výsledky."
+  chybi: "Chybí nezávislý laboratorní test Qwen3.8 Flash Next na stolním RTX Spark (existuje jedno komunitní měření TensorFold) a kvalita odpovědí na 128k/262k. Hluk uvádějí dva zdroje různě (pod 55 dB vs. 57 dBA proti tichu 30 dBA) a chybí reporty českých majitelů."
 
 - zarizeni: rtx-spark-notebook
   souhrn: "Notebooky RTX Spark dostávají chválu za AI výkon a kritiku za baterii, teplo a hluk. Je to první generace s raným softwarem."

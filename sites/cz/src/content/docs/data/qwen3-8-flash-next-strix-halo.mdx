@@ -1,7 +1,7 @@
 ---
 title: "Qwen3.8 Flash Next na Strix Halo 128 GB: co říkají měření"
-description: "Přehled veřejných měření Qwen3.8 Flash Next na Strix Halo 128 GB: decode 41–79 tok/s, prefill 0,8–2,4 tis. tok/s a TTFT na dlouhém kontextu."
-last_verified: 2026-11-04
+description: "Přehled veřejných měření Qwen3.8 Flash Next na Strix Halo 128 GB: decode 41–79 tok/s, prefill 0,8–2,4 tis. tok/s a TTFT 8–34 s podle délky promptu."
+last_verified: 2026-12-15
 typ: data
 id: qwen3-8-flash-next-strix-halo
 sidebar:
@@ -11,23 +11,28 @@ sidebar:
 
 import TabulkaMereni from '../../../components/TabulkaMereni.astro';
 
-**Souhrn:** Na krátkém kontextu se veřejná měření pohybují mezi **41 a 79
+**Souhrn:** Na krátkém kontextu se komunitní měření pohybují mezi **41 a 79
 tok/s** podle kvantizace, enginu a MTP. Pro plánování použij **spodní hranici
-41 tok/s** na krátkém a **32 tok/s** na dlouhém kontextu. Prefill je
-**0,8–2,4 tis. tok/s** a s délkou promptu klesá: 32k prompt znamená
-**16–40 s** před prvním tokenem, 128k prompt **67–166 s**. Na 128k+ kontextu
-decode klesá na **~32–42 tok/s**.
+41 tok/s** na krátkém a **15–32 tok/s** na dlouhém kontextu (GEEKOM na
+128K vstupu změřených 15,45 tok/s). Prefill je **0,5–2,4 tis. tok/s** a
+s délkou promptu klesá: 32k prompt znamená **16–40 s** před prvním tokenem
+(výpočet), 128k prompt **67–166 s** (výpočet). Oficiální AMD benchmark
+HIP EP v0.5.3 změřený TTFT **8,19 s / 11,42 s / 34,44 s** na 128 / 2 048 /
+16 384 tokenech s decode 31,93 / 31,16 / 30,67 tok/s.
 
-> **Toto není naše měření.** Čísla pocházejí z veřejných komunitních reportů
-> na llamaperf.com. Naše je jejich srovnání, kontrola roofline a interpretace.
+> **Toto není naše měření.** Čísla pocházejí z komunitních reportů
+> na llamaperf.com, oficiálního benchmarku AMD HIP EP, vlastního měření
+> GEEKOMu a komunitního forku llama.cpp. Naše je jejich srovnání, kontrola
+> roofline a interpretace.
 
 ## Co tvrdí zdroje
 
 <TabulkaMereni zarizeni="strix-halo" model="qwen3-8-flash-next" />
 
-**Pozor:** všechny reporty jsou od uživatelů na stejné platformě
-(llamaperf), ale s jiným softwarem, kvantizací a nastavením. Nejsou to
-nezávislé laboratorní testy.
+**Pozor:** většina reportů jsou uživatelská měření (llamaperf) s jiným
+softwarem, kvantizací a nastavením. Přibyly oficiální benchmark AMD HIP EP
+(jiný engine, ONNX/OGA) a vlastní měření výrobce mini PC GEEKOM (ROCm,
+llama.cpp). Ani jedno není nezávislý laboratorní test.
 
 ## Důvěryhodnost
 
@@ -91,7 +96,8 @@ načtení a první token.
 
 ## Kde je nejistota
 
-- Chybí TTFT pro většinu reportů. Prefill je jen část cesty k prvnímu tokenu.
+- TTFT je změřené jen pro AMD HIP EP (8–34 s podle délky promptu) a odhaduje
+  se z prefillu u komunitních reportů; chybí pro většinu konfigurací.
 - Reporty nemají jednotný prompt; „decode“ může být měřen po různém prefillu.
 - Teplota, power limit a chlazení nejsou většinou uvedené.
 - Různé verze llama.cpp/Gufo/vLLM mění výsledek i o desítky procent.
@@ -107,6 +113,12 @@ načtení a první token.
 
 - [llamaperf — Strix Halo 128GB](https://llamaperf.com/gpu/strix-halo-128gb) —
   komunitní reporty, konfigurace a čísla.
+- [AMD HIP EP — benchmarky](https://rocm.github.io/hip-ep/docs/benchmarks/) —
+  TTFT a decode Qwen3.8 Flash-Next na Strix Halo (v0.5.3).
+- [GEEKOM — Qwen benchmarky na Strix Halo](https://huggingface.co/Qwen/Qwen3.8-Flash-Next/discussions/78) —
+  32,43 tok/s na krátkém vstupu, 15,45 tok/s na 128K vstupu.
+- [llama.cpp discussion — 1M kontext na Strix Halo](https://github.com/ggml-org/llama.cpp/discussions/30282) —
+  komunitní fork vahpetr, prefill a decode podle hloubky.
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) —
   parametry a kontext.
 - [vLLM recipe](https://recipes.vllm.ai/Qwen/Qwen3.8-Flash-Next) —

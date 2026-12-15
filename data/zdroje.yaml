@@ -242,9 +242,9 @@
   co_sledujeme: [vydani, benchmarky, podpora-modelu, windows-arm64]
   frekvence: tydne
   priorita: vysoka
-  posledni_kontrola: 2026-11-04
+  posledni_kontrola: 2026-12-15
   stav: ok
-  poznamka: "Komunitní port vLLM pro RTX Spark; není oficiální Windows podpora."
+  poznamka: "Komunitní port vLLM pro RTX Spark; není oficiální Windows podpora. Aktuální release v0.2.2 (15. 12. 2026): kolo vllm-0.32.0+rtx_spark.0.2.2, oprava teplých Qwen prefixů a CUDA graph capture."
 
 - id: vllm-rtx-spark-forum
   nazev: NVIDIA forum — Native vLLM on RTX Spark
@@ -751,19 +751,6 @@
   stav: ok
   poznamka: "Odladěná NVFP4 varianta pro 128GB GB10 stroje; zdroj pro návod RTX Spark."
 
-- id: vllm-rtx-spark
-  nazev: vllm-for-rtx-spark - Windows ARM64 build
-  url: https://github.com/devjeonghwan/vllm-for-rtx-spark
-  typ: github
-  co_sledujeme: [releases, konfigurace, benchmarky, zmeny]
-  frekvence: tydne
-  priorita: vysoka
-  duveryhodnost: stredni
-  kontrola: manual
-  posledni_kontrola: 2026-11-06
-  stav: ok
-  poznamka: "Komunitní preview build; 70,44 tok/s v SPEED-Bench coding na RTX Spark N1X."
-
 - id: gorgon-framework-192
   nazev: Framework - co 192 GB změní pro lokální AI
   url: https://frame.work/blog/what-192gb-changes-for-local-ai-on-the-framework-desktop
@@ -1244,3 +1231,58 @@
   posledni_kontrola: 2026-11-13
   stav: ok
   poznamka: "Hledání seřazené od nejnovějších; hlídač ukládá ID videí a reportuje nová."
+
+- id: nvidia-forum-rtx-spark-fp4-tensorfold
+  nazev: NVIDIA forum - Qwen3.8 FP4 na RTX Spark přes TensorFold
+  url: https://forums.developer.nvidia.com/t/99-tok-s-native-windows-arm64-inference-on-rtx-spark-qwen3-8-flash-next-fp4-recipe-one-click-release/389832
+  typ: html
+  co_sledujeme: [mereni, vykon, navody]
+  frekvence: tydne
+  priorita: vysoka
+  posledni_kontrola: 2026-12-15
+  stav: ok
+  poznamka: "Komunitní měření Qwen3.8 Flash Next na ASUS ProArt GR1X (RTX Spark mini): TTFT, prefill, 128k a pět souběžných proudů."
+
+- id: rocm-hip-ep-benchmarks
+  nazev: ROCm HIP EP - benchmarky
+  url: https://rocm.github.io/hip-ep/docs/benchmarks/
+  typ: html
+  co_sledujeme: [mereni, vykon]
+  frekvence: mesicne
+  priorita: stredni
+  posledni_kontrola: 2026-12-15
+  stav: ok
+  poznamka: "Oficiální benchmark AMD pro Strix Halo: TTFT a TPS Qwen3.8 Flash Next na 128 / 2048 / 16384 tokenech."
+
+- id: llama-cpp-strix-halo-1m
+  nazev: llama.cpp discussion - Qwen3.8 Flash-Next 1M na Strix Halo
+  url: https://github.com/ggml-org/llama.cpp/discussions/30282
+  typ: html
+  co_sledujeme: [mereni, vykon, navody]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-15
+  stav: ok
+  poznamka: "Komunitní fork vahpetr: 1M kontext na Strix Halo, prefill a decode v závislosti na hloubce."
+
+- id: geekom-a9-benchmarky
+  nazev: GEEKOM - Qwen benchmarky na Strix Halo mini PC
+  url: https://huggingface.co/Qwen/Qwen3.8-Flash-Next/discussions/78
+  typ: hf
+  co_sledujeme: [mereni, vykon]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-15
+  stav: ok
+  poznamka: "Vlastní měření GEEKOMu: 32,43 tok/s na 128 tokenech a 15,45 tok/s na 128K vstupu na 395/128 GB."
+
+- id: velogb10-release
+  nazev: veloGB10 - GB10 inference engine
+  url: https://forums.developer.nvidia.com/t/velogb10-v0-7-0-release-qwen3-8-flash-next-tp-2-186-tok-sec-single-at-137-tok-sec-on-code/384765
+  typ: html
+  co_sledujeme: [mereni, vykon]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-15
+  stav: ok
+  poznamka: "Jednoautorský GB10 engine; single-stream EXL3 137 tok/s na kódu. TP=2/4 mimo katalog."

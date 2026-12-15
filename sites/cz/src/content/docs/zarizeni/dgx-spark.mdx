@@ -1,7 +1,7 @@
 ---
 title: "DGX Spark 128 GB skladem: cena a kde koupit"
 description: "128 GB unified, 273 GB/s a CUDA. Co na DGX Spark běží, česká cena od 179 990 Kč, zkušenosti majitelů a recenze."
-last_verified: 2026-12-07
+last_verified: 2026-12-15
 sidebar:
   label: DGX Spark
   order: 2
@@ -19,7 +19,7 @@ import Zkusenosti from '../../../components/Zkusenosti.astro';
 import Videa from '../../../components/Videa.astro';
 
 **Verdikt:** Nejintegrovanější 128GB krabice s [CUDA](/slovnik/software/cuda/) a enterprise
-managementem. Za 151 tis. Kč (6 950 USD, odhad) už není nejlevnější - ale pokud
+managementem. Za 159 tis. Kč (6 950 USD, odhad) už není nejlevnější - ale pokud
 chcete NVIDIA stack, clustering a správu flotily, je to nejjednodušší
 cesta.
 
@@ -44,7 +44,7 @@ vybalení po první chat s modelem.
   analýza smluv a tabulek.
 - **Kolik lidí obslouží:** pohodlně 1–4 souběžné uživatele; víc se řeší
   dalším boxem, ne dražším strojem.
-- **Co to stojí:** 151 tis. Kč (6 950 USD, odhad) bez DPH a dopravy, plus
+- **Co to stojí:** 159 tis. Kč (6 950 USD, odhad) bez DPH a dopravy, plus
   elektřina a správa. Cena je za stroj, ne za uživatele.
 - **Kde narazíte:** 128 GB je těsné pro dlouhý kontext a víc streamů;
   uzavřený NVIDIA stack se hůř mění.
@@ -54,10 +54,10 @@ vybalení po první chat s modelem.
 <RychlaFakta id="dgx-spark" />
 
 **Cena:** česká maloobchodní cena začíná na **179 990 Kč vč. DPH**
-(GIGABYTE AI TOP ATOM 4TB a Lenovo ThinkStation PGX 1TB); ASUS Ascent
-GX10 1TB stojí 181 990 Kč a referenční NVIDIA DGX Spark 4TB 220 990 Kč.
-Cena v USA je 6 950 USD (151 tis. Kč, odhad). Ceny jsou bez dopravy,
-k 7. 12. 2026.
+(Lenovo ThinkStation PGX 1TB); GIGABYTE AI TOP ATOM 4TB stojí 184 990 Kč,
+ASUS Ascent GX10 1TB 181 990 Kč a referenční NVIDIA DGX Spark 4TB 220 990 Kč.
+Cena v USA je 6 950 USD (159 tis. Kč, odhad). Ceny jsou bez dopravy,
+k 15. 12. 2026.
 
 ## Konfigurace
 
@@ -71,7 +71,7 @@ přehledu variant níže.
 
 ## Ceny a varianty: 14 OEM strojů
 
-Česká maloobchodní nabídka k 7. 12. 2026, včetně DPH. Všechny varianty
+Česká maloobchodní nabídka k 15. 12. 2026, včetně DPH. Všechny varianty
 mají stejný čip GB10, 128 GB paměti a DGX OS. Liší se výrobce,
 úložiště, chlazení, záruka a dostupnost — výkon modelu je srovnatelný.
 
@@ -79,8 +79,8 @@ mají stejný čip GB10, 128 GB paměti a DGX OS. Liší se výrobce,
 
 <AlzaCena kategorie="boxy" />
 
-- **Nejlevnější:** GIGABYTE AI TOP ATOM 4TB a Lenovo ThinkStation PGX 1TB za 179 990 Kč.
-- **4TB verze** začínají na 179 990 Kč (GIGABYTE AI TOP ATOM); HP ZGX Nano vede Alza bez ceny.
+- **Nejlevnější:** Lenovo ThinkStation PGX 1TB za 179 990 Kč.
+- **4TB verze** začínají na 184 990 Kč (GIGABYTE AI TOP ATOM); HP ZGX Nano vede Alza bez ceny.
 - **Rozdíly** jsou v úložišti, chlazení a záruce, ne ve výkonu.
 
 ## Co na DGX Spark poběží: Qwen3.8 Flash Next
@@ -92,6 +92,13 @@ recepty uvádějí 67–70 tok/s (NVFP4 + MTP + patche), výchozí konfigurace
 a nezávislé měření 36,8–45,8 tok/s. Rozdíl je engine, MTP, počet patchů
 a workload, ne fyzika. Pro plánování berte **spodní hranici 36,8 tok/s**;
 70 je strop optimalizovaného receptu, ne výchozí stav.
+
+**Extrémní komunitní číslo:** engine veloGB10 v0.7.0 dal na jednom GB10
+boxu s EXL3 3.05 bpw a kódovým workloadem **137 tok/s** single-stream
+(decode). Je to preview jeden autora, nižší kvantizace a není srovnatelné
+s vLLM ani llama.cpp; TP=2 (186 tok/s) je mimo katalog, protože používá
+dva boxy
+([NVIDIA forum](https://forums.developer.nvidia.com/t/velogb10-v0-7-0-release-qwen3-8-flash-next-tp-2-186-tok-sec-single-at-137-tok-sec-on-code/384765), 30. 9. 2026).
 
 ## Co na něm poběží z generativních modelů
 
@@ -154,7 +161,7 @@ agregát 91,9 tok/s, ale na krátkých promptech. Chování na 128k
 
 ## Kde koupit
 
-Skladem na Alza.cz k 7. 12. 2026 (ASUS GX10, GIGABYTE ATOM, Lenovo PGX). Cena začíná na 179 990 Kč vč. DPH. Dell Pro Max s GB10 Alza vede jako momentálně nedostupné.
+Skladem na Alza.cz k 15. 12. 2026 (ASUS GX10, GIGABYTE ATOM, Lenovo PGX; Dell Pro Max 4TB 1 ks u dodavatele). Cena začíná na 179 990 Kč vč. DPH. Dell Pro Max s GB10 2TB Alza vede jako momentálně nedostupné.
 
 <AlzaCena kategorie="boxy" />
 
@@ -182,3 +189,5 @@ Skladem na Alza.cz k 7. 12. 2026 (ASUS GX10, GIGABYTE ATOM, Lenovo PGX). Cena za
 - [madeye — DGX Spark measurement](https://madeye.github.io/qwen38-flash-next-on-dgx-spark/)
 - [CORSAIR — DGX Spark llama.cpp](https://www.corsair.com/us/en/explorer/corsair-pro/software/qwen38-flash-next-dgx-spark-tutorial/)
 - [BetterClaw — RTX Spark vs DGX Spark](https://www.betterclaw.io/blog/rtx-spark-vs-dgx-spark)
+- [NVIDIA forum — veloGB10 v0.7.0 Qwen3.8](https://forums.developer.nvidia.com/t/velogb10-v0-7-0-release-qwen3-8-flash-next-tp-2-186-tok-sec-single-at-137-tok-sec-on-code/384765) —
+  137 tok/s single na kódu, preview engine (30. 9. 2026).

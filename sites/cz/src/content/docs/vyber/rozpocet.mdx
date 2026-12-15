@@ -1,7 +1,7 @@
 ---
 title: "Kolik stojí lokální AI: ceny 128GB boxů v Kč"
 description: "Přehled hotových 128GB zařízení podle ceny a toho, co reálně zvládnou. Včetně českých cen Strix Halo, DGX Spark a RTX Spark."
-last_verified: 2026-12-07
+last_verified: 2026-12-15
 sidebar:
   label: Ceny v Kč
   order: 1
@@ -14,7 +14,7 @@ import TabulkaZarizeni from '../../../components/TabulkaZarizeni.astro';
 Ceny uvádíme **primárně v Kč**. U českých maloobchodních cen je
 uvedeno, zda jsou s DPH; Ceny v USA jsou bez daně a dopravy. Kde českou
 cenu neznáme, je přepočet z USD označený jako **odhad** (kurz ČNB
-22,182 k 16. 11. 2026). Katalog řeší jen **128GB zařízení**; menší
+22,815 k 15. 12. 2026). Katalog řeší jen **128GB zařízení**; menší
 stroje na Qwen3.8 Flash Next nestačí.
 
 <TabulkaZarizeni />
@@ -31,24 +31,24 @@ Podrobnosti v [Strix Halo OEM](/zarizeni/strix-halo/).
 ## Kolem 120 000 Kč: Strix Halo 128 GB
 
 Nejlevnější cesta k 128 GB. Acemagic A10A a Acer Veriton RA110 stojí
-**119 990 Kč vč. DPH**; V USA cena začíná na 3 449 USD (77 tis. Kč, odhad). Vejde se na
+**119 990 Kč vč. DPH**; V USA cena začíná na 3 449 USD (79 tis. Kč, odhad). Vejde se na
 Qwen3.8 Flash Next, ale prefill je slabší a ROCm není tak zralý jako CUDA.
 
 ## Kolem 126 000–180 000 Kč: RTX Spark notebook 128 GB
 
 ASUS ProArt P14 začíná na **125 990 Kč vč. DPH** (128GB/1TB).
-Lenovo Yoga Pro 9 stojí 139 989 Kč a dává 2TB a 36 měsíců servisu
-(dodání uvádí 27. 1. 2027).
+Lenovo Yoga Pro 9 stojí 144 989 Kč, dává 2TB a 36 měsíců servisu
+a je skladem u dodavatele.
 Surface Laptop Ultra je až za 168 990–170 990 Kč. V USA je cena
-5 899,99–6 999 USD (131–155 tis. Kč, odhad). Podrobnosti v
+5 899,99–6 999 USD (135–160 tis. Kč, odhad). Podrobnosti v
 [RTX Spark notebook OEM](/zarizeni/rtx-spark-notebook/).
 
 ## Kolem 180 000–250 000 Kč: DGX Spark 128 GB
 
 Nejintegrovanější 128GB krabice s CUDA a enterprise managementem. Česká
-cena začíná na **179 990 Kč vč. DPH** (GIGABYTE AI TOP ATOM 4TB a Lenovo
-PGX 1TB); ASUS GX10 1TB stojí 181 990 Kč a NVIDIA DGX Spark 4TB
-220 990 Kč. V USA je cena 6 950 USD (154 tis. Kč, odhad). Dává smysl tam, kde
+cena začíná na **179 990 Kč vč. DPH** (Lenovo ThinkStation PGX 1TB);
+ASUS GX10 1TB stojí 181 990 Kč, GIGABYTE AI TOP ATOM 4TB 184 990 Kč
+a NVIDIA DGX Spark 4TB 220 990 Kč. V USA je cena 6 950 USD (159 tis. Kč, odhad). Dává smysl tam, kde
 potřebujete NVIDIA stack, clustering nebo správu flotily — ne jako
 „levný node“.
 

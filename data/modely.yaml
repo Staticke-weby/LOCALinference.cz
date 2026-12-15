@@ -23,7 +23,8 @@
     - {nazev: NVFP4, vahy_gb: 101, engine: vLLM}
     - {nazev: FP8, vahy_gb: 176, engine: vLLM}
     - {nazev: MLX 4bit, vahy_gb: 88, engine: MLX}
-    - {nazev: GGUF Q4_K_M, vahy_gb: 95, engine: llama.cpp}
+    - {nazev: GGUF UD-IQ4_XS, vahy_gb: 94, engine: llama.cpp}
+    - {nazev: GGUF UD-Q4_K_XL, vahy_gb: 111, engine: llama.cpp}
   role: minimum
   stav: doporuceny
   stranka: /modely/qwen3-8-flash-next/

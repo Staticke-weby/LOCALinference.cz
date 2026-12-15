@@ -210,7 +210,7 @@
   normalizace: "SPEED-Bench coding, 80 konverzací, jeden notebook"
   interpretace: "Nativní Windows ARM64 port; není to próza ani dlouhý kontext."
   zdroj: https://forums.developer.nvidia.com/t/native-vllm-on-rtx-spark-windows-arm64-2x-faster-than-nvidias-llama-cpp-recipe/387530
-  poznamka: "Port podporuje až 16 souběžných requestů; toto číslo je coding benchmark."
+  poznamka: "Starší měření portu (31. 10. 2026), SPEED-Bench coding. Aktuální README portu v0.2.2 (15. 12. 2026) uvádí na ProArt P14 v sparkDash 116,65 tok/s kód / 72,41 próza (×1) a 266,05 / 182,88 (×5 agregát)."
 
 - id: 2026-10-31-rtx-spark-notebook-qwen38-llamacpp
   datum: 2026-10-31
@@ -588,3 +588,302 @@
   interpretace: "Na 64k kontextu drží decode kolem 26 tok/s, prefill klesá na 815 tok/s."
   zdroj: https://omlx.ai/benchmarks/performance/7fpjs406
   poznamka: "TTFT dopočten z prefillu (65536 / 814,6), proto není uveden jako měřený."
+
+- id: 2026-11-22-rtx-spark-mini-qwen38-tensorfold-prose
+  datum: 2026-11-22
+  zarizeni: rtx-spark-mini
+  model: qwen3-8-flash-next
+  kvantizace: NVFP4 (FP4 QAD)
+  engine: TensorFold
+  engine_verze: "1.2.7"
+  kontext: 2048
+  kontext_strop: 262144
+  ttft_ms: 107
+  prefill_toks: 3197
+  decode_toks: 68.2
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    mtp: null
+    mtp_draft_tokens: null
+    kv_cache: "FP8"
+    flash_attention: null
+    chunked_prefill: null
+    teplota: 0
+    power_limit_w: null
+  typ: namereno
+  mereno_kym: komunita
+  duveryhodnost: nizka
+  normalizace: "ASUS ProArt GR1X 128 GB, Windows 11 ARM64, TensorFold 1.2.7, NVIDIA FP4 QAD checkpoint, 262K kontext / FP8 KV; sparkDash, Open Local, thinking off; průměr/median neuveden"
+  interpretace: "První veřejné TTFT a prefill pro Qwen3.8 Flash Next přímo na stolním RTX Spark: TTFT 107 ms, prefill 3 197 tok/s pod 2k, decode 68,2 tok/s v próze. Kód dal 98,6 tok/s. Jeden komunitní uživatel, ovšem stejný postup potvrdili majitelé ProArt P16 a P14."
+  zdroj: https://forums.developer.nvidia.com/t/99-tok-s-native-windows-arm64-inference-on-rtx-spark-qwen3-8-flash-next-fp4-recipe-one-click-release/389832
+  poznamka: "Měřeno 22. 11. 2026 autorem receptu cho na ASUS ProArt GR1X (GB10/sm_121); sparkDash harness. Na P16/P14 uživatelé hlásí téměř stejné výsledky, bez zveřejněných čísel."
+
+- id: 2026-11-22-rtx-spark-mini-qwen38-tensorfold-5way
+  datum: 2026-11-22
+  zarizeni: rtx-spark-mini
+  model: qwen3-8-flash-next
+  kvantizace: NVFP4 (FP4 QAD)
+  engine: TensorFold
+  engine_verze: "1.2.7"
+  kontext: null
+  kontext_strop: 262144
+  ttft_ms: null
+  prefill_toks: null
+  decode_toks: null
+  agregat_toks: 162.9
+  soubeznost: 5
+  nastaveni:
+    mtp: null
+    mtp_draft_tokens: null
+    kv_cache: "FP8"
+    flash_attention: null
+    chunked_prefill: null
+    teplota: 0
+    power_limit_w: null
+  typ: namereno
+  mereno_kym: komunita
+  duveryhodnost: nizka
+  normalizace: "ASUS ProArt GR1X 128 GB, Windows 11 ARM64, TensorFold 1.2.7, NVFP4, 262K kontext / FP8 KV; 5 souběžných proudů, sparkDash, Open Local, thinking off"
+  interpretace: "Při pěti souběžných proudech agregát 162,9 tok/s v próze a 211,1 tok/s v kódu. Je to jediné veřejné číslo souběžnosti pro Qwen3.8 FN na stolním RTX Spark; není to c=4 ani c=8."
+  zdroj: https://forums.developer.nvidia.com/t/99-tok-s-native-windows-arm64-inference-on-rtx-spark-qwen3-8-flash-next-fp4-recipe-one-click-release/389832
+  poznamka: "Stejná konfigurace a datum jako single-stream záznam; agregát je 5-way, ne průměr na stream."
+
+- id: 2026-11-22-rtx-spark-mini-qwen38-tensorfold-128k
+  datum: 2026-11-22
+  zarizeni: rtx-spark-mini
+  model: qwen3-8-flash-next
+  kvantizace: NVFP4 (FP4 QAD)
+  engine: TensorFold
+  engine_verze: "1.2.7"
+  kontext: 131072
+  kontext_strop: 262144
+  ttft_ms: 52500
+  prefill_toks: 2504
+  decode_toks: null
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    mtp: null
+    mtp_draft_tokens: null
+    kv_cache: "FP8"
+    flash_attention: null
+    chunked_prefill: null
+    teplota: 0
+    power_limit_w: null
+  typ: namereno
+  mereno_kym: komunita
+  duveryhodnost: nizka
+  normalizace: "ASUS ProArt GR1X 128 GB, Windows 11 ARM64, TensorFold 1.2.7, NVFP4, 262K kontext / FP8 KV; cold 2k až 128k prompt, jeden stream"
+  interpretace: "Cold prefill klesl z 3 197 tok/s na 2k na 2 504 tok/s na 128k; TTFT na 128k je přibližně 52,5 s. Rychlost dlouhého kontextu je změřená, kvalita odpovědí na 128k vs. 262k nikoli."
+  zdroj: https://forums.developer.nvidia.com/t/99-tok-s-native-windows-arm64-inference-on-rtx-spark-qwen3-8-flash-next-fp4-recipe-one-click-release/389832
+  poznamka: "Hodnota TTFT je přibližná (~52,5 s), jak uvádí zdroj; prefill je cold, ne z cache."
+
+- id: 2026-12-15-strix-halo-qwen38-hip-ep
+  datum: 2026-12-15
+  zarizeni: strix-halo
+  model: qwen3-8-flash-next
+  kvantizace: neuvedeno (ONNX/OGA)
+  engine: HIP EP / ONNX Runtime
+  engine_verze: "HIP EP 0.5.3"
+  kontext: 16384
+  kontext_strop: 262144
+  ttft_ms: 34440
+  prefill_toks: null
+  decode_toks: 30.67
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    mtp: null
+    mtp_draft_tokens: null
+    kv_cache: null
+    flash_attention: null
+    chunked_prefill: null
+    teplota: null
+    power_limit_w: null
+  typ: namereno
+  mereno_kym: vyrobce
+  duveryhodnost: nizka
+  normalizace: "Ryzen AI Max (Strix Halo, gfx1151), Windows, HIP EP v0.5.3, ONNX Runtime/OGA, 128 / 2 048 / 16 384tokenový prompt; sériově, první inference vyřazena"
+  interpretace: "Oficiální benchmark AMD dává TTFT 8,19 s na 128 tokenech, 11,42 s na 2 048 a 34,44 s na 16 384; decode drží 31,93 / 31,16 / 30,67 tok/s. Je to jiný engine než llama.cpp, takže číslo není srovnatelné s komunitními reporty, ale TTFT pro Strix Halo konečně existuje."
+  zdroj: https://rocm.github.io/hip-ep/docs/benchmarks/
+  poznamka: "Hodnota je z tabulky Qwen3.8 Flash-Next (125B total, 6B active); teplotní stav neřízen, jedna fyzična stanice. Metodika: https://rocm.github.io/hip-ep/docs/benchmarks/#measurement-conditions"
+
+- id: 2026-10-24-strix-halo-qwen38-128k-geekom
+  datum: 2026-10-24
+  zarizeni: strix-halo
+  model: qwen3-8-flash-next
+  kvantizace: UD-Q4_K_XL
+  engine: llama.cpp
+  engine_verze: "ROCm 10.0.0"
+  kontext: 131072
+  kontext_strop: 262144
+  ttft_ms: null
+  prefill_toks: null
+  decode_toks: 15.45
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    mtp: true
+    mtp_draft_tokens: null
+    kv_cache: null
+    flash_attention: null
+    chunked_prefill: null
+    teplota: null
+    power_limit_w: null
+  typ: namereno
+  mereno_kym: vyrobce
+  duveryhodnost: nizka
+  normalizace: "GEEKOM A9 Mega (Ryzen AI Max+ 395, 128 GB unified), ROCm 10.0.0, llama.cpp, UD-Q4_K_XL 111,4 GB s MTP draftem; 128K vstup, jeden stream"
+  interpretace: "Na 128K vstupu klesá decode na 15,45 tok/s; na 128tokenovém vstupu stejná konfigurace dává 32,43 tok/s. Dlouhý kontext tedy rychlost zhruba půlí i s MTP draftem; TTFT a prefill v souhrnu neuvedeny."
+  zdroj: https://huggingface.co/Qwen/Qwen3.8-Flash-Next/discussions/78
+  poznamka: "Vlastní měření GEEKOMu (výrobce mini PC), zveřejněné 24. 10. 2026; data: https://huggingface.co/datasets/geekom-ai/a9-mega-local-llm-benchmarks"
+
+- id: 2026-10-21-strix-halo-qwen38-1m-vahpetr
+  datum: 2026-10-21
+  zarizeni: strix-halo
+  model: qwen3-8-flash-next
+  kvantizace: neuvedeno (GGUF)
+  engine: llama.cpp fork (s1)
+  engine_verze: "v64 (b11165)"
+  kontext: 1048576
+  kontext_strop: 1048576
+  ttft_ms: null
+  prefill_toks: 329
+  decode_toks: 35.5
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    mtp: true
+    mtp_draft_tokens: null
+    kv_cache: null
+    flash_attention: true
+    chunked_prefill: true
+    teplota: null
+    power_limit_w: null
+  typ: namereno
+  mereno_kym: komunita
+  duveryhodnost: nizka
+  normalizace: "Ryzen AI Max+ 395, 128 GB, Vulkan/RADV, vlastní fork llama.cpp s QSA sparse attention a MTP; cold 0→1M fill 41,4 min ve v64, jeden stream"
+  interpretace: "S upraveným forkem jde na Strix Halo zaplnit 1M kontext: prefill step k 1M 329 tok/s (v64), cold 32k 501 tok/s a 72k 417 tok/s, 0→1M 41,4 min. Decode 61 tok/s na prázdném kontextu, 45 na 524k a 35,5 na 1M. Je to jeden vývojářský fork, ne upstream llama.cpp."
+  zdroj: https://github.com/ggml-org/llama.cpp/discussions/30282
+  poznamka: "Autor vahpetr, vlákno 10. 10. 2026, aktualizace v64 21. 10. 2026; ROCm ani NVIDIA netestovány. Čísla nejsou srovnatelná se stock llama.cpp (~24-27 tok/s na 262K)."
+
+- id: 2026-09-30-dgx-spark-qwen38-velogb10-code
+  datum: 2026-09-30
+  zarizeni: dgx-spark
+  model: qwen3-8-flash-next
+  kvantizace: EXL3 3.05 bpw
+  engine: veloGB10
+  engine_verze: "0.7.0"
+  kontext: null
+  kontext_strop: 262144
+  ttft_ms: null
+  prefill_toks: null
+  decode_toks: 137.0
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    mtp: null
+    mtp_draft_tokens: null
+    kv_cache: null
+    flash_attention: null
+    chunked_prefill: null
+    teplota: null
+    power_limit_w: null
+  typ: namereno
+  mereno_kym: komunita
+  duveryhodnost: nizka
+  normalizace: "jeden GB10 box (DGX Spark / GB10), veloGB10 v0.7.0, EXL3 3.05 bpw pack, code workload; TP=1"
+  interpretace: "Jednosměrný decode na kódu 137 tok/s je horní komunitní číslo pro jeden GB10 box, výrazně nad llama.cpp i vLLM. Je to preview engine jednoho autora a EXL3 3.05 bpw má nižší kvalitu; TP=2 (186 tok/s) je mimo katalog."
+  zdroj: https://forums.developer.nvidia.com/t/velogb10-v0-7-0-release-qwen3-8-flash-next-tp-2-186-tok-sec-single-at-137-tok-sec-on-code/384765
+  poznamka: "Vydání 30. 9. 2026; TP=2/TP=4 jsou dva a čtyři boxy, do katalogu nezařazujeme. Vision v této verzi chybělo."
+
+- id: 2026-12-15-rtx-spark-notebook-qwen38-vllm-sparkdash-code
+  datum: 2026-12-15
+  zarizeni: rtx-spark-notebook
+  model: qwen3-8-flash-next
+  kvantizace: NVFP4 / MXFP8
+  engine: vLLM
+  engine_verze: "0.32.0+rtx_spark.0.2.2"
+  kontext: null
+  kontext_strop: 262144
+  ttft_ms: null
+  prefill_toks: null
+  decode_toks: 116.65
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    mtp: true
+    mtp_draft_tokens: null
+    kv_cache: "FP8, 13,52 GB KV budget (96 GB preset)"
+    flash_attention: null
+    chunked_prefill: null
+    teplota: null
+    power_limit_w: null
+  typ: namereno
+  mereno_kym: komunita
+  duveryhodnost: nizka
+  normalizace: "ASUS ProArt P14 128 GB, Windows ARM64, vLLM port v0.2.2, profil DFlash2 + MTP (performance), sparkDash, code ×1, medián 3 běhů"
+  interpretace: "Aktuální README portu uvádí na ProArt P14 116,65 tok/s v kódu a 72,41 tok/s v próze při jednom proudu; pět proudů agregát 266,05 tok/s kód / 182,88 próza. Je to vlastní měření autorů portu, ne nezávislý test."
+  zdroj: https://github.com/devjeonghwan/vllm-for-rtx-spark
+  poznamka: "Tabulka vs. community TensorFold port (sparkDash); profile performance. Pro srovnání starší port na SPEED-Bench coding 70,44 tok/s (31. 10. 2026)."
+
+- id: 2026-12-15-rtx-spark-notebook-qwen38-vllm-sparkdash-prose
+  datum: 2026-12-15
+  zarizeni: rtx-spark-notebook
+  model: qwen3-8-flash-next
+  kvantizace: NVFP4 / MXFP8
+  engine: vLLM
+  engine_verze: "0.32.0+rtx_spark.0.2.2"
+  kontext: null
+  kontext_strop: 262144
+  ttft_ms: null
+  prefill_toks: null
+  decode_toks: 72.41
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    mtp: true
+    mtp_draft_tokens: null
+    kv_cache: "FP8, 13,52 GB KV budget (96 GB preset)"
+    flash_attention: null
+    chunked_prefill: null
+    teplota: null
+    power_limit_w: null
+  typ: namereno
+  mereno_kym: komunita
+  duveryhodnost: nizka
+  normalizace: "ASUS ProArt P14 128 GB, Windows ARM64, vLLM port v0.2.2, profil DFlash2 + MTP (performance), sparkDash, prose ×1, medián 3 běhů"
+  interpretace: "V próze je posun menší než v kódu: 72,41 tok/s při jednom proudu. Pro výchozí profil je to 74,41 tok/s próza a 115,78 kód."
+  zdroj: https://github.com/devjeonghwan/vllm-for-rtx-spark
+  poznamka: "Stejný benchmark a zařízení jako code ×1; jde o medián 3 běhů dle README."
+
+- id: 2026-12-15-rtx-spark-notebook-qwen38-vllm-sparkdash-5stream-code
+  datum: 2026-12-15
+  zarizeni: rtx-spark-notebook
+  model: qwen3-8-flash-next
+  kvantizace: NVFP4 / MXFP8
+  engine: vLLM
+  engine_verze: "0.32.0+rtx_spark.0.2.2"
+  kontext: null
+  kontext_strop: 262144
+  ttft_ms: null
+  prefill_toks: null
+  decode_toks: null
+  agregat_toks: 266.05
+  soubeznost: 5
+  nastaveni:
+    mtp: true
+    mtp_draft_tokens: null
+    kv_cache: "FP8, 13,52 GB KV budget (96 GB preset)"
+    flash_attention: null
+    chunked_prefill: null
+    teplota: null
+    power_limit_w: null
+  typ: namereno
+  mereno_kym: komunita
+  duveryhodnost: nizka
+  normalizace: "ASUS ProArt P14 128 GB, Windows ARM64, vLLM port v0.2.2, profil DFlash2 + MTP (performance), sparkDash, 5 souběžných proudů (agregát)"
+  interpretace: "Při pěti souběžných proudech je agregát 266,05 tok/s v kódu a 182,88 tok/s v próze. Je to autorovo měření, medián 3 běhů."
+  zdroj: https://github.com/devjeonghwan/vllm-for-rtx-spark

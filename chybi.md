@@ -2,17 +2,17 @@
 
 *Vygenerováno z `data/chybi.yaml`. Neupravuj ručně — měň YAML a spusť `npm run chybi:zapis`.*
 
-**55 položek** · 9 otevreno · 3 hleda-se · 1 ceka-na-vas · 18 prubezne · 24 hotovo · 27 markerů [DOPLNIT] na 12 stránkách.
+**55 položek** · 8 otevreno · 2 hleda-se · 1 ceka-na-vas · 18 prubezne · 26 hotovo · 22 markerů [DOPLNIT] na 11 stránkách.
 
 ## Souhrn podle dávek
 
 | Dávka | Název | Otevřených |
 |---|---|---|
 | 1 | Generování: rychlosti, licence a slovník | 2 |
-| 2 | Katalogová data Qwen3.8 | 5 |
+| 2 | Katalogová data Qwen3.8 | 4 |
 | 3 | Kvalita, čeština a provoz | 2 |
 | 4 | Ceny a dostupnost | 5 |
-| 5 | Obsah a propojení | 2 |
+| 5 | Obsah a propojení | 1 |
 | 6 | Infrastruktura a publikace | 2 |
 | 7 | Průběžná údržba | 9 |
 | 8 | Abliterace a bezpečnost | 3 |
@@ -45,7 +45,7 @@
 
 | ID | Co chybí | Priorita | Stav | Stránky |
 |---|---|---|---|---|
-| D01 | RTX Spark mini: první veřejné měření Qwen3.8 | P0 | hleda-se | /zarizeni/rtx-spark-mini/<br>/zarizeni/rtx-spark-notebook/<br>/temata/rtx-spark/ |
+| D01 | RTX Spark mini: první veřejné měření Qwen3.8 | P0 | hotovo | /zarizeni/rtx-spark-mini/<br>/zarizeni/rtx-spark-notebook/<br>/temata/rtx-spark/ |
 | D02 | DGX Spark a Strix Halo: TTFT a prefill na jednotném promptu | P0 | hleda-se | /zarizeni/dgx-spark/<br>/zarizeni/strix-halo/<br>/data/qwen3-8-flash-next-strix-halo/ |
 | D03 | Souběžnost 4+ na všech zařízeních | P0 | otevreno | /zarizeni/dgx-spark/<br>/zarizeni/strix-halo/<br>/zarizeni/rtx-spark-mini/<br>/zarizeni/rtx-spark-notebook/<br>/zarizeni/srovnani/<br>/temata/128gb-unified-memory/ |
 | D05 | Podložené doporučení provozního kontextu | P0 | hotovo | /modely/qwen3-8-flash-next/<br>/zaciname/jak-cteme-data/ |
@@ -54,10 +54,9 @@
 | D08 | Windows ARM64 proti Linuxu na stejném modelu | P1 | hotovo | /zarizeni/rtx-spark-notebook/<br>/temata/lokalni-ai-na-windows-11/ |
 | Z06 | Gorgon Halo 192 GB: chybí nezávislé měření | P1 | prubezne | /zarizeni/gorgon-halo/<br>/zarizeni/srovnani/ |
 
-- **D01** — Stránka nemá TTFT, prefill ani chování na 128k pro Qwen3.8 Flash Next na stolním N1X. Jediné veřejné číslo je krátký chat v IQ4. *Hledat:* NVIDIA forum, llamaperf, Reddit, GitHub benchmarky
-- **D02** — DGX Spark je hotový: TTFT 201–236 ms (krátké prompty) a prefill 1 825 tok/s na 32 791tokovém dokumentu (madeye, 10. 9. 2026). Chybí TTFT u Strix Halo — prefill tam je 770–2 372 tok/s podle enginu — a TTFT i prefill u RTX Spark mini a notebooku. Pořád chybí stejný prompt napříč zařízeními. *Hledat:* madeye, llamaperf, SMF, SparkLab, GitHub
-- **D03** — DGX Spark má 4 souběžné prompty 100,2 tok/s agregát a 6 streamů 91,9 tok/s, oboje na krátkých promptech. Chybí 4+ souběžně na Strix Halo, RTX Spark a Macu a kdekoli na dlouhém kontextu. *Hledat:* vLLM a SGLang benchmarky, fóra, InferenceX
-- **D04** — Maximum v datasheetu nic neříká o praxi. Chybí rychlost a kvalita na dlouhém kontextu pro Qwen3.8. *Hledat:* llamaperf, MRCR a needle testy, komunitní reporty
+- **D02** — Doplněno: DGX Spark TTFT 201–236 ms a prefill 1 825 tok/s (madeye); Strix Halo TTFT 8,19 / 11,42 / 34,44 s na 128 / 2 048 / 16 384 tokenech a decode 31,93 / 31,16 / 30,67 tok/s (AMD HIP EP 0.5.3); RTX Spark mini TTFT 107 ms a prefill 3 197 → 2 504 tok/s (TensorFold). Chybí vlastní TTFT a prefill notebooku a hlavně stejný prompt napříč zařízeními. *Hledat:* madeye, llamaperf, SMF, SparkLab, GitHub
+- **D03** — DGX Spark má 4 souběžné prompty 100,2 tok/s agregát a 6 streamů 91,9 tok/s; RTX Spark mini má 5 souběžných proudů 162,9 tok/s (próza) / 211,1 tok/s (kód) v TensorFoldu. Chybí 4+ souběžně na Strix Halo, na Macu, vlastní čísla notebooku a kdekoli na dlouhém kontextu. *Hledat:* vLLM a SGLang benchmarky, fóra, InferenceX
+- **D04** — Rychlost na dlouhém kontextu je doplněná: RTX Spark mini 128k cold prefill 2 504 tok/s a TTFT ~52,5 s (TensorFold), Strix Halo 15,45 tok/s decode na 128K vstupu (GEEKOM) a 1M kontext ve forku llama.cpp (vahpetr), DGX Spark prefill 1 825 tok/s na 32k (madeye). Chybí hlavně kvalita odpovědí 32k vs 128k vs 262k na konkrétním zařízení. *Hledat:* llamaperf, MRCR a needle testy, komunitní reporty
 - **Z06** — Nemáme nezávislý test Qwen3.8 Flash Next ani větších modelů na Ryzen AI Max+ PRO 495. První komunitní test existuje, ale je sporný: 19–20 tok/s na krátkém promptu, 4,6 tok/s na 249K. Jiní uživatelé hlásí 50–65 tok/s a konfiguraci zpochybňují. *Hledat:* Phoronix, Local LLM Benchmarks, Reddit r/LocalLLaMA, recenze 495
 
 ## Dávka 3 — Kvalita, čeština a provoz
@@ -102,11 +101,10 @@
 |---|---|---|---|---|
 | O04 | Google Search Console | P1 | hotovo | /temata/ |
 | O02 | Ověřit Ollama tag pro Qwen3.8 | P2 | hotovo | /modely/qwen3-8-flash-next/ |
-| O03 | Windows 11 na homepage | P2 | otevreno | /index/<br>/temata/lokalni-ai-na-windows-11/ |
+| O03 | Windows 11 na homepage | P2 | hotovo | /index/<br>/temata/lokalni-ai-na-windows-11/ |
 | O05 | Sekce „Co chybí“ v tématech | P2 | otevreno | /temata/<br>/zdroje/co-nevime/ |
 | O06 | Témata pro generování | P2 | hotovo | /temata/<br>/generovani/ |
 
-- **O03** — Chybí karta nebo přepínač „chci to jako počítač“; zatím to řeší až srovnání a téma. *Hledat:* interní návrh
 - **O05** — Není rozhodnuté, jestli má být seznam mezer veřejný u každého tématu. *Hledat:* rozhodnutí provozovatele
 
 ## Dávka 6 — Infrastruktura a publikace
@@ -178,7 +176,6 @@
 
 ## Markery [DOPLNIT] podle stránek
 
-- `zarizeni/rtx-spark-mini` — 5×
 - `zarizeni/rtx-spark-notebook` — 5×
 - `zarizeni/dgx-spark` — 3×
 - `zarizeni/gorgon-halo` — 3×

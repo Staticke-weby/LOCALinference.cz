@@ -1,7 +1,7 @@
 ---
 title: "RTX Spark: jak spustit Qwen3.8 Flash Next ve vLLM (návod)"
 description: "Od Windows 11 po první chat s Qwen3.8 Flash Next na RTX Spark. Model NVFP4 od NVIDIA, vLLM build pro Windows ARM64 a ověřené kroky."
-last_verified: 2026-11-21
+last_verified: 2026-12-15
 sidebar:
   label: RTX Spark
   order: 3
@@ -30,6 +30,14 @@ ne skříň. Mini drží vyšší trvalý výkon při dlouhém běhu.
   připravuje ARM64 kolo vLLM s MTP a CUDA grafy. Není to oficiální
   Windows build od vLLM ani od NVIDIA. Čísla níže jsou od autora
   projektu, ne naše.
+- **Aktuální verze portu je v0.2.2** (15. 12. 2026): kolo
+  `vllm-0.32.0+rtx_spark.0.2.2` pro Python 3.13 win_arm64, ZIP
+  `vllm-for-rtx-spark-0.2.2-win_arm64.zip` a `Install.cmd`. Verze
+  v0.2.1 přidala one-click installer a desktopový monitor a nastavila
+  **DFlash2 + MTP** jako výchozí Qwen preset; v0.2.2 opravuje teplé
+  Qwen prefixy při volbě mezi DFlash2 a MTP, CUDA graph capture pro
+  pevnou hloubku MTP a čtení b12x kernel souborů jako UTF-8.
+  ([release v0.2.2](https://github.com/devjeonghwan/vllm-for-rtx-spark/releases/tag/v0.2.2))
 
 ## Krok 1: Windows, ovladače a paměť
 
@@ -89,24 +97,33 @@ pokud ho chcete mít jinde než na systémovém.
 
 ```powershell
 .\.venv\Scripts\vllm.exe serve C:\models\Qwen3.8-Flash-Next-FP4-Local `
-  --config configs\qwen3.8-flash-next\gpu-96gb-draft-kv-bf16.yaml
+  --config configs\qwen3.8-flash-next\gpu-96gb-dflash2-mtp.yaml --monitor
 ```
 
-Konfigurace počítá s **96 GB na GPU**, MTP spekulativním dekódováním,
-CUDA grafy, kontextem **409 600 tokenů** a až **16 souběžnými požadavky**.
-Stejný příkaz a stejný profil použijete na mini i na notebooku; čísla
-z testů (70,44 tok/s) pocházejí z notebooku se stejným čipem a pamětí.
+Konfigurace počítá s **96 GB na GPU**, **DFlash2 + MTP** (výchozí Qwen
+preset od v0.2.1), CUDA grafy, kontextem **262 144 tokenů** a až **16
+souběžnými požadavky** (KV budget 13,52 GB). Stejný příkaz a stejný profil
+použijete na mini i na notebooku; čísla z README portu v0.2.2 pocházejí
+z ASUS ProArt P14 se stejným čipem a pamětí.
+
+**Aktuální čísla portu (README v0.2.2, 15. 12. 2026):** na ProArt P14
+s profilem **DFlash2 + MTP (performance)** dal sparkDash **116,65 tok/s
+v kódu** a **72,41 tok/s v próze** při jednom proudu (medián 3 běhů);
+při pěti souběžných proudech agregát **266,05 tok/s kód / 182,88 próza**.
+Výchozí profil má 115,78 kód / 74,41 próza. Je to vlastní měření autorů
+portu, ne nezávislý test; starší číslo 70,44 tok/s z 31. 10. 2026 bylo
+jiné měření starší verze (SPEED-Bench coding).
 
 První start připravuje PLE cache a může trvat několik minut. Až server
 napíše, že poslouchá na `http://127.0.0.1:8000`, je hotovo.
 
-Podle dostupné paměti vyberte jiný profil:
+Podle dostupné paměti a cíle vyberte jiný profil:
 
-| GPU | KV budget | Profil |
-|---|---|---|
-| 90 GB | 12 GB | `gpu-90gb-draft-kv-bf16.yaml` |
-| 96 GB | 18 GB | `gpu-96gb-draft-kv-bf16.yaml` (výchozí) |
-| 108 GB | 27 GB | `gpu-108gb-draft-kv-bf16.yaml` (experimentální) |
+| Profil | Kontext | Sloty | KV budget |
+|---|---:|---:|---:|
+| `gpu-96gb-dflash2-mtp.yaml` (výchozí) | 262 144 | 16 | 13,52 GB |
+| `gpu-96gb-dflash2-mtp-performance.yaml` | 262 144 | 16 | 13,52 GB |
+| `gpu-96gb-fast-mtp.yaml` | 409 600 | 16 | 18 GB |
 
 ## Krok 5: Ověřte API
 
@@ -161,7 +178,8 @@ pro všechny platformy.
 ## Zdroje
 
 - [nvidia/Qwen3.8-Flash-Next-FP4-Local — model card](https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local)
-- [devjeonghwan/vllm-for-rtx-spark — README a konfigurace](https://github.com/devjeonghwan/vllm-for-rtx-spark)
+- [devjeonghwan/vllm-for-rtx-spark - README a konfigurace](https://github.com/devjeonghwan/vllm-for-rtx-spark)
+- [vllm-for-rtx-spark v0.2.2 - release](https://github.com/devjeonghwan/vllm-for-rtx-spark/releases/tag/v0.2.2)
 - [NVIDIA forum — Native vLLM on RTX Spark, 70,44 tok/s](https://forums.developer.nvidia.com/t/native-vllm-on-rtx-spark-windows-arm64-2x-faster-than-nvidias-llama-cpp-recipe/387530)
 - [NVIDIA forum — CUDA alokace a system commit](https://forums.developer.nvidia.com/t/rtx-spark-on-windows-cuda-allocations-consume-system-commit-even-with-96-gib-dedicated-gpu-memory/386453)
 - [NVIDIA Local AI Inference Recipes — RTX Spark (llama.cpp)](https://nvidia.github.io/local-ai-inference-recipes/hardware/rtx-spark/index.html)

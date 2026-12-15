@@ -59,8 +59,10 @@ a 36,8–45,8 tok/s v nezávislém měření
 
 - **Qwen3.8 Flash Next na DGX Spark:** 36,8–45,8 tok/s v nezávislém měření
   ([madeye](https://madeye.github.io/qwen38-flash-next-on-dgx-spark/)).
-- **Qwen3.8 Flash Next na RTX Spark notebook:** 70,44 tok/s v coding
-  benchmarku ([forum](https://forums.developer.nvidia.com/t/native-vllm-on-rtx-spark-windows-arm64-2x-faster-than-nvidias-llama-cpp-recipe/387530)).
+- **Qwen3.8 Flash Next na RTX Spark notebook:** až 116,65 tok/s v kódu
+  v sparkDash na ProArt P14 s vLLM portem v0.2.2
+  ([README](https://github.com/devjeonghwan/vllm-for-rtx-spark)); starší
+  test portu dal 70,44 tok/s v SPEED-Bench coding.
 - **Dense 70B na Strix Halo 128:** kolem 5 tok/s
   ([llamaperf](https://llamaperf.com/gpu/strix-halo-128gb)). To je celý
   důvod, proč se u těchto zařízení bavíme o MoE.
