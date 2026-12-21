@@ -20,9 +20,9 @@
     od: 179990
     do: 249990
     s_dph: true
-    overeno: 2026-12-15
+    overeno: 2026-12-21
     zdroj: https://www.alza.cz/ai-pc/18907789.htm
-    poznamka: "Nejlevnější GB10 OEM 179 990 Kč (Lenovo ThinkStation PGX 1TB); ASUS GX10 1TB 181 990 Kč; GIGABYTE ATOM 4TB 184 990 Kč; NVIDIA DGX Spark 220 990 Kč; Lenovo 4TB 249 990 Kč; HP ZGX Nano bez ceny a nedostupné; vč. DPH. Dell Pro Max s GB10 4TB je skladem 1 ks u dodavatele (249 990 Kč), 2TB je momentálně nedostupné (188 990 Kč)."
+    poznamka: "Nejlevnější GB10 OEM 179 990 Kč (Lenovo ThinkStation PGX 1TB); ASUS GX10 1TB 181 990 Kč; GIGABYTE ATOM 4TB 184 990 Kč; ASUS GX10 2TB 204 990 Kč; Lenovo 4TB 249 990 Kč; NVIDIA DGX Spark 4TB 219 990 Kč; ASUS GX10 4TB 229 990 Kč (na objednávku); HP ZGX Nano bez ceny a nedostupné; vč. DPH. Dell Pro Max s GB10 4TB je skladem 1 ks u dodavatele (249 990 Kč), 2TB je momentálně nedostupné (188 990 Kč)."
   cpu: GB10 Grace Blackwell
   gpu: Blackwell
   os: [DGX OS, Ubuntu]
@@ -54,9 +54,9 @@
   cena_czk:
     od: 194990
     s_dph: true
-    overeno: 2026-12-15
+    overeno: 2026-12-21
     zdroj: https://www.alza.cz/pocitace-s-nvidia-rtx-spark/18925089.htm
-    poznamka: "ASUS ProArt GR1X 128GB/2TB 194 990 Kč vč. DPH (na objednávku). 64GB varianta 129 990 Kč; MSI EdgeMesa N AI+ 128 GB je v nabídce bez ceny a nedostupná."
+    poznamka: "ASUS ProArt GR1X 128GB/2TB 194 990 Kč vč. DPH (skladem > 5 ks). 64GB varianta 129 990 Kč; MSI EdgeMesa N AI+ 128 GB je v nabídce bez ceny a nedostupná."
   cpu: NVIDIA Arm SoC
   gpu: Blackwell
   os: [Windows 11]
@@ -88,12 +88,12 @@
     zdroj: https://www.microsoft.com/en-us/store/configure/surface-laptop-ultra/8wg5vqp0x4b8
     poznamka: "128GB 5 899,99–6 999 USD; bez DPH a dopravy. Nižší ceny jsou 24GB modely."
   cena_czk:
-    od: 125990
+    od: 144989
     do: 170990
     s_dph: true
-    overeno: 2026-12-15
+    overeno: 2026-12-21
     zdroj: https://www.alza.cz/notebooky-rtx-spark/18924563.htm
-    poznamka: "ASUS ProArt P14 128GB/1TB 125 990 Kč (skladem 1 ks); Lenovo Yoga Pro 9 144 989 Kč (skladem > 5 ks u dodavatele); Surface Laptop Ultra 168 990 Kč (na objednávku) a 170 990 Kč (skladem 1 ks u dodavatele); ASUS ProArt P16 momentálně nedostupné; vč. DPH."
+    poznamka: "Lenovo Yoga Pro 9 128GB/2TB 144 989 Kč (skladem > 5 ks u dodavatele); ASUS ProArt P14 128GB/1TB 147 990 Kč (skladem > 5 ks); MSI Prestige N16 Flip 128GB/2TB 149 990 Kč (skladem 1 ks); ASUS ProArt P16 128GB/1TB 153 990 Kč (skladem 5 ks); Surface Laptop Ultra 168 990 Kč (na objednávku) a 170 990 Kč (skladem 2 ks u dodavatele); vč. DPH."
   cpu: NVIDIA Grace 20 jader
   gpu: Blackwell RTX
   os: [Windows 11]
@@ -132,9 +132,9 @@
     od: 119990
     do: 119990
     s_dph: true
-    overeno: 2026-12-15
+    overeno: 2026-12-21
     zdroj: https://www.alza.cz/ai-pc/18907789.htm
-    poznamka: "Acemagic A10A a Acer Veriton RA110, 128GB/2TB, vč. DPH. Acemagic je k 15. 12. 2026 na cestě (očekáváme 30. 12. 2026), Acer s dodáním 29. 1. 2027."
+    poznamka: "Acemagic A10A a Acer Veriton RA110, 128GB/2TB, 119 990 Kč, vč. DPH. Oba jsou na cestě (> 5 ks); termín dodání Alza neuvádí."
   cpu: Ryzen AI Max+ 395
   gpu: Radeon 8060S
   os: [Windows 11, Linux]
@@ -173,7 +173,7 @@
     od: 147990
     do: 171990
     s_dph: true
-    overeno: 2026-12-15
+    overeno: 2026-12-21
     zdroj: https://www.alza.cz/mac-studio/18894763.htm
     poznamka: "128GB/512GB 147 990 Kč; 128GB/2TB 171 990 Kč; vč. DPH."
   konfigurace:
@@ -181,21 +181,21 @@
       cena_czk_s_dph: 147990
       dostupnost: "Skladem > 5 ks"
       objednaci_kod: TL020a7i
-      overeno: 2026-12-15
+      overeno: 2026-12-21
     - nazev: "128 GB / 1 TB"
       cena_czk_s_dph: 156990
       dostupnost: "Skladem > 5 ks"
       objednaci_kod: TL020a7j
-      overeno: 2026-12-15
+      overeno: 2026-12-21
     - nazev: "128 GB / 2 TB"
       cena_czk_s_dph: 171990
       dostupnost: "Skladem > 5 ks"
       objednaci_kod: TL020a7k
-      overeno: 2026-12-15
+      overeno: 2026-12-21
   zdroje:
     - https://www.apple.com/mac-studio/specs/
     - https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md
-  overeno: 2026-12-15
+  overeno: 2026-12-21
 
 - id: macbook-pro
   nazev: Apple MacBook Pro 16" 128 GB
@@ -219,7 +219,7 @@
     od: 197490
     do: 300490
     s_dph: true
-    overeno: 2026-12-15
+    overeno: 2026-12-21
     zdroj: https://www.alza.cz/macbook-pro/18900520.htm
     poznamka: "14\" 128GB/2TB 197 490 Kč (na objednávku; s výkupním bonusem 194 990 Kč); 16\" 128GB/8TB 300 490 Kč (na objednávku; s výkupním bonusem 297 990 Kč); vč. DPH. 128 GB je jen u M5 Max, M5 Pro končí na 48 GB. Ceny se rychle mění."
   konfigurace:
@@ -227,16 +227,16 @@
       cena_czk_s_dph: 197490
       dostupnost: "Na objednávku - termín upřesníme"
       objednaci_kod: NL271e1jn
-      overeno: 2026-12-15
+      overeno: 2026-12-21
     - nazev: "16\" 128 GB / 8 TB"
       cena_czk_s_dph: 300490
       dostupnost: "Na objednávku - termín upřesníme (s výkupním bonusem 297 990 Kč)"
       objednaci_kod: NL271f2l4n
-      overeno: 2026-12-15
+      overeno: 2026-12-21
   zdroje:
     - https://www.apple.com/macbook-pro/specs/
     - https://ml-explore.github.io/mlx/
-  overeno: 2026-12-15
+  overeno: 2026-12-21
 
 - id: gorgon-halo
   nazev: Gorgon Halo 192 GB

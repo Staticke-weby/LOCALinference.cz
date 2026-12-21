@@ -1,5 +1,5 @@
 # České maloobchodní ceny notebooků s NVIDIA RTX Spark N1X, 128 GB.
-# Ceny jsou z nabídky Alza.cz; ověřeno 15. 12. 2026 v prohlížeči přes objednací kódy (ceny, dostupnost).
+# Ceny jsou z nabídky Alza.cz; ověřeno 21. 12. 2026 na produktových stránkách (ceny vč. i bez DPH, dostupnost, objednací kód).
 # Nejde o ceny z amerického trhu; ty jsou v data/zarizeni.yaml.
 # Ceny kolísají. Před nákupem ověřte aktuální stav.
 
@@ -8,15 +8,15 @@
   vyrobce: ASUS
   pamet_gb: 128
   uloziste_gb: 1024
-  cena_czk_s_dph: 125990
-  cena_czk_bez_dph: 104124
-  dostupnost: "Skladem 1 ks"
+  cena_czk_s_dph: 147990
+  cena_czk_bez_dph: 122306
+  dostupnost: "Skladem > 5 ks"
   prodejce: Alza.cz
-  objednaci_kod: NA563z10a06
-  url: https://www.alza.cz/asus-proart-p14-h7407-nvidia-rtx-spark-n1x-6144jadrova-gpu-20jadrovy-cpu-128gb-unified-memory-d13573048.htm
+  objednaci_kod: NA563z10a05
+  url: https://www.alza.cz/asus-proart-p14-h7407-nvidia-rtx-spark-n1x-6144jadrova-gpu-20jadrovy-cpu-128gb-unified-memory-d13573047.htm
   zdroj: https://www.alza.cz/notebooky-rtx-spark/18924563.htm
-  overeno: 2026-12-15
-  poznamka: "14\" OLED 2880×1800 120Hz; Windows 11 Pro; 1 rok ochrany proti poškození po registraci. Tři varianty, jedna bez adaptéru."
+  overeno: 2026-12-21
+  poznamka: "14\" OLED 2880×1800 120Hz; Windows 11 Pro; adaptér v balení; 1,48 kg; černé provedení."
 
 - id: lenovo-yoga-pro-9-128-2tb
   nazev: Lenovo Yoga Pro 9 (128GB/2TB)
@@ -30,7 +30,7 @@
   objednaci_kod: NT330p9y
   url: https://www.alza.cz/lenovo-yoga-pro-9-nvidia-rtx-spark-n1x-6144jadrova-gpu-20jadrovy-cpu-128gb-unified-memory-d13573070.htm
   zdroj: https://www.alza.cz/notebooky-rtx-spark/18924563.htm
-  overeno: 2026-12-15
+  overeno: 2026-12-21
   poznamka: "15,3\" OLED 2560×1600 165Hz; 2TB; 3 roky Premium Care On-Site; bez adaptéru; dodávka s pouzdrem."
 
 - id: msi-prestige-n16-flip-128-2tb
@@ -40,12 +40,12 @@
   uloziste_gb: 2048
   cena_czk_s_dph: 149990
   cena_czk_bez_dph: 123959
-  dostupnost: "Skladem 2 ks"
+  dostupnost: "Skladem 1 ks"
   prodejce: Alza.cz
   objednaci_kod: NB123c3s1
   url: https://www.alza.cz/msi-prestige-n16-flip-nvidia-rtx-spark-n1x-6144jadrova-gpu-20jadrovy-cpu-128gb-unified-memory-d13579284.htm
   zdroj: https://www.alza.cz/notebooky-rtx-spark/18924563.htm
-  overeno: 2026-12-15
+  overeno: 2026-12-21
   poznamka: "16\" OLED 3840×2400 120Hz; 2TB; 1 rok ochrany proti náhodnému poškození po registraci."
 
 - id: asus-proart-p16-128-1tb-153
@@ -55,13 +55,13 @@
   uloziste_gb: 1024
   cena_czk_s_dph: 153990
   cena_czk_bez_dph: 127264
-  dostupnost: "Momentálně nedostupné"
+  dostupnost: "Skladem 5 ks"
   prodejce: Alza.cz
-  objednaci_kod: NA563z10b07
-  url: https://www.alza.cz/asus-proart-p16-h7607-nvidia-rtx-spark-n1x-6144jadrova-gpu-20jadrovy-cpu-128gb-unified-memory-d13573045.htm
+  objednaci_kod: NA563z10b06
+  url: https://www.alza.cz/asus-proart-p16-h7607-nvidia-rtx-spark-n1x-6144jadrova-gpu-20jadrovy-cpu-128gb-unified-memory-d13573050.htm
   zdroj: https://www.alza.cz/notebooky-rtx-spark/18924563.htm
-  overeno: 2026-12-15
-  poznamka: "16\" OLED; bez adaptéru; vyšší cena než základní P16."
+  overeno: 2026-12-21
+  poznamka: "16\" OLED 3840×2400 120Hz; Windows 11 Pro; bez adaptéru (nutné dokoupit); 1,77 kg; černé provedení. Stejná konfigurace je i jako NA563z10b05 (skladem 1 ks)."
 
 - id: surface-laptop-ultra-128-1tb
   nazev: Microsoft Surface Laptop Ultra (128GB/1TB, bez adaptéru)
@@ -75,7 +75,7 @@
   objednaci_kod: MCS266a26
   url: https://www.alza.cz/microsoft-surface-laptop-ultra-rtx-spark-n1x-6144jadrova-gpu-20jadrovy-cpu-128gb-unified-memory-d13579325.htm
   zdroj: https://www.alza.cz/notebooky-rtx-spark/18924563.htm
-  overeno: 2026-12-15
+  overeno: 2026-12-21
   poznamka: "15\" 3270×2180 120Hz; 2 kg; bez adaptéru — nutné dokoupit. Dražší varianta s adaptérem je samostatné SKU."
 
 - id: surface-laptop-ultra-128-1tb-167
@@ -85,10 +85,10 @@
   uloziste_gb: 1024
   cena_czk_s_dph: 170990
   cena_czk_bez_dph: 141314
-  dostupnost: "Skladem 1 ks u dodavatele"
+  dostupnost: "Skladem 2 ks u dodavatele"
   prodejce: Alza.cz
   objednaci_kod: MCS266a27
   url: https://www.alza.cz/microsoft-surface-laptop-ultra-rtx-spark-n1x-6144jadrova-gpu-20jadrovy-cpu-128gb-unified-memory-d13579331.htm
   zdroj: https://www.alza.cz/notebooky-rtx-spark/18924563.htm
-  overeno: 2026-12-15
+  overeno: 2026-12-21
   poznamka: "Stejný stroj jako levnější varianta, ale s adaptérem v balení; rozdíl 2 000 Kč."

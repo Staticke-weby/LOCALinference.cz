@@ -4,6 +4,13 @@
 # stránky a pojmy. Technické záznamy o stavbě webu (build, sitemap,
 # hreflang, menu, opravy odkazů) sem nepatří.
 
+- datum: 2026-12-21
+  typ: cena
+  titulek: "Alza 21. 12.: DGX Spark 4TB zlevnil, GX10 4TB zdražil, notebooky od 144 989 Kč"
+  co_se_zmenilo: "Kontrola Alza.cz 21. 12. 2026 (14 GB10 SKU, 6 notebooků s RTX Spark, 3 stolní RTX Spark, 3 Strix Halo, 3 konfigurace Mac Studia). NVIDIA DGX Spark 4TB 220 990 -> 219 990 Kč. ASUS Ascent GX10 2TB 209 990 -> 204 990 Kč (akce -2 %). ASUS Ascent GX10 4TB 224 990 -> 229 990 Kč, akce skončila a je na objednávku. ASUS ProArt P14 128GB/1TB: bílá varianta NA563z10a06 za 125 990 Kč je momentálně nedostupná, černá NA563z10a05 s adaptérem stojí 147 990 Kč a je skladem > 5 ks; nejlevnější 128GB notebook je tak Lenovo Yoga Pro 9 za 144 989 Kč. ASUS ProArt P16 128GB/1TB: bílá NA563z10b07 je nedostupná, černá NA563z10b06 (bez adaptéru) stojí 153 990 Kč a je skladem 5 ks (druhá stejná NA563z10b05 1 ks). MSI Prestige N16 Flip skladem 1 ks místo 2; Surface Laptop Ultra s adaptérem skladem 2 ks u dodavatele místo 1. ASUS ProArt GR1X 128GB/2TB je nově skladem > 5 ks místo na objednávku. Acemagic A10A i Acer Veriton RA110 jsou na cestě (> 5 ks) bez uvedeného termínu. Ostatní ceny, Mac Studio (3 konfigurace) i oba MacBooky Pro (197 490 a 300 490 Kč) beze změny; u MacBooků Pro s výkupním bonusem 194 990 a 297 990 Kč. Dell Pro Max s GB10 4TB má u Alzy navíc rozbalený kus za 199 990 Kč (do katalogu nových strojů nezařazen). Na stránce RTX Spark opraveny zastaralé věty, že mini v ČR není dostupné a nemá českou cenu."
+  dotcene_stranky: [zarizeni/dgx-spark, temata/dgx-spark, zarizeni/rtx-spark-notebook, temata/rtx-spark, zarizeni/strix-halo, temata/strix-halo, zarizeni/rtx-spark-mini, zarizeni/mac-studio, zarizeni/macbook-pro, zarizeni/gorgon-halo, zarizeni/srovnani, temata/cena-lokalni-ai, temata/128gb-unified-memory, temata/lokalni-ai-pro-firmy, vyber/rozpocet, vyber/bezpecna-volba, vyber/stolni-vs-notebook, kde-koupit, zaciname/co-je-lokalni-ai, index]
+  zdroj: https://www.alza.cz/ai-pc/18907789.htm
+
 - datum: 2026-12-15
   typ: mereni
   titulek: "vllm-for-rtx-spark: 116,65 tok/s kód / 72,41 próza na ProArt P14"

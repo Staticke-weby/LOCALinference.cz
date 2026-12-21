@@ -1,7 +1,7 @@
 ---
 title: "Strix Halo: cena, výkon a kdy se vyplatí"
 description: "Strix Halo 128 GB: česká cena 119 990 Kč, Qwen3.8 Flash Next, ROCm a Vulkan, slabší prefill a kde je limit při dlouhém kontextu."
-last_verified: 2026-12-15
+last_verified: 2026-12-21
 sidebar:
   label: Strix Halo cena
   order: 4
@@ -40,8 +40,8 @@ přes llama.cpp a GGUF. NVFP4 zde neběží; používá se
 
 | Varianta | Cena vč. DPH | Poznámka |
 |---|---:|---|
-| Acemagic A10A 128GB/2TB | 119 990 Kč | na cestě, očekáváme 30. 12. 2026 |
-| Acer Veriton RA110 128GB/2TB | 119 990 Kč | dostupnost až 2027 |
+| Acemagic A10A 128GB/2TB | 119 990 Kč | na cestě (> 5 ks), termín neuveden |
+| Acer Veriton RA110 128GB/2TB | 119 990 Kč | na cestě (> 5 ks), termín neuveden |
 | AMD Ryzen AI Halo 128GB | česká cena není | v ČR nedostupné |
 
 Obě varianty mají stejný čip, paměť a software. Liší se značkou,
@@ -131,15 +131,11 @@ K tomu připočítejte:
 
 V ČR jsou dvě varianty za stejnou cenu:
 
-- **Acemagic A10A** — na cestě, očekáváme 30. 12. 2026; malé provedení, Windows 11 Pro.
-- **Acer Veriton RA110** — firemní značka a servis, ale dostupnost
-  až 2027.
+- **Acemagic A10A** — na cestě (> 5 ks), termín dodání neuveden; malé provedení, Windows 11 Pro.
+- **Acer Veriton RA110** — firemní značka a servis, také na cestě (> 5 ks) bez uvedeného termínu.
 
-Obě mají stejný čip, 128 GB a 2 TB. Rozdíl je v záruce, servisu
-a termínu dodání: Acemagic má dorazit 30. 12. 2026, Acer až 29. 1. 2027.
-Pokud potřebujete stroj hned, ani jeden není skladem — Acemagic je
-ale realistická volba s kratším čekáním; pokud chcete Acer kvůli
-firemní podpoře, počítejte s delším čekáním.
+Obě mají stejný čip, 128 GB a 2 TB. Rozdíl je v záruce a servisu.
+Pokud potřebujete stroj hned, ani jeden není skladem.
 
 ## Windows vs. Linux
 
@@ -160,12 +156,12 @@ není lepší připlatit za CUDA stroj.
 - **Čekat CUDA výkon** — Strix Halo není CUDA.
 - **Používat NPU na Qwen3.8** — NPU není pro tento model.
 - **Podcenit prefill** — dlouhý dokument zdrží.
-- **Koupit Acer a čekat na sklad** — termín může být 2027.
+- **Koupit Acer a čekat na sklad** — oba jsou na cestě bez termínu.
 - **Nemít chlazení a prostor** — box není notebook.
 
 ## Otázky před koupí
 
-1. **Acemagic, nebo Acer?** Dřívější dodání (30. 12. 2026) vs. termín 2027.
+1. **Acemagic, nebo Acer?** Oba jsou na cestě (> 5 ks) bez uvedeného termínu.
 2. **Windows, nebo Linux?** Podle toho, co potřebujete.
 3. **Stačí vám llama.cpp?** Pokud ano, Strix je dobrá volba.
 4. **Jaký kontext?** 32k, 128k, nebo 262k?
@@ -184,7 +180,7 @@ není lepší připlatit za CUDA stroj.
 
 ## Jak vybrat variantu
 
-- **Acemagic vs. Acer** — dřívější dodání vs. termín 2027.
+- **Acemagic vs. Acer** — značka a záruka; dostupnost je u obou stejná.
 - **Windows vs. Linux** — podle software, který chcete provozovat.
 - **2 TB SSD** — u obou variant stejné; další úložiště řešte externě.
 
@@ -192,7 +188,7 @@ není lepší připlatit za CUDA stroj.
 
 - **Prefill** — dlouhý dokument zdržuje.
 - **ROCm** — méně zralé než CUDA.
-- **Dostupnost** — Acer má termín až 2027.
+- **Dostupnost** — oba OEM boxy jsou na cestě bez termínu.
 - **Příkon a hluk** — výrobci neuvádějí jednotně.
 - **Souběžnost** — jeden box pro 1–4 lidi.
 - **Chybějící měření** — TTFT a 4+ streamy na jednotném promptu.
@@ -206,7 +202,7 @@ není lepší připlatit za CUDA stroj.
 | ROCm nevidí GPU | zkontrolujte verzi a oprávnění |
 | Vulkan je pomalý | zkuste ROCm nebo jiný backend |
 | Dlouhý dokument zdržuje | kratší kontext, RAG, chunking |
-| Acer není skladem | Acemagic (dodání 30. 12. 2026) nebo jiný stroj |
+| Acer není skladem | Acemagic (také na cestě) nebo jiný stroj |
 | Příkon a hluk | změřte konkrétní OEM |
 
 ## Časté mýty
@@ -221,7 +217,7 @@ není lepší připlatit za CUDA stroj.
 - **256 GB/s** a x86, ne CUDA.
 - **Prefill je slabší** než u CUDA strojů.
 - **ROCm/Vulkan** jsou kompromis.
-- **Acer může mít termín 2027.**
+- **Oba OEM boxy jsou na cestě bez termínu.**
 
 ## Kudy dál
 
