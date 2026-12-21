@@ -10128,12 +10128,20 @@
     - 600 w
     - 100 gb
   popis: >-
-    NVIDIA DGX Spark (GB10, 128GB unified memory, 273 GB/s) vs RTX PRO 6000 Blackwell (96GB GDDR7, 1,792 GB/s): which to buy for local LLMs? Listed SGD 7,829 (complete system) vs SGD 14,500 (card
-    only).
-  nazor: ''
-  popis_auto: true
-  nazor_auto: true
+    Srovnání DGX Spark (GB10, 128 GB unified, 273 GB/s) s RTX PRO 6000 Blackwell (96 GB GDDR7, 1 792 GB/s) pro lokální LLM. Uvádí ceny v SGD (7 829 za sestavu DGX Spark vs 14 500 za samotnou kartu) a
+    odkazuje na veřejné benchmarky; nejde o vlastní měření autora.
+  nazor: Kanál ceny bere z vlastního e-shopu a srovnání staví na oficiálních specifikacích a veřejných benchmarcích, ne na vlastním testu; jde o nákupní přehled, ne o recenzi s měřením.
+  popis_auto: false
+  nazor_auto: false
   titulky: false
+  popis_en: >-
+    DGX Spark (GB10, 128 GB unified, 273 GB/s) compared with the RTX PRO 6000 Blackwell (96 GB GDDR7, 1,792 GB/s) for local LLMs: listed SGD prices and public benchmarks, not the channel's own
+    testing.
+  nazor_en: The channel uses prices from its own shop and builds the comparison on official specs and public benchmarks, not its own tests; it is a buying guide, not a measured review.
+  popis_cs: >-
+    Srovnání DGX Spark (GB10, 128 GB unified, 273 GB/s) s RTX PRO 6000 Blackwell (96 GB GDDR7, 1 792 GB/s) pro lokální LLM. Uvádí ceny v SGD (7 829 za sestavu DGX Spark vs 14 500 za samotnou kartu) a
+    odkazuje na veřejné benchmarky; nejde o vlastní měření autora.
+  nazor_cs: Kanál ceny bere z vlastního e-shopu a srovnání staví na oficiálních specifikacích a veřejných benchmarcích, ne na vlastním testu; jde o nákupní přehled, ne o recenzi s měřením.
 - id: Fz3K5Y-5eoQ
   url: https://www.youtube.com/watch?v=Fz3K5Y-5eoQ
   nazev: Gaming on a Laptop Powered by NVIDIA RTX Spark – Tech Tips from Best Buy
@@ -10174,12 +10182,20 @@
     - 128gb
     - 300 gb/s
   popis: >-
-    Can a $7,500 1-liter mini PC really replace cloud API bills and power-hungry GPU servers? We break down the real-world retail prices, hidden memory bandwidth bottlenecks, electricity costs, and
-    local LLM benchmarks of the new Windows-based NVIDIA RTX Spark desktops (ASUS ProArt G
-  nazor: '$7,000 RTX 5090 & Used RTX 3090 Rigs 11:36 Final Financial Verdict: Who Should (and Shouldn''t) Buy One'
-  popis_auto: true
-  nazor_auto: true
+    Finanční audit stolního RTX Spark (ASUS ProArt GR1X, MSI EdgeMesa, Dell Creator Edition): ceny, propustnost paměti 300 GB/s, spotřeba 24/7 a lokální LLM benchmarky proti cloudovým API a sestavám s
+    RTX 5090 či použitou RTX 3090.
+  nazor: Podle popisu jde o rozbor návratnosti a finanční verdikt v závěru videa; bez titulků a zhlédnutí nelze konkrétní verdikt ověřit.
+  popis_auto: false
+  nazor_auto: false
   titulky: false
+  popis_en: >-
+    A financial audit of the desktop RTX Spark (ASUS ProArt GR1X, MSI EdgeMesa, Dell Creator Edition): prices, 300 GB/s memory bandwidth, 24/7 power cost and local LLM benchmarks against cloud APIs
+    and RTX 5090 or used RTX 3090 rigs.
+  nazor_en: According to the description it is a return-on-investment breakdown with a financial verdict at the end; without captions or watching, the specific verdict cannot be verified.
+  popis_cs: >-
+    Finanční audit stolního RTX Spark (ASUS ProArt GR1X, MSI EdgeMesa, Dell Creator Edition): ceny, propustnost paměti 300 GB/s, spotřeba 24/7 a lokální LLM benchmarky proti cloudovým API a sestavám s
+    RTX 5090 či použitou RTX 3090.
+  nazor_cs: Podle popisu jde o rozbor návratnosti a finanční verdikt v závěru videa; bez titulků a zhlédnutí nelze konkrétní verdikt ověřit.
 - id: Wq2s59I-Gh4
   url: https://www.youtube.com/watch?v=Wq2s59I-Gh4
   nazev: Why Does This Tiny PC Cost ₹10 Lakhs? NVIDIA RTX Spark Review ft. MSI EdgeMesa AI+
@@ -10198,17 +10214,25 @@
   cisla:
     - 128gb
   popis: >-
-    Can a tiny ₹10 lakh AI PC challenge traditional high-end desktop computers? NVIDIA RTX Spark introduces a different approach to personal computing with its ARM-based architecture, powerful
-    Blackwell RTX GPU and massive unified memory.
-  nazor: ''
-  popis_auto: true
-  nazor_auto: true
+    Recenze MSI EdgeMesa N AI+ (X-015IN) s NVIDIA N1X: 20jádrový Grace, 6 144 jader CUDA, 128 GB LPDDR5X unified a 4TB PCIe Gen 5 SSD. Testuje Llama 3.3 70B offline v Ollamě, generování obrázků v
+    ComfyUI, agentní scénáře, Cinebench/Geekbench/Blender/3DMark a Cyberpunk 2077 ve 1440p a 4K s ray tracingem.
+  nazor: Popis neuvádí výsledný verdikt; video je recenze MSI EdgeMesa N AI+ proti klasickému high-end desktopu.
+  popis_auto: false
+  nazor_auto: false
   titulky: false
+  popis_en: >-
+    Review of the MSI EdgeMesa N AI+ (X-015IN) with NVIDIA N1X: 20-core Grace, 6,144 CUDA cores, 128 GB LPDDR5X unified memory and a 4TB PCIe Gen 5 SSD. Tests Llama 3.3 70B offline in Ollama, image
+    generation in ComfyUI, agentic scenarios, Cinebench/Geekbench/Blender/3DMark and Cyberpunk 2077 at 1440p and 4K with ray tracing.
+  nazor_en: The description states no final verdict; the video reviews the MSI EdgeMesa N AI+ against a conventional high-end desktop.
+  popis_cs: >-
+    Recenze MSI EdgeMesa N AI+ (X-015IN) s NVIDIA N1X: 20jádrový Grace, 6 144 jader CUDA, 128 GB LPDDR5X unified a 4TB PCIe Gen 5 SSD. Testuje Llama 3.3 70B offline v Ollamě, generování obrázků v
+    ComfyUI, agentní scénáře, Cinebench/Geekbench/Blender/3DMark a Cyberpunk 2077 ve 1440p a 4K s ray tracingem.
+  nazor_cs: Popis neuvádí výsledný verdikt; video je recenze MSI EdgeMesa N AI+ proti klasickému high-end desktopu.
 - id: rRtsMRsIMVk
   url: https://www.youtube.com/watch?v=rRtsMRsIMVk
   nazev: 'NVIDIA RTX Spark Review: What Nobody Tells You About the 128 GB (2026)'
   kanal: Yumi Kato Reviews
-  zarizeni: rtx-spark-mini
+  zarizeni: rtx-spark-notebook
   poprve: '2026-12-21'
   vydano: '2026-11-24'
   vydano_odhad: false
@@ -10224,12 +10248,20 @@
     - 96 gb
     - 128gb
   popis: >-
-    NVIDIA is calling NVIDIA RTX Spark a new beginning for Windows PCs: one chip for AI, creating and gaming, with a 6,144-core Blackwell GPU, a 20-core Grace CPU and 128 GB of unified memory. A
-    $7,000 review laptop and a 65.13 FPS Cyberpunk 2077 result later, I had one question: wha
-  nazor: Are you running local AI models, and would NVIDIA RTX Spark be worth it for you?
-  popis_auto: true
-  nazor_auto: true
+    Recenze RTX Spark notebooku za 7 000 USD (v popisu zmíněn ASUS ProArt P16): 6 144 CUDA jader, 20jádrový Grace, 128 GB unified, 65,13 FPS v Cyberpunk 2077 na 1440p s ray tracingem a kritika Paula
+    Thurrotta (těžké, horké, hlučné). Popis upozorňuje, že 128 GB na notebooku nejsou celá pro GPU a utilita dá GPU nejvýš 96 GB.
+  nazor: Popis shrnuje veřejné recenze (PCWorld, Thurrott) a klade otázku, pro koho je 7 000 USD notebook určený; nejde o vlastní měření kanálu.
+  popis_auto: false
+  nazor_auto: false
   titulky: false
+  popis_en: >-
+    Review of the $7,000 RTX Spark laptop (the description mentions the ASUS ProArt P16): 6,144 CUDA cores, 20-core Grace, 128 GB unified, 65.13 FPS in Cyberpunk 2077 at 1440p with ray tracing, and
+    Paul Thurrott's criticism (heavy, hot, loud). The description warns that the 128 GB on the laptop is not all yours and the utility gives the GPU at most 96 GB.
+  nazor_en: The description summarizes public reviews (PCWorld, Thurrott) and asks who the $7,000 laptop is for; it is not the channel's own measurement.
+  popis_cs: >-
+    Recenze RTX Spark notebooku za 7 000 USD (v popisu zmíněn ASUS ProArt P16): 6 144 CUDA jader, 20jádrový Grace, 128 GB unified, 65,13 FPS v Cyberpunk 2077 na 1440p s ray tracingem a kritika Paula
+    Thurrotta (těžké, horké, hlučné). Popis upozorňuje, že 128 GB na notebooku nejsou celá pro GPU a utilita dá GPU nejvýš 96 GB.
+  nazor_cs: Popis shrnuje veřejné recenze (PCWorld, Thurrott) a klade otázku, pro koho je 7 000 USD notebook určený; nejde o vlastní měření kanálu.
 - id: t6Enp1aD9II
   url: https://www.youtube.com/watch?v=t6Enp1aD9II
   nazev: Asus ProArt P16 (2026) REVIEW - The Perfect Laptop... With the Wrong Chip? (RTX Spark)
@@ -10370,12 +10402,20 @@
     - 120w
     - 240w
   popis: >-
-    This architectural overview examines the AMD Ryzen AI Halo Developer Platform in its 128GB Linux configuration (RAH-001). The central design is a shared LPDDR5X memory pool around the Ryzen AI
-    Max+ 395, with variable graphics memory allowing up to 96GB to be assigned to the integ
-  nazor: ''
-  popis_auto: true
-  nazor_auto: true
+    Přehled AMD Ryzen AI Halo Developer Platform v 128GB linuxové konfiguraci (RAH-001): sdílený LPDDR5X pool kolem Ryzen AI Max+ 395, až 96 GB pro Radeon 8060S, zhruba 210–215 GB/s udržitelné
+    propustnosti, 126 TOPS jako součet NPU/GPU/CPU, Debian 13 s ROCm, 120 W obálka a 240 W externí adaptér. Jde o vývojářskou platformu, ne běžný maloobchodní box.
+  nazor: Popis neuvádí verdikt; jde o faktický architektonický přehled platformy, ne o recenzi s měřením.
+  popis_auto: false
+  nazor_auto: false
   titulky: false
+  popis_en: >-
+    Overview of the AMD Ryzen AI Halo Developer Platform in its 128GB Linux configuration (RAH-001): shared LPDDR5X pool around the Ryzen AI Max+ 395, up to 96 GB for the Radeon 8060S, roughly 210–215
+    GB/s sustained bandwidth, 126 TOPS combining NPU/GPU/CPU, Debian 13 with ROCm, a 120 W envelope and a 240 W external adapter. This is a developer platform, not a regular retail box.
+  nazor_en: The description gives no verdict; it is a factual architectural overview of the platform, not a measured review.
+  popis_cs: >-
+    Přehled AMD Ryzen AI Halo Developer Platform v 128GB linuxové konfiguraci (RAH-001): sdílený LPDDR5X pool kolem Ryzen AI Max+ 395, až 96 GB pro Radeon 8060S, zhruba 210–215 GB/s udržitelné
+    propustnosti, 126 TOPS jako součet NPU/GPU/CPU, Debian 13 s ROCm, 120 W obálka a 240 W externí adaptér. Jde o vývojářskou platformu, ne běžný maloobchodní box.
+  nazor_cs: Popis neuvádí verdikt; jde o faktický architektonický přehled platformy, ne o recenzi s měřením.
 - id: mxWW3zUsSj4
   url: https://www.youtube.com/watch?v=mxWW3zUsSj4
   nazev: 'DeepSeek V4.1 Flash 1214 on a $6800 Gorgon Halo vs API: Rent Unless Data Stays Home'
@@ -10454,7 +10494,7 @@
   url: https://www.youtube.com/watch?v=MYuC2Z_53Gc
   nazev: Can NVIDIA's 128GB RTX Spark Beat M5 Max?
   kanal: Silicon Uncut
-  zarizeni: gorgon-halo
+  zarizeni: rtx-spark-notebook
   poprve: '2026-12-21'
   vydano: '2026-12-01'
   vydano_odhad: false
@@ -10474,12 +10514,23 @@
     - 95°c
     - 600 gb/s
   popis: >-
-    Is NVIDIA’s 128GB RTX Spark (N1X / GB10) actually worth $2,599 to $7,000? NVIDIA launched its custom Blackwell Windows on ARM chip promising 128 GB of unified LPDDR5X memory, 6,144 CUDA cores, and
-    desktop-class local AI.
-  nazor: '(Honest Verdict)  #RTXSpark #NVIDIAN1X  #SiliconUncut'
-  popis_auto: true
-  nazor_auto: true
+    Dokument o 128GB RTX Spark (N1X/GB10) pro notebooky: dva různé čipy pod stejným jménem, ceny 2 599 až 7 000 USD, propustnost kolem 300 GB/s při hraní, přes 65 tok/s na lokálních LLM do 120B v
+    Windows a linuxový firmware, který drží 96 GB pro GPU a do změny nechává 28 GB použitelných. Srovnává Surface Laptop Ultra, ASUS ProArt P16, HP OmniBook Ultra 16 a MSI EdgeMesa N AI+ s M5 Max,
+    Strix/Gorgon Halo a Intel Panther Lake.
+  nazor: Popis slibuje vlastní verdikt až v závěru videa a odkazuje na nezávislé testy; jde o komentovaný souhrn výsledků, ne o naše měření.
+  popis_auto: false
+  nazor_auto: false
   titulky: false
+  popis_en: >-
+    A documentary on the 128GB RTX Spark (N1X/GB10) for laptops: two different chips under one name, prices from $2,599 to $7,000, about 300 GB/s bandwidth in gaming, over 65 tok/s on local LLMs up to
+    120B in Windows, and Linux firmware reserving 96 GB for the GPU and leaving just 28 GB usable until changed. It compares Surface Laptop Ultra, ASUS ProArt P16, HP OmniBook Ultra 16 and MSI
+    EdgeMesa N AI+ with M5 Max, Strix/Gorgon Halo and Intel Panther Lake.
+  nazor_en: The description promises an honest verdict at the end and cites independent testing; it is a commented digest of results, not our measurement.
+  popis_cs: >-
+    Dokument o 128GB RTX Spark (N1X/GB10) pro notebooky: dva různé čipy pod stejným jménem, ceny 2 599 až 7 000 USD, propustnost kolem 300 GB/s při hraní, přes 65 tok/s na lokálních LLM do 120B v
+    Windows a linuxový firmware, který drží 96 GB pro GPU a do změny nechává 28 GB použitelných. Srovnává Surface Laptop Ultra, ASUS ProArt P16, HP OmniBook Ultra 16 a MSI EdgeMesa N AI+ s M5 Max,
+    Strix/Gorgon Halo a Intel Panther Lake.
+  nazor_cs: Popis slibuje vlastní verdikt až v závěru videa a odkazuje na nezávislé testy; jde o komentovaný souhrn výsledků, ne o naše měření.
 - id: 2GR0BZw2bPk
   url: https://www.youtube.com/watch?v=2GR0BZw2bPk
   nazev: This Tiny PC Has 192GB of RAM! ACEMAGIC F9A First Look

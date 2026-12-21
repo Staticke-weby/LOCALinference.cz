@@ -5,6 +5,20 @@
 # hreflang, menu, opravy odkazů) sem nepatří.
 
 - datum: 2026-12-21
+  typ: obsah
+  titulek: "Šest nových recenzí ve Zkušenostech a šest videí s českým popisem"
+  co_se_zmenilo: "Do data/zkusenosti.yaml (a anglické mutace) přibylo šest recenzí z hlídače: TechRadar k MSI EdgeMesa N AI+ (15. 12.) a ASUS ProArt GR1X (4. 12.) u RTX Spark mini, Tom's Guide k ASUS ProArt P14 (23. 11.) u notebooku, How-To Geek o levném stock SSD ve 128GB Strix Halo (26. 11., jedna zkušenost redaktora), Digital Camera World k Mac Studiu M5 Max 128 GB (18. 10.) a ServeTheHome k GMKtec EVO-X5 Pro s Gorgon Halo 192 GB (30. 11.). Do data/videa.yaml dostalo český popis a české hodnocení šest videí: DGX Spark vs RTX PRO 6000, audit RTX Spark mini, 128GB RTX Spark vs M5 Max, recenze MSI EdgeMesa, recenze 128GB RTX Spark notebooku a přehled AMD Ryzen AI Halo Developer Platform. Dvě videa byla přeřazena z chybné automatické kategorie na RTX Spark notebook (128GB RTX Spark vs M5 Max a recenze 128GB RTX Spark notebooku); u DGX Spark videa je výslovně uvedeno, že jde o srovnání prodejce podle veřejných benchmarků, ne o vlastní měření."
+  dotcene_stranky: [zarizeni/rtx-spark-mini, zarizeni/rtx-spark-notebook, zarizeni/strix-halo, zarizeni/mac-studio, zarizeni/gorgon-halo]
+  zdroj: https://www.techradar.com/pro/msi-edgemesa-n-ai-mini-pc-review
+
+- datum: 2026-12-21
+  typ: zdroj
+  titulek: "Čtyři NVIDIA forum zdroje ručně, llama.cpp v1.2.0 bez měření Qwen3.8"
+  co_se_zmenilo: "Zdroje vllm-rtx-spark-forum, nvidia-forum-dgx-spark-recipe, nvidia-forum-rtx-spark-fp4-tensorfold a velogb10-release mají v data/zdroje.yaml kontrola: manual, protože hlídači vrací HTTP 403; kontrola bude ručně v prohlížeči. Ověřeny release notes llama.cpp v1.2.0 (16. 12. 2026): MoE cache v grafu, reuse prefill scratch při decode a service mode llama-serveru; žádné veřejné měření Qwen3.8 Flash Next s v1.2.0, proto se data/mereni.yaml neměnila."
+  dotcene_stranky: [zdroje/zdroje]
+  zdroj: https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0
+
+- datum: 2026-12-21
   typ: cena
   titulek: "Alza 21. 12.: DGX Spark 4TB zlevnil, GX10 4TB zdražil, notebooky od 144 989 Kč"
   co_se_zmenilo: "Kontrola Alza.cz 21. 12. 2026 (14 GB10 SKU, 6 notebooků s RTX Spark, 3 stolní RTX Spark, 3 Strix Halo, 3 konfigurace Mac Studia). NVIDIA DGX Spark 4TB 220 990 -> 219 990 Kč. ASUS Ascent GX10 2TB 209 990 -> 204 990 Kč (akce -2 %). ASUS Ascent GX10 4TB 224 990 -> 229 990 Kč, akce skončila a je na objednávku. ASUS ProArt P14 128GB/1TB: bílá varianta NA563z10a06 za 125 990 Kč je momentálně nedostupná, černá NA563z10a05 s adaptérem stojí 147 990 Kč a je skladem > 5 ks; nejlevnější 128GB notebook je tak Lenovo Yoga Pro 9 za 144 989 Kč. ASUS ProArt P16 128GB/1TB: bílá NA563z10b07 je nedostupná, černá NA563z10b06 (bez adaptéru) stojí 153 990 Kč a je skladem 5 ks (druhá stejná NA563z10b05 1 ks). MSI Prestige N16 Flip skladem 1 ks místo 2; Surface Laptop Ultra s adaptérem skladem 2 ks u dodavatele místo 1. ASUS ProArt GR1X 128GB/2TB je nově skladem > 5 ks místo na objednávku. Acemagic A10A i Acer Veriton RA110 jsou na cestě (> 5 ks) bez uvedeného termínu. Ostatní ceny, Mac Studio (3 konfigurace) i oba MacBooky Pro (197 490 a 300 490 Kč) beze změny; u MacBooků Pro s výkupním bonusem 194 990 a 297 990 Kč. Na stránce RTX Spark opraveny zastaralé věty, že mini v ČR není dostupné a nemá českou cenu."

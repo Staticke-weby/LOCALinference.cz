@@ -102,6 +102,16 @@
       datum: 2026-11-18
       typ: nezavisle
       text: "Qwen3.8 Flash Next v kvantizaci IQ4 přes Hermes dalo kolem 30 tok/s; Llama 3.1 8B 50,67 tok/s a první token za 0,35 s. Při testu občas blikl externí displej a jednou se objevil black screen; autor to přičítá ovladačům."
+    - vydavatel: "TechRadar — MSI EdgeMesa N AI+"
+      url: "https://www.techradar.com/pro/msi-edgemesa-n-ai-mini-pc-review"
+      datum: 2026-12-15
+      typ: nezavisle
+      text: "Testovaný 128GB/4TB kus: lokální AI běhy v LM Studio a střih 4K v Premiere Pro zvládal bez potíží, ale ARM kompatibilita zlobila (PCMark nešel spustit) a porty jsou jen 4× USB-C 20 Gbps bez USB-A či Thunderboltu. Recenze neuvádí čísla tok/s; cena téměř 7 499 USD."
+    - vydavatel: "TechRadar — ASUS ProArt GR1X"
+      url: "https://www.techradar.com/pro/asus-proart-gr1x-nvidia-rtx-spark-mini-pc-review"
+      datum: 2026-12-04
+      typ: nezavisle
+      text: "Testovaný 64GB/2TB kus: GPU zhruba o 10 % rychlejší než ProArt P16 a v 3DMark Time Spy a Steel Nomad o 35–50 % proti GMKtec EVO-X5 Pro, CPU skóre srovnatelné s notebooky. Agentní úlohy (Hermes s menším Qwen 3.8 27B) běžely hodiny bez dozoru, ale ne bez chyb; box je v zátěži hlučný a teplý, chybí Thunderbolt a cena je 4 499,99 USD za 64 GB."
   majitele:
     - kde: "Windows Central — test po týdnu"
       url: "https://www.windowscentral.com/hardware/nvidia/rtx-spark-review-benchmarks-2026"
@@ -147,6 +157,11 @@
       datum: 2026-11-04
       typ: nezavisle
       text: "Po týdnech používání: těžké, horké a hlučné, software nedospělý. Lokální AI na platformě funguje, ale pro běžného uživatele nedává smysl."
+    - vydavatel: "Tom's Guide — Asus ProArt P14"
+      url: "https://www.tomsguide.com/computing/laptops/asus-proart-p14-rtx-spark-review"
+      datum: 2026-11-23
+      typ: nezavisle
+      text: "Testovaný 32GB/1TB kus: výdrž 12 h 32 min v testu prohlížení, ale v ručním módu strop 80 W TDP (P16 zvládne 135 W, stolní GR1X 140 W). Geekbench 7 2672 single / 22027 multi, 3DMark Steel Nomad 2340; spodní větrací mřížka v zátěži hřeje a fouká na klín, takže na těžší práci patří na stůl."
   chybi: "Chybí veřejné měření Qwen3.8 Flash Next na 128GB notebooku a měření hluku v dB."
 
 - zarizeni: strix-halo
@@ -171,6 +186,11 @@
       datum: 2026-02-22
       typ: komunita
       text: "Na 128GB boxu naměřil qwen3-coder-next 35 tok/s, nemotron 63 tok/s a gpt-oss 120B 31 tok/s. Autor je označuje za použitelné pro menší agentní úlohy, ne pro těžký provoz."
+    - vydavatel: "How-To Geek — levný stock SSD ve 128GB Strix Halo"
+      url: "https://www.howtogeek.com/a-cheap-stock-ssd-made-my-128gb-strix-halo-mini-pc-feel-like-a-2010-laptop/"
+      datum: 2026-11-26
+      typ: komunita
+      text: "Jedna zkušenost redaktora s ACEMAGIC M1A PRO+ (128 GB): po pár týdnech lagy způsobil stock Bestoss GM888 2TB bez DRAM s dynamickou SLC cache. Při 64 % zaplnění spadl zápis na ~24 MB/s a jednotlivé zápisy čekaly až 7,6 s; po výměně za Crucial T710 bylo při 55 % plném disku 2 570 MB/s a max. stall 0,32 s. Ne systematický test; ACEMAGIC potvrdil, že se to nemělo stát."
   majitele:
     - kde: "r/LocalLLM — Why I returned my Strix Halo"
       url: "https://www.reddit.com/r/LocalLLM/comments/1vi3xcz/why_i_returned_my_strix_halo_128gb/"
@@ -196,6 +216,11 @@
       datum: 2026-11-10
       typ: nezavisle
       text: "V agentním testu Mac Studio dokončil úlohu přibližně za polovinu času DGX Spark a spotřeboval o 16 % méně energie. U velkých modelů ale rozhoduje engine: TensorFold umí GLM 5.3, DeepSeek ne."
+    - vydavatel: "Digital Camera World — Apple Mac Studio (M5 Max)"
+      url: "https://www.digitalcameraworld.com/tech/computers/apple-mac-studio-m5-max-review"
+      datum: 2026-10-18
+      typ: nezavisle
+      text: "Testovaný 128GB kus (18jádrový M5 Max, 40jádrová GPU): tichý a chladný při náročném střihu videa i Lightroomu, 4× Thunderbolt 5, 10GbE a slot na SD. V AI benchmarcích zaostává za desktopovou RTX 5070 Ti, ale poráží mnoho notebookových GPU včetně Ryzen AI Max; cena roste s konfigurací."
   majitele:
     - kde: "r/MacStudio"
       url: "https://www.reddit.com/r/MacStudio/comments/1wrnv78/owners_of_the_m5_ultra_that_use_it_for_llm_what/"
@@ -256,6 +281,11 @@
       datum: 2026-09-15
       typ: nezavisle
       text: "Uvádí 192 GB a 273 GB/s jako hlavní parametry, které určují generování. Jde o modelované hodnoty z propustnosti, ne o změřený provoz."
+    - vydavatel: "ServeTheHome — GMKtec EVO-X5 Pro"
+      url: "https://www.servethehome.com/gmktec-evo-x5-pro-review-192gb-amd-gorgon-halo-arrives-with-10gbe/"
+      datum: 2026-11-30
+      typ: nezavisle
+      text: "První test Gorgon Halo: 192 GB LPDDR5X-8533, Ryzen AI Max+ PRO 495 a Radeon 8065S, dvě 10GbE a USB4v2. Profily 54/85/120 W trvale (160 W špička), celý systém až 198 W ze zásuvky; hluk 35–36 dBA v klidu a 41–42 dBA v zátěži. LLM běhy (llama.cpp Vulkan, Qwen3.8 27B a Qwen3.6 35B-A3B) potvrzují kapacitu, ne propustnost; cena kolem 6 800 USD."
   majitele:
     - kde: "r/LocalLLaMA"
       url: "https://www.reddit.com/r/LocalLLaMA/comments/1t3duwm/ryzen_ai_max_495_gorgon_halo_with_192gb_vram/"
