@@ -1,7 +1,7 @@
 ---
 title: "OpenClaw: gateway pro lokální agenty z chatů"
 description: "OpenClaw je self-hosted gateway, který zpřístupní agenta z Telegramu, Slacku a dalších kanálů. Lokální model, oprávnění a bezpečnostní rizika."
-last_verified: 2026-11-11
+last_verified: 2026-12-26
 sidebar:
   hidden: true
 ---
@@ -13,7 +13,8 @@ Slacku. Umí lokální modely, ale výchozí nastavení je benevolentní.
 ## Rychlá odpověď
 
 - **Self-hosted gateway**, ne model ani harness.
-- **Lokální model:** Ollama nebo OpenAI kompatibilní endpoint.
+- **Lokální model:** OpenAI kompatibilní endpoint referenčního enginu
+  (Basalt, Halogen, oMLX); v dokumentaci najdete i starší Ollamu.
 - **Kanály:** Telegram, Slack, Discord a další.
 - **Riziko:** výchozí exec je plný; gateway nesmí být veřejná.
 - **Licence:** GitHub uvádí MIT, vendorská stránka Apache-2.0 —
@@ -29,8 +30,9 @@ k harnessu dostat z telefonu.
 ## Připojení lokálního modelu
 
 1. Nainstalujte OpenClaw a projděte onboarding.
-2. V nastavení providera zvolte Ollama nebo vlastní OpenAI
-   kompatibilní endpoint.
+2. V nastavení providera zvolte vlastní OpenAI kompatibilní endpoint
+   referenčního enginu (Basalt, Halogen, oMLX). Starší volba Ollama
+   je jen jiná cesta, ne referenční engine webu.
 3. Ověřte, že model umí tool calling.
 4. Otestujte jednoduchý nástroj z chatu.
 

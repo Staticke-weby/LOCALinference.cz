@@ -1,7 +1,7 @@
 ---
 title: "Prefill: co to je a proč dlouhý dokument zdržuje"
 description: "Prefill je fáze, kdy model přečte celé zadání. Vysvětlíme, proč rozhoduje o TTFT, proč je na Strix Halo úzkým hrdlem a co s tím udělat."
-last_verified: 2026-11-10
+last_verified: 2026-12-26
 sidebar:
   label: Prefill
   order: 2
@@ -64,28 +64,33 @@ Základní vztah je jednoduchý:
 
 > **TTFT ≈ délka vstupu / prefill tok/s + fronta + síť**
 
-Na Strix Halo 128 GB se prefill podle veřejných měření pohybuje mezi
-**0,8 a 2,4 tis. tok/s** podle enginu a kvantizace. Z toho vychází
+Na Strix Halo 128 GB je referenční [Halogen](/enginy/halogen/)
+(výchozí v2 checkpoint). Výrobcem publikovaný prefill (0.20.7, cold)
+je **1 983 / 1 876 / 1 796 tok/s** na 8k / 32k / 131k. Z toho vychází
 orientační čekání:
 
-| Vstup | Při 800 tok/s | Při 2 400 tok/s |
-|---|---:|---:|
-| 8k tokenů | ~10 s | ~3 s |
-| 32k tokenů | ~40 s | ~13 s |
-| 128k tokenů | ~160 s | ~53 s |
+| Vstup | Orientačně TTFT |
+|---|---:|
+| 8k tokenů | ~4 s |
+| 32k tokenů | ~17 s |
+| 128k tokenů | ~71 s |
 
-Jsou to **výpočty z rozsahu měření**, ne záruka. Konkrétní čísla a
-konfigurace jsou v [datové kartě](/data/qwen3-8-flash-next-strix-halo/).
-Na DGX Spark je prefill výrazně rychlejší, protože CUDA a vLLM jsou
-pro tento model optimalizované; na RTX Spark záleží na verzi portu.
+Jsou to **výpočty z měření výrobce enginu**, ne záruka. Konkrétní
+čísla a konfigurace jsou v [měřeních](/zdroje/mereni/) a na stránce
+[Halogenu](/enginy/halogen/). Na DGX Spark s [Basaltem](/enginy/basalt/)
+je prefill doložen z komunitních běhů: 2 433–2 663 tok/s @16k a
+2 552–2 900 tok/s @64k; u RTX Sparku upstream měření chybí.
 
 ## Proč je prefill slabý na Strix Halo
 
-CUDA stroje mají prefill rychlejší, protože je pro ně optimalizovaný
-software. Na AMD se používá [ROCm](/slovnik/software/rocm/) nebo Vulkan
-a část optimalizací chybí. Není to chyba modelu — je to rozdíl
-v ekosystému. Proto se u Strix Halo vyplatí kratší vstupy a trpělivost
-u dlouhých dokumentů.
+Na CUDA strojích (Basalt) je prefill doložený výše; na AMD gfx1151
+na nativním Linuxu běží referenční [Halogen](/enginy/halogen/) nad
+[ROCm](/slovnik/software/rocm/) a jeho výrobní čísla jsou uvedená.
+Zrychlení není automatické: část optimalizací chybí a prefill je
+slabší než u CUDA. Není to chyba modelu — je to rozdíl v ekosystému.
+Proto se u Strix Halo vyplatí kratší vstupy a trpělivost u dlouhých
+dokumentů. Na Windows není referenční cesta (jen komunitní enginy
+s výrazně nižším výkonem).
 
 ## Chunked prefill
 
@@ -111,8 +116,8 @@ decode.
 - **Dávkování.** Několik krátkých dotazů je pro pocit rychlosti lepší
   než jeden obří.
 - **Prefix caching.** Když se dotazy opakují, server může znovu použít
-  už zpracovaný začátek kontextu. Podporuje ho vLLM i některé další
-  enginy.
+  už zpracovaný začátek kontextu. Podporují ho referenční enginy
+  (Basalt, Halogen, oMLX) i starší servery.
 - **Počítejte s tím v procesu.** Když má model číst 50stránkový
   dokument, nastavte očekávání i uživatelům.
 
@@ -130,12 +135,13 @@ decode.
 - [Co je decode](/slovnik/vykon/decode/) — druhá fáze a její hrdlo.
 - [Roofline](/rychlost/roofline/) — proč je decode jiné hrdlo.
 - [Co je ROCm](/slovnik/software/rocm/) — proč je na AMD slabší.
+- [Halogen](/enginy/halogen/), [Basalt](/enginy/basalt/), [oMLX](/enginy/omlx/) — referenční enginy.
 - [Kolik uživatelů zvládne box](/vyber/kolik-uzivatelu/) — souběžnost
   a fronta.
 
 ## Zdroje
 
-- [vLLM — metrics](https://docs.vllm.ai/en/latest/design/metrics.html)
-- [Datová karta: Qwen3.8 Flash Next na Strix Halo](/data/qwen3-8-flash-next-strix-halo/)
-- [llamaperf — Strix Halo 128GB](https://llamaperf.com/gpu/strix-halo-128gb)
+- [Halogen — výkonové parametry](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
+- [Basalt — komunitní běhy](https://github.com/jesdga95/basalt/tree/main/docs/community/runs/qwen3.8-flash-next)
 - [NVIDIA — DGX Spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/)
+- [Metodika](/o-webu/metodika/)

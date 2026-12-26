@@ -1,7 +1,7 @@
 ---
 title: "Co je kvantizace a co ztratíte zmenšením vah"
 description: "Kvantizace zmenšuje model z 16 bitů na 8 nebo 4. Vysvětlíme, proč je potřeba na 128 GB, co se ztrácí a jaké formáty se používají."
-last_verified: 2026-11-04
+last_verified: 2026-12-26
 sidebar:
   label: Kvantizace
   order: 5
@@ -21,9 +21,14 @@ do **95–101 GB**, takže na 128GB boxu zbyde místo na
 ## Jaké formáty se používají
 
 - **NVFP4** — 4bitový formát NVIDIA pro [CUDA](/slovnik/software/cuda/)
-  stroje. Používá ho [vLLM](/slovnik/software/vllm/) na DGX Spark.
+  stroje; referenční balík `NVFP4-DQ6_K` používá [Basalt](/enginy/basalt/)
+  na DGX Spark a RTX Spark.
+- **Halogen v2 `.hgn`** — vlastní formát [Halogenu](/enginy/halogen/)
+  na AMD gfx1151 (průměrně 4,16 bpw), `ht43` opt-in.
+- **MLX oQ4e-mtp** — referenční balík [oMLX](/enginy/omlx/) na Apple Silicon.
 - [**GGUF**](/slovnik/software/gguf/) — formát pro
-  [llama.cpp](/slovnik/software/llamacpp/), nejčastěji Q4_K_M.
+  [llama.cpp](/slovnik/software/llamacpp/) (starší, nereferenční cesta),
+  nejčastěji Q4_K_M.
 - **FP8** — 8bitová kvantizace, větší a přesnější, vhodná pro servery.
 
 ## Co se ztrácí
@@ -39,7 +44,8 @@ potřebuje maximální kvalitu, volí 8bitovou a počítá s větší pamětí.
 
 ## Kudy dál
 
-- [Co je GGUF](/slovnik/software/gguf/) — formát pro llama.cpp.
+- [Co je GGUF](/slovnik/software/gguf/) — formát starších enginů.
+- [Co je NVFP4](/slovnik/software/nvfp4/) — referenční formát Basaltu.
 - [Co je KV cache](/slovnik/pamet/kv-cache/) — co ještě bere paměť.
 - [Kolik paměti potřebuje model](/modely/qwen3-8-flash-next/) — tabulka.
 - [Slovník](/slovnik/) — všechny pojmy na jednom místě.

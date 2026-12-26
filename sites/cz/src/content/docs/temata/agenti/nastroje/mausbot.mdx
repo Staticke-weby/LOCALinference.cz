@@ -1,7 +1,7 @@
 ---
 title: "MausBot: desktop agent se schvalováním a lokálním modelem"
 description: "MausBot je open-source desktop harness s approval kartami. Připojí lokální model přes OpenAI kompatibilní endpoint a běží na localhostu."
-last_verified: 2026-11-11
+last_verified: 2026-12-26
 sidebar:
   hidden: true
 ---
@@ -14,7 +14,9 @@ a data drží lokálně.
 ## Rychlá odpověď
 
 - **Apache-2.0, desktop pro macOS, Windows a Ubuntu.**
-- **Lokální model:** přes OpenAI kompatibilní endpoint.
+- **Lokální model:** přes OpenAI kompatibilní endpoint referenčního
+  enginu ([Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/),
+  [oMLX](/enginy/omlx/)).
 - **Schvalování:** každá riziková akce jako karta.
 - **Síť:** harness na `127.0.0.1`, žádný otevřený port.
 - **Pozor:** Ubuntu vyžaduje Xorg; Wayland není podporovaný.
@@ -31,12 +33,15 @@ To je hlavní přínos: agent nepracuje potichu.
 
 ## Připojení lokálního modelu
 
-MausBot umí OpenAI kompatibilní endpoint, takže k němu připojíte:
+MausBot umí OpenAI kompatibilní endpoint, takže k němu připojíte
+**referenční engine platformy**:
 
-- **Ollama** — `http://localhost:11434/v1`,
-- **vLLM** — `http://localhost:8000/v1`,
-- **LM Studio** — jeho lokální endpoint,
-- **llama.cpp server** — s `--jinja`.
+- **Basalt** — endpoint podle konfigurace `basalt serve`,
+- **Halogen** — `http://127.0.0.1:8731/v1` (nativní Linux),
+- **oMLX** — `http://127.0.0.1:8000/v1` (macOS 15+).
+
+Starší Ollama, vLLM, LM Studio a llama.cpp jsou jiná cesta, ne
+referenční engine webu.
 
 Postup je v nastavení enginu: zvolte OpenAI kompatibilní provider,
 zadejte base URL, klíč (u lokálních často prázdný) a model ID.

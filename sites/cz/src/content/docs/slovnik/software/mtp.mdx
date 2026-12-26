@@ -1,7 +1,7 @@
 ---
 title: "Co je MTP a proč zrychluje generování"
 description: "MTP (multi-token prediction) umí navrhnout víc tokenů najednou. Vysvětlíme, jak funguje, kdy pomůže a proč se bez něj počítá konzervativně."
-last_verified: 2026-11-04
+last_verified: 2026-12-26
 sidebar:
   label: MTP
   order: 9
@@ -23,10 +23,14 @@ sedí.
 
 ## Kde se potká
 
-- **[vLLM](/slovnik/software/vllm/)** — MTP je součástí doporučeného
-  nasazení Qwen3.8 Flash Next na DGX Spark.
-- **[llama.cpp](/slovnik/software/llamacpp/)** — podporuje MTP u modelů,
-  které ho mají.
+- **[Basalt](/enginy/basalt/)** — výchozí drafter (MTP) je součástí
+  referenčního nasazení Qwen3.8 Flash Next na NVIDIA.
+- **[Halogen](/enginy/halogen/)** — výchozí `v2` checkpoint obsahuje
+  drafter r2.
+- **[oMLX](/enginy/omlx/)** — referenční balík `oQ4e-mtp` má MTP
+  zapnuté.
+- **Starší enginy (výklad):** vLLM a llama.cpp MTP také podporují,
+  ale nejsou referenční cesta webu.
 - **Naměřená čísla** se proto rozcházejí: s MTP a bez něj může být
   rozdíl desítky procent.
 
@@ -41,12 +45,14 @@ Pokud se návrhy neshodují, výhoda mizí.
 
 ## Kudy dál
 
-- [Co je vLLM](/slovnik/software/vllm/) — kde se MTP používá.
+- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
 - [Co je decode](/slovnik/vykon/decode/) — fáze, kterou MTP zrychluje.
 - [Jak čteme data](/zaciname/jak-cteme-data/) — proč se čísla rozcházejí.
 - [Slovník](/slovnik/) — všechny pojmy na jednom místě.
 
 ## Zdroje
 
-- [vLLM recipes — Qwen3.8 Flash Next](https://recipes.vllm.ai/Qwen/Qwen3.8-Flash-Next)
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
+- [Basalt — komunitní běhy](https://github.com/jesdga95/basalt/tree/main/docs/community/runs/qwen3.8-flash-next)
+- [Halogen — GitHub](https://github.com/peonist-ai/halogen-flash-server)
+- [oMLX — oQ kvantizace](https://github.com/jundot/omlx/blob/main/docs/oQ_Quantization.md)

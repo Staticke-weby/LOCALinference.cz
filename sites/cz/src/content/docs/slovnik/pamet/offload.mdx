@@ -1,7 +1,7 @@
 ---
 title: "Offload: proč se model vejde, ale běží pomalu"
 description: "Offload přesouvá část modelu z VRAM do systémové paměti. Vysvětlíme, proč to na malé kartě pomůže a na 128GB boxu nemá smysl."
-last_verified: 2026-11-10
+last_verified: 2026-12-26
 sidebar:
   label: Offload
   order: 5
@@ -27,9 +27,11 @@ existuje.
 3. Při výpočtu se data přenášejí přes PCIe nebo jinou sběrnici.
 4. Čím víc se odkládá, tím víc času padne na přenos.
 
-V llama.cpp se počet vrstev na GPU nastavuje parametrem
-`--n-gpu-layers`. Když dáte méně, než model má, zbytek běží na
-procesoru. Ve vLLM existuje `--cpu-offload-gb`.
+Ve starších enginech se počet vrstev na GPU nastavuje v llama.cpp
+parametrem `--n-gpu-layers` a ve vLLM existuje `--cpu-offload-gb`.
+Referenční enginy ([Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/),
+[oMLX](/enginy/omlx/)) počítají s celým modelem v paměti platformy;
+pinovaná paměť a offload se nastavují v jejich konfiguraci.
 
 ## Jak se to projeví
 
@@ -78,12 +80,10 @@ RAM“: offload přes PCIe je mnohonásobně pomalejší než unified paměť.
 - [Unified memory](/slovnik/pamet/unified-memory/) — proč je to jinak.
 - [VRAM](/slovnik/pamet/vram/) — paměť karty.
 - [Kvantizace](/slovnik/software/kvantizace/) — menší váhy.
-- [llama.cpp](/slovnik/software/llamacpp/) — `--n-gpu-layers`.
-- [vLLM](/slovnik/software/vllm/) — `--cpu-offload-gb`.
+- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
 - [128 GB unified memory](/temata/128gb-unified-memory/) — proč 128 GB.
 
 ## Zdroje
 
-- [llama.cpp — dokumentace](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md)
-- [vLLM — CPU offload](https://docs.vllm.ai/en/latest/configuration/optimization.html)
 - [NVIDIA — unified memory](https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#um-unified-memory-programming-hd)
+- [Metodika](/o-webu/metodika/)

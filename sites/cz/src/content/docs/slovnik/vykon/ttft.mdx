@@ -1,7 +1,7 @@
 ---
 title: "Co je TTFT a proč rozhoduje o pocitu z rychlosti"
 description: "TTFT je čas do prvního tokenu. Vysvětlíme, proč u dlouhého dokumentu čekáte desítky sekund a co s tím udělá kontext a fronta."
-last_verified: 2026-11-04
+last_verified: 2026-12-26
 sidebar:
   label: TTFT
   order: 1
@@ -29,14 +29,17 @@ ale na první token čekáte 40 sekund.
 
 ## Konkrétní čísla
 
-Na Strix Halo 128 GB vychází z veřejných měření:
+Na Strix Halo 128 GB s referenčním [Halogenem](/enginy/halogen/)
+vychází z výrobcem publikovaného prefillu (1 983 / 1 876 / 1 796 tok/s
+na 8k / 32k / 131k, 0.20.7) **výpočet**:
 
-- krátký dotaz: jednotky sekund,
-- 32k dokument: **16–40 s** před prvním tokenem,
-- 128k dokument: **67–166 s**.
+- krátký dotaz: ~0,5 s,
+- 32k dokument: **~17 s** před prvním tokenem,
+- 128k dokument: **~71 s**.
 
-Čísla jsou převzatá, ne naše; konfigurace je u zdroje. Podrobnosti
-v [datové kartě](/data/qwen3-8-flash-next-strix-halo/).
+Čísla jsou **výpočet** z měření výrobce enginu, ne naše měření ani
+záruka. Podrobnosti v [měřeních](/zdroje/mereni/) a na stránce
+[Halogenu](/enginy/halogen/).
 
 ## Co s tím
 
@@ -55,6 +58,6 @@ v [datové kartě](/data/qwen3-8-flash-next-strix-halo/).
 
 ## Zdroje
 
-- [vLLM — metrics](https://docs.vllm.ai/en/latest/design/metrics.html)
-- [Datová karta: Qwen3.8 Flash Next na Strix Halo](/data/qwen3-8-flash-next-strix-halo/)
-- [llamaperf — Strix Halo 128GB](https://llamaperf.com/gpu/strix-halo-128gb)
+- [Halogen — výkonové parametry](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
+- [Basalt — komunitní běhy](https://github.com/jesdga95/basalt/tree/main/docs/community/runs/qwen3.8-flash-next)
+- [Metodika](/o-webu/metodika/)

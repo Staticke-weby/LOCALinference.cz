@@ -1,0 +1,110 @@
+---
+title: "Inkling 2 Mini on 128 GB: looped MoE with 1M context"
+description: "Inkling 2 Mini: looped 26.4B MoE with 5.4B active parameters, vision and 1M context. Supported by Basalt and oMLX on 128 GB devices; Halogen has only an old preview."
+last_verified: 2026-12-26
+---
+
+**Inkling 2 Mini** is a looped sparse model from Thinking Machines Lab.
+It has **26.4 billion parameters in total and 5.4 billion active per
+token**; its 24 physical layers repeat the middle 12 three times. It
+supports vision and up to 1M tokens of context.
+
+> **These are borrowed data, not our measurements.** Specifications
+> come from the model card and engine documentation; speeds come from
+> public engine and community measurements. See the
+> [methodology](/about/methodology/).
+
+## Specifications
+
+| Parameter | Value |
+|---|---|
+| Architecture | looped MoE, 24 physical layers (middle 12 repeated 3×), 128 experts, top-8 |
+| Total parameters | 26.4B |
+| Active parameters | 5.4B per token |
+| Native context | up to 1,048,576 tokens (1M) |
+| Recommended operating context | 131,072 (128K) |
+| Vision | yes (text and images; no video) |
+| License | Apache-2.0 |
+| Checkpoint | `thinkingmachines/Inkling-2-Mini`, checked 26 December 2026 |
+
+The recommended operating context is 128K, not the 1M ceiling. Longer
+context costs memory and prefill time.
+
+## Memory, packs and support matrix
+
+Every platform has one reference engine. Other engines (vLLM,
+llama.cpp, Ollama, LM Studio, SGLang, TensorFold and forks) are not the
+reference route on this site.
+
+| Engine | Platform | Support | Pack | Weights / memory | Minimum version |
+|---|---|---|---|---|---|
+| [Basalt](/engines/basalt/) | NVIDIA | yes | `Inkling-2-Mini-NVFP4-MX8` | 19.6 GB (alt `NVFP4-DQ8` 19.7 GB) | 0.5.5 |
+| [Halogen](/engines/halogen/) | AMD gfx1151, native Linux | no | — | — | — |
+| [oMLX](/engines/omlx/) | Apple Silicon, macOS 15+ | yes | `Inkling-2-Mini-oQ4e-mtp` | peak MLX about 18–25 GB | 0.8.3 |
+
+Basalt uses an NVFP4-MX8 pack with a DSpark drafter, vision and 1M
+context. oMLX ships `oQ4e-mtp` with Lightning MTP, vision and 1M
+context. Halogen has no reference support: there is only the old
+preview image `0.20.7-inkling-preview` (`/v1/chat/completions`, no
+tools), which is not a reference route.
+
+## What it can do
+
+- **Chat, code and agent-style loops** with image input, on one 128 GB
+  machine and a modest memory footprint.
+- **Vision:** text and images; no video.
+- **Long context:** up to 1M tokens natively; use 128K as the working
+  setting.
+- **Tool calling and agents:** depends on the chat template and engine
+  configuration; test it on your own tasks.
+
+We do not have an independent quality benchmark for this model; the
+model card and engine documentation are the place to check current
+benchmarks and licence terms.
+
+## How fast it runs
+
+| Engine / device | Pack | Context | Decode | Prefill | Source |
+|---|---|---|---|---|---|
+| Basalt 0.6.2 / DGX Spark | `Inkling-2-Mini-NVFP4-MX8` | 16K | 51.5 prose / 63.4 conv / 121.6 JSON / 99.2 weighted tok/s | 4,042.8 tok/s | [Basalt run](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/inkling-2-mini/81dbc6913198.json) |
+| Basalt 0.6.2 / DGX Spark | `Inkling-2-Mini-NVFP4-MX8` | 64K | — | 3,605.3 tok/s | [Basalt run](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/inkling-2-mini/81dbc6913198.json) |
+| oMLX 0.8.3 / M5 Max 40c, 128 GB | `oQ4e-mtp` | 32K | 68.6 tok/s | 1,721 tok/s (TTFT 19.04 s) | [oMLX](https://omlx.ai/benchmarks/performance/6esjo6oc) |
+| oMLX 0.8.3 / M5 Max 40c, 128 GB | `oQ4e-mtp` | 16K / 128K | 80.6 / 34.6 tok/s | — | [oMLX](https://omlx.ai/benchmarks/performance/6esjo6oc) |
+| oMLX 0.8.3 / M5 Max 40c, 128 GB | `oQ4e-mtp` | batch 4× | 100.8 tok/s aggregate | — | [oMLX](https://omlx.ai/benchmarks/performance/6esjo6oc) |
+
+- **Basalt / DGX Spark (NVFP4-MX8, int8 KV, v0.6.2):** **51.5 tok/s
+  prose**, **63.4** conversation, **121.6** JSON and **99.2 weighted**
+  decode; prefill **4,042.8 tok/s** at 16K and **3,605.3 tok/s** at
+  64K.
+- **oMLX on M5 Max 40c, 128 GB (`oQ4e-mtp`, v0.8.3):** **68.6 tok/s code
+  decode** at 32K with **1,721 tok/s prefill**, TTFT 19.04 s and peak
+  MLX memory 21.8 GB. Decode is 80.6 at 16K and 34.6 at 128K; batch 4×
+  reaches 100.8 tok/s.
+
+These are public engine or community numbers, not our tests. Speeds
+are tied to the engine version and pack.
+
+## Where it pays off, and where it does not
+
+- **Best for:** users who want a small memory footprint with image
+  input and 1M context, on NVIDIA or Apple Silicon.
+- **Not for:** AMD gfx1151 boxes with a supported reference setup — only
+  the old preview exists. Also not for video input; the model works
+  with text and images only.
+- **Context:** 1M is a ceiling; 128K is the recommended operating point.
+
+## Where next
+
+- [Qwen4-35B-A3B](/models/qwen4-35b-a3b/) — the fast MoE baseline.
+- [Mistral 5 Nano](/models/mistral-5-nano/) — 95B MoE with 1M context.
+- [Basalt](/engines/basalt/) and [oMLX](/engines/omlx/) — reference
+  engines that support it.
+- [Models](/models/) — the full catalogue.
+- [Methodology](/about/methodology/) — how we read the numbers.
+
+## Sources
+
+- [Inkling 2 Mini — model card](https://huggingface.co/thinkingmachines/Inkling-2-Mini)
+- [Basalt — Inkling 2 Mini docs](https://github.com/jesdga95/basalt/blob/main/docs/models/inkling2.md)
+- [oMLX — Inkling 2 Mini benchmark](https://omlx.ai/benchmarks/performance/6esjo6oc)
+- [oMLX — repository](https://github.com/jundot/omlx)

@@ -1,7 +1,7 @@
 ---
 title: "Hermes Desktop: lokální model na jeden klik"
-description: "Hermes Desktop spravuje llama.cpp, stahuje modely podle paměti a drží 64k kontext. Vysvětlíme, co dělá, kde je limit a kdy se hodí."
-last_verified: 2026-11-11
+description: "Hermes Desktop je starší runner nad llama.cpp: stahuje modely podle paměti a drží 64k kontext. Vysvětlíme, co dělá, kde je limit a proč není referenční engine webu."
+last_verified: 2026-12-26
 sidebar:
   hidden: true
 ---
@@ -11,9 +11,14 @@ k sobě přidává správu lokálních modelů. Nemusíte řešit llama.cpp,
 kvantizaci ani počet vrstev na GPU: vyberete model a Hermes
 připraví engine i kontext.
 
+> **Není referenční engine webu.** Je to starší runner nad llama.cpp
+> a GGUF. Na zařízeních katalogu jsou referenční [Basalt](/enginy/basalt/),
+> [Halogen](/enginy/halogen/) a [oMLX](/enginy/omlx/); čísla
+> z Hermes Desktopu se do katalogu nepřenášejí.
+
 ## Rychlá odpověď
 
-- **Jednoklikový llama.cpp** pro macOS, Windows a Linux.
+- **Jednoklikový llama.cpp** pro macOS, Windows a Linux (starší engine, není referenční).
 - **Katalog s fit kontrolou** — zelená/žlutá/červená podle paměti.
 - **Minimum 64k kontextu** pro agentní práci.
 - **Idle model se uvolní po 15 minutách.**
@@ -105,13 +110,13 @@ Když chcete opravdu offline, vypněte tyhle nástroje.
 - [Hermes](/temata/agenti/nastroje/hermes/) — agent a gateway.
 - [Kde provozovat agenty](/temata/agenti/kde-provozovat-agenty/) —
   přehled.
-- [LM Studio](/temata/agenti/nastroje/lm-studio/) — jiný runner.
+- [LM Studio](/temata/agenti/nastroje/lm-studio/) — jiný starší runner.
 - [pi](/temata/agenti/nastroje/pi/) — agent do terminálu.
 - [OpenCode a OpenChamber](/temata/agenti/nastroje/opencode-a-openchamber/) —
   harness a workspace.
 - [Herdr](/temata/agenti/nastroje/herdr/) — orchestrace.
 - [OpenClaw](/temata/agenti/nastroje/openclaw/) — gateway.
-- [llama.cpp](/slovnik/software/llamacpp/) — engine.
+- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
 - [Kontext](/slovnik/pamet/kontext/) — proč 64k.
 - [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — model.
 

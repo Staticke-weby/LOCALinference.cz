@@ -1,0 +1,145 @@
+---
+title: "Gemma 4 26B A4B: malý MoE s vision a 262k kontextem"
+description: "MoE model od Google DeepMind s 25,2B celkem a 3,8B aktivními parametry, 262 144 kontextem a vision. Balíky pro Basalt a oMLX, rychlost na Macu a kde dává smysl."
+last_verified: 2026-12-26
+sidebar:
+  label: Gemma 4 26B A4B
+  order: 4
+---
+
+import TabulkaMereni from '../../../components/TabulkaMereni.astro';
+
+**Verdikt:** Malý a rychlý MoE s Apache-2.0 licencí, vision a 262k
+kontextem. Na Macu s oMLX dává přes 100 tok/s při ~17 GB paměti, takže je
+to nenáročná volba pro chat, kód a obrázky. Na DGX Spark zatím čísla
+chybí — Basalt balík je dokumentovaný, ale veřejný komunitní běh nemá.
+
+> **Toto jsou převzatá data, ne naše měření.** Specifikace pocházejí
+> z model cardu a dokumentace enginů, rychlosti z veřejných měření výrobců
+> enginů a komunity. Podrobnosti v [metodice](/o-webu/metodika/).
+
+## Co to znamená v praxi
+
+- **K čemu je:** chat, kód, obrázky a úlohy na středně dlouhém kontextu,
+  kde stačí menší MoE a hlavně rychlost a nízké paměťové nároky.
+- **Kolik lidí obslouží:** menší MoE s 3,8B aktivními parametry zvládne
+  víc streamů než dense modely, ale na 128 GB se počítá hlavně s jedním
+  až několika uživateli podle enginu.
+- **Co od něj čekat:** malý paměťový otisk (peak MLX ~17–23 GB podle
+  kontextu) a na Macu přes 100 tok/s při 16K.
+- **Kde nestačí:** nejvyšší kvalita a dlouhé agentní smyčky na 1M
+  kontextu — tam patří Qwen3.8 Flash Next nebo Qwen4-35B-A3B.
+
+## Gemma 4 26B A4B: specifikace a kontext
+
+| Parametr | Hodnota | Zdroj |
+|---|---|---|
+| Výrobce | Google DeepMind | [model card](https://huggingface.co/google/gemma-4-26B-A4B-it) |
+| Architektura | MoE, 30 vrstev | [model card](https://huggingface.co/google/gemma-4-26B-A4B-it) |
+| Experti | 128 expertů na vrstvu, top-8 + dense MLP | model card |
+| Celkové parametry | 25,2B (komerční název 26B A4B) | model card |
+| Aktivní parametry | 3,8B na token | model card |
+| Nativní maximum kontextu | 262 144 | model card |
+| Vision | ano (text + obraz) | model card |
+| Licence | Apache-2.0 | [model card](https://huggingface.co/google/gemma-4-26B-A4B-it) |
+
+**Verze a revize modelu:** údaje platí pro checkpoint
+`google/gemma-4-26B-A4B-it` zkontrolovaný k 26. 12. 2026 a pro uvedené
+verze enginů. Čísla rychlosti jsou vázaná na verzi modelu, verzi enginu
+a balík.
+
+**Kontext:** 262 144 tokenů je nativní strop, ne doporučený provozní bod.
+Delší kontext zvyšuje KV cache a snižuje rychlost; na 128 GB se rozumný
+provozní bod pohybuje podle enginu a souběžnosti níž.
+
+## Co umí Gemma 4 26B A4B
+
+- **Architektura:** MoE s 30 vrstvami, 128 experty na vrstvu, top-8
+  routed routingem a dense MLP; aktivních je 3,8B parametrů na token.
+- **Vision:** obrázky podporuje Basalt (`--vision dynamic`) i oMLX.
+- **Dlouhý kontext:** nativně až 262 144 tokenů.
+- **Kvalita:** veřejné nezávislé srovnání kvality k 26. 12. 2026 nemáme
+  doložené; benchmarky z model cardu jsou měření výrobce, berte je jako
+  orientaci.
+
+## Software pro Gemmu 4 26B A4B: referenční enginy
+
+Ostatní enginy (vLLM, llama.cpp, Ollama, LM Studio, SGLang, TensorFold
+a forky) nejsou referenční cesta ani zdroj čísel v katalogu.
+
+| Platforma | Referenční engine | Referenční balík |
+|---|---|---|
+| NVIDIA (DGX Spark, RTX Spark) | [Basalt](/enginy/basalt/) | `Gemma-4-26B-A4B-it-NVFP4-F8` |
+| AMD gfx1151 (Strix Halo, Gorgon Halo) | [Halogen](/enginy/halogen/) | nepodporuje |
+| Apple Silicon (Mac Studio, MacBook Pro) | [oMLX](/enginy/omlx/) | `gemma-4-26B-A4B-it-oQ4e-mtp` |
+
+### Matice podpory
+
+| Engine | Platforma | Podpora | Balík | Minimální verze / ověřeno |
+|---|---|---|---|---|
+| [Basalt](/enginy/basalt/) | NVIDIA | ano | `Gemma-4-26B-A4B-it-NVFP4-F8` | od 0.6.0 |
+| [Halogen](/enginy/halogen/) | AMD gfx1151, nativní Linux | ne | — | nepodporuje |
+| [oMLX](/enginy/omlx/) | Apple Silicon, macOS 15+ | ano | `gemma-4-26B-A4B-it-oQ4e-mtp` | od 0.7.0 |
+
+## Kolik paměti potřebuje Gemma 4 26B A4B
+
+| Engine | Balík | Váhy a paměť | Minimální zařízení | Poznámka |
+|---|---|---|---|---|
+| [Basalt](/enginy/basalt/) | `Gemma-4-26B-A4B-it-NVFP4-F8` | 17,2 GiB s vision (16,0 GiB bez) | 128 GB | referenční; NVFP4 experti + FP8 projekce, assistant drafter, `--vision dynamic` |
+| [oMLX](/enginy/omlx/) | `gemma-4-26B-A4B-it-oQ4e-mtp` | peak MLX ~17–23 GB podle kontextu | 128 GB | referenční; oQ4e-mtp, Lightning MTP / DFlash |
+
+**Vision:** Basalt používá `--vision dynamic`; oMLX má vision v balíku.
+
+## Jak rychle běží Gemma 4 26B A4B
+
+<TabulkaMereni model="gemma-4-26b-a4b" />
+
+**Co z čísel plyne pro denní použití:**
+
+- **oMLX / M5 Max 40c, 128 GB, `oQ4e-mtp` (0.7.0):** decode 107,3 tok/s
+  na 16k, 117,7 na 8k, 86,2 na 32k, 68,5 na 64k a 35,7 na 128k; prefill
+  3 315 tok/s, TTFT 4,94 s na 16k; peak paměti 17,3 GB.
+- **oMLX 0.8.6rc2 (Jacar, kód):** 141,0 tok/s na 768tokenových kódových
+  odpovědích. Je to jiná metoda měření než benchmarky výše, proto se čísla
+  nesčítají.
+- **Basalt / DGX Spark:** Basalt na DGX Spark zatím nemá veřejný komunitní
+  běh; balík a podpora jsou dokumentované, čísla chybí.
+- **RTX Spark:** v upstream Basaltu není veřejný komunitní běh tohoto
+  modelu na N1X.
+
+## Kontext: maximum není doporučení
+
+- **Nativní strop:** 262 144 tokenů.
+- **Provozní bod:** na Macu drží model rychlost nad 100 tok/s do 16k,
+  na 32k ~86 tok/s, na 64k ~69 tok/s a na 128k klesá na ~36 tok/s.
+- **Paměť:** peak MLX ~17–23 GB podle kontextu; Basalt balík má 17,2 GiB
+  s vision.
+- **Kvalita na dlouhém kontextu:** veřejné nezávislé měření kvality na
+  128k–262k nemáme doložené; ověřte vlastní sadou.
+
+## Kde Gemma 4 26B A4B dává smysl
+
+- **Rychlý chat, kód a obrázky na Macu:** ano, přes 100 tok/s při 16k
+  a malý paměťový otisk.
+- **Ochrana licence:** ano, Apache-2.0 bez dalších podmínek.
+- **Komerční nasazení na NVIDIA:** ano, Basalt balík je dokumentovaný,
+  ale chybí veřejná čísla pro DGX Spark.
+- **AMD gfx1151 (Strix Halo):** ne, Halogen model nepodporuje.
+- **Maximální kvalita a 1M kontext:** ne, tam patří Qwen3.8 Flash Next
+  nebo Qwen4-35B-A3B.
+
+## Kudy dál
+
+- [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) — rychlý MoE s 1M kontextem.
+- [Qwen3.8-27B](/modely/qwen3-8-27b/) — dense kompromis.
+- [Basalt](/enginy/basalt/) a [oMLX](/enginy/omlx/) — referenční enginy.
+- [DGX Spark](/zarizeni/dgx-spark/) a [Mac Studio](/zarizeni/mac-studio/) —
+  zařízení pro tento model.
+- [Metodika](/o-webu/metodika/) — proč neodhadujeme.
+
+## Zdroje
+
+- [Gemma 4 26B A4B — model card](https://huggingface.co/google/gemma-4-26B-A4B-it)
+- [Basalt — Gemma 4 (dokumentace)](https://github.com/jesdga95/basalt/blob/main/docs/models/gemma4.md)
+- [oMLX — benchmarky Gemma 4 26B A4B (2by9aqnc)](https://omlx.ai/benchmarks/performance/2by9aqnc)
+- [Jacar — Local LLM benchmarks Apple Silicon](https://jacar.es/en/local-llm-benchmarks-apple-silicon/)

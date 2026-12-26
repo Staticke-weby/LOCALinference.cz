@@ -1,7 +1,7 @@
 ---
 title: "N-gramová tabulka (PLE): proč bere 48 GB a jak ji dostat na SSD"
 description: "Qwen3.8 Flash Next má 51B n-gramovou tabulku. Vysvětlíme, co dělá, proč se nevejde do 128 GB a jak funguje načítání z NVMe."
-last_verified: 2026-11-11
+last_verified: 2026-12-26
 sidebar:
   label: N-gramová tabulka
   order: 9
@@ -44,9 +44,10 @@ tabulky v paměti, na kontext nezbyde. Proto se používá:
 3. Kernel drží horké stránky v page cache.
 4. Studené čtení jde na disk; teplé je z paměti.
 
-**Cena:** teplá cache je skoro zdarma, studená bolí. V benchmarku
-vLLM bylo PLE z disku o ~8 % pomalejší při jednom streamu a o ~17 %
-při 32; TTFT zůstalo stejné. Cold cache spadla na polovinu.
+**Cena:** teplá cache je skoro zdarma, studená bolí. V komunitním
+benchmarku staršího enginu vLLM (disk-backed PLE, jiná cesta než
+referenční Basalt) bylo PLE z disku o ~8 % pomalejší při jednom streamu
+a o ~17 % při 32; TTFT zůstalo stejné. Cold cache spadla na polovinu.
 
 ## Čísla, která se hodí znát
 
@@ -81,12 +82,13 @@ při 32; TTFT zůstalo stejné. Cold cache spadla na polovinu.
 - [KV cache](/slovnik/pamet/kv-cache/) — jiný druh paměti.
 - [Kontext](/slovnik/pamet/kontext/) — co se vejde.
 - [NVFP4](/slovnik/software/nvfp4/) — formát vah.
-- [vLLM](/slovnik/software/vllm/) — engine.
+- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy a jejich balíky (Halogen ngram tabulku drží paged, oMLX ji má v balíku `oQ4e-mtp`).
 - [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — model.
 
 ## Zdroje
 
-- [vLLM — disk-backed PLE](https://github.com/vllm-project/vllm/pull/54070) — 11. 11. 2026
+- [vLLM — disk-backed PLE (komunitní benchmark staršího enginu)](https://github.com/vllm-project/vllm/pull/54070) — 11. 11. 2026
 - [tonyd2wild — PLE z NVMe](https://github.com/tonyd2wild/Qwen3.8-Flash-Next-NVFP4-DGX-Spark) — 11. 11. 2026
 - [NVIDIA — FP4-Local](https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local) — 11. 11. 2026
+- [Halogen — GitHub](https://github.com/peonist-ai/halogen-flash-server)
 - [Metodika](/o-webu/metodika/)

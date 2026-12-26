@@ -1,7 +1,7 @@
 ---
 title: "Hugging Face a HF token: co to je a jak ho bezpečně použít"
 description: "Hugging Face je úložiště modelů. Vysvětlíme, jak najít správný model, k čemu je HF token, jak ho vytvořit a jak ho nezveřejnit."
-last_verified: 2026-11-10
+last_verified: 2026-12-26
 sidebar:
   label: Hugging Face
   order: 7
@@ -44,15 +44,16 @@ Před stažením zkontrolujte pět věcí:
 | Co | Proč |
 |---|---|
 | **Název a verze** | jiná verze může mít jiné chování i licenci |
-| **Kvantizace** | NVFP4, FP8, GGUF Q4_K_M, MLX 4bit — liší se pamětí i kvalitou |
+| **Balík** | NVFP4-DQ6_K (Basalt), Halogen v2/ht43, oQ4e-mtp (oMLX) — liší se pamětí i kvalitou |
 | **Velikost** | musí se vejít do 128 GB včetně KV cache |
 | **Licence** | komerční použití, teritoriální omezení, povinnosti |
-| **Engine** | vLLM, llama.cpp, MLX — ne každý model jede všude |
+| **Engine** | Basalt, Halogen, oMLX — ne každý model jede na každé platformě |
 
 U Qwen3.8 Flash Next je kanonický zdroj
 [model card Qwen/Qwen3.8-Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next).
-Kvantizace od Unsloth nebo NVIDIA jsou odvozené repozitáře; vždy se
-ptejte, z jakého základu vznikly.
+Referenční balíky vydávají Basalt, Halogen a oMLX (viz
+[model](/modely/qwen3-8-flash-next/)); ostatní kvantizace jsou
+odvozené repozitáře.
 
 ## K čemu je token
 
@@ -98,8 +99,9 @@ V Dockeru se předává jako proměnná:
 docker run -e HF_TOKEN=$HF_TOKEN ...
 ```
 
-`llama.cpp` a `vLLM` token čtou z `HF_TOKEN`, takže ho nemusíte
-vkládat do příkazů ručně.
+Nástroje pro referenční enginy (Basalt, Halogen, oMLX) i starší
+runtime (`llama.cpp`, `vLLM`) token čtou z `HF_TOKEN`, takže ho
+nemusíte vkládat do příkazů ručně.
 
 ## Bezpečnost
 

@@ -1,7 +1,7 @@
 ---
 title: "MCP: co to je a jak propojí model s nástroji"
 description: "MCP je otevřený protokol pro připojení modelu k nástrojům a datům. Vysvětlíme, jak funguje, k čemu je na 128GB boxu a kde je riziko."
-last_verified: 2026-11-10
+last_verified: 2026-12-26
 sidebar:
   label: MCP
   order: 23
@@ -51,7 +51,9 @@ jen to, co sami povolíte. Pro firmu je to silnější argument než
 Na 128GB boxu typicky kombinujete:
 
 - **Qwen3.8 Flash Next** jako model,
-- **vLLM** nebo llama.cpp jako engine,
+- **Referenční engine platformy** ([Basalt](/enginy/basalt/),
+  [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/)) jako engine
+  s tool callingem,
 - **MCP server** pro soubory, git nebo dokumentaci,
 - **agentní aplikaci**, která to celé řídí.
 

@@ -1,7 +1,7 @@
 ---
 title: "Office automatizace s lokálním agentem: e-mail a dokumenty"
 description: "Jak použít lokální agenta na e-maily, kalendář a dokumenty. Workflow, oprávnění, lidské schválení a rizika."
-last_verified: 2026-11-10
+last_verified: 2026-12-26
 sidebar:
   label: Office automatizace
   order: 4
@@ -53,7 +53,9 @@ Bez kroku 3 je to automat, který může poslat cizí data.
 - **Microsoft Graph / Google API** — firemní účty.
 - **CalDAV** — kalendář.
 - **MCP server** — jednotné nástroje pro model.
-- **Lokální model** — Qwen3.8 Flash Next přes vLLM nebo llama.cpp.
+- **Lokální model** — Qwen3.8 Flash Next přes referenční engine
+  platformy ([Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/),
+  [oMLX](/enginy/omlx/)).
 
 Tokeny patří do prostředí, ne do promptu. Agent nemá vidět víc, než
 potřebuje.

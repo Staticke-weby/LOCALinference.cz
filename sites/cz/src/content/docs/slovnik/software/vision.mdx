@@ -1,7 +1,7 @@
 ---
 title: "Co je vision u modelu a co od ní čekat"
 description: "Vision znamená, že model čte obrázky a dokumenty. Vysvětlíme, jak se používá na 128 GB, kde je přesnost a co potřebuje navíc."
-last_verified: 2026-11-04
+last_verified: 2026-12-26
 sidebar:
   label: Vision
   order: 14
@@ -21,8 +21,10 @@ textu a odpovídá na otázky k němu.
 ## Co k tomu potřebujete
 
 - **Model s vision** — Qwen3.8 Flash Next vision má.
-- **Projektor** (mmproj) — soubor, který převádí obrázek na tokeny.
-  U [llama.cpp](/slovnik/software/llamacpp/) se načítá zvlášť.
+- **Referenční engine platformy** — [Basalt](/enginy/basalt/),
+  [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) mají vision
+  v referenčním balíku podle své dokumentace; u Halogenu je vision
+  dostupné od verze 0.22.2.
 - **Paměť** — obrázek se mění na stovky až tisíce tokenů, takže
   zabírá [kontext](/slovnik/pamet/kontext/) jako text.
 
@@ -44,11 +46,12 @@ nebo účetní texty počítejte s kontrolou člověkem — stejně jako u textu
 ## Kudy dál
 
 - [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — co model umí.
-- [Co je llama.cpp](/slovnik/software/llamacpp/) — mmproj a vision.
+- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy a vision v jejich balících.
 - [Co je kontext](/slovnik/pamet/kontext/) — kolik obrázek zabere.
 - [Slovník](/slovnik/) — všechny pojmy na jednom místě.
 
 ## Zdroje
 
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
-- [llama.cpp — multimodal](https://github.com/ggml-org/llama.cpp/blob/master/docs/multimodal.md)
+- [Halogen — changelog](https://github.com/peonist-ai/halogen-flash-server/blob/main/CHANGELOG.md)
+- [Metodika](/o-webu/metodika/)

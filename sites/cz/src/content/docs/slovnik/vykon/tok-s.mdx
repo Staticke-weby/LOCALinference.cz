@@ -1,7 +1,7 @@
 ---
 title: "Co je tok/s a kdy je číslo vypovídající"
 description: "Tokeny za sekundu jsou nejčastější číslo u lokální AI. Vysvětlíme, co přesně měří, proč se čísla rozcházejí a kdy je použít pro plánování."
-last_verified: 2026-11-04
+last_verified: 2026-12-26
 sidebar:
   label: Tok/s
   order: 5
@@ -30,8 +30,9 @@ výpovědní hodnoty.
 ## Co číslo mění
 
 - **Kvantizace** — menší váhy znamenají méně čtení, tedy víc tok/s.
-- **Engine** — [vLLM](/slovnik/software/vllm/) a
-  [llama.cpp](/slovnik/software/llamacpp/) se liší.
+- **Engine** — referenční enginy [Basalt](/enginy/basalt/),
+  [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) se liší; starší
+  vLLM a llama.cpp jsou jiná cesta, ne referenční engine webu.
 - **Kontext** — delší kontext znamená víc práce a pomalejší běh.
 - **Souběžnost** — víc dotazů najednou snižuje tok/s pro jednotlivce.
 - **Teplota a [throttling](/slovnik/provoz/throttling/)** — po minutách
@@ -53,6 +54,6 @@ výpovědní hodnoty.
 
 ## Zdroje
 
-- [vLLM — metrics](https://docs.vllm.ai/en/latest/design/metrics.html)
-- [Datová karta: Qwen3.8 Flash Next na Strix Halo](/data/qwen3-8-flash-next-strix-halo/)
+- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy
+- [Jak čteme data](/zaciname/jak-cteme-data/) — rozpětí a konfigurace.
 

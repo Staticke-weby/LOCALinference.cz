@@ -1,7 +1,7 @@
 ---
 title: "Batch size: jak dávkování mění rychlost a latenci"
 description: "Batch size určuje, kolik požadavků model zpracuje najednou. Vysvětlíme vliv na tok/s, TTFT a souběžnost na 128 GB."
-last_verified: 2026-11-10
+last_verified: 2026-12-26
 sidebar:
   label: Batch size
   order: 9
@@ -40,11 +40,11 @@ Když přijdou čtyři požadavky, server je může zpracovat:
 ## Na 128 GB
 
 Qwen3.8 v NVFP4 má ~101 GB. Zbytek je na KV cache. Čím větší batch,
-tím víc cache. Proto se u vLLM nastavuje:
-
-- `max-num-seqs`,
-- `max-num-batched-tokens`,
-- `gpu-memory-utilization`.
+tím víc cache. Proto se **u referenčních enginů** nastavují KV
+pool/slots a limity souběžnosti v jejich konfiguraci (Basalt: KV cache
+a `--kv int8`, Halogen: KV pool/slots, oMLX: nastavení paměti).
+Ve starším vLLM to jsou `max-num-seqs`, `max-num-batched-tokens`
+a `gpu-memory-utilization`; vLLM není referenční engine webu.
 
 Hodnoty závisí na kontextu a kvantizaci.
 
@@ -68,11 +68,10 @@ Hodnoty závisí na kontextu a kvantizaci.
 - [Souběžnost](/slovnik/vykon/soubeznost/) — kolik lidí.
 - [PagedAttention](/slovnik/pamet/paged-attention/) — paměť.
 - [KV cache](/slovnik/pamet/kv-cache/) — limit.
-- [vLLM](/slovnik/software/vllm/) — engine.
+- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
 - [Kolik uživatelů zvládne box](/vyber/kolik-uzivatelu/) — praxe.
 
 ## Zdroje
 
-- [vLLM — dokumentace](https://docs.vllm.ai/)
-- [vLLM — continuous batching](https://docs.vllm.ai/en/latest/design/continuous_batching.html)
+- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)

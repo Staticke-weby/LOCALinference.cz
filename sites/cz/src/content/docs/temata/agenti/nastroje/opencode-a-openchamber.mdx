@@ -1,7 +1,7 @@
 ---
 title: "OpenCode a OpenChamber: harness a workspace pro lokální agenty"
 description: "OpenCode je terminálový agent, OpenChamber je jeho vizuální workspace. Jak je spojit s lokálním modelem, co umí a kde je limit."
-last_verified: 2026-11-11
+last_verified: 2026-12-26
 sidebar:
   hidden: true
 ---
@@ -32,14 +32,18 @@ session a posílá prompt; provider a klíče zůstávají v OpenCode.
 ## Připojení lokálního modelu
 
 1. Nainstalujte OpenCode a nastavte providera s OpenAI
-   kompatibilním endpointem (Ollama, vLLM, LM Studio, llama.cpp).
+   kompatibilním endpointem referenčního enginu ([Basalt](/enginy/basalt/),
+   [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/)). Starší
+   Ollama, vLLM, LM Studio a llama.cpp fungují také, ale nejsou
+   referenční engine webu.
 2. Ověřte tool calling na jednoduchém nástroji.
 3. Spusťte OpenChamber; výchozí desktop instalace si nese vlastní
    OpenCode.
 4. V OpenChamber vyberte projekt a model, který OpenCode nabízí.
 
 Konkrétní config je v dokumentaci OpenCode. Platí stejná pravidla
-jako jinde: `--jinja` u llama.cpp, správný model ID, dost kontextu.
+jako jinde: správný model ID, dost kontextu a zapnutý tool parser
+enginu. U starších enginů k tomu patří `--jinja` u llama.cpp.
 
 ## Instalace
 

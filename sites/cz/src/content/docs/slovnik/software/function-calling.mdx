@@ -1,7 +1,7 @@
 ---
 title: "Function calling: co to je a jak model volá nástroje"
 description: "Function calling umožní modelu požádat o zavolání funkce. Vysvětlíme schéma, průběh, rozdíl od MCP a rizika na lokálním 128GB boxu."
-last_verified: 2026-11-10
+last_verified: 2026-12-26
 sidebar:
   label: Function calling
   order: 24
@@ -73,11 +73,13 @@ nástrojů, function calling řeší, jak o volání požádat.
 
 ## Na 128GB boxu
 
-Qwen3.8 Flash Next tool calling podporuje. Ve vLLM se zapíná
-přepínači `--enable-auto-tool-choice` a `--tool-call-parser
-qwen3_coder`; v llama.cpp záleží na verzi a šabloně. Ověřte, že
-engine vrací strukturované volání, ne jen text, který vypadá jako
-JSON.
+Qwen3.8 Flash Next tool calling podporuje. Použijte **referenční
+engine platformy** ([Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/),
+nebo [oMLX](/enginy/omlx/)) a jeho OpenAI-kompatibilní endpoint.
+Přesné přepínače parseru jsou v dokumentaci konkrétní verze enginu.
+Ověřte, že engine vrací strukturované volání, ne jen text, který
+vypadá jako JSON. Starší cesty (vLLM s `--tool-call-parser`,
+llama.cpp s `--jinja`) jsou výklad, ne referenční cesta webu.
 
 Co ovlivňuje použití:
 
@@ -123,11 +125,10 @@ Co ovlivňuje použití:
 - [Prompt injection](/slovnik/provoz/prompt-injection/) — riziko
   vstupů a výstupů nástrojů.
 - [RAG](/slovnik/software/rag/) — jak dostat dokumenty do kontextu.
-- [vLLM](/slovnik/software/vllm/) — jak tool calling zapnout.
+- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy s tool callingem.
 
 ## Zdroje
 
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
-- [vLLM — tool calling](https://docs.vllm.ai/en/latest/features/tool_calling.html)
-- [vLLM recipes — Qwen3.8 Flash Next](https://recipes.vllm.ai/Qwen/Qwen3.8-Flash-Next)
 - [OWASP — LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
+- [Metodika](/o-webu/metodika/)

@@ -1,7 +1,7 @@
 ---
 title: "Flash attention: jak zrychlit dlouhý kontext"
 description: "Flash attention počítá pozornost po blocích a šetří paměť. Vysvětlíme, co zrychlí, co ne a kdy se na 128 GB vyplatí."
-last_verified: 2026-11-10
+last_verified: 2026-12-26
 sidebar:
   label: Flash attention
   order: 35
@@ -43,13 +43,17 @@ bude rozdíl v jednotkách procent.
 
 ## Kde to je
 
-- **vLLM** — zapíná se automaticky podle verze a platformy.
-- **SGLang** — podporuje.
-- **llama.cpp** — vlastní implementace pozornosti, ne všechny
-  backendy mají stejnou optimalizaci.
-- **MLX** — optimalizace pro Apple Silicon.
+- **Referenční enginy** — [Basalt](/enginy/basalt/),
+  [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) mají vlastní
+  optimalizace pozornosti pro svou platformu; podrobnosti jsou
+  v jejich dokumentaci.
+- **Starší enginy (výklad)** — vLLM ji zapíná automaticky podle verze
+  a platformy, SGLang ji podporuje, llama.cpp má vlastní implementaci
+  pozornosti (ne všechny backendy stejnou) a MLX optimalizace pro
+  Apple Silicon.
 
-Na CUDA je podpora nejzralejší; na ROCm a MPS záleží na verzi.
+Na CUDA je podpora nejzralejší; na ROCm a MPS záleží na verzi a na
+tom, co podporuje referenční engine platformy.
 Když engine flash attention nepodporuje, poběží klasická cesta —
 pomalejší, ale funkční.
 
@@ -82,13 +86,12 @@ z různých konfigurací nemá smysl.
 
 - [Prefill](/slovnik/vykon/prefill/) — čtení promptu.
 - [KV cache](/slovnik/pamet/kv-cache/) — co bere paměť.
-- [vLLM](/slovnik/software/vllm/) — engine.
+- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
 - [Kontext](/slovnik/pamet/kontext/) — tři čísla.
 - [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — model.
 
 ## Zdroje
 
 - [FlashAttention — arXiv](https://arxiv.org/abs/2205.14135)
-- [vLLM — dokumentace](https://docs.vllm.ai/)
-- [llama.cpp — GitHub](https://github.com/ggml-org/llama.cpp)
+- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)

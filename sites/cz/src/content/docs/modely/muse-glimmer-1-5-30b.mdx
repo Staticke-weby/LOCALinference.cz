@@ -1,0 +1,149 @@
+---
+title: "Muse Glimmer 1.5 30B: dense model s 1M kontextem, vision a videem"
+description: "Dense 30B model od Meta s licencí Apache-2.0, 1 048 576 kontextem a vision včetně videa. Balíky pro Basalt a oMLX, rychlost, souběžnost a kde dává smysl."
+last_verified: 2026-12-26
+sidebar:
+  label: Muse Glimmer 1.5 30B
+  order: 6
+---
+
+import TabulkaMereni from '../../../components/TabulkaMereni.astro';
+
+**Verdikt:** Dense 30B s 1M kontextem, vision i videem a licencí
+Apache-2.0. Na DGX Spark dává v JSON 169,8 tok/s, ale v próze jen ~33
+tok/s — dense model je citlivý na propustnost paměti. Na Macu drží ~75
+tok/s při 32k. Není to náhrada MoE modelů pro maximální propustnost.
+
+> **Toto jsou převzatá data, ne naše měření.** Specifikace pocházejí
+> z model cardu a dokumentace enginů, rychlosti z veřejných měření výrobců
+> enginů a komunity. Podrobnosti v [metodice](/o-webu/metodika/).
+
+## Co to znamená v praxi
+
+- **K čemu je:** dlouhý kontext až 1M tokenů, vision včetně videa
+  a úlohy, kde potřebujete širokou multimodální podporu.
+- **Kolik lidí obslouží:** dense model čte při každém tokenu všechny
+  parametry, takže propustnost je nižší než u MoE modelů; počítejte spíš
+  s jedním až dvěma uživateli.
+- **Co od něj čekat:** na Macu ~75 tok/s při 32k s malým otiskem
+  (~24,6 GB); na DGX Spark silný JSON (169,8 tok/s), slabší próza.
+- **Kde nestačí:** AMD gfx1151 (Halogen model nepodporuje); maximální
+  kvalita a propustnost — tam patří Qwen3.8 Flash Next nebo Qwen4-35B-A3B.
+
+## Muse Glimmer 1.5 30B: specifikace a kontext
+
+| Parametr | Hodnota | Zdroj |
+|---|---|---|
+| Výrobce | Meta | [model card](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) |
+| Architektura | dense 30B, 52 vrstev (39 sliding-window 2048 + 13 global) | [model card](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) |
+| Celkové parametry | 30B | model card |
+| Aktivní parametry | 30B na token (dense) | model card |
+| Nativní maximum kontextu | 1 048 576 | model card |
+| Vision | ano (text + obraz + video, video s FFmpeg) | model card |
+| Drafter | DFlash 2 | dokumentace enginů |
+| Licence | Apache-2.0 | [model card](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) |
+
+**Verze a revize modelu:** údaje platí pro checkpoint
+`meta-models/Muse-Glimmer-1.5-30B` (verze 1.5) zkontrolovaný k 26. 12.
+2026 a pro uvedené verze enginů. Čísla rychlosti jsou vázaná na verzi
+modelu, verzi enginu a balík.
+
+**Kontext:** 1 048 576 tokenů je nativní strop, ne doporučený provozní
+bod. Hybridní pozornost (39 sliding-window vrstev po 2 048 tokenech
+a 13 globálních) drží KV cache menší než u čistě globálního modelu, ale
+s rostoucím kontextem rychlost stejně klesá — na Macu ze ~109 tok/s na 8k
+na 53,6 na 64k.
+
+## Co umí Muse Glimmer 1.5 30B
+
+- **Architektura:** dense 30B s 52 vrstvami; 39 vrstev používá
+  sliding-window pozornost 2 048 tokenů, 13 je globálních.
+- **Dlouhý kontext:** nativně až 1 048 576 tokenů.
+- **Vision a video:** obrázky i video (video vyžaduje FFmpeg).
+- **Drafter:** DFlash 2 u Basaltu i oMLX (oQ4e s DFlash).
+- **Kvalita:** veřejné nezávislé srovnání kvality k 26. 12. 2026 nemáme
+  doložené; benchmarky z model cardu jsou měření výrobce, berte je jako
+  orientaci.
+
+## Software pro Muse Glimmer 1.5 30B: referenční enginy
+
+Ostatní enginy (vLLM, llama.cpp, Ollama, LM Studio, SGLang, TensorFold
+a forky) nejsou referenční cesta ani zdroj čísel v katalogu.
+
+| Platforma | Referenční engine | Referenční balík |
+|---|---|---|
+| NVIDIA (DGX Spark, RTX Spark) | [Basalt](/enginy/basalt/) | `Muse-Glimmer-1.5-30B-NVFP4` |
+| AMD gfx1151 (Strix Halo, Gorgon Halo) | [Halogen](/enginy/halogen/) | nepodporuje |
+| Apple Silicon (Mac Studio, MacBook Pro) | [oMLX](/enginy/omlx/) | `Muse-Glimmer-1.5-30B-oQ4e` |
+
+### Matice podpory
+
+| Engine | Platforma | Podpora | Balík | Minimální verze / ověřeno |
+|---|---|---|---|---|
+| [Basalt](/enginy/basalt/) | NVIDIA | ano | `Muse-Glimmer-1.5-30B-NVFP4` | od 0.10.0 |
+| [Halogen](/enginy/halogen/) | AMD gfx1151, nativní Linux | ne | — | nepodporuje |
+| [oMLX](/enginy/omlx/) | Apple Silicon, macOS 15+ | ano | `Muse-Glimmer-1.5-30B-oQ4e` | od 0.8.8 |
+
+## Kolik paměti potřebuje Muse Glimmer 1.5 30B
+
+| Engine | Balík | Váhy a paměť | Minimální zařízení | Poznámka |
+|---|---|---|---|---|
+| [Basalt](/enginy/basalt/) | `Muse-Glimmer-1.5-30B-NVFP4` | soubor 17,98 GiB s vision a DFlash 2 (~14,6 GiB vah na kartě) | 128 GB | referenční; Meta release NVFP4, video s FFmpeg |
+| [oMLX](/enginy/omlx/) | `Muse-Glimmer-1.5-30B-oQ4e` | peak MLX ~23–25 GB | 128 GB | referenční; oQ4e s DFlash, alternativy oQ4h / oQ5e |
+
+**Vision a video:** Basalt balík nese vision a DFlash 2; video se
+zpracovává přes FFmpeg. oMLX balík má vision a video také.
+
+## Jak rychle běží Muse Glimmer 1.5 30B
+
+<TabulkaMereni model="muse-glimmer-1-5-30b" />
+
+**Co z čísel plyne pro denní použití:**
+
+- **Basalt / DGX Spark (GB10), 0.10.0 (komunitní běh):** vážený decode
+  87,8 tok/s, próza 33,1, konverzace 47,0, JSON 169,8 tok/s; prefill
+  2 693 tok/s na 16k a 2 138,3 na 64k. Dense model je na GB10 silný
+  v JSON a slabší v próze.
+- **oMLX / M5 Max 40c, 128 GB, 0.8.8:** na 32k prefill 1 421 tok/s,
+  decode 74,8 tok/s, TTFT 23,06 s, peak paměti 24,6 GB; na 8k 109,2
+  a 16k 112,8, na 64k klesá na 53,6 tok/s.
+- **RTX Spark:** v upstream Basaltu není veřejný komunitní běh tohoto
+  modelu na N1X; podpora je dokumentovaná, čísla chybí.
+
+## Kontext: maximum není doporučení
+
+- **Nativní strop:** 1 048 576 tokenů.
+- **Provozní bod:** na Macu je nejlepší poměr rychlosti a délky kolem 8k–16k
+  (~109–113 tok/s); na 32k ~75 tok/s, na 64k ~54 tok/s. Na DGX Spark je
+  prefill ~2,1–2,7 tis. tok/s na 16k–64k.
+- **Paměť:** Basalt soubor 17,98 GiB s vision (~14,6 GiB vah na kartě);
+  oMLX peak ~23–25 GB.
+- **Kvalita na dlouhém kontextu:** veřejné nezávislé měření kvality na
+  128k–1M nemáme doložené; ověřte vlastní sadou.
+
+## Kde Muse Glimmer 1.5 30B dává smysl
+
+- **Multimodální úlohy (obrázek + video):** ano, vision i video na obou
+  referenčních enginech.
+- **Strukturovaný výstup (JSON) na DGX Spark:** ano, 169,8 tok/s je
+  nejvyšší číslo z těchto čtyř modelů.
+- **Dlouhý kontext na Macu:** ano, ale s poklesem na ~54 tok/s při 64k
+  a nižším prefilmem (~1,4–1,5 tis. tok/s).
+- **Próza na DGX Spark:** spíš ne, ~33 tok/s je pod MoE modely.
+- **AMD gfx1151 (Strix Halo):** ne, Halogen model nepodporuje.
+- **Maximální kvalita:** ne, tam je Qwen3.8 Flash Next.
+
+## Kudy dál
+
+- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — základní model katalogu.
+- [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) — rychlý MoE s 1M kontextem.
+- [Basalt](/enginy/basalt/) a [oMLX](/enginy/omlx/) — referenční enginy.
+- [DGX Spark](/zarizeni/dgx-spark/) a [Mac Studio](/zarizeni/mac-studio/) —
+  zařízení pro tento model.
+- [Metodika](/o-webu/metodika/) — proč neodhadujeme.
+
+## Zdroje
+
+- [Muse Glimmer 1.5 30B — model card](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)
+- [Basalt — Muse Glimmer (dokumentace)](https://github.com/jesdga95/basalt/blob/main/docs/models/museglimmer.md)
+- [oMLX — benchmarky Muse Glimmer 1.5 30B (csj0noxc)](https://omlx.ai/benchmarks/performance/csj0noxc)

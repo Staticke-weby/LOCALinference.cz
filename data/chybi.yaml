@@ -967,13 +967,29 @@ polozky:
 
   - id: B10-06
     oblast: obsah
-    titulek: "Druhá vlna modelů: podpora a měření"
-    co_chybi: "Modely Gemma 4, Mistral 5 Nano, GLM-5.3-Flash, Muse Glimmer 1.5, Inkling 2 Mini, DeepSeek V4.1 Flash, Mistral 5 NemoChonk a MiniMax M3 zatím nemají vlastní stránky, balíky ani měření; matice podpory je jen v plánu."
+    titulek: "Druhá vlna modelů: zbývající modely"
+    co_chybi: "Přidány jsou Gemma 4 26B A4B, Mistral 5 Nano, Muse Glimmer 1.5 30B a Inkling 2 Mini. Zbývají další modely podporované referenčními enginy: GLM-5.3-Flash, DeepSeek V4.1 Flash, MiniMax M3 a případné varianty (Gemma 4 31B/12B, Mistral 5 NemoChonk Flash)."
     kde:
       - modely/index
     priorita: P2
-    stav: otevreno
+    stav: prubezne
     davka: 10
     hledat: "Basalt docs/models, oMLX releases, Halogen README"
+    zdroj: null
+    overeno: 2026-12-26
+
+  - id: B10-07
+    oblast: mereni
+    titulek: "Druhá vlna modelů: chybějící měření"
+    co_chybi: "Chybí Basalt GB10 komunitní běh pro Gemma 4 26B A4B na DGX Sparku (na oMLX existuje), novější měření Gemma 4 na oMLX 0.8.9 a Basalt běhy na RTX Sparku pro všechny nové modely."
+    kde:
+      - modely/gemma-4-26b-a4b
+      - modely/mistral-5-nano
+      - modely/muse-glimmer-1-5-30b
+      - modely/inkling-2-mini
+    priorita: P2
+    stav: otevreno
+    davka: 10
+    hledat: "basalt docs/community/runs, omlx.ai/benchmarks/performance, jacar.es"
     zdroj: null
     overeno: 2026-12-26

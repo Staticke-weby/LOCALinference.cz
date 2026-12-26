@@ -1,0 +1,152 @@
+---
+title: "Inkling 2 Mini: loopovaný MoE s 1M kontextem a vision"
+description: "Loopovaný MoE model od Thinking Machines Lab s 26,4B celkem a 5,4B aktivními parametry, 1 048 576 kontextem a vision. Balíky pro Basalt a oMLX, rychlost, batch a limity."
+last_verified: 2026-12-26
+sidebar:
+  label: Inkling 2 Mini
+  order: 7
+---
+
+import TabulkaMereni from '../../../components/TabulkaMereni.astro';
+
+**Verdikt:** Loopovaný MoE s malým počtem aktivních parametrů (5,4B)
+a 1M kontextem. Fyzicky má 24 vrstev, prostředních 12 se opakuje třikrát,
+takže kapacita je vyšší než u 24vrstvého modelu při nízkém paměťovém
+otiskem (~19,6 GB). Na DGX Spark dává v JSON 121,6 tok/s, na Macu ~69
+tok/s při 32k s malou paměťovou rezervou.
+
+> **Toto jsou převzatá data, ne naše měření.** Specifikace pocházejí
+> z model cardu a dokumentace enginů, rychlosti z veřejných měření výrobců
+> enginů a komunity. Podrobnosti v [metodice](/o-webu/metodika/).
+
+## Co to znamená v praxi
+
+- **K čemu je:** dlouhý kontext až 1M tokenů, vision a úlohy, kde je
+  potřeba rychlost malého MoE s malým paměťovým otiskem.
+- **Kolik lidí obslouží:** 5,4B aktivních parametrů drží rozumnou
+  propustnost; na Macu oMLX uvádí batch 4× 100,8 tok/s celkem.
+- **Co od něj čekat:** na Macu ~69 tok/s při 32k a ~80,6 při 16k, na 128k
+  klesá na ~34,6 tok/s; vejde se do ~21,8 GB.
+- **Kde nestačí:** AMD gfx1151 — Halogen model oficiálně nepodporuje,
+  existuje jen starý preview image mimo referenční cestu; chybí video.
+
+## Inkling 2 Mini: specifikace a kontext
+
+| Parametr | Hodnota | Zdroj |
+|---|---|---|
+| Výrobce | Thinking Machines Lab | [model card](https://huggingface.co/thinkingmachines/Inkling-2-Mini) |
+| Architektura | loopovaný MoE, 24 fyzických vrstev (prostředních 12 se opakuje 3×) | [model card](https://huggingface.co/thinkingmachines/Inkling-2-Mini) |
+| Experti | 128 expertů na vrstvu, top-8 routed | model card |
+| Celkové parametry | 26,4B | model card |
+| Aktivní parametry | 5,4B na token | model card |
+| Nativní maximum kontextu | 1 048 576 | model card |
+| Vision | ano (text + obraz), bez videa | model card |
+| Licence | Apache-2.0 | [model card](https://huggingface.co/thinkingmachines/Inkling-2-Mini) |
+
+**Verze a revize modelu:** údaje platí pro checkpoint
+`thinkingmachines/Inkling-2-Mini` zkontrolovaný k 26. 12. 2026 a pro
+uvedené verze enginů. Čísla rychlosti jsou vázaná na verzi modelu, verzi
+enginu a balík.
+
+**Kontext:** 1 048 576 tokenů je nativní strop, ne doporučený provozní
+bod. Delší kontext zvyšuje KV cache a snižuje rychlost — na Macu ze ~80
+tok/s na 16k na ~35 tok/s na 128k.
+
+## Co umí Inkling 2 Mini
+
+- **Architektura:** loopovaný MoE s 24 fyzickými vrstvami; prostředních
+  12 se opakuje třikrát, 128 expertů na vrstvu, top-8 routing, aktivních
+  je 5,4B parametrů na token.
+- **Dlouhý kontext:** nativně až 1 048 576 tokenů.
+- **Vision:** obrázky podporuje Basalt (`DSpark` drafter, vision v balíku)
+  i oMLX; video model nepodporuje.
+- **Kvalita:** veřejné nezávislé srovnání kvality k 26. 12. 2026 nemáme
+  doložené; benchmarky z model cardu jsou měření výrobce, berte je jako
+  orientaci.
+
+## Software pro Inkling 2 Mini: referenční enginy
+
+Ostatní enginy (vLLM, llama.cpp, Ollama, LM Studio, SGLang, TensorFold
+a forky) nejsou referenční cesta ani zdroj čísel v katalogu.
+
+| Platforma | Referenční engine | Referenční balík |
+|---|---|---|
+| NVIDIA (DGX Spark, RTX Spark) | [Basalt](/enginy/basalt/) | `Inkling-2-Mini-NVFP4-MX8` |
+| AMD gfx1151 (Strix Halo, Gorgon Halo) | [Halogen](/enginy/halogen/) | nepodporuje (jen starý preview, non-referenční) |
+| Apple Silicon (Mac Studio, MacBook Pro) | [oMLX](/enginy/omlx/) | `Inkling-2-Mini-oQ4e-mtp` |
+
+### Matice podpory
+
+| Engine | Platforma | Podpora | Balík | Minimální verze / ověřeno |
+|---|---|---|---|---|
+| [Basalt](/enginy/basalt/) | NVIDIA | ano | `Inkling-2-Mini-NVFP4-MX8` | od 0.5.5 |
+| [Halogen](/enginy/halogen/) | AMD gfx1151, nativní Linux | ne | — | jen starý preview `0.20.7-inkling-preview` (`/v1/chat/completions`, bez nástrojů), není referenční |
+| [oMLX](/enginy/omlx/) | Apple Silicon, macOS 15+ | ano | `Inkling-2-Mini-oQ4e-mtp` | od 0.8.3 |
+
+**Halogen:** pro Inkling 2 Mini existuje jen starý preview image
+`0.20.7-inkling-preview` s `/v1/chat/completions` a bez nástrojů. Není to
+referenční cesta ani zdroj čísel v katalogu.
+
+## Kolik paměti potřebuje Inkling 2 Mini
+
+| Engine | Balík | Váhy a paměť | Minimální zařízení | Poznámka |
+|---|---|---|---|---|
+| [Basalt](/enginy/basalt/) | `Inkling-2-Mini-NVFP4-MX8` | 19,6 GB (alternativa NVFP4-DQ8 19,7 GB) | 128 GB | referenční; NVFP4 experti + MXFP8 část + Q8_0 projekce, DSpark drafter, vision |
+| [oMLX](/enginy/omlx/) | `Inkling-2-Mini-oQ4e-mtp` | peak MLX ~18–25 GB | 128 GB | referenční; oQ4e-mtp, Lightning MTP, vision |
+
+**Vision:** Basalt balík nese vision; oMLX má vision v balíku. Video
+model nepodporuje.
+
+## Jak rychle běží Inkling 2 Mini
+
+<TabulkaMereni model="inkling-2-mini" />
+
+**Co z čísel plyne pro denní použití:**
+
+- **Basalt / DGX Spark (GB10), 0.6.2 (komunitní běh):** vážený decode
+  99,2 tok/s, próza 51,5, konverzace 63,4, JSON 121,6 tok/s; prefill
+  4 042,8 tok/s na 16k a 3 605,3 na 64k. Je to starší verze enginu;
+  pro aktuální verze čísla chybí a jsou otevřenou mezerou.
+- **oMLX / M5 Max 40c, 128 GB, 0.8.3:** na 32k prefill 1 721 tok/s,
+  decode 68,6 tok/s, TTFT 19,04 s, peak paměti 21,8 GB; na 16k 80,6,
+  na 128k 34,6 tok/s; batch 4× 100,8 tok/s celkem.
+- **RTX Spark:** v upstream Basaltu není veřejný komunitní běh tohoto
+  modelu na N1X; podpora je dokumentovaná, čísla chybí.
+
+## Kontext: maximum není doporučení
+
+- **Nativní strop:** 1 048 576 tokenů.
+- **Provozní bod:** na Macu drží rychlost ~69–81 tok/s do 32k, na 128k
+  klesá na ~35 tok/s; na DGX Spark je prefill ~3,6–4,0 tis. tok/s na
+  16k–64k.
+- **Paměť:** Basalt 19,6 GB (19,7 GB alternativa), oMLX peak ~18–25 GB.
+- **Kvalita na dlouhém kontextu:** veřejné nezávislé měření kvality na
+  128k–1M nemáme doložené; ověřte vlastní sadou.
+
+## Kde Inkling 2 Mini dává smysl
+
+- **Dlouhý kontext a vision s malým otiskem:** ano, 19,6 GB vah
+  a 1M nativní kontext.
+- **Strukturovaný výstup (JSON) na DGX Spark:** ano, 121,6 tok/s a prefill
+  přes 4 tis. tok/s na 16k.
+- **Souběžnost na Macu:** ano, oMLX batch 4× 100,8 tok/s celkem.
+- **Video:** ne, model podporuje jen obrázky.
+- **AMD gfx1151 (Strix Halo):** ne v referenční cestě, Halogen má jen
+  starý preview bez nástrojů.
+- **Maximální kvalita:** ne, tam je Qwen3.8 Flash Next.
+
+## Kudy dál
+
+- [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) — rychlý MoE s 1M kontextem.
+- [Muse Glimmer 1.5 30B](/modely/muse-glimmer-1-5-30b/) — dense 30B
+  s vision a videem.
+- [Basalt](/enginy/basalt/) a [oMLX](/enginy/omlx/) — referenční enginy.
+- [DGX Spark](/zarizeni/dgx-spark/) a [Mac Studio](/zarizeni/mac-studio/) —
+  zařízení pro tento model.
+- [Metodika](/o-webu/metodika/) — proč neodhadujeme.
+
+## Zdroje
+
+- [Inkling 2 Mini — model card](https://huggingface.co/thinkingmachines/Inkling-2-Mini)
+- [Basalt — Inkling 2 (dokumentace)](https://github.com/jesdga95/basalt/blob/main/docs/models/inkling2.md)
+- [oMLX — benchmarky Inkling 2 Mini (6esjo6oc)](https://omlx.ai/benchmarks/performance/6esjo6oc)

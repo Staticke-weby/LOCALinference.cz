@@ -1,0 +1,111 @@
+---
+title: "Mistral 5 Nano on 128 GB: 95B MoE with 1M context"
+description: "Mistral 5 Nano: 95B MoE with about 7B active parameters, vision and up to 1M context. Supported by Basalt and oMLX on 128 GB devices; Halogen has no support."
+last_verified: 2026-12-26
+---
+
+**Mistral 5 Nano** is a large sparse model from Mistral AI. With **95
+billion parameters in total and about 7 billion active per token**, it
+keeps the active compute small while carrying a much larger weight set —
+about 55–58 GB in the reference packs — and a context window up to 1M
+tokens.
+
+> **These are borrowed data, not our measurements.** Specifications
+> come from the model card and engine documentation; speeds come from
+> public engine and community measurements. See the
+> [methodology](/about/methodology/).
+
+## Specifications
+
+| Parameter | Value |
+|---|---|
+| Architecture | MoE, 72 sublayers (DeltaProduct, sparse attention, experts) |
+| Total parameters | 95B |
+| Active parameters | ~7B per token |
+| Native context | up to 1,048,576 tokens (1M) |
+| Recommended operating context | 131,072 (128K) |
+| Vision | yes (text and images) |
+| License | Mistral 5 Ecosystem Open-Weight License (modified MIT) |
+| Checkpoint | `NemoChonk-Nano-95B-A7B-Preview` (Mistral 5 Nano Preview), checked 26 December 2026 |
+
+The recommended operating context is 128K, not the 1M ceiling. Longer
+context costs memory and prefill time.
+
+## Memory, packs and support matrix
+
+Every platform has one reference engine. Other engines (vLLM,
+llama.cpp, Ollama, LM Studio, SGLang, TensorFold and forks) are not the
+reference route on this site.
+
+| Engine | Platform | Support | Pack | Weights / memory | Minimum version |
+|---|---|---|---|---|---|
+| [Basalt](/engines/basalt/) | NVIDIA | yes | `Mistral-5-Nano-Preview-MXFP4` | 55.15 GiB with vision | 0.9.0 |
+| [Halogen](/engines/halogen/) | AMD gfx1151, native Linux | no | — | — | — |
+| [oMLX](/engines/omlx/) | Apple Silicon, macOS 15+ | yes | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | 58.4 GB; peak MLX about 56–62 GB by context | 0.8.6 |
+
+Basalt uses an MXFP4 pack with MXFP8 projections, an MTP drafter, vision
+and 1M context. oMLX ships `oQ4e-mtp` with Lightning MTP, vision and 1M
+context. Halogen does not support Mistral 5 Nano.
+
+## What it can do
+
+- **Long-document work and chat** on one 128 GB machine, with vision and
+  a native 1M context window.
+- **Vision:** text and images on both reference engines.
+- **Long context:** up to 1M tokens natively; use 128K as the working
+  setting.
+- **Tool calling and agents:** depends on the chat template and engine
+  configuration; test it on your own tasks.
+
+We do not have an independent quality benchmark for this model; the
+model card and engine documentation are the place to check current
+benchmarks and licence terms.
+
+## How fast it runs
+
+| Engine / device | Pack | Context | Decode | Prefill | Source |
+|---|---|---|---|---|---|
+| Basalt 0.10.0 / DGX Spark | `Mistral-5-Nano-Preview-MXFP4` | 16K | 46.1 prose / 45.3 conv / 70.2 JSON / 62.2 weighted tok/s | 2,976.6 tok/s | [Basalt run](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/mistral-5-nano/cd6b7a41574c.json) |
+| Basalt 0.10.0 / DGX Spark | `Mistral-5-Nano-Preview-MXFP4` | 64K | — | 2,939.1 tok/s | [Basalt run](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/mistral-5-nano/cd6b7a41574c.json) |
+| oMLX 0.8.9 / M5 Max 40c, 128 GB | `oQ4e-mtp` | 128K | 127.5 tok/s | 2,529 tok/s (TTFT 51.8 s) | [oMLX](https://omlx.ai/benchmarks/performance/uplrgfma) |
+| oMLX 0.8.6rc2 / M5 Max 40c, 128 GB | `oQ4e-mtp` | 4K / 32K / 64K | 132.4 / 86.3 / 73.8 tok/s | — | [oMLX](https://omlx.ai/benchmarks/performance/ag64o9vu) |
+
+- **Basalt / DGX Spark (MXFP4, int8 KV, MTP, v0.10.0):** **46.1 tok/s
+  prose**, **45.3** conversation, **70.2** JSON and **62.2 weighted**
+  decode; prefill **2,976.6 tok/s** at 16K and **2,939.1 tok/s** at 64K.
+  An older v0.9.0 run measured **45.2 tok/s** prose.
+- **oMLX on M5 Max 40c, 128 GB (`oQ4e-mtp`, v0.8.9):** **127.5 tok/s
+  code decode** at 128K with **2,529 tok/s prefill**, TTFT 51.8 s and
+  peak MLX memory 59.5 GB. An older 0.8.6rc2 session measured 73.8 at
+  64K, 86.3 at 32K and 132.4 at 4K; batch 4× reaches 180.1 and 8× 262.9
+  tok/s.
+
+These are public engine or community numbers, not our tests. Speeds
+are tied to the engine version and pack.
+
+## Where it pays off, and where it does not
+
+- **Best for:** long-context work with a large active-parameter budget
+  spare; it still fits on 128 GB with a reserve, though the weights are
+  much larger than for Qwen4-35B-A3B.
+- **Not for:** AMD gfx1151 boxes — Halogen has no support. Also not for
+  setups with very little disk or memory headroom: the packs are about
+  55–60 GB before KV cache.
+- **Context:** 1M is a ceiling; 128K is the recommended operating point.
+
+## Where next
+
+- [Qwen4-35B-A3B](/models/qwen4-35b-a3b/) — the fast MoE baseline.
+- [Gemma 4 26B A4B](/models/gemma-4-26b-a4b/) — compact MoE with vision.
+- [Basalt](/engines/basalt/) and [oMLX](/engines/omlx/) — reference
+  engines that support it.
+- [Models](/models/) — the full catalogue.
+- [Methodology](/about/methodology/) — how we read the numbers.
+
+## Sources
+
+- [Mistral 5 Nano Preview — model card](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview)
+- [Basalt — Mistral 5 docs](https://github.com/jesdga95/basalt/blob/main/docs/models/mistral5.md)
+- [oMLX — Mistral 5 Nano 128K benchmark](https://omlx.ai/benchmarks/performance/uplrgfma)
+- [oMLX — Mistral 5 Nano 64K benchmark](https://omlx.ai/benchmarks/performance/ag64o9vu)
+- [oMLX — repository](https://github.com/jundot/omlx)

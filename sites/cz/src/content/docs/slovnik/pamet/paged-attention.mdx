@@ -1,23 +1,25 @@
 ---
-title: "PagedAttention: jak vLLM šetří paměť pro kontext"
-description: "PagedAttention ukládá KV cache po stránkách. Vysvětlíme, proč to snižuje fragmentaci a umožní víc souběžných požadavků."
-last_verified: 2026-11-10
+title: "PagedAttention: jak servery šetří paměť pro kontext"
+description: "PagedAttention ukládá KV cache po stránkách. Vysvětlíme, proč to snižuje fragmentaci a umožní víc souběžných požadavků. Pojem vznikl ve vLLM, který není referenční engine webu."
+last_verified: 2026-12-26
 sidebar:
   label: PagedAttention
   order: 6
 ---
 
-**PagedAttention** je technologie z [vLLM](/slovnik/software/vllm/),
-která spravuje [KV cache](/slovnik/pamet/kv-cache/) po malých
-stránkách, podobně jako operační systém paměť. Místo jednoho velkého
-souvislého bloku tak lze lépe využít paměť a obsloužit víc požadavků.
+**PagedAttention** je technologie správy [KV cache](/slovnik/pamet/kv-cache/)
+po malých stránkách, podobně jako operační systém paměť, kterou poprvé
+popsal starší engine [vLLM](/slovnik/software/vllm/) (jiná cesta, není
+referenční engine webu). Místo jednoho velkého souvislého bloku tak
+lze lépe využít paměť a obsloužit víc požadavků.
 
 ## Rychlá odpověď
 
 - **KV cache se dělí na stránky**, ne na jeden blok.
 - **Méně fragmentace** znamená víc místa pro kontext a souběžnost.
 - **Není to model ani kvantizace**; je to správa paměti.
-- **Používá se hlavně ve vLLM**, ne v llama.cpp.
+- **Používá se hlavně v serverových enginech**; starší llama.cpp vlastní
+  PagedAttention nemá (má jinou správu KV cache).
 
 ## Problém
 
@@ -52,18 +54,18 @@ dřív, než by fyzicky muselo.
 - Tým 2–4 lidé na jednom boxu.
 - RAG s mnoha krátkými dotazy.
 - Dlouhý kontext u víc uživatelů.
-- VLLM v produkci.
+- Serverový referenční engine (Basalt, Halogen, oMLX) v produkci.
 
 ## Kudy dál
 
 - [KV cache](/slovnik/pamet/kv-cache/) — co se ukládá.
 - [Prefix caching](/slovnik/pamet/prefix-caching/) — opakované dotazy.
-- [vLLM](/slovnik/software/vllm/) — engine.
+- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
 - [Kolik uživatelů zvládne box](/vyber/kolik-uzivatelu/) — souběžnost.
 - [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — model.
 
 ## Zdroje
 
-- [vLLM — PagedAttention](https://docs.vllm.ai/en/latest/design/kernel/paged_attention.html)
 - [PagedAttention — arXiv](https://arxiv.org/abs/2309.06180)
-- [vLLM — dokumentace](https://docs.vllm.ai/)
+- [vLLM — PagedAttention (výklad pojmu)](https://docs.vllm.ai/en/latest/design/kernel/paged_attention.html)
+- [Metodika](/o-webu/metodika/)

@@ -1,0 +1,112 @@
+---
+title: "Gemma 4 26B A4B on 128 GB: compact MoE with vision"
+description: "Gemma 4 26B A4B: 25.2B MoE with 3.8B active parameters, vision and 262K context. Supported by Basalt and oMLX on 128 GB devices; Halogen has no support."
+last_verified: 2026-12-26
+---
+
+**Gemma 4 26B A4B** is a compact sparse model from Google DeepMind.
+With **25.2 billion parameters in total and 3.8 billion active per
+token** (the nominal 26B A4B name), it fits on a 128 GB machine with a
+small memory footprint and a 262K context window.
+
+> **These are borrowed data, not our measurements.** Specifications
+> come from the model card and engine documentation; speeds come from
+> public engine and community measurements. See the
+> [methodology](/about/methodology/).
+
+## Specifications
+
+| Parameter | Value |
+|---|---|
+| Architecture | MoE, 30 layers, 128 experts per layer, top-8 + dense MLP |
+| Total parameters | 25.2B (nominal 26B A4B) |
+| Active parameters | 3.8B per token |
+| Native context | 262,144 tokens |
+| Recommended operating context | 131,072 (128K) |
+| Vision | yes (text and images) |
+| License | Apache-2.0 |
+| Checkpoint | `google/gemma-4-26B-A4B-it`, checked 26 December 2026 |
+
+The recommended operating context is 128K, not the 262K ceiling. Longer
+context costs memory and prefill time.
+
+## Memory, packs and support matrix
+
+Every platform has one reference engine. Other engines (vLLM,
+llama.cpp, Ollama, LM Studio, SGLang, TensorFold and forks) are not the
+reference route on this site.
+
+| Engine | Platform | Support | Pack | Weights / memory | Minimum version |
+|---|---|---|---|---|---|
+| [Basalt](/engines/basalt/) | NVIDIA | yes | `Gemma-4-26B-A4B-it-NVFP4-F8` | 17.2 GiB with vision (16.0 without) | 0.6.0 |
+| [Halogen](/engines/halogen/) | AMD gfx1151, native Linux | no | — | — | — |
+| [oMLX](/engines/omlx/) | Apple Silicon, macOS 15+ | yes | `gemma-4-26B-A4B-it-oQ4e-mtp` | peak MLX about 17–23 GB by context | 0.7.0 |
+
+Basalt uses an NVFP4 pack with FP8 projections, an assistant drafter in
+the pack, vision via `--vision dynamic` and 262K context. oMLX ships
+`oQ4e-mtp` with Lightning MTP/DFlash and vision. Halogen does not support
+Gemma 4 at all.
+
+## What it can do
+
+- **Drafting, chat and code** on one 128 GB machine with a small memory
+  reserve compared with larger MoE models.
+- **Vision:** text and images on both reference engines.
+- **Long context:** up to 262K tokens natively; use 128K as the working
+  setting.
+- **Tool calling and agents:** depends on the chat template and engine
+  configuration; test it on your own tasks.
+
+We do not have an independent quality benchmark for this model; the
+model card and engine documentation are the place to check current
+benchmarks and licence terms.
+
+## How fast it runs
+
+| Engine / device | Pack | Context | Decode | Prefill | Source |
+|---|---|---|---|---|---|
+| oMLX 0.7.0 / M5 Max 40c, 128 GB | `oQ4e-mtp` | 16K | 107.3 tok/s | 3,315 tok/s (TTFT 4.94 s) | [oMLX](https://omlx.ai/benchmarks/performance/2by9aqnc) |
+| oMLX 0.7.0 / M5 Max 40c, 128 GB | `oQ4e-mtp` | 8K / 32K / 64K / 128K | 117.7 / 86.2 / 68.5 / 35.7 tok/s | — | [oMLX](https://omlx.ai/benchmarks/performance/2by9aqnc) |
+| oMLX 0.8.6rc2 / Apple Silicon | `oQ4e-mtp` | — | 141.0 tok/s | — | [Jacar](https://jacar.es/en/local-llm-benchmarks-apple-silicon/) |
+| Basalt / DGX Spark | `Gemma-4-26B-A4B-it-NVFP4-F8` | — | no public community run yet | — | [Basalt](https://github.com/jesdga95/basalt/blob/main/docs/models/gemma4.md) |
+
+- **Basalt / DGX Spark:** there is no public community run for this model
+  yet. Support is documented; measured numbers are a gap.
+- **oMLX on M5 Max 40c, 128 GB (`oQ4e-mtp`, v0.7.0):** **107.3 tok/s
+  code decode** at 16K with **3,315 tok/s prefill**, TTFT 4.94 s and
+  peak MLX memory 17.3 GB. Decode falls from **117.7 tok/s** at 8K to
+  86.2 at 32K, 68.5 at 64K and 35.7 at 128K.
+- **Newer oMLX session (0.8.6rc2, Jacar, 768-token code answers):**
+  **141.0 tok/s**; the method differs from the benchmark page, so the
+  numbers are not directly additive.
+
+These are public engine or community numbers, not our tests. Speeds
+are tied to the engine version and pack.
+
+## Where it pays off, and where it does not
+
+- **Best for:** one user or a small team that wants a lightweight MoE
+  with vision and 262K context on Apple Silicon, or on NVIDIA through
+  Basalt.
+- **Not for:** AMD gfx1151 boxes — Halogen has no Gemma 4 support. Also
+  not for workloads that need 1M context; the native ceiling is 262K.
+- **Context:** 262K is a ceiling; 128K is the recommended operating
+  point.
+
+## Where next
+
+- [Qwen4-35B-A3B](/models/qwen4-35b-a3b/) — the fast MoE baseline.
+- [Muse Glimmer 1.5 30B](/models/muse-glimmer-1-5-30b/) — dense
+  alternative with vision and video.
+- [Basalt](/engines/basalt/) and [oMLX](/engines/omlx/) — reference
+  engines that support it.
+- [Models](/models/) — the full catalogue.
+- [Methodology](/about/methodology/) — how we read the numbers.
+
+## Sources
+
+- [Gemma 4 26B A4B — model card](https://huggingface.co/google/gemma-4-26B-A4B-it)
+- [Basalt — Gemma 4 docs](https://github.com/jesdga95/basalt/blob/main/docs/models/gemma4.md)
+- [oMLX — Gemma 4 26B A4B benchmark](https://omlx.ai/benchmarks/performance/2by9aqnc)
+- [Jacar — Apple Silicon local LLM benchmarks](https://jacar.es/en/local-llm-benchmarks-apple-silicon/)
+- [oMLX — repository](https://github.com/jundot/omlx)

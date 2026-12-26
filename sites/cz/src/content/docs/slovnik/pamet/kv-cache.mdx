@@ -1,7 +1,7 @@
 ---
 title: "KV cache: co to je a proč bere paměť kontextu"
 description: "KV cache je paměť, kterou si model drží pro kontext. Vysvětlíme, proč roste s délkou dotazu, jak se kvantizuje a proč kvůli ní ubývá souběžnost."
-last_verified: 2026-11-10
+last_verified: 2026-12-26
 sidebar:
   label: KV cache
   order: 1
@@ -65,28 +65,32 @@ To stačí na 128k kontext, ale ne na mnoho dlouhých dotazů najednou.
 | 128k, čtyři uživatelé | každý bere vlastní cache; může dojít |
 | 262k, jeden uživatel | strop, ne denní provoz |
 
-Přesná čísla závisí na konfiguraci. Proto se u vLLM nastavuje
-`max-model-len`, `max-num-seqs` a kvantizace KV cache.
+Přesná čísla závisí na konfiguraci. Proto se u každého referenčního
+enginu nastavuje kontext, KV pole/slots a kvantizace KV cache: Basalt
+(`--kv int8`), Halogen (KV pool/slots na `:8731`) a oMLX (nastavení
+paměti a KV cache).
 
 ## Kvantizace KV cache
 
 KV cache lze ukládat v menší přesnosti:
 
 - **FP16/BF16** — výchozí, nejvyšší kvalita, největší paměť.
-- **FP8** — poloviční paměť, malý vliv na kvalitu; běžné u vLLM.
-- **Q8_0** — kompromis v llama.cpp.
+- **Int8 / FP8** — poloviční paměť, malý vliv na kvalitu; u Basaltu je
+  int8 KV součást referenčního balíku.
+- **Q8_0** — kompromis ve starších enginech (llama.cpp).
 - **Q4** — výrazná úspora, ale vyšší riziko zhoršení kvality.
 
 Kvantizace KV cache je jiná než kvantizace vah. Můžete mít NVFP4 váhy
-a FP8 cache; každé má jiný vliv.
+a int8 cache; každé má jiný vliv.
 
 ## Souběžnost a PagedAttention
 
 Každý požadavek má vlastní KV cache. Když jich běží víc, paměť se
-sčítá. [vLLM](/slovnik/software/vllm/) řeší správu po stránkách
-(PagedAttention), takže nemusí držet velké souvislé bloky a lépe
-využívá paměť. Prefix caching zase umožní znovu použít už zpracovaný
-začátek kontextu, když se dotazy opakují.
+sčítá. Správu po stránkách (PagedAttention) řeší serverové enginy
+včetně referenčních; koncept vznikl ve [vLLM](/slovnik/software/vllm/)
+(jiná, nereferenční cesta), ale stejný princip používají i další.
+Prefix caching zase umožní znovu použít už zpracovaný začátek kontextu,
+když se dotazy opakují.
 
 ## Co s tím
 
@@ -109,11 +113,11 @@ začátek kontextu, když se dotazy opakují.
 - [Co je souběžnost](/slovnik/vykon/soubeznost/) — proč paměť omezuje počet lidí.
 - [Jak to funguje](/zaciname/jak-to-funguje/) — kontext a paměť v souvislostech.
 - [128 GB unified memory](/temata/128gb-unified-memory/) — proč je to minimum.
-- [vLLM](/slovnik/software/vllm/) — PagedAttention a správa paměti.
+- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
 
 ## Zdroje
 
-- [vLLM — PagedAttention](https://docs.vllm.ai/en/latest/design/kernel/paged_attention.html)
-- [vLLM — dokumentace](https://docs.vllm.ai/)
+- [vLLM — PagedAttention (výklad pojmu)](https://docs.vllm.ai/en/latest/design/kernel/paged_attention.html)
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
-- [Jak to funguje](/zaciname/jak-to-funguje/)
+- [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt)
+- [Metodika](/o-webu/metodika/)

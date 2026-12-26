@@ -1,0 +1,151 @@
+---
+title: "Mistral 5 Nano: 95B MoE s 1M kontextem a vision"
+description: "MoE model od Mistral AI s 95B celkem a ~7B aktivními parametry, 1 048 576 kontextem a vision. Balíky pro Basalt a oMLX, rychlost na DGX Spark a Macu, licenci a limity."
+last_verified: 2026-12-26
+sidebar:
+  label: Mistral 5 Nano
+  order: 5
+---
+
+import TabulkaMereni from '../../../components/TabulkaMereni.astro';
+
+**Verdikt:** Velký MoE s malou aktivní částí (~7B) a 1M kontextem. Na DGX
+Spark dává v JSON 70 tok/s při prefillu ~3 tis. tok/s, na Macu přes 127
+tok/s na 128k, ale váhy zaberou ~55–60 GB. Hodí se na dlouhý kontext
+a vision, ne na největší komunitní základnu — katalog ho vede jako
+Preview.
+
+> **Toto jsou převzatá data, ne naše měření.** Specifikace pocházejí
+> z model cardu a dokumentace enginů, rychlosti z veřejných měření výrobců
+> enginů a komunity. Podrobnosti v [metodice](/o-webu/metodika/).
+
+## Co to znamená v praxi
+
+- **K čemu je:** dlouhý kontext až 1M tokenů, vision a úlohy, kde je
+  potřeba větší celková kapacita než u 26–35B modelů.
+- **Kolik lidí obslouží:** ~7B aktivních parametrů drží propustnost
+  jednoho streamu vysoko, ale 55–60 GB vah nechává na 128 GB méně místa
+  pro KV cache a souběžnost.
+- **Co od něj čekat:** na DGX Spark ~46 tok/s v próze, 70 tok/s v JSON;
+  na Macu ~128 tok/s na 128k za cenu TTFT ~52 s.
+- **Kde nestačí:** nasazení na Strix Halo — Halogen model nepodporuje;
+  komerční použití vyžaduje kontrolu vlastní licence.
+
+## Mistral 5 Nano: specifikace a kontext
+
+| Parametr | Hodnota | Zdroj |
+|---|---|---|
+| Výrobce | Mistral AI | [model card](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) |
+| Architektura | MoE, 72 subvrstev (DeltaProduct, sparse attention, experti) | model card |
+| Celkové parametry | 95B | model card |
+| Aktivní parametry | ~7B na token | model card |
+| Nativní maximum kontextu | 1 048 576 | model card |
+| Vision | ano (text + obraz) | model card |
+| Licence | Mistral 5 Ecosystem Open-Weight License (modifikovaná MIT) | [model card](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) |
+| Checkpoint | `NemoChonk-Nano-95B-A7B-Preview` (Mistral 5 Nano Preview) | model card |
+
+**Verze a revize modelu:** údaje platí pro checkpoint
+`mistralai/NemoChonk-Nano-95B-A7B-Preview` zkontrolovaný k 26. 12. 2026
+a pro uvedené verze enginů. Čísla rychlosti jsou vázaná na verzi modelu,
+verzi enginu a balík.
+
+**Kontext:** 1 048 576 tokenů je nativní strop, ne doporučený provozní
+bod. Při velkých kontextech roste KV cache a hlavně TTFT — na Macu je
+na 128k TTFT ~52 s. Na 128 GB se rozumný provozní bod pohybuje podle
+enginu níž.
+
+## Co umí Mistral 5 Nano
+
+- **Architektura:** MoE s 95B celkem a ~7B aktivními parametry; 72
+  subvrstev kombinuje DeltaProduct, sparse attention a experty.
+- **Dlouhý kontext:** nativně až 1 048 576 tokenů.
+- **Vision:** obrázky podporuje Basalt (`MXFP4` balík s vision) i oMLX.
+- **Kvalita:** veřejné nezávislé srovnání kvality k 26. 12. 2026 nemáme
+  doložené; benchmarky z model cardu jsou měření výrobce, berte je jako
+  orientaci.
+
+## Software pro Mistral 5 Nano: referenční enginy
+
+Ostatní enginy (vLLM, llama.cpp, Ollama, LM Studio, SGLang, TensorFold
+a forky) nejsou referenční cesta ani zdroj čísel v katalogu.
+
+| Platforma | Referenční engine | Referenční balík |
+|---|---|---|
+| NVIDIA (DGX Spark, RTX Spark) | [Basalt](/enginy/basalt/) | `Mistral-5-Nano-Preview-MXFP4` |
+| AMD gfx1151 (Strix Halo, Gorgon Halo) | [Halogen](/enginy/halogen/) | nepodporuje |
+| Apple Silicon (Mac Studio, MacBook Pro) | [oMLX](/enginy/omlx/) | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` |
+
+### Matice podpory
+
+| Engine | Platforma | Podpora | Balík | Minimální verze / ověřeno |
+|---|---|---|---|---|
+| [Basalt](/enginy/basalt/) | NVIDIA | ano | `Mistral-5-Nano-Preview-MXFP4` | od 0.9.0 |
+| [Halogen](/enginy/halogen/) | AMD gfx1151, nativní Linux | ne | — | nepodporuje |
+| [oMLX](/enginy/omlx/) | Apple Silicon, macOS 15+ | ano | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | od 0.8.6 |
+
+## Kolik paměti potřebuje Mistral 5 Nano
+
+| Engine | Balík | Váhy a paměť | Minimální zařízení | Poznámka |
+|---|---|---|---|---|
+| [Basalt](/enginy/basalt/) | `Mistral-5-Nano-Preview-MXFP4` | 55,15 GiB s vision | 128 GB | referenční; MXFP4 experti + MXFP8 projekce, MTP drafter |
+| [oMLX](/enginy/omlx/) | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | 58,4 GB; peak MLX ~59,5 GB na 128k | 128 GB | referenční; oQ4e-mtp, Lightning MTP |
+
+**Vision:** Basalt používá MXFP4 balík s vision; oMLX má vision
+v balíku. Na 128GB zařízení zbývá po načtení vah méně místa pro KV cache
+než u menších modelů.
+
+## Jak rychle běží Mistral 5 Nano
+
+<TabulkaMereni model="mistral-5-nano" />
+
+**Co z čísel plyne pro denní použití:**
+
+- **Basalt / DGX Spark (GB10), 0.10.0 (komunitní běh):** vážený decode
+  62,2 tok/s, próza 46,1, konverzace 45,3, JSON 70,2 tok/s; prefill
+  2 976,6 tok/s na 16k a 2 939,1 na 64k. Starší v0.9.0 dával v próze
+  45,2 tok/s — verze enginu čísla mění jen mírně.
+- **oMLX / M5 Max 40c, 128 GB, `oQ4e-mtp` (0.8.9):** na 128k decode
+  127,5 tok/s, prefill 2 529 tok/s, TTFT 51,8 s, peak paměti 59,5 GB.
+  Vejde se s rezervou ~60 GB.
+- **Starší oMLX 0.8.6rc2:** 64k 73,8, 32k 86,3, 4k 132,4 tok/s. Jsou to
+  jednosměrová čísla z jiné session a jiné verze, nesčítají se s 0.8.9.
+- **RTX Spark:** v upstream Basaltu není veřejný komunitní běh tohoto
+  modelu na N1X; podpora je dokumentovaná, čísla chybí.
+
+## Kontext: maximum není doporučení
+
+- **Nativní strop:** 1 048 576 tokenů.
+- **Provozní bod:** na DGX Spark je prefill rychlý i na 64k (~2,9 tis.
+  tok/s); na Macu je limitem TTFT — ~52 s na 128k.
+- **Paměť:** Basalt 55,15 GiB s vision, oMLX 58,4 GB vah a peak ~59,5 GB
+  na 128k; na 128 GB zbývá prostor pro KV cache podle počtu session.
+- **Kvalita na dlouhém kontextu:** veřejné nezávislé měření kvality na
+  128k–1M nemáme doložené; ověřte vlastní sadou.
+
+## Kde Mistral 5 Nano dává smysl
+
+- **Dlouhý kontext a vision na DGX Spark:** ano, Basalt dává stabilní
+  prefill ~3 tis. tok/s a použitelný decode v JSON i próze.
+- **Dlouhý kontext na Macu:** ano s rezervou ~60 GB paměti, ale počítejte
+  s TTFT ~52 s na 128k.
+- **AMD gfx1151 (Strix Halo):** ne, Halogen model nepodporuje.
+- **Víc souběžných uživatelů:** spíš ne — velké váhy nechávají na 128 GB
+  méně prostoru pro KV cache; tam jsou vhodnější menší MoE modely.
+- **Komerční nasazení:** licence „Mistral 5 Ecosystem Open-Weight License
+  (modifikovaná MIT)“ není čistá MIT; podmínky si ověřte před nasazením.
+
+## Kudy dál
+
+- [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) — rychlý MoE s 1M kontextem.
+- [Gemma 4 26B A4B](/modely/gemma-4-26b-a4b/) — menší MoE s vision.
+- [Basalt](/enginy/basalt/) a [oMLX](/enginy/omlx/) — referenční enginy.
+- [DGX Spark](/zarizeni/dgx-spark/) a [Mac Studio](/zarizeni/mac-studio/) —
+  zařízení pro tento model.
+- [Metodika](/o-webu/metodika/) — proč neodhadujeme.
+
+## Zdroje
+
+- [Mistral 5 Nano Preview — model card](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview)
+- [Basalt — Mistral 5 (dokumentace)](https://github.com/jesdga95/basalt/blob/main/docs/models/mistral5.md)
+- [oMLX — benchmarky Mistral 5 Nano (uplrgfma)](https://omlx.ai/benchmarks/performance/uplrgfma)
+- [oMLX — benchmarky Mistral 5 Nano (ag64o9vu)](https://omlx.ai/benchmarks/performance/ag64o9vu)

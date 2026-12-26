@@ -1,7 +1,7 @@
 ---
 title: "Structured output: jak dostat z modelu validní JSON"
 description: "Structured output nutí model vrátit data podle schématu. Vysvětlíme JSON Schema, guided decoding, validaci a kdy se to hodí."
-last_verified: 2026-11-10
+last_verified: 2026-12-26
 sidebar:
   label: Structured output
   order: 27
@@ -58,11 +58,12 @@ Příklad pro fakturu:
 
 ## Guided decoding
 
-Enginy umí omezit generování na platné tokeny podle schématu:
-
-- **vLLM** — structured outputs / guided decoding.
-- **llama.cpp** — grammars.
-- **Ollama** — omezená podpora podle verze.
+Enginy umí omezit generování na platné tokeny podle schématu.
+U referenčních enginů ([Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/),
+[oMLX](/enginy/omlx/)) ověřte podporu structured output / guided
+decoding v dokumentaci konkrétní verze. Starší cesty (vLLM structured
+outputs, llama.cpp grammars, Ollama s omezenou podporou) jsou výklad,
+ne referenční cesta webu.
 
 Výsledek je validní JSON častěji, ale **ne automaticky správný**.
 Model může vyplnit špatné IČO, které schématu vyhovuje.
@@ -95,12 +96,12 @@ Model může vyplnit špatné IČO, které schématu vyhovuje.
 
 - [Function calling](/slovnik/software/function-calling/) — volání.
 - [Extrakce dat](/temata/cestina/extrakce-dat/) — postup.
-- [vLLM](/slovnik/software/vllm/) — engine.
+- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
 - [Prompt injection](/slovnik/provoz/prompt-injection/) — riziko.
 - [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — model.
 
 ## Zdroje
 
-- [vLLM — structured outputs](https://docs.vllm.ai/en/latest/features/structured_outputs.html)
 - [JSON Schema — dokumentace](https://json-schema.org/)
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
+- [Metodika](/o-webu/metodika/)

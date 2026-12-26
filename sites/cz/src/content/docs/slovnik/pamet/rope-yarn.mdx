@@ -1,7 +1,7 @@
 ---
 title: "RoPE a YaRN: jak model rozšiřuje kontext"
 description: "RoPE dává modelu pozici tokenů, YaRN rozšiřuje kontext. Vysvětlíme, co to znamená pro Qwen3.8 a kdy rozšíření použít."
-last_verified: 2026-11-10
+last_verified: 2026-12-26
 sidebar:
   label: RoPE a YaRN
   order: 7
@@ -33,8 +33,10 @@ U Qwen3.8 se používá:
 - **nativní 262 144 tokenů**,
 - **1 000 000 s YaRN** a `factor` 4.
 
-Konfigurace se liší podle enginu. vLLM a SGLang podporují YaRN, ale
-je potřeba nastavit `rope_parameters` a `max-model-len`.
+Konfigurace se liší podle enginu. U referenčních enginů je 1M jen
+opt-in konfigurace (Halogen ji nabízí jako YaRN, ne default); starší
+vLLM a SGLang podporují YaRN přes `rope_parameters` a `max-model-len`,
+ale nejsou referenční cesta webu.
 
 ## Kdy YaRN použít
 
@@ -67,11 +69,11 @@ informaci uprostřed. YaRN je nástroj pro extrém, ne výchozí stav.
 - [KV cache](/slovnik/pamet/kv-cache/) — paměť.
 - [Prefill](/slovnik/vykon/prefill/) — čtení.
 - [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — model.
-- [vLLM](/slovnik/software/vllm/) — engine.
+- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
 
 ## Zdroje
 
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
 - [YaRN — arXiv](https://arxiv.org/abs/2309.00071)
 - [RoPE — arXiv](https://arxiv.org/abs/2104.09864)
-- [vLLM — dokumentace](https://docs.vllm.ai/)
+- [Halogen — konfigurace](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/configuration.md)
