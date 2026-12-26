@@ -137,14 +137,19 @@ prompt cache on, greedy, thinking off) na Strix Halo 128 GB, verze 0.20.7:
 - decode kód **100 tok/s** / próza **70 tok/s**,
 - prefill **1 983 / 1 876 / 1 796 tok/s** na 8k / 32k / 131k kontextu.
 
-Nezávislý test na Gorgon Halo 192 GB (Petronella, Halogen 0.20.7, 21. 11.
-2026, 1 stream) dal **89,9 / 69,4 tok/s** (kód / próza) a prefill přibližně
-**2,3 tis. tok/s**. Podle changelogu se rychlost ani kvalita do v0.22
-neměnila; **čísla na aktuální 0.24.2 je třeba potvrdit**. Podrobnosti a
-podmínky jsou v [měřeních](/zdroje/mereni/).
+Nezávislé testy: na Gorgon Halo 192 GB (Petronella, Halogen 0.20.7,
+21. 11. 2026, 1 stream) dal **89,9 / 69,4 tok/s** (kód / próza) a prefill
+přibližně **2,3 tis. tok/s**. Na Strix Halo 128 GB (Pondhouse Data,
+Halogen 0.23.4, 22. 12. 2026) naměřili u Qwen3.8 Flash Next **editaci
+kódu 125,5 tok/s**, nový kód 94,7, německou prózu 66,3; **4 uživatelé
+107,1 tok/s celkem** (29,1 na stream, TTFT 0,51 s); **20 tisíc tokenů
+za 11,0 s** (1 839 tok/s) a **131 tisíc tokenů za 79,1 s** (1 658 tok/s).
+Jsou to jiné metody než čísla výrobce; na aktuální 0.24.2 je třeba
+potvrzení. Podrobnosti a podmínky jsou v [měřeních](/zdroje/mereni/).
 
 *Zdroj: [Halogen — docs/performance.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md),
-[Petronella Technology Group — Gorgon Halo](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/).*
+[Petronella Technology Group — Gorgon Halo](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/),
+[Pondhouse Data — Qwen3.8 Flash Next na Strix Halo](https://www.pondhouse-data.com/blog/qwen38-flash-next-benchmark-strix-halo).*
 
 ## Windows a Strix Halo
 
@@ -192,3 +197,5 @@ a v [řešení problémů](/temata/provoz/reseni-problemu/).
 - [Halogen — docs/performance.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
 - [Halogen — LICENSE (EULA)](https://github.com/peonist-ai/halogen-flash-server/blob/main/LICENSE.md)
 - [Petronella Technology Group — Gorgon Halo (Halogen 0.20.7)](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/)
+- [Pondhouse Data — Qwen3.8 Flash Next na Strix Halo (Halogen 0.23.4)](https://www.pondhouse-data.com/blog/qwen38-flash-next-benchmark-strix-halo)
+- [Pondhouse Data — Halogen 0.23.4 update review (Qwen4)](https://www.pondhouse-data.com/blog/halogen-flash-server-0234-strix-halo-benchmark)

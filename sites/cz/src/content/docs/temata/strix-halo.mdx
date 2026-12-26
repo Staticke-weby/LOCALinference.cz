@@ -72,9 +72,12 @@ ověřit na 0.24.2):
 | 4 souběžné streamy, kód | ~113 tok/s celkem | 0.20.6, konzervativnější než součet 4× |
 | Kontext | 262 144 nativně, 1M opt-in | 1M je YaRN konfigurace, ne default |
 
-Čísla jsou převzatá od výrobce enginu (nezávislý test na Strix Halo
-chybí), konfigurace je v [měřeních](/zdroje/mereni/) a na stránce
-[Strix Halo](/zarizeni/strix-halo/).
+Čísla jsou převzatá od výrobce enginu a z nezávislých testů (Petronella
+na Gorgon Halo 192 GB, 0.20.7; Pondhouse Data na Strix Halo 128 GB,
+0.23.4 — kód 125,5 tok/s, německá próza 66,3, 4 uživatelé 107,1 celkem
+/ 29,1 na stream, 20tisícový tender přečten za 11,0 s, 131 tisíc tokenů
+za 79,1 s). Konfigurace a všechny raw hodnoty jsou v
+[měřeních](/zdroje/mereni/) a na stránce [Strix Halo](/zarizeni/strix-halo/).
 
 **Windows:** referenční cesta tam není. Komunitní llama.cpp/ROCm nebo
 Lemonade dávají na Strix Halo kolem 38 tok/s decode u Qwen3.8 FN
@@ -253,4 +256,7 @@ jiný stroj (RTX Spark) nebo Windows jako sekundární systém.
 - [Halogen — GitHub (peonist-ai/halogen-flash-server)](https://github.com/peonist-ai/halogen-flash-server)
 - [Halogen — výkonové parametry](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
 - [Halogen — konfigurace](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/configuration.md)
+- [Pondhouse Data — Qwen3.8 Flash Next na Strix Halo (Halogen 0.23.4)](https://www.pondhouse-data.com/blog/qwen38-flash-next-benchmark-strix-halo)
+- [Pondhouse Data — Halogen 0.23.4 update review (Qwen4, 13. 12. 2026)](https://www.pondhouse-data.com/blog/halogen-flash-server-0234-strix-halo-benchmark)
+- [Petronella Technology Group — Gorgon Halo 192 GB (Halogen 0.20.7)](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/)
 - [Všechna měření](/zdroje/mereni/)

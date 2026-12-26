@@ -2,7 +2,7 @@
 
 *Vygenerováno z `data/chybi.yaml`. Neupravuj ručně — měň YAML a spusť `npm run chybi:zapis`.*
 
-**55 položek** · 8 otevreno · 2 hleda-se · 1 ceka-na-vas · 18 prubezne · 26 hotovo · 22 markerů [DOPLNIT] na 11 stránkách.
+**62 položek** · 14 otevreno · 2 hleda-se · 1 ceka-na-vas · 19 prubezne · 26 hotovo · 6 markerů [DOPLNIT] na 5 stránkách.
 
 ## Souhrn podle dávek
 
@@ -17,6 +17,7 @@
 | 7 | Průběžná údržba | 9 |
 | 8 | Abliterace a bezpečnost | 3 |
 | 9 | Zkušenosti a recenze | 1 |
+| 10 | Referenční enginy a multi-modelový katalog | 7 |
 
 ## Dávka 1 — Generování: rychlosti, licence a slovník
 
@@ -174,19 +175,35 @@
 
 - **Z01** — Sekce Zkušenosti a recenze má u každého zařízení veřejné recenze a reporty majitelů, ale chybí nezávislé měření Qwen3.8 na RTX Spark mini a notebooku, na 128GB Mac Studiu a na 192GB Gorgon Halo při 128k a 262k kontextu. U Strix Halo chybí dB pro konkrétní OEM boxy. *Hledat:* Notebookcheck, Tom's Hardware, Level1Techs, Reddit r/LocalLLaMA, Hugging Face benchmark datasety
 
+## Dávka 10 — Referenční enginy a multi-modelový katalog
+
+*Doplnit aktuální čísla pro Basalt 0.11, Halogen 0.24.2, oMLX 0.8.9, RTX Spark a další modely.*
+
+| ID | Co chybí | Priorita | Stav | Stránky |
+|---|---|---|---|---|
+| B10-01 | RTX Spark: Basalt 0.11 a Qwen3.8 Flash Next | P0 | otevreno | /zarizeni/rtx-spark-mini/<br>/zarizeni/rtx-spark-notebook/<br>/enginy/basalt/<br>/modely/qwen3-8-flash-next/ |
+| B10-02 | Basalt 0.11 na DGX Spark | P1 | otevreno | /zarizeni/dgx-spark/<br>/enginy/basalt/<br>/modely/qwen3-8-flash-next/<br>/modely/qwen4-35b-a3b/<br>/modely/qwen3-8-27b/ |
+| B10-03 | Halogen 0.24.2 na Strix Halo | P1 | otevreno | /zarizeni/strix-halo/<br>/enginy/halogen/<br>/modely/qwen3-8-flash-next/<br>/modely/qwen4-35b-a3b/<br>/modely/qwen3-8-27b/ |
+| B10-04 | Halogen 0.24.2 na Gorgon Halo | P1 | otevreno | /zarizeni/gorgon-halo/<br>/enginy/halogen/<br>/modely/qwen3-8-flash-next/ |
+| B10-05 | oMLX 0.8.9 na M5 Max 128 GB | P1 | otevreno | /zarizeni/mac-studio/<br>/zarizeni/macbook-pro/<br>/enginy/omlx/<br>/modely/qwen3-8-flash-next/<br>/modely/qwen4-35b-a3b/<br>/modely/qwen3-8-27b/ |
+| B10-06 | Druhá vlna modelů: zbývající modely | P2 | prubezne | /modely/index/ |
+| B10-07 | Druhá vlna modelů: chybějící měření | P2 | otevreno | /modely/gemma-4-26b-a4b/<br>/modely/mistral-5-nano/<br>/modely/muse-glimmer-1-5-30b/<br>/modely/inkling-2-mini/ |
+
+- **B10-01** — Chybí upstream komunitní běh Basaltu s Qwen3.8 Flash Next na RTX Spark mini nebo notebooku (Windows 11 Arm64, N1X). Čísla z forků se do katalogu nedávají. *Hledat:* github jesdga95/basalt docs/community/runs, RTX Spark N1X, Windows on Arm
+- **B10-02** — Chybí přeměření aktuální verze Basaltu 0.11.0 na DGX Spark pro všechny tři modely; k dispozici jsou běhy v0.6.1–0.10.0. *Hledat:* basalt community runs GB10 0.11.0
+- **B10-03** — Chybí čísla přímo image Halogenu 0.24.2 na Strix Halo; v datech jsou hodnoty z 0.20.7–0.22.0 a nezávislý test Pondhouse z 0.23.4 (22. 12. 2026). *Hledat:* halogen-flash-server 0.24.2 performance, benchmark
+- **B10-04** — Chybí nezávislé nebo výrobcem potvrzené měření Halogenu 0.24.2 na Gorgon Halo 192 GB; k dispozici je jen Petronella s 0.20.7. *Hledat:* Gorgon Halo 495 halogen 0.24, Minisforum MS-S1 MAX
+- **B10-05** — Chybí čísla přímo oMLX 0.8.9 pro referenční balík oQ4e-mtp na M5 Max 128 GB u Qwen3.8 Flash Next, Qwen4-35B-A3B a Qwen3.8-27B; v datech jsou starší session 0.7.0–0.8.6rc2. Mistral 5 Nano má 0.8.9 session. *Hledat:* omlx.ai/benchmarks/performance 0.8.9 oQ4e-mtp M5 Max 128 GB
+- **B10-06** — Přidány jsou Gemma 4 26B A4B, Mistral 5 Nano, Muse Glimmer 1.5 30B a Inkling 2 Mini. Zbývají další modely podporované referenčními enginy: GLM-5.3-Flash, DeepSeek V4.1 Flash, MiniMax M3 a případné varianty (Gemma 4 31B/12B, Mistral 5 NemoChonk Flash). *Hledat:* Basalt docs/models, oMLX releases, Halogen README
+- **B10-07** — Chybí Basalt GB10 komunitní běh pro Gemma 4 26B A4B na DGX Sparku (na oMLX existuje), novější měření Gemma 4 na oMLX 0.8.9 a Basalt běhy na RTX Sparku pro všechny nové modely. *Hledat:* basalt docs/community/runs, omlx.ai/benchmarks/performance, jacar.es
+
 ## Markery [DOPLNIT] podle stránek
 
-- `zarizeni/rtx-spark-notebook` — 5×
-- `zarizeni/dgx-spark` — 3×
-- `zarizeni/gorgon-halo` — 3×
-- `modely/qwen3-8-flash-next` — 2×
 - `slovnik/provoz/power-limit` — 2×
-- `zarizeni/strix-halo` — 2×
 - `generovani/recepty/dgx-os` — 1×
 - `generovani/recepty/linux` — 1×
 - `generovani/recepty/windows` — 1×
 - `generovani/uprava-obrazku` — 1×
-- `zarizeni/srovnani` — 1×
 
 ## Data bez hodnot
 - generativní modely bez rychlosti: 25/30

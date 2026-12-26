@@ -35,8 +35,8 @@ nativního Linuxu po první chat s modelem.
 
 > **Toto jsou převzatá data, ne naše měření.** Specifikace a ceny jsou
 > z oficiálních zdrojů, rychlosti z dokumentace Halogenu (výrobce
-> enginu). Kde měření chybí, je to v textu řečeno. Podrobnosti v
-> [metodice](/o-webu/metodika/).
+> enginu) a z nezávislých testů. Kde měření chybí, je to v textu řečeno.
+> Podrobnosti v [metodice](/o-webu/metodika/).
 
 <RozcestnikZarizeni navod="/navody/strix-halo/" />
 
@@ -110,6 +110,15 @@ beze změny kvality i rychlosti; aktuální **0.24.2** je třeba potvrdit
 novým měřením. Nejsou to naše měření. Pro plánování berte spodní hranici
 z měřeného rozsahu, ne zaokrouhlené maximum.
 
+**Nezávislé testy:** Pondhouse Data (22. 12. 2026, Strix Halo 128 GB,
+Halogen 0.23.4) naměřili u Qwen3.8 Flash Next editaci kódu 125,5 tok/s,
+nový kód 94,7, německou prózu 66,3; 4 uživatelé 107,1 tok/s celkem
+(29,1 na stream, TTFT 0,51 s); prefill 20 tisíc tokenů 1 839 tok/s
+(TTFT 11,0 s) a 131 tisíc tokenů 1 658 tok/s (TTFT 79,1 s). U Qwen4-35B-A3B
+dal stejný test 4 uživatelům 190,2 tok/s celkem (52,4 na stream) a 16
+streamům 465,6 tok/s. Jsou to jiné metody než výrobcem publikované
+hodnoty; raw data jsou v [měřeních](/zdroje/mereni/).
+
 **Co z toho plyne:** na chat a kód je 70–100 tok/s pohodlné; prefill
 1,8–2,0 tis. tok/s znamená u dlouhých vstupů delší čekání na první token
 než u CUDA strojů. Na 8k–131k prefill klesá jen mírně (1 983 → 1 796).
@@ -126,19 +135,22 @@ referenční engine. Kdo Windows potřebuje, ať zváží jiný stroj —
 
 ## Jak rychle běží Qwen3.8 Flash Next na Strix Halo
 
-- **Chat:** próza ~70 tok/s, kód ~100 tok/s — pohodlné čtení.
+- **Chat:** próza ~70 tok/s (nezávislý test 66,3), kód ~100 tok/s
+  (nezávislý test 125,5 při editaci kódu) — pohodlné čtení.
 - **Agent:** agentní tah medián 2,1 s, první token 1,2 s.
-- **Dlouhé dokumenty:** prefill 8k 1 983, 32k 1 876, 131k 1 796 tok/s;
-  hlavní limit u dlouhých vstupů je prefill, ne decode.
+- **Dlouhé dokumenty:** prefill 8k 1 983, 32k 1 876, 131k 1 796 tok/s
+  (výrobce; nezávislý test 131k 1 658 tok/s, TTFT 79,1 s); hlavní limit
+  u dlouhých vstupů je prefill, ne decode.
 - **Kontext:** nativně 262 144 tokenů; 1M je opt-in jiná konfigurace
   (YaRN), ne výchozí stav.
 - **Souběžnost:** 4 souběžné streamy v kódu daly ~113 tok/s celkem
-  (0.20.6); pro víc streamů a 0.24.2 je potřeba měření. Čísla pro 1M
+  (0.20.6) a v nezávislém testu 0.23.4 107,1 tok/s celkem / 29,1 na
+  stream; pro víc streamů a 0.24.2 je potřeba měření. Čísla pro 1M
   kontext na 0.24.2 zatím nejsou.
 
 Čísla platí pro referenční balík v2 a konfiguraci výše. Halogen 0.20.7
 je výrobcem publikovaná hodnota; 0.22.0 ji potvrdilo, 0.24.2 čeká na
-potvrzení.
+potvrzení. Nezávislý test Pondhouse je z verze 0.23.4.
 
 ## Co NPU skutečně umí
 
@@ -211,6 +223,9 @@ Na Alza.cz k 21. 12. 2026: Acemagic A10A i Acer Veriton RA110 jsou na cestě (> 
 - [Halogen — performance](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md) — kód 100 / próza 70 tok/s, prefill a agentní tah (0.20.7; 0.22.0 potvrzeno).
 - [Halogen — licence EULA](https://github.com/peonist-ai/halogen-flash-server/blob/main/LICENSE.md) — proprietární, použití zdarma.
 - [Halogen — CHANGELOG](https://github.com/peonist-ai/halogen-flash-server/blob/main/CHANGELOG.md)
+- [Pondhouse Data — Qwen3.8 Flash Next na Strix Halo (Halogen 0.23.4)](https://www.pondhouse-data.com/blog/qwen38-flash-next-benchmark-strix-halo)
+- [Pondhouse Data — Halogen 0.23.4 update review (Qwen4)](https://www.pondhouse-data.com/blog/halogen-flash-server-0234-strix-halo-benchmark)
+- [Petronella Technology Group — Gorgon Halo 192 GB (0.20.7)](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/)
 - [AMD — ROCm kompatibilita (gfx1151)](https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html)
 - [AMD — Ryzen AI Software pro Linux (NPU)](https://ryzenai.docs.amd.com/en/latest/linux.html)
 - [FastFlowLM — NPU na Linuxu](https://fastflowlm.com/docs/install_lin)

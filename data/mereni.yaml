@@ -1041,3 +1041,268 @@
   interpretace: "Novější měření na 0.8.6rc2 dává 141 tok/s (proti 126,2 na 0.7.3.dev2); metoda je jiná než benchmark page výše, proto se čísla nesčítají."
   zdroj: https://jacar.es/en/local-llm-benchmarks-apple-silicon/
   poznamka: "Jacar, veřejný CSV dataset; nejde o nezávislý laboratorní test."
+
+# --- Nezávislý test Halogenu (Pondhouse, 22. 12. 2026, Halogen 0.23.4) ---
+
+- id: 2026-12-22-strix-halo-halogen-qwen38-kod-edit
+  datum: 2026-12-22
+  zarizeni: strix-halo
+  model: qwen3-8-flash-next
+  model_verze: "Qwen3.8-Flash-Next (2026-08-26)"
+  kvantizace: halogen v2 (4,16 bpw)
+  balik: halogen-v2
+  engine: halogen
+  engine_verze: "0.23.4"
+  fixtura: kod
+  kontext: null
+  kontext_strop: 262144
+  ttft_ms: null
+  prefill_toks: null
+  decode_toks: 125.5
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    mtp: true
+    teplota: 0
+    prompt_cache: true
+  typ: namereno
+  mereno_kym: nezavisle
+  duveryhodnost: stredni
+  normalizace: "AMD Ryzen AI Max+ 395, 128 GB, Linux 7.3.10, 512 MiB UMA carve-out, ~85,9 GiB GTT; halogen-flash-server 0.23.4, výchozí checkpoint v2; test průmyslových úloh, editace kódu, medián, bez thinking."
+  interpretace: "Nezávislý test potvrzuje, že Halogen je na Strix Halo řádově rychlejší než llama.cpp: editace kódu 125,5 tok/s (llama.cpp 24,2), nový kód 94,7 (24,5), německá próza 66,3 (24,0); 4 uživatelé celkem 107,1 tok/s (29,1 na stream) vs 41,2 u llama.cpp."
+  zdroj: https://www.pondhouse-data.com/blog/qwen38-flash-next-benchmark-strix-halo
+  poznamka: "Pondhouse Data (Andreas Nigg), 22. 12. 2026; nezávislý test, verze 0.23.4 (aktuální 0.24.2). Čtyři uživatelé: TTFT 0,51 s, 1 uživatel 0,19 s; 1 uživatel celkem 64,4 tok/s včetně TTFT."
+
+- id: 2026-12-22-strix-halo-halogen-qwen38-proza-de
+  datum: 2026-12-22
+  zarizeni: strix-halo
+  model: qwen3-8-flash-next
+  model_verze: "Qwen3.8-Flash-Next (2026-08-26)"
+  kvantizace: halogen v2 (4,16 bpw)
+  balik: halogen-v2
+  engine: halogen
+  engine_verze: "0.23.4"
+  fixtura: proza
+  kontext: null
+  kontext_strop: 262144
+  ttft_ms: null
+  prefill_toks: null
+  decode_toks: 66.3
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    mtp: true
+    teplota: 0
+  typ: namereno
+  mereno_kym: nezavisle
+  duveryhodnost: stredni
+  normalizace: "Stejný test Pondhouse; německá próza, medián."
+  interpretace: "Próza ~66 tok/s; odpovídá dřívějším výrobcem udávaným ~70 tok/s a ukazuje, že kód je u Halogenu výrazně rychlejší díky spekulativnímu dekódování."
+  zdroj: https://www.pondhouse-data.com/blog/qwen38-flash-next-benchmark-strix-halo
+  poznamka: "Nezávislý test, Halogen 0.23.4."
+
+- id: 2026-12-22-strix-halo-halogen-qwen38-agregat-4
+  datum: 2026-12-22
+  zarizeni: strix-halo
+  model: qwen3-8-flash-next
+  model_verze: "Qwen3.8-Flash-Next (2026-08-26)"
+  kvantizace: halogen v2 (4,16 bpw)
+  balik: halogen-v2
+  engine: halogen
+  engine_verze: "0.23.4"
+  fixtura: agregat
+  kontext: null
+  kontext_strop: 262144
+  ttft_ms: 510
+  prefill_toks: null
+  decode_toks: null
+  agregat_toks: 107.1
+  soubeznost: 4
+  nastaveni:
+    mtp: true
+    kv_slots: 4
+    teplota: 0
+  typ: namereno
+  mereno_kym: nezavisle
+  duveryhodnost: stredni
+  normalizace: "Stejný stroj; 4 souběžní uživatelé, celkový výkon 107,1 tok/s (29,1 tok/s na stream), TTFT 0,51 s."
+  interpretace: "Při 4 uživatelích drží Halogen ~29 tok/s na stream, tedy čitelně rychle; 8 uživatelů (HALOGEN_KV_SLOTS=8) dalo 130,9 celkem / 17,7 na stream."
+  zdroj: https://www.pondhouse-data.com/blog/qwen38-flash-next-benchmark-strix-halo
+  poznamka: "Pondhouse, 22. 12. 2026, Halogen 0.23.4; 1 uživatel celkem 64,4 tok/s včetně TTFT."
+
+- id: 2026-12-22-strix-halo-halogen-qwen38-prefill-131k
+  datum: 2026-12-22
+  zarizeni: strix-halo
+  model: qwen3-8-flash-next
+  model_verze: "Qwen3.8-Flash-Next (2026-08-26)"
+  kvantizace: halogen v2 (4,16 bpw)
+  balik: halogen-v2
+  engine: halogen
+  engine_verze: "0.23.4"
+  fixtura: prefill
+  kontext: 130986
+  kontext_strop: 131072
+  ttft_ms: 79100
+  prefill_toks: 1658.0
+  decode_toks: null
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    prompt_cache: false
+    teplota: 0
+  typ: namereno
+  mereno_kym: nezavisle
+  duveryhodnost: stredni
+  normalizace: "Stejný stroj, Halogen 0.23.4, HALOGEN_CTX=131072, HALOGEN_KV_POOL_POSITIONS=131072; prompt 130 986 tokenů, cold, TTFT 79,1 s; nalezen skrytý kód."
+  interpretace: "Nezávislý test potvrzuje prefill ~1,7 tis. tok/s až do 131K (20k prompt 1 839 tok/s); dlouhý kontext Halogen zvládá s malým poklesem."
+  zdroj: https://www.pondhouse-data.com/blog/qwen38-flash-next-benchmark-strix-halo
+  poznamka: "Pondhouse, 22. 12. 2026, Halogen 0.23.4."
+
+# --- oMLX / aktualnější nezávislá měření (Jacar, 16. 12. 2026, oMLX 0.8.6rc2, M5 Max 128 GB) ---
+
+- id: 2026-12-16-mac-studio-omlx-qwen4-jacar
+  datum: 2026-12-16
+  zarizeni: mac-studio
+  model: qwen4-35b-a3b
+  model_verze: "Qwen4-35B-A3B (2026-11)"
+  kvantizace: oQ4e-mtp (4bit)
+  balik: oQ4e-mtp
+  engine: omlx
+  engine_verze: "0.8.6rc2"
+  fixtura: kod
+  kontext: null
+  kontext_strop: 1048576
+  ttft_ms: null
+  prefill_toks: null
+  decode_toks: 212.8
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    mtp: true
+    teplota: 0.6
+  typ: namereno
+  mereno_kym: komunita
+  duveryhodnost: nizka
+  normalizace: "M5 Max 40c, 128 GB; oMLX 0.8.6rc2; API /v1/chat/completions, 3 kódové prompty (Python/TS/Go), 768 tokenů, teplota 0,6, thinking off, Lightning MTP; medián 24 odpovědí."
+  interpretace: "Novější měření na 0.8.6rc2 dává 212,8 tok/s (a 232,3 s DFlash2), proti 178,9 tok/s na starším 0.8.5 benchmarku; metoda je jiná, čísla nesčítat."
+  zdroj: https://jacar.es/en/local-llm-benchmarks-apple-silicon/
+  poznamka: "Jacar, veřejný CSV dataset; M5 Max 128 GB; nejde o nezávislý laboratorní test."
+
+- id: 2026-12-16-mac-studio-omlx-qwen38-27b-jacar
+  datum: 2026-12-16
+  zarizeni: mac-studio
+  model: qwen3-8-27b
+  model_verze: "Qwen3.8-27B (2026-11)"
+  kvantizace: oQ4e-mtp (4bit)
+  balik: oQ4e-mtp
+  engine: omlx
+  engine_verze: "0.8.6rc2"
+  fixtura: kod
+  kontext: null
+  kontext_strop: 262144
+  ttft_ms: null
+  prefill_toks: null
+  decode_toks: 91.2
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    mtp: true
+    teplota: 0.6
+  typ: namereno
+  mereno_kym: komunita
+  duveryhodnost: nizka
+  normalizace: "M5 Max 40c, 128 GB; oMLX 0.8.6rc2; API /v1/chat/completions, 3 kódové prompty, 768 tokenů, teplota 0,6, thinking off, Lightning MTP; medián 24 odpovědí."
+  interpretace: "Novější měření 0.8.6rc2 dává 91,2 tok/s (DFlash2 139,8), proti 72,7 tok/s na starším 0.7.0 benchmarku; metoda je jiná."
+  zdroj: https://jacar.es/en/local-llm-benchmarks-apple-silicon/
+  poznamka: "Jacar, měřeno 16. 12. 2026 na M5 Max 128 GB; starší 0.7.0 benchmark h40nw2do uváděl 72,7 tok/s @32k."
+
+# --- Nezavisle testy Halogenu 0.23.4 na Strix Halo 128 GB (Pondhouse, 13. a 22. 12. 2026) ---
+
+- id: 2026-12-22-strix-halo-halogen-qwen4-agregat-4
+  datum: 2026-12-22
+  zarizeni: strix-halo
+  model: qwen4-35b-a3b
+  model_verze: "Qwen4-35B-A3B (2026-11)"
+  kvantizace: halogen ht4 (4bit)
+  balik: qwen4-35b-a3b-ht4.hgn
+  engine: halogen
+  engine_verze: "0.23.4"
+  fixtura: agregat
+  kontext: null
+  kontext_strop: 1048576
+  ttft_ms: null
+  prefill_toks: null
+  decode_toks: null
+  agregat_toks: 190.2
+  soubeznost: 4
+  nastaveni:
+    mtp: true
+    kv_slots: 4
+    teplota: 0
+  typ: namereno
+  mereno_kym: nezavisle
+  duveryhodnost: stredni
+  normalizace: "AMD Ryzen AI Max+ 395 (Strix Halo), 128 GB, Linux 7.3.10, 512 MiB UMA carve-out, ~85,9 GiB GTT; halogen-flash-server 0.23.4, Qwen4-35B-A3B ht4 s draft head v2 a vision tower, HALOGEN_CTX=32768, HALOGEN_MAX_TOK=4096, 4 soubežní uživatelé, šest průmyslových úloh, bez strict."
+  interpretace: "Nezávislý test: Qwen4-35B-A3B dá při 4 uživatelích 190,2 tok/s celkem (52,4 tok/s na stream) proti 107,1 u Qwen3.8 Flash Next; prošel 5/6 úloh (bez strict) a fakturu zvládl za 1,60 s. Pro tým je to nejrychlejší model v testu."
+  zdroj: https://www.pondhouse-data.com/blog/qwen38-flash-next-benchmark-strix-halo
+  poznamka: "Pondhouse Data (Andreas Nigg), 22. 12. 2026; nezávislý test, Halogen 0.23.4; bez strict 5/6 úloh, se strict by hodnota mohla být vyšší."
+
+- id: 2026-12-13-strix-halo-halogen-qwen4-prefill-128k
+  datum: 2026-12-13
+  zarizeni: strix-halo
+  model: qwen4-35b-a3b
+  model_verze: "Qwen4-35B-A3B (2026-11)"
+  kvantizace: halogen ht4 (4bit)
+  balik: qwen4-35b-a3b-ht4.hgn
+  engine: halogen
+  engine_verze: "0.23.4"
+  fixtura: prefill
+  kontext: 126082
+  kontext_strop: 1048576
+  ttft_ms: 40170
+  prefill_toks: 3138.0
+  decode_toks: null
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    mtp: true
+    kv_cache: BF16
+    prompt_cache: false
+    teplota: 0
+  typ: namereno
+  mereno_kym: nezavisle
+  duveryhodnost: stredni
+  normalizace: "Beelink GTR9 Pro, AMD Ryzen AI Max+ 395, 128 GB (32 GiB BIOS carve-out), Omarchy/Arch Linux, kernel 7.2.15; Halogen 0.23.4, Qwen4-35B-A3B ht4 s draft head v2 a vision tower, HALOGEN_KV_SLOTS=32, KV pool 524 288 pozic, BF16 cache; studený prompt 126 082 tokenů."
+  interpretace: "Nezávislý test: Qwen4-35B-A3B přečte 126 tisíc tokenů za 40,17 s (~3 138 tok/s); stejný test o pár dní později naměřil u Qwen3.8 Flash Next na 131 tisíc tokenů 79,1 s, tedy zhruba dvojnásobnou dobu."
+  zdroj: https://www.pondhouse-data.com/blog/halogen-flash-server-0234-strix-halo-benchmark
+  poznamka: "Pondhouse Data, 13. 12. 2026; A/B test Halogen 0.22.4 vs. 0.23.4; výchozí BF16 cache, bez opt-in HALOGEN_KV8=1."
+
+- id: 2026-12-13-strix-halo-halogen-qwen4-agregat-16
+  datum: 2026-12-13
+  zarizeni: strix-halo
+  model: qwen4-35b-a3b
+  model_verze: "Qwen4-35B-A3B (2026-11)"
+  kvantizace: halogen ht4 (4bit)
+  balik: qwen4-35b-a3b-ht4.hgn
+  engine: halogen
+  engine_verze: "0.23.4"
+  fixtura: agregat
+  kontext: null
+  kontext_strop: 1048576
+  ttft_ms: 894
+  prefill_toks: null
+  decode_toks: null
+  agregat_toks: 465.6
+  soubeznost: 16
+  nastaveni:
+    mtp: true
+    kv_slots: 32
+    kv_cache: BF16
+    teplota: 0
+  typ: namereno
+  mereno_kym: nezavisle
+  duveryhodnost: stredni
+  normalizace: "Beelink GTR9 Pro, AMD Ryzen AI Max+ 395, 128 GB (32 GiB carve-out), Omarchy/Arch Linux; Halogen 0.23.4, Qwen4-35B-A3B ht4 s draft head v2 a vision tower, HALOGEN_KV_SLOTS=32, KV pool 524 288 pozic, BF16 cache; 16 souběžných streamů, greedy, 256tokenové odpovědi, jedna behová dávka."
+  interpretace: "Nezávislý A/B test: 16 streamů Qwen4 na Halogenu 0.23.4 dá 465,6 tok/s celkem (medián 33,5 tok/s na stream), proti 310,5 tok/s na 0.22.4 (+50 %); při 32 streamech 511,0 tok/s. Je to nad 30 tok/s na stream pro 16 souběžných uživatelů."
+  zdroj: https://www.pondhouse-data.com/blog/halogen-flash-server-0234-strix-halo-benchmark
+  poznamka: "Pondhouse Data, 13. 12. 2026; jedna behová dávka na úroveň; střední TTFT 0,894 s."

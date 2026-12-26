@@ -827,3 +827,18 @@
     - modely/inkling-2-mini
     - data
   zdroj: https://github.com/jesdga95/basalt/blob/main/docs/models/index.md
+
+- datum: 2026-12-26
+  typ: mereni
+  titulek: "Nezávislá měření Halogenu (Pondhouse) a novější oMLX (Jacar)"
+  co_se_zmenilo: "Přidána nezávislá měření Halogenu 0.23.4 na Strix Halo 128 GB (Pondhouse Data: Qwen3.8 Flash Next i Qwen4-35B-A3B) a novější komunitní měření oMLX 0.8.6rc2 na M5 Max (Jacar: Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4). Texty o Strix Halo, Halogenu a modelech už netvrdí, že nezávislý test chybí."
+  dotcene_stranky:
+    - data
+    - zdroje/mereni
+    - zarizeni/strix-halo
+    - temata/strix-halo
+    - enginy/halogen
+    - modely/qwen3-8-flash-next
+    - modely/qwen4-35b-a3b
+    - modely/qwen3-8-27b
+  zdroj: https://www.pondhouse-data.com/blog/qwen38-flash-next-benchmark-strix-halo

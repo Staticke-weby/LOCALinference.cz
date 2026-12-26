@@ -1,6 +1,6 @@
 ---
 title: "Qwen3.8 Flash Next na Strix Halo 128 GB s Halogenem: co říkají měření"
-description: "Datová karta Halogenu na Strix Halo 128 GB: výchozí v2, kód 100 / próza 70 tok/s, prefill 1 796–1 983 tok/s, Petronella na Gorgon Halu a co z čísel plyne."
+description: "Datová karta Halogenu na Strix Halo 128 GB: výchozí v2, kód 100 / próza 70 tok/s (výrobce), nezávislý test Pondhouse 0.23.4, prefill 1 796–1 983 tok/s, Petronella na Gorgon Halu a co z čísel plyne."
 last_verified: 2026-12-26
 typ: data
 id: qwen3-8-flash-next-strix-halo
@@ -20,31 +20,43 @@ kvalitu i rychlost. Prefill je **1 983 / 1 876 / 1 796 tok/s** na
 8k / 32k / 131k, agentní tah (kontext 30–96k) má medián 2,1 s a první
 token 1,2 s. Nezávislý test Petronella na Gorgon Halo 192 GB s Halogenem
 0.20.7 naměřil 89,9 kód / 69,4 próza tok/s, 4 streamy 115 tok/s celkem,
-16 streamů 163 tok/s a prefill 2 314 tok/s @9k / 2 257 @37k.
+16 streamů 163 tok/s a prefill 2 314 tok/s @9k / 2 257 @37k. Nezávislý
+test Pondhouse Data na **Strix Halo 128 GB** (Halogen 0.23.4, 22. 12. 2026)
+naměřil editaci kódu **125,5 tok/s**, nový kód 94,7, německou prózu 66,3;
+4 uživatelé 107,1 tok/s celkem (29,1 na stream, TTFT 0,51 s), 8 uživatelů
+130,9 tok/s celkem (17,7 na stream); prefill 20 tisíc tokenů 1 839 tok/s
+(TTFT 11,0 s) a 131 tisíc tokenů 1 658 tok/s (TTFT 79,1 s).
 
 > **Toto není naše měření.** Čísla pocházejí z dokumentace výrobce
-> Halogenu a z nezávislého testu Petronella Technology Group. Naše je
-> jejich srovnání, kontrola roofline a interpretace.
+> Halogenu a z nezávislých testů Petronella Technology Group a Pondhouse
+> Data. Naše je jejich srovnání, kontrola roofline a interpretace.
 
 ## Co tvrdí zdroje
 
 <TabulkaMereni zarizeni="strix-halo" model="qwen3-8-flash-next" />
 
 **Podmínky:** výchozí image Halogenu, výchozí `v2` checkpoint, prompt
-cache zapnutá, greedy, thinking off, přibližně 85 W sustained. Čísla
-z různých verzí enginu (0.20.7, 0.22.0, 0.24.2) a různých strojů
-(Strix Halo 128 GB vs. Gorgon Halo 192 GB) se nepřepočítávají; uvádíme
-raw hodnotu a podmínky.
+cache zapnutá, greedy, thinking off, přibližně 85 W sustained (u výrobce).
+Pondhouse měřil 0.23.4 s `HALOGEN_CTX=32768`, `HALOGEN_MAX_TOK=4096`,
+4 sloty pro 4 uživatele a 131 072 pro 131k test, teplota 0, thinking off;
+128GB stroj měl 512 MiB UMA carve-out a ~85,9 GiB GTT. Čísla z různých
+verzí enginu (0.20.7, 0.22.0, 0.23.4, 0.24.2) a různých strojů (Strix
+Halo 128 GB vs. Gorgon Halo 192 GB) se nepřepočítávají; uvádíme raw
+hodnotu a podmínky.
 
 ## Důvěryhodnost
 
-- **Důvěryhodnost:** střední. Pro Strix Halo jsou to měření výrobce
-  Halogenu; nezávislý test existuje jen pro Gorgon Halo 192 GB se starší
-  verzí 0.20.7.
+- **Důvěryhodnost:** střední. Pro Strix Halo existuje výrobcem publikované
+  měření i nezávislý test (Pondhouse Data, 0.23.4); pro Gorgon Halo jen
+  nezávislý test Petronella se starší 0.20.7.
 - **Kód / próza (Strix Halo, výrobce):** 100 / 70 tok/s (0.20.7,
   potvrzeno beze změny v 0.22.0).
 - **Prefill (Strix Halo, výrobce):** 1 983 / 1 876 / 1 796 tok/s na
   8k / 32k / 131k.
+- **Strix Halo 128 GB (Pondhouse, 0.23.4):** editace kódu 125,5 tok/s,
+  nový kód 94,7, německá próza 66,3; 4 uživatelé 107,1 celkem (29,1 na
+  stream), 8 uživatelů 130,9 (17,7 na stream); prefill 20k 1 839 tok/s
+  (TTFT 11,0 s), 131k 1 658 tok/s (TTFT 79,1 s).
 - **Gorgon Halo 192 GB (Petronella, 0.20.7):** 89,9 kód / 69,4 próza
   tok/s, prefill 2 314 @9k a 2 257 @37k.
 - **Chybí nezávislé měření na 0.24.2** jak pro Strix Halo, tak pro
@@ -82,6 +94,10 @@ aktivuje 6B parametrů; při průměrných 4,16 bitu na parametr v `v2` je to
 - **89,9 tok/s kód na Gorgon Halu** (Petronella, starší 0.20.7) je
   nižší než výrobcem uváděných 100 na Strix Halu; jiný stroj, jiná
   verze, jiný test.
+- **Nezávislý test na Strix Halu** (Pondhouse, 0.23.4) dává 125,5 tok/s
+  při editaci kódu (drafting pomáhá, protože většina textu zůstává) a
+  66,3 tok/s v německé próze — tedy stejný obraz: próza pod naivní
+  roofline, kód s draftingem nad ním.
 
 ## Co z toho plyne pro denní použití
 
@@ -93,41 +109,50 @@ aktivuje 6B parametrů; při průměrných 4,16 bitu na parametr v `v2` je to
 
 **Pozor:** TTFT v tabulce je **výpočet z prefillu** (`tokeny / prefill`),
 ne měření; skutečný studený TTFT navíc obsahuje načtení a frontu.
+Nezávislý test Pondhouse naměřil studený prompt 20 259 tokenů za 11,04 s
+(TTFT) = 1 839 tok/s a 130 986 tokenů za 79,10 s = 1 658 tok/s; výpočet
+pro 128k (~73 s) je tedy optimistický, reálný studený TTFT je ~79 s.
 Výrobcem uváděný agentní tah má první token 1,2 s a medián 2,1 s na
 kontextu 30–96k — to je jiný režim (prompt cache na opakovaném
 předponovém kontextu), ne studený 96k prompt.
 
-- **Chat:** 70–100 tok/s je pohodlné čtení bez problému.
+- **Chat:** 70–100 tok/s (výrobce) je pohodlné čtení bez problému;
+  nezávislý test dává 66,3 tok/s v německé próze a 125,5 při editaci kódu.
 - **Agent:** 100 tok/s na krátkém kontextu je velmi dobré; na dlouhém
-  studeném promptu počítejte s desítkami sekund před prvním tokenem.
-- **Dlouhé dokumenty:** 32k prompt ~17 s, 128k prompt ~73 s jen z
+  studeném promptu počítejte s desítkami sekund před prvním tokenem
+  (131k ~79 s v nezávislém testu).
+- **Dlouhé dokumenty:** 32k prompt ~17 s, 128k prompt ~73–79 s jen z
   prefillu. Prompt cache pomáhá, ale první dotaz je pomalý.
 - **Souběžnost:** 4 souběžné streamy dávaly ~113 tok/s celkem
-  (0.20.6) = ~28 tok/s na stream (výpočet); 16 streamů na Gorgon Halu
+  (0.20.6) = ~28 tok/s na stream (výpočet); nezávislý test 0.23.4 dal
+  107,1 tok/s celkem / 29,1 na stream (4 uživatelé, TTFT 0,51 s) a
+  130,9 celkem / 17,7 na stream (8 uživatelů); 16 streamů na Gorgon Halu
   163 tok/s = ~10 tok/s na stream (výpočet, jiný stroj a verze).
 - **Plánovací číslo:** pro jednoho uživatele berte spodní hranici
   výrobcem uváděného rozsahu **70 tok/s (próza)** a pro dlouhé studené
-  vstupy tabulku prefillu; 100 tok/s kódu je špička s draftingem, ne
+  vstupy tabulku prefillu; 100–125 tok/s kódu je špička s draftingem, ne
   univerzální hodnota pro kapacitní plánování.
 
 ## Kde je nejistota
 
-- Chybí nezávislé měření Halogenu 0.24.2 na Strix Halu 128 GB.
+- Chybí nezávislé měření Halogenu 0.24.2 na Strix Halu 128 GB; nezávislý
+  test Pondhouse je z 0.23.4.
 - Na Gorgon Halu 192 GB je jen nezávislý test starší 0.20.7; výrobce
   Gorgon Halo nejmenuje.
 - TTFT studeného promptu na jednotném vstupu výrobce neudává; tabulka
-  TTFT je výpočet z prefillu.
+  TTFT je výpočet z prefillu a liší se od naměřených hodnot Pondhouse
+  (jiné délky promptů, jiné carve-out).
 - Chybí měření na 128k+ kontextu a při 4+ souběžných uživatelích na
-  aktuální 0.24.2.
+  aktuální 0.24.2; Pondhouse měřil 4 a 8 uživatelů na 0.23.4.
 - Teplota, přesný power limit a chlazení nejsou u všech čísel uvedené
-  (výrobce uvádí ~85 W sustained).
+  (výrobce uvádí ~85 W sustained; Pondhouse 98,9–114,1 W podle zátěže).
 
 ## Co by změnilo závěr
 
 - Nezávislý test Halogenu 0.24.2 na Strix Halu i Gorgon Halu se stejnou
   konfigurací (výchozí `v2`).
-- Měření TTFT a prefillu na stejném studeném promptu.
-- Více reportů pro 128k+ kontext a pro 4 souběžné uživatele.
+- Měření TTFT a prefillu na stejném studeném promptu pro 8k a 32k.
+- Více reportů pro 128k+ kontext a pro 16+ souběžných uživatelů.
 - Srovnání `v2` a `ht43` na stejné úloze.
 
 ## Zdroje
@@ -136,4 +161,6 @@ předponovém kontextu), ne studený 96k prompt.
 - [Halogen — repozitář, README a dokumentace](https://github.com/peonist-ai/halogen-flash-server)
 - [Halogen — CHANGELOG](https://github.com/peonist-ai/halogen-flash-server/blob/main/CHANGELOG.md)
 - [Petronella Technology Group — benchmarky Ryzen AI Max+ 395 (Gorgon Halo, 21. 11. 2026, Halogen 0.20.7)](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/)
+- [Pondhouse Data — Qwen3.8 Flash Next na Strix Halo (Halogen 0.23.4, 22. 12. 2026)](https://www.pondhouse-data.com/blog/qwen38-flash-next-benchmark-strix-halo)
+- [Pondhouse Data — Halogen 0.23.4 update review (Qwen4, 13. 12. 2026)](https://www.pondhouse-data.com/blog/halogen-flash-server-0234-strix-halo-benchmark)
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)

@@ -125,10 +125,16 @@ balík a `ht5` kvalitnější 5bitová varianta; oba se vejdou na 128 GB,
   161–163 tok/s, 8 streamů 238–243 tok/s celkem, 64 streamů 436–449
   tok/s; prefill 3 417–3 856 tok/s na 8k a 3 353–3 601 na 32k.
   Drafting je zapnutý, čísla jsou bez HTTP fronty.
+- **Halogen / Strix Halo, nezávislý test (0.23.4):** Pondhouse Data
+  22. 12. 2026 naměřili 4 uživatelům 190,2 tok/s celkem (52,4 na stream),
+  16 streamům 465,6 tok/s, 32 streamům 511,0 tok/s; 126 tisíc tokenů
+  přečteno za 40,17 s (~3 138 tok/s). Bez `strict` prošel 5/6 úloh.
 - **oMLX / M5 Max 40c, 128 GB, `oQ4e-mtp` (0.8.5):** decode 144,6 tok/s
   na 4k, 178,9 na 32k a 107,7 na 128k; prefill 3 860 / 5 126 / 4 252
   tok/s na 4k / 32k / 128k; peak paměti 36,3 GB na 32k; batch 8×
-  333,5 tok/s celkem.
+  333,5 tok/s celkem. Novější komunitní test Jacar (0.8.6rc2, 768tokené
+  kódové odpovědi) dává 212,8 tok/s s Lightning MTP a 232,3 s DFlash2;
+  metoda je jiná než benchmark 0.8.5, čísla se nesčítají.
 - **RTX Spark:** v upstream Basaltu není žádný komunitní běh tohoto
   modelu na N1X. Podpora je dokumentovaná, čísla chybí — je to otevřená
   mezera.
@@ -177,3 +183,6 @@ balík a `ht5` kvalitnější 5bitová varianta; oba se vejdou na 128 GB,
 - [Halogen — CHANGELOG](https://github.com/peonist-ai/halogen-flash-server/blob/main/CHANGELOG.md)
 - [oMLX — benchmarky Qwen4-35B-A3B (egdoz225)](https://omlx.ai/benchmarks/performance/egdoz225)
 - [oMLX — benchmarky Qwen4-35B-A3B (vy02hnmq)](https://omlx.ai/benchmarks/performance/vy02hnmq)
+- [Jacar — Local LLM benchmarks on Apple Silicon (16. 12. 2026)](https://jacar.es/en/local-llm-benchmarks-apple-silicon/)
+- [Pondhouse Data — Qwen3.8 Flash Next na Strix Halo (Qwen4, 0.23.4)](https://www.pondhouse-data.com/blog/qwen38-flash-next-benchmark-strix-halo)
+- [Pondhouse Data — Halogen 0.23.4 update review (Qwen4)](https://www.pondhouse-data.com/blog/halogen-flash-server-0234-strix-halo-benchmark)

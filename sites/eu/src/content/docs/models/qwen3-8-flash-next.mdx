@@ -111,7 +111,11 @@ and quality on retrieval tasks can degrade.
   prefill **1,983 / 1,876 / 1,796 tok/s** at 8k / 32k / 131k; 0.22.0
   confirms the same quality and speed. Independent Petronella testing
   on Gorgon Halo 192 GB (0.20.7) measured **89.9 code / 69.4 prose
-  tok/s**. Current 0.24.2 still needs verification.
+  tok/s**. Independent Pondhouse Data testing on Strix Halo 128 GB
+  (0.23.4, 22 December 2026) measured **125.5 tok/s editing code**,
+  **66.3 German prose**, 4 users **107.1 tok/s total** (29.1 per stream)
+  and 131k tokens of prefill at **1,658 tok/s** (TTFT 79.1 s). Current
+  0.24.2 still needs verification.
 - **oMLX / M5 Max 40c, 128 GB:** community benchmarks with the 4-bit
   MTP setup put Qwen3.8 Flash Next at roughly **67–87 tok/s** decode
   at 32k–128k on an older 0.7.0 benchmark; across packs and versions
@@ -184,7 +188,8 @@ Internal use in a small company is unaffected.
 - [Basalt — community runs](https://github.com/jesdga95/basalt/tree/main/docs/community/runs)
 - [Halogen — performance and conditions](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
 - [Halogen — repository](https://github.com/peonist-ai/halogen-flash-server)
-- [Petronella — Ryzen AI Max+ 395 benchmarks](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/)
+- [Petronella - Ryzen AI Max+ 395 benchmarks](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/)
+- [Pondhouse Data - Qwen3.8 Flash Next on Strix Halo (0.23.4)](https://www.pondhouse-data.com/blog/qwen38-flash-next-benchmark-strix-halo)
 - [oMLX — benchmarks](https://omlx.ai/benchmarks/performance)
 - [oMLX — repository](https://github.com/jundot/omlx)
 - [Unsloth — Qwen3.8 Flash Next](https://unsloth.ai/docs/models/qwen3.8-next)

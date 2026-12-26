@@ -10,7 +10,8 @@ Windows, no WSL2); current version **0.24.2**. Where it supports a model it is
 by far the fastest path on this silicon, which is why it is the reference.
 
 > **Third-party data, not our own measurement.** Numbers are from the vendor's
-> `docs/performance.md` and one independent test on Gorgon Halo (Petronella).
+> `docs/performance.md` and independent tests: Petronella on Gorgon Halo
+> 192 GB (0.20.7) and Pondhouse Data on Strix Halo 128 GB (0.23.4).
 
 ## What Halogen runs
 
@@ -50,6 +51,16 @@ re-measurement. Qwen4-35B-A3B (0.22.0, ht4): ~161 tok/s single-stream code,
 436–449 tok/s at 64 streams, prefill 3,417–3,856 tok/s @8K. Qwen3.8-27B
 (0.21.0, ht4): 37.9 tok/s with drafting (15.1 without).
 
+**Independent tests (Pondhouse Data, Strix Halo 128 GB, Halogen 0.23.4):**
+Qwen3.8 Flash Next — code editing 125.5 tok/s, new code 94.7, German prose
+66.3; 4 users 107.1 tok/s total (29.1 per stream, TTFT 0.51 s), 8 users
+130.9 total (17.7 per stream); prefill 20k tokens 1,839 tok/s (TTFT 11.0 s),
+131k tokens 1,658 tok/s (TTFT 79.1 s). Qwen4-35B-A3B — 4 users 190.2 tok/s
+total (52.4 per stream), 16 streams 465.6 tok/s, 32 streams 511.0 tok/s,
+126k tokens read in 40.2 s. These use different methods and versions from
+the vendor figures; raw values and conditions are in
+[measurements](/sources/measurements/).
+
 ## Read next
 
 - [Guide: Strix Halo](/guides/strix-halo/) · [Strix Halo](/devices/strix-halo/) · [Gorgon Halo](/devices/gorgon-halo/)
@@ -61,3 +72,5 @@ re-measurement. Qwen4-35B-A3B (0.22.0, ht4): ~161 tok/s single-stream code,
 - [Performance (docs/performance.md)](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
 - [Getting started](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/getting-started.md) and [EULA](https://github.com/peonist-ai/halogen-flash-server/blob/main/LICENSE.md)
 - [Petronella — Gorgon Halo 192 GB](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/)
+- [Pondhouse Data — Qwen3.8 Flash Next on Strix Halo (0.23.4)](https://www.pondhouse-data.com/blog/qwen38-flash-next-benchmark-strix-halo)
+- [Pondhouse Data — Halogen 0.23.4 update review (Qwen4)](https://www.pondhouse-data.com/blog/halogen-flash-server-0234-strix-halo-benchmark)

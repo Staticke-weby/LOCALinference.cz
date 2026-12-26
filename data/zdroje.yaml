@@ -1655,3 +1655,22 @@
   posledni_kontrola: 2026-12-26
   stav: ok
 
+- id: pondhouse-qwen38-strix-halo
+  nazev: "Pondhouse Data - Qwen3.8 Flash-Next na Strix Halo (Halogen vs llama.cpp)"
+  url: https://www.pondhouse-data.com/blog/qwen38-flash-next-benchmark-strix-halo
+  typ: html
+  co_sledujeme: [mereni, vykon]
+  frekvence: mesicne
+  priorita: stredni
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: pondhouse-halogen-0234-strix-halo
+  nazev: "Pondhouse Data - Halogen 0.23.4 na Strix Halo (Qwen4, A/B 0.22.4 vs 0.23.4)"
+  url: https://www.pondhouse-data.com/blog/halogen-flash-server-0234-strix-halo-benchmark
+  typ: html
+  co_sledujeme: [mereni, vykon]
+  frekvence: mesicne
+  priorita: stredni
+  posledni_kontrola: 2026-12-26
+  stav: ok

@@ -918,7 +918,7 @@ polozky:
   - id: B10-03
     oblast: mereni
     titulek: "Halogen 0.24.2 na Strix Halo"
-    co_chybi: "Chybí čísla aktuálního image Halogenu 0.24.2 na Strix Halo; v datech jsou hodnoty z 0.20.7/0.21.0/0.22.0."
+    co_chybi: "Chybí čísla přímo image Halogenu 0.24.2 na Strix Halo; v datech jsou hodnoty z 0.20.7–0.22.0 a nezávislý test Pondhouse z 0.23.4 (22. 12. 2026)."
     kde:
       - zarizeni/strix-halo
       - enginy/halogen
@@ -950,7 +950,7 @@ polozky:
   - id: B10-05
     oblast: mereni
     titulek: "oMLX 0.8.9 na M5 Max 128 GB"
-    co_chybi: "Chybí čísla aktuálního oMLX 0.8.9 pro referenční balík oQ4e-mtp na M5 Max 128 GB; v datech jsou starší session 0.7.0/0.8.5."
+    co_chybi: "Chybí čísla přímo oMLX 0.8.9 pro referenční balík oQ4e-mtp na M5 Max 128 GB u Qwen3.8 Flash Next, Qwen4-35B-A3B a Qwen3.8-27B; v datech jsou starší session 0.7.0–0.8.6rc2. Mistral 5 Nano má 0.8.9 session."
     kde:
       - zarizeni/mac-studio
       - zarizeni/macbook-pro
