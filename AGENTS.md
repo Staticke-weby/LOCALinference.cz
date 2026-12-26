@@ -9,6 +9,13 @@ Web není zpravodajský magazín ani recenzní server. Je to **živý průvodce 
 pro každé hotové zařízení ukazuje, které současné modely na něm poběží, jak rychle
 a co od nich čtenář může čekat.
 
+> **Strategie od 26. 12. 2026:** tři referenční enginy podle platformy —
+> **Basalt** pro NVIDIA (DGX Spark, RTX Spark), **Halogen** pro AMD gfx1151
+> (Strix Halo, Gorgon Halo) a **oMLX** pro Apple Silicon (Mac Studio, MacBook
+> Pro). Katalog je multi-modelový. Podrobná pravidla, rozhodnutí a plán
+> migrace jsou v [`plan-nove-strategie.md`](plan-nove-strategie.md), ověření
+> v [`overeni-nove-strategie.md`](overeni-nove-strategie.md).
+
 ---
 
 ## 1. Vymezení obsahu — co na web patří a co ne
@@ -18,11 +25,26 @@ a co od nich čtenář může čekat.
 - **Jen hotová zařízení se 128 GB a více unified paměti.** DGX Spark,
   RTX Spark mini/notebook, OEM boxy se Strix Halo. Nic, co si člověk
   skládá z komponent, a nic pod 128 GB.
-- **Jediný model katalogu je Qwen3.8 Flash Next** na **128 GB**.
-  Jiné modely nezařazujeme; zmínit je lze jen jako varování nebo
-  vysvětlující srovnání, nikdy jako doporučení.
-- **MoE modely** s malým počtem aktivních parametrů. Dense modely zmiňujeme
-  jen jako varování („na této krabici to poběží 5 tok/s, to není použitelné“).
+- **Tři referenční enginy podle platformy:** **Basalt** (jen upstream, ne
+  forky) pro NVIDIA — DGX Spark, RTX Spark mini a notebook; **Halogen** pro
+  AMD gfx1151 (Strix Halo, Gorgon Halo); **oMLX** pro Apple Silicon (Mac
+  Studio, MacBook Pro). Každé zařízení má jeden referenční engine; čísla
+  v katalogu jsou jen z něj. Ostatní enginy (Ollama, LM Studio, vLLM,
+  llama.cpp, SGLang, TensorFold, forky…) se nedoporučují — lze je zmínit jen
+  ve slovníku nebo jako vysvětlení „proč ne / co je jinak“, nikdy jako
+  referenční cestu ani jako čísla v katalogu.
+- **Multi-modelový katalog.** Základní model je Qwen3.8 Flash Next; zařazují
+  se i další modely snadno dostupné s referenčními enginy, které se vejdou na
+  128 GB zařízení (první vlna: Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B).
+  Model musí podporovat alespoň jeden referenční engine; u každého modelu je
+  matice podpory Basalt / Halogen / oMLX (ano/ne + balík + minimální verze
+  enginu) a „ne“ se nezamlčuje.
+- **Každé číslo v katalogu je vázané na verzi enginu, modelu a balík.**
+  Verze enginu mění výkon i o desítky procent; měření bez `engine_verze`,
+  verze/revize modelu, `balik` a data nepatří do katalogu.
+- **MoE modely** s malým počtem aktivních parametrů. Dense modely zařazujeme
+  jen s výslovným zdůvodněním (např. Qwen3.8-27B s nižší souběžností); dense
+  model, který na zařízení poběží nepoužitelně, je jen varování.
 - **Jen modely, které se celé vejdou na jedno zařízení** — včetně KV cache
   a rozumného kontextu. Modely, které vyžadují pool, tensor parallel mezi
   boxy nebo offload do pomalejší paměti, do katalogu nezařazujeme.
@@ -40,6 +62,7 @@ a co od nich čtenář může čekat.
 - Trénink a fine-tuning modelů.
 - Historické a jiné modely jako doporučení.
 - Obecné AI novinky, které se netýkají lokálního provozu.
+- YouTube videa a jejich fronta (pipeline zrušena 26. 12. 2026) — žádná přidaná hodnota.
 - Marketingové fráze, affiláty bez označení, „revoluce“ a „game-changer“.
 
 ---
@@ -68,8 +91,10 @@ ML inženýři ani lidé, kteří chtějí benchmarky.
 - Piš **česky, jasně a konkrétně**. Čtenář má být technicky zvídavý, ale
   nemusí být strojař. Každý odborný pojem při prvním výskytu vysvětli jednou větou.
 - Krátké věty, činný rod, oslovování čtenáře („zjistíte“, „vyberte“).
-- Technické názvy nech v originále: DGX Spark, RTX Spark, Strix Halo, vLLM,
-  llama.cpp, MoE, TTFT, prefill, tok/s. Vysvětli je, ale nepřekládej.
+- Technické názvy nech v originále: DGX Spark, RTX Spark, Strix Halo, Basalt,
+  Halogen, oMLX, MoE, TTFT, prefill, tok/s. Vysvětli je, ale nepřekládej.
+  Staré enginy (vLLM, llama.cpp, Ollama, LM Studio…) jen jako výklad, ne
+  doporučení.
 - Čísla piš po česku: desetinná čárka, tisíce s mezerou (6 950 USD, 70 tok/s).
 - Nepoužívej „suverenita“, „revoluce“, „unikátní řešení“, „game-changer“.
 - Anglická mutace není doslovný překlad. Přizpůsob idiomaticky, ale fakta
@@ -93,9 +118,12 @@ Toto je nejdůležitější pravidlo projektu.
   Formát v datech: `overeno: 2026-11-04`, `zdroj: https://…`.
 - **Rozlišuj typy údajů:**
   - `namereno` — měření **převzaté od zdroje**, ne naše. Vždy uveď
-    `mereno_kym` (`vyrobce` / `nezavisle` / `komunita`), zařízení, model,
-    kvantizaci, engine a jeho verzi, délku kontextu, souběžnost a další
-    nastavení, které výsledek ovlivňuje (MTP, KV cache, flash attention).
+    `mereno_kym` (`vyrobce` / `nezavisle` / `komunita`), zařízení, model
+    (+ verzi/revizi modelu), kvantizaci/balík, referenční engine (`basalt` /
+    `halogen` / `omlx`) a jeho verzi, délku kontextu, souběžnost, fixturu
+    (kód / próza / JSON / konverzace / agregát) a další nastavení, které
+    výsledek ovlivňuje (MTP/drafter, KV cache, prompt cache, flash
+    attention, teplota, power limit).
   - `vypocet` — odvozené z **podložených vstupů** (roofline, kapacita).
     Uveď vzorec a zdroje vstupů. Nikdy to nevydávej za měření.
   - `vlastni` — nepoužíváme a neplánujeme; vlastní měření neprovádíme.
@@ -182,20 +210,22 @@ Toto je nejdůležitější pravidlo projektu.
 
 | Co | Odkud |
 |---|---|
-| Qwen modely, model cards, benchmarky | `qwen.ai/blog`, Hugging Face `Qwen/*` |
-| vLLM recepty a konfigurace | `recipes.vllm.ai` |
-| SGLang recepty | `docs.sglang.io` |
-| llama.cpp a komunitní měření | GitHub `ggml-org/llama.cpp`, `llamaperf` |
-| Nezávislé inference benchmarky | `inferencex.semianalysis.com` |
+| Qwen a další modely: model cards, benchmarky, balíky | `qwen.ai/blog`, Hugging Face `Qwen/*` a další vydavatelé |
+| Basalt (NVIDIA): engine, balíky, komunitní běhy | `basaltllm.com`, GitHub `jesdga95/basalt`, `docs/community/runs/` |
+| Halogen (AMD gfx1151): engine, měření, balíky | GitHub `peonist-ai/halogen-flash-server`, `docs/performance.md`, Hugging Face `peonist-ai/*` |
+| oMLX (Apple Silicon): engine, oQ kvantizace, benchmarky | GitHub `jundot/omlx`, `docs/oQ_Quantization.md`, `omlx.ai/benchmarks` |
+| Nezávislé inference benchmarky a recenze | `inferencex.semianalysis.com`, nezávislé recenze a testy |
 | NVIDIA DGX Spark / Station | `nvidia.com`, dokumentace, GTC |
 | NVIDIA RTX Spark | `nvidia.com`, Windows on Arm porting guide, OEM nabídky |
-| vLLM na Windows ARM64 | GitHub `devjeonghwan/vllm-for-rtx-spark`, NVIDIA forum |
-| AMD Strix Halo | `amd.com`, OEM stránky (GMKtec, Minisforum, HP…) |
+| AMD Strix Halo / Gorgon Halo | `amd.com`, OEM stránky (GMKtec, Minisforum, HP…) |
 | Ceny a dostupnost | oficiální obchody výrobců a OEM, s datem |
 | Kurzy pro přepočet | ČNB (CZK), ECB (EUR), s datem |
 
-Nový zdroj přidávej jen tehdy, když je jasné, **co z něj na web teče**
-(konkrétní tabulka nebo stránka), a zapiš ho do `data/zdroje.yaml`.
+Staré zdroje (recipes.vllm.ai, llamaperf, Gufo, Strata, TensorFold…) se
+v katalogu nepoužívají; mohou zůstat jen u výkladu nebo historie, nikdy
+jako zdroj čísel v katalogu. Nový zdroj přidávej jen tehdy, když je jasné,
+**co z něj na web teče** (konkrétní tabulka nebo stránka), a zapiš ho do
+`data/zdroje.yaml`.
 
 ### 3.1 Správa zdrojů a aktualizace
 
@@ -203,39 +233,42 @@ Web stojí na datech, která stárnou. Proto má každý zdroj a každý údaj
 vlastní evidenci:
 
 - **`data/zdroje.yaml`** — registr zdrojů. U každého: `id`, `nazev`, `url`,
-  `typ` (`rss`, `youtube`, `github`, `hf`, `html`, `api`), `co_sledujeme`, `frekvence`,
+  `typ` (`rss`, `github`, `hf`, `html`, `api`), `co_sledujeme`, `frekvence`,
   `priorita`, `posledni_kontrola`, `stav`.
 - **`data/kurzy.yaml`** — kurzy ČNB a ECB s datem a zdrojem.
-- **`data/mereni.yaml`** — každé měření s konfigurací (viz níže).
+- **`data/enginy.yaml`** — tři referenční enginy (basalt, halogen, omlx):
+  platforma, aktuální verze a datum vydání, licence, požadavky, stránka,
+  zdroje, datum ověření.
+- **`data/modely.yaml`** — více modelů; každý nese `verze`/`revizi`, `baliky`
+  (engine × balík: název, velikost, bpw, min. RAM, zdroj, `referencni`) a
+  `podpora` (basalt / halogen / omlx: ano/ne, minimální verze enginu,
+  poznámka).
+- **`data/mereni.yaml`** — každé měření s konfigurací (viz níže); jen
+  referenční engine daného zařízení, s `engine_verze`, modelem/verzí, balíkem
+  a fixturou.
 - **`data/zmeny.yaml`** — ručně psaný changelog: co se změnilo, kdy a které
   stránky se to týká.
 - **`data/chybi.yaml`** — registr mezer: co chybí, kde, proč, kde hledat,
   priorita, stav a dávka. Přehled generuje `npm run chybi`.
-- **`data/videa.yaml`** — fronta YouTube videí k zařízením. Hlídač do ní
-  nová videa jen přidává; hodnocení dělá `npm run videa:hodnotit`
-  automaticky z popisu videa a dostupných titulků (`kvalita` 1–5,
-  `stav: prohlednuto`, `auto: true`). Ruční zásah je jen volitelná
-  korekce: `pouzito` (číslo je na webu), `zamitnuto` (s důvodem).
-  Novější videa mají přednost — software a návody stárnou; u videí
-  starších než 6 měsíců ověřit verzi enginu a modelu. Hledá se za
-  poslední měsíc (YouTube „tento měsíc“), protože web se aktualizuje
-  aspoň jednou měsíčně. Přehled `npm run videa`, zápis `videa.md` přes
-  `npm run videa:zapis`, kontrola `npm run check:videa`.
+- **YouTube pipeline byla zrušena** (26. 12. 2026): žádná `data/videa.yaml`,
+  žádné skripty `videa*`, žádné YouTube zdroje. Videa se nesledují ani
+  nepublikují.
 - **`scripts/hlidac.mjs`** — pravidelná kontrola zdrojů. Umí RSS/Atom,
   GitHub releases, změny model card na Hugging Face a hash klíčové části
-  HTML stránky. U RSS a YouTube ukládá položky a reportuje **nové titulky
-  s odkazy**; u RSS bere posledních 90 dní, u YouTube poslední měsíc.
-  Volitelný `filtr` omezí položky podle slov v titulku.
-  `typ: youtube` čte výsledky hledání seřazené od nejnovějších. Porovná
-  stav s `data/stav-zdroju.json`, vypíše report a případně založí issue.
+  HTML stránky. Hlídá vydání enginů (Basalt a oMLX přes GitHub releases,
+  Halogen přes tagy / `CHANGELOG.md`) a změny seznamů dostupných modelů
+  enginů. Nové verze a modely reportuje jako podnět k reverifikaci čísel
+  (Basalt mezi verzemi mění výkon modelů i o desítky procent). U RSS ukládá
+  položky a reportuje nové titulky s odkazy; bere posledních 90 dní.
+  Volitelný `filtr` omezí položky podle slov v titulku. Porovná stav
+  s `data/stav-zdroju.json`, vypíše report a případně založí issue.
   **Nikdy nemění obsah sám.**
 - **Týdenní běh** — scheduled task v OpenChamber, pondělí 09:00
-  Europe/Prague: spustí `npm run hlidac` a `npm run videa:hodnotit`,
-  commitne `data/stav-zdroju.json` a `data/videa.yaml` a report
-  roztřídí (ceny, nové titulky, chyby zdrojů). Běží tam proto, že na
-  report navazuje triage; počítač s OpenChamber ale musí být zapnutý.
-  Součástí běhu je **kontrola Alza.cz v OpenChamber browseru**: zdroje
-  `alza-*` jsou `kontrola: manual`, protože fetch vrací 403, ale agent
+  Europe/Prague: spustí `npm run hlidac`, commitne `data/stav-zdroju.json`
+  a report roztřídí (ceny, nové verze enginů a modelů, chyby zdrojů). Běží
+  tam proto, že na report navazuje triage; počítač s OpenChamber ale musí být
+  zapnutý. Součástí běhu je **kontrola Alza.cz v OpenChamber browseru**:
+  zdroje `alza-*` jsou `kontrola: manual`, protože fetch vrací 403, ale agent
   kategorie a produkty v prohlížeči otevře a ověří cenu i dostupnost
   u katalogových SKU. Postup a úskalí jsou v 3.4. Změny zapíše do
   `data/*-oem.yaml`, `data/historie-cen.yaml`, `data/zarizeni.yaml`
@@ -251,6 +284,12 @@ vlastní evidenci:
 
 Pravidlo: **každý údaj má svého vlastníka a datum kontroly.** Když se zdroj
 nedá ověřit, údaj se označí `[DOPLNIT]` nebo se z webu odstraní.
+
+- **Aktualizace po vydání enginu nebo nové revizi modelu:** zkontrolovat
+  release notes / changelog → zjistit, kterých modelů a metrik se změna týká
+  → aktualizovat `engine_verze` / verzi modelu → přeměřit nebo doplnit čísla
+  → datum `overeno` i `last_verified` → zapsat do `zmeny.yaml`. Číslo bez
+  verze enginu je v katalogu vada.
 
 **Zmizelý zdroj nebo nabídka se odstraňuje, nearchivuje.** Když se produkt
 přestal prodávat, stránka vrací 404 nebo model zmizel a nenajde se náhradní
@@ -297,11 +336,16 @@ vlastní cestu: `data/objevy.yaml` a postup v `postup-objevovani.md`.
 
 - **Kandidát jde nejdřív do objevů**, ne rovnou do katalogu. Má `typ`,
   `nazev`, `url`, `proc`, `stav` a datum.
-- **Týdně** se projde trending na Hugging Face, Qwen blog, r/LocalLLaMA,
-  GitHub releases a české ceny. **Měsíčně** OEM stránky, nezávislá
-  měření a Search Console.
-- **Filtr:** jen 128 GB+ turnkey zařízení, jen Qwen3.8 Flash Next jako
-  model katalogu, generativní modely zvlášť, vše s veřejným zdrojem.
+- **Týdně** se projde trending na Hugging Face, nové modely na HF, vydání
+  a seznamy modelů tří referenčních enginů, r/LocalLLaMA a české ceny.
+  **Měsíčně** OEM stránky, nezávislá měření a Search Console.
+- **Filtr:** jen 128 GB+ turnkey zařízení, generativní modely zvlášť, vše
+  s veřejným zdrojem. **Modely:** katalogový model = kterýkoli model snadno
+  dostupný s alespoň jedním referenčním enginem (Basalt / Halogen / oMLX),
+  který se vejde na 128 GB zařízení včetně KV cache. U kandidáta ověřit
+  podporu ve všech třech enginech (matice `podpora`), balíky, licenci a
+  minimální verzi enginu. Základní model je Qwen3.8 Flash Next; další
+  první vlna Qwen4-35B-A3B a Qwen3.8-27B.
 - **Triage:** patří to na web? je to nové? dá se to doložit? má to
   hodnotu pro čtenáře?
 - **Po schválení** vznikne stránka nebo záznam v `data/*.yaml`; chybějící
@@ -353,27 +397,39 @@ Povinné části:
    metodiku), pokud stránka obsahuje čísla od zdrojů.
 1. H1 + jednořádkový verdikt („Nejlevnější cesta k 128 GB paměti“).
 2. Rychlá fakta: paměť, propustnost, cena (CZK k datu, USD v závorce), forma, OS,
-   software, příkon.
-3. **Co na něm poběží** — tabulka modelů s kvantizací, kontextem, rychlostí,
-   typem údaje (naměřeno / výpočet) a důvěryhodností.
+   **referenční engine + verze**, příkon.
+3. **Co na něm poběží** — modely, které podporuje referenční engine zařízení;
+   tabulka měření s balíkem, kontextem, rychlostí, typem údaje (naměřeno /
+   výpočet) a důvěryhodností. Čísla jen z referenčního enginu zařízení.
 4. **Jak rychle** — krátký a dlouhý kontext, TTFT, prefill, souběžnost.
 5. **Kontext, který zařízení reálně udrží** — 32k / 128k / 262k a co to
    udělá se souběžností.
 6. **Co od toho čekat** — pro koho ano, pro koho ne, kde je limit.
-7. **Na co si dát pozor** — throttling, ROCm, uzavřený stack, cena paměti…
+7. **Na co si dát pozor** — throttling, omezení enginu (Halogen jen nativní
+   Linux; Basalt Windows Arm64 vyžaduje CUDA 13.4+ / R616; oMLX macOS 15+),
+   uzavřený stack, cena paměti…
 8. Zdroje + `last_verified`.
+
+U každého zařízení je odkaz na stránku jeho referenčního enginu (`/enginy/…`)
+a jeho omezení. Kde nejsou upstream data pro danou kombinaci (např. Basalt na
+RTX Spark), uvádí se jen doložená podpora a mezera v `chybi.yaml`, ne čísla
+forků.
 
 ### Stránka modelu
 
 0. Krátká věta „Toto jsou převzatá měření, ne naše“ (nebo odkaz na
    metodiku), pokud stránka obsahuje čísla od zdrojů.
 1. H1 + pozice modelu („spodní hranice, která stačí na denní práci“).
-2. Specifikace: celkové/aktivní parametry, **nativní maximum kontextu**,
-   **doporučený provozní kontext**, modality (vision jako výchozí), licence,
-   velikost vah při kvantizacích.
+2. Specifikace: celkové/aktivní parametry, **verze/revize modelu**, **nativní
+   maximum kontextu**, **doporučený provozní kontext**, modality (vision jako
+   výchozí), licence, velikost vah při kvantizacích podle balíků.
 3. **Co umí** — benchmarky, čeština, nástroje, vidění, silné a slabé stránky.
-4. **Kolik potřebuje paměti** — tabulka kvantizací a minimální zařízení.
-5. **Jak rychle na zařízeních** — naměřeno vs. vypočteno, včetně konfigurace.
+4. **Kolik potřebuje paměti a na čem poběží** — tabulka balíků podle
+   referenčních enginů (`basalt` / `halogen` / `omlx`), minimální zařízení;
+   **matice podpory** s „ano/ne“ pro všechny tři enginy + minimální verze
+   enginu; „ne“ se nezamlčuje.
+5. **Jak rychle na zařízeních** — naměřeno vs. vypočteno, včetně verze
+   enginu, balíku a konfigurace.
 6. **Kontext: maximum není doporučení** — kde je kvalita nejlepší, co zvládne
    zařízení, kde se rozpadá souběžnost.
 7. **Kde dává smysl a kde ne.**
@@ -383,40 +439,47 @@ Povinné části:
 
 Pro každou platformu jeden návod „první spuštění“:
 
-1. **Co budete potřebovat** — OS, ovladače, místo na disku, účet.
+1. **Co budete potřebovat** — OS, ovladače, místo na disku, účet; u Halogenu
+   nativní Linux + UMA carve-out na minimu + jádro se SVM, u Basaltu CUDA
+   13+ / R580+ (Windows Arm64 CUDA 13.4+ / R616), u oMLX macOS 15+.
 2. **Krok 1: první boot / aktualizace** — přesné příkazy nebo odkazy.
 3. **Krok 2: ověření GPU** — `nvidia-smi`, `rocminfo` nebo ekvivalent.
 4. **Krok 3: rychlý test** — menší model, ať uživatel do 30 minut vidí
    odpověď.
-5. **Krok 4: plný Qwen3.8 Flash Next** — oficiální recept, varování
-   na velikost a dobu načtení.
+5. **Krok 4: plný model** — postup na referenčním enginu (Basalt / Halogen /
+   oMLX), oficiální příkazy, varování na velikost a dobu načtení.
 6. **Krok 5: připojení z jiného zařízení** — API, port, bezpečnost.
-7. **Když to nefunguje** — tabulka příznaků a kontrol.
+7. **Když to nefunguje** — tabulka příznaků a kontrol podle enginu.
 8. Zdroje + `last_verified`.
 
-**Pravidla:** každý příkaz má zdroj (oficiální dokumentace především);
+**Pravidla:** každý příkaz má zdroj (oficiální dokumentace enginů především);
 když je krok komunitní, označ to. Nikdy netvrď, že jsme postup testovali.
-U více zařízení se stejným OS použij jeden návod a jen na něj odkaž.
+Návody vedou na referenční engine platformy; staré enginy jen jako poznámka
+„co je jinak“.
 
 ### Datový list měření
 
 Každý záznam musí mít:
 
-- datum, zařízení, model,
-- **kdo měřil** (`mereno_kym`: vyrobce / nezavisle / komunita / my),
+- datum, zařízení, model (+ verze/revize modelu),
+- **kdo měřil** (`mereno_kym`: vyrobce / nezavisle / komunita),
 - **důvěryhodnost** (`vysoka` / `stredni` / `nizka`) a proč,
-- kvantizaci (NVFP4, FP8, GGUF Q4_K_M, MLX 4bit…),
-- engine a verzi (vLLM 0.30, llama.cpp b1234, MLX…),
+- referenční engine zařízení (`basalt` / `halogen` / `omlx`) a jeho verzi
+  (`engine_verze`),
+- balík (`balik`) a kvantizaci (NVFP4-DQ6_K, Halogen v2, oMLX oQ4e-mtp…),
+- fixturu (`fixtura`: kód / próza / JSON / konverzace / agregát),
 - kontext (délku promptu a kontextový strop),
 - TTFT, prefill tok/s, decode tok/s, agregát a souběžnost,
-- nastavení, které může výsledek ovlivnit: MTP, KV cache dtype,
-  flash attention, chunked prefill, teplota, power limit,
+- nastavení, které může výsledek ovlivnit: MTP/drafter, KV cache dtype,
+  prompt cache, flash attention, chunked prefill, teplota, power limit,
 - typ (`namereno` / `vypocet`; `vlastni` nepoužíváme) a zdroj,
 - **rozptyl** nebo jiné zdroje se stejnou konfigurací,
 - **interpretaci**: co z čísla plyne pro denní použití a kde je limit.
 
 Když nastavení neznáme, napiš `[DOPLNIT]` — nikdy nevynechávej mlčky.
-Když se zdroje rozcházejí, uveď oba a napiš, čím to je.
+Když se zdroje rozcházejí, uveď oba a napiš, čím to je. Měření jiných enginů
+než referenčních se do `data/mereni.yaml` nezařazují; výjimkou je jen
+výslovně označený výklad mimo katalog.
 
 ### Vysvětlující stránka
 
@@ -433,7 +496,7 @@ Když se zdroje rozcházejí, uveď oba a napiš, čím to je.
   (11ty bylo zvažováno, ale záměr „stejná šablona jako OpenWork“ převážil.)
 - **Node 22+** je potřeba pro build. **Python 3.12+** doporučujeme na
   pomocné skripty agenta, měření, zpracování dat a práci s modely
-  (vLLM, llama.cpp, convertory). Není potřeba pro samotný běh webu.
+  (Basalt, Halogen, oMLX, convertory). Není potřeba pro samotný běh webu.
 - Výstup: čistě statický web, žádný JavaScript, který není nutný.
   Povolené výjimky: vyhledávání (Pagefind, součást Starlightu), filtr tabulek,
   kalkulačka — vše musí fungovat i bez JS, jen s omezenou funkcí.
@@ -495,8 +558,8 @@ Když se zdroje rozcházejí, uveď oba a napiš, čím to je.
   jeden H1, klíčová slova v podnadpisech.
 - Hledané termíny: „lokální AI“, „lokální modely“, „AI na vlastním počítači“,
   „DGX Spark“, „Strix Halo“, „RTX Spark“, „kolik stojí lokální AI“,
-  „Qwen3.8 Flash Next“, „128 GB unified paměť“,
-  „jak rychle běží lokální model“.
+  „Qwen3.8 Flash Next“, „Qwen4-35B-A3B“, „Qwen3.8-27B“, „128 GB unified paměť“,
+  „Basalt“, „Halogen“, „oMLX“, „jak rychle běží lokální model“.
 - Interní prolinkování mezi zařízením, modelem a vysvětlením rychlosti.
 - Žádné přeplňování klíčovými slovy na úkor čitelnosti.
 
@@ -529,4 +592,8 @@ Když se zdroje rozcházejí, uveď oba a napiš, čím to je.
       `0f31f779-c9bd-4e31-9745-19b8b425be0b`, EN =
       `94da2420-aa54-4b76-a614-ca06835a2138`. Skript je v `head`
       `astro.config.mjs`; EN ID se vloží při vzniku `sites/eu`.
+- [x] Strategie od 26. 12. 2026: tři referenční enginy (Basalt / Halogen /
+      oMLX), jen upstream Basalt, multi-modelový katalog, bez YouTube
+      pipeline. Rozhodnutí R1–R6 a plán migrace: `plan-nove-strategie.md`,
+      ověření: `overeni-nove-strategie.md`.
 - Vlastní měření: **ne** — data přebíráme a interpretujeme (viz `o-webu/metodika`).

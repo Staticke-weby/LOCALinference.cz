@@ -19,13 +19,14 @@ A když je zařazený, ale chybí mu data, založí se položka v **registru mez
 
 | Zdroj | Co z něj teče | Frekvence |
 |---|---|---|
-| [Hugging Face trending](https://huggingface.co/models?sort=trending) | nové modely, licence, model cards | týdně |
-| [Qwen blog](https://qwen.ai/blog) a Qwen na HF | nové verze jediného modelu katalogu | týdně |
+| [Hugging Face trending](https://huggingface.co/models?sort=trending) | nové modely, licence, model cards, balíky | týdně |
+| [Qwen blog](https://qwen.ai/blog) a model cards na HF | nové verze modelů, které už v katalogu jsou | týdně |
+| Releases, changelog a seznamy modelů referenčních enginů | **Basalt** (`docs/models/index.md`, releases), **oMLX** (releases, oQ supported models), **Halogen** (README, changelog, tagy) | týdně |
 | [r/LocalLLaMA](https://www.reddit.com/r/LocalLLaMA/) | komunitní měření, zkušenosti, varování | týdně |
-| GitHub trending a releases | runtime (vLLM, llama.cpp, ComfyUI), nástroje | týdně |
+| GitHub trending a releases | nástroje, ComfyUI a generativní ekosystém | týdně |
 | NVIDIA, AMD, OEM stránky | nová zařízení se 128 GB+ | měsíčně |
 | Alza, CZC, Mironet | české ceny a dostupnost | týdně |
-| [llamaperf](https://llamaperf.com/), [InferenceX](https://inferencex.semianalysis.com/), [LocalAgentBoard](https://localagentboard.com/) | nezávislá měření | měsíčně |
+| [InferenceX](https://inferencex.semianalysis.com/), [LocalAgentBoard](https://localagentboard.com/), nezávislé recenze | nezávislá měření | měsíčně |
 | Google Search Console | dotazy, na které web neodpovídá | měsíčně |
 | Diskuze, e-maily, dotazy čtenářů | témata a nejasnosti | průběžně |
 
@@ -57,8 +58,14 @@ Tvrdá pravidla z `AGENTS.md`:
 
 - **Jen hotová zařízení se 128 GB a více unified paměti.** Žádné whiteboxy,
   racky ani modely na dvou boxech.
-- **Model katalogu je jen Qwen3.8 Flash Next.** Jiné LLM jen jako varování
-  nebo srovnání, nikdy jako doporučení.
+- **Katalogové modely:** kterýkoli model snadno dostupný s alespoň jedním
+  referenčním enginem (Basalt / Halogen / oMLX), který se vejde na 128 GB
+  zařízení včetně KV cache. U kandidáta ověřit matici podpory ve všech třech
+  enginech (ano/ne + balík + minimální verze enginu). Základní model je Qwen3.8
+  Flash Next; další první vlna Qwen4-35B-A3B a Qwen3.8-27B.
+- **Ostatní enginy (Ollama, LM Studio, vLLM, llama.cpp, TensorFold, forky…)
+  nejsou referenční.** Web je může vysvětlit ve slovníku, ale nedoporučuje je
+  a nedává z nich čísla do katalogu.
 - **Generativní modely** mají vlastní databázi a vlastní pravidla (licence,
   nároky, rychlost).
 - **Musí se vejít na jedno zařízení** včetně KV cache a rozumného kontextu.
@@ -83,10 +90,13 @@ provozovatele, ne pro automatické zařazení.
 Nový nápad
   ├─ zařízení ≥128 GB, turnkey? ── ne → zamítnout
   │     └─ ano → nová OEM varianta nebo stránka zařízení
-  ├─ LLM? ── ano → je to Qwen3.8 Flash Next? ── ne → jen varování
-  │     └─ ano → nová verze nebo kvantizace
+  ├─ LLM? ── ano → podporuje ho alespoň jeden referenční engine (Basalt /
+  │                Halogen / oMLX) a vejde se na 128 GB?
+  │     ├─ ne → zamítnout (nebo jen výklad mimo katalog)
+  │     └─ ano → data/modely.yaml (balíky, podpora, stránka) + měření
   ├─ generativní model? ── ano → data/generativni-modely.yaml + licence
-  ├─ runtime nebo nástroj? ── ano → ověřit, co mění na datech
+  ├─ referenční engine / jeho nová verze? ── ano → ověřit, které modely
+  │     a metriky se mění; data/enginy.yaml, data/mereni.yaml, changelog
   ├─ téma nebo dotaz? ── ano → data/temata.yaml
   └─ zdroj? ── ano → data/zdroje.yaml + co z něj sledujeme
 ```
@@ -95,12 +105,13 @@ Nový nápad
 
 | Kandidát | Kam | Co dál |
 |---|---|---|
-| Zařízení | `data/objevy.yaml`, po schválení `data/zarizeni.yaml` | stránka, cena, měření |
+| Zařízení | `data/objevy.yaml`, po schválení `data/zarizeni.yaml` | stránka, cena, referenční engine, měření |
 | Generativní model | `data/objevy.yaml`, po schválení `data/generativni-modely.yaml` | licence, nároky, čas |
-| Nová verze Qwen | `data/objevy.yaml` | model card, měření, changelog |
+| Nový model nebo nová verze modelu | `data/objevy.yaml`, po schválení `data/modely.yaml` | model card, balíky pro Basalt/Halogen/oMLX, matice podpory, měření, changelog |
+| Nová verze referenčního enginu | `data/enginy.yaml`, `data/mereni.yaml` | changelog, reverifikace čísel, `zmeny.yaml` |
 | Téma | `data/temata.yaml` | stránka, interní odkazy |
 | Zdroj | `data/zdroje.yaml` | co sledovat, frekvence |
-| Měření | `data/mereni.yaml` | konfigurace, důvěryhodnost |
+| Měření | `data/mereni.yaml` | referenční engine + verze, model + revize, balík, fixtura, konfigurace, důvěryhodnost |
 
 ## Jak vypadá dobrý záznam
 
@@ -133,6 +144,8 @@ neřešil znovu.
 - Je pod 128 GB, whitebox, rack nebo cloud.
 - Vyžaduje pool, tensor parallel mezi boxy nebo offload.
 - Je to dense model, který na boxu poběží nepoužitelně.
+- Model nepodporuje žádný referenční engine (Basalt / Halogen / oMLX) nebo je
+  jen pro starý engine.
 - Nemá veřejný zdroj nebo jen marketingové číslo.
 - Je to historický model, který nemá co říct dnešnímu čtenáři.
 - Je to novinka, která se netýká lokálního provozu.
@@ -151,4 +164,4 @@ neřešil znovu.
 - [Zdroje](/zdroje/zdroje/) — co sledujeme a proč.
 - [Metodika](/o-webu/metodika/) — jak ověřujeme čísla.
 
-*Stav k 5. 11. 2026.*
+*Stav k 26. 12. 2026.*
