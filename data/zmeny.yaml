@@ -900,3 +900,13 @@
     - vyber/kolik-uzivatelu
     - temata/agenti
   zdroj: https://dropcord.localinference.eu/
+
+- datum: 2026-12-26
+  typ: zdroj
+  titulek: "Sledování vlastního nástroje Dropcord"
+  co_se_zmenilo: "Do registru zdrojů přidány zdroje vlastního nástroje Dropcord: oficiální web, GitHub repozitář (release a změny), stránka stažení, bezpečnost a testovaná integrace s Basaltem. Hlídač bude sledovat novou verzi, změny funkcí, testované enginy a bezpečnostní texty; při změně je potřeba aktualizovat homepage a odkazy na CZ i EN."
+  dotcene_stranky:
+    - index
+    - zdroje/zdroje
+    - data
+  zdroj: https://github.com/LOCALinference-eu/Dropcord/releases/tag/v0.1.0

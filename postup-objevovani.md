@@ -22,6 +22,7 @@ A když je zařazený, ale chybí mu data, založí se položka v **registru mez
 | [Hugging Face trending](https://huggingface.co/models?sort=trending) | nové modely, licence, model cards, balíky | týdně |
 | [Qwen blog](https://qwen.ai/blog) a model cards na HF | nové verze modelů, které už v katalogu jsou | týdně |
 | Releases, changelog a seznamy modelů referenčních enginů | **Basalt** (`docs/models/index.md`, releases), **oMLX** (releases, oQ supported models), **Halogen** (README, changelog, tagy) | týdně |
+| Vlastní nástroj [Dropcord](https://dropcord.localinference.eu/) | releases na GitHubu, verze, funkce, testované enginy, bezpečnost (`dropcord-*` v `data/zdroje.yaml`) | týdně |
 | [r/LocalLLaMA](https://www.reddit.com/r/LocalLLaMA/) | komunitní měření, zkušenosti, varování | týdně |
 | GitHub trending a releases | nástroje, ComfyUI a generativní ekosystém | týdně |
 | NVIDIA, AMD, OEM stránky | nová zařízení se 128 GB+ | měsíčně |

@@ -239,6 +239,12 @@ vlastní evidenci:
 - **`data/zdroje.yaml`** — registr zdrojů. U každého: `id`, `nazev`, `url`,
   `typ` (`rss`, `github`, `hf`, `html`, `api`), `co_sledujeme`, `frekvence`,
   `priorita`, `posledni_kontrola`, `stav`.
+- **Vlastní nástroj Dropcord** (`https://dropcord.localinference.eu/`, open
+  source MIT): hlídá se `dropcord-web`, `dropcord-repo` (GitHub release a
+  změny), `dropcord-download` (verze a platformy), `dropcord-security`
+  (šifrování a relay) a `dropcord-basalt` (testovaná integrace s Basaltem).
+  Při nové verzi nebo změně testovaných enginů aktualizovat homepage
+  (`DropcordHero` na CZ i EN) a odkazy z podstránek; hlásí to `hlidac`.
 - **`data/kurzy.yaml`** — kurzy ČNB a ECB s datem a zdrojem.
 - **`data/enginy.yaml`** — tři referenční enginy (basalt, halogen, omlx):
   platforma, aktuální verze a datum vydání, licence, požadavky, stránka,
