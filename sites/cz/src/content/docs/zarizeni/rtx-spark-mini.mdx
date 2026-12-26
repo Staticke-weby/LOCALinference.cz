@@ -1,5 +1,5 @@
 ---
-title: "RTX Spark mini 128 GB: cena, výkon a recenze"
+title: "RTX Spark mini 128 GB: cena, parametry a co na něm poběží"
 description: "Stolní RTX Spark s 128 GB unified paměti. Česká cena 194 990 Kč vč. DPH, referenční engine Basalt pro Windows Arm64, chlazení, porty a co na něm poběží z Qwen3.8 Flash Next."
 last_verified: 2026-12-26
 typ: zarizeni
@@ -17,15 +17,11 @@ import TabulkaRtxMiniOem from '../../../components/TabulkaRtxMiniOem.astro';
 import RychlaFakta from '../../../components/RychlaFakta.astro';
 import TabulkaZarizeni from '../../../components/TabulkaZarizeni.astro';
 import GenerovaniNaZarizeni from '../../../components/GenerovaniNaZarizeni.astro';
-import Zkusenosti from '../../../components/Zkusenosti.astro';
 
-**Verdikt:** Nejchladnější cesta k 128 GB s CUDA a Windows.
-Po půl hodině zátěže drží skóre (1,007× prvního průchodu) a 83 °C;
-notebooky se stejným čipem jely na 97 °C, tedy na svém teplotním
-stropu. Referenční engine je [Basalt](/enginy/basalt/) 0.11.0 pro
-Windows 11 Arm64. V Česku ale stojí **194 990 Kč vč. DPH** — víc než
-DGX Spark. Vyplatí se, když chcete Windows a stálý provoz, ne když
-hledáte nejnižší cenu za 128 GB.
+**Verdikt:** Stolní Windows cesta k 128 GB s CUDA. Referenční engine je
+[Basalt](/enginy/basalt/) 0.11.0 pro Windows 11 Arm64. V Česku ale stojí
+**194 990 Kč vč. DPH** — víc než DGX Spark. Vyplatí se, když chcete
+Windows na stole, ne když hledáte nejnižší cenu za 128 GB.
 
 **Nová 64GB varianta:** ASUS ProArt GR1X 64 GB / 1 TB stojí **129 990 Kč
 vč. DPH** (Alza.cz, 26. 12. 2026, skladem). Vejdou se na ni menší
@@ -44,9 +40,8 @@ modely (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5
 Windows po první chat s modelem.
 
 > **Toto jsou převzatá data, ne naše měření.** Specifikace jsou
-> z oficiální dokumentace a z nabídky prodejce, fyzikální limity (teplota,
-> hluk) z recenzí z 18.–19. 11. 2026. Výkon Qwen3.8 Flash Next v
-> referenčním Basaltu na N1X zatím nemá veřejný upstream běh; čísla
+> z oficiální dokumentace NVIDIA a z nabídky prodejce. Výkon Qwen3.8 Flash
+> Next v referenčním Basaltu na N1X zatím nemá veřejný upstream běh; čísla
 > forků do katalogu nepatří. Podrobnosti v [metodice](/o-webu/metodika/).
 
 <RozcestnikZarizeni navod="/navody/rtx-spark/" />
@@ -93,8 +88,8 @@ Spark**. K 30. 11. 2026 v ní bylo šest položek; katalog zajímají jen
 
 Katalog řeší **jen 128GB verzi**. U stolního stroje navíc rozhoduje
 chlazení: 140 W v těle o objemu 1,15 litru je víc než u notebooku
-(45–80 W), ale pořád míň než u serveru. Právě proto drží výkon
-i při dlouhém běhu.
+(45–80 W), ale pořád míň než u serveru. Změřený rozdíl v trvalém výkonu
+Basaltu proti notebooku ale data zatím nemáme.
 
 ## Co na RTX Spark mini poběží: Qwen3.8 Flash Next
 
@@ -115,10 +110,9 @@ notebook). Čísla z forků ani jiných, nereferenčních enginů do katalogu
 nebereme. Výkon mini i notebooku doplníme, až bude k dispozici upstream
 měření; do té doby tok/s neuvádíme.
 
-**Co se na mini liší fyzikou:** trvalý výkon. 140 W a větší chladič drží
-clocky; notebooky se stejným čipem jedou na vyšší teplotě a jejich
-skóre po půlhodině je nižší (viz tabulka Teplo, hluk a trvalý výkon níže).
-O kolik vyšší bude trvalý decode v Basaltu, data zatím nejsou.
+**Co se na mini liší fyzikou:** stolní provedení má vyšší power limit
+(140 W) a větší chladič než notebook se stejným čipem. O kolik bude
+trvalý decode v Basaltu vyšší, data zatím nejsou.
 
 ## Jak rychle běží Qwen3.8 Flash Next na RTX Spark mini
 
@@ -161,23 +155,10 @@ Výsledek zveřejněte v komunitních bězích Basaltu s celou konfigurací.
 
 ## Teplo, hluk a trvalý výkon
 
-Tohle je hlavní rozdíl proti notebooku a první věc, kterou recenze měří.
-
-| Test | ASUS ProArt GR1X | Notebooky se stejným čipem | Zdroj |
-|---|---|---|---|
-| Cinebench 2026, 30minutový loop | 7 306 b, 1,007× první průchod | 6 970 a 6 550 b | StorageReview |
-| Teplota CPU v loopu (průměr / max) | 83,3 / 88,7 °C | 97,4 / 98,2 a 97,3 / 98,3 °C | StorageReview |
-| Hluk v zátěži | pod 55 dB | — | Windows Central |
-| Hluk a teplota v 60min FurMarku | 57 dBA při tichu 30 dBA, SoC 98 °C | — | Profesional Review |
-
-**Co z toho plyne:** skóre po 30 minutách zůstalo na 1,007× prvního
-průchodu, teplota na 83,3 °C. Notebooky jely průměrně na 97 °C, tedy
-na svém teplotním stropu, ale skóre si také udržely (0,994× a 1,002×).
-Rozdíl je v absolutním výkonu (o 5–12 % vyšší skóre) a v teplotní
-rezervě — ne v tom, že by notebooky po půl hodině zpomalily. Pro
-provoz 24/7 je rezerva to, co potřebujete. Dvě čísla hluku se ale
-neshodují (pod 55 dB vs. 57 dBA) a ani jedno neuvádí vzdálenost ani
-vážení — berte je jako orientaci, ne jako srovnatelný údaj.
+Nezávislá měření teplot, hluku a trvalého výkonu v referenčním Basaltu
+pro stolní RTX Spark nemáme. Stolní provedení má 140 W power limit
+a aktivní chlazení; rozdíl proti notebooku se stejným čipem ukáží až
+měření. Chybějící data jsou v [registru mezer](/zdroje/co-nevime/).
 
 ## Kontext, který zařízení reálně udrží
 
@@ -198,34 +179,23 @@ kontextu proti kratšímu je otevřená mezera v datech.
 ## Co od RTX Spark mini čekat
 
 - **Zvládne:** chat, psaní, kód, práci s dokumenty, RAG, agentní úlohy
-  pro 1–4 lidi a dlouhý běh bez throttlingu.
+  pro 1–4 lidi a stolní provoz s vyšším power limitem.
 - **Nezvládne:** sdílený pool pro desítky uživatelů, batch přes noc
   ve velkém a auditní stopu bez vlastního registru.
 - **Nejlepší využití:** stálý box na stole, který má model pořád
   načtený a odpovídá přes API i mimo pracovní dobu.
-- **Kde narazí:** porty a cena proti DGX Spark.
+- **Kde narazí:** porty, cena proti DGX Spark a málo veřejných měření.
 
 ## Windows on Arm: co potřebujete vědět
 
-- **CUDA na Windows Arm:** referenční Basalt na Windows 11 Arm64
-  vyžaduje CUDA 13.4+ a ovladač R616+. Je to první verze CUDA pro
-  Windows on Arm; XDA ji popisuje jako „verzi 1“.
+- **CUDA na Windows Arm:** referenční Basalt vyžaduje Windows 11 Arm64,
+  CUDA 13.4+ a ovladač R616+.
 - **Python stack:** knihovny potřebují ARM64 kola. Bez nich se
   nespustí, i když na Linuxu fungují.
-- **Paměť:** ASUS ve výchozím stavu rezervuje systému 64 GB. Podíl
-  se mění v ProArt Creator Hubu; po přenastavení viděl Windows 46,4 GB
-  a GPU 80 GB a přes WSL šlo alokovat 108 GB
-  ([DDay.it](https://www.dday.it/redazione/59503/un-mini-pc-con-rtx-spark-e-128-gb-di-ram-puo-cambiare-il-modi-di-lavorare-la-recensione-dellasus-proart-gr1x)).
+- **Paměť:** Windows dělí unified paměť na část pro systém a část pro
+  GPU; podíl se nastavuje ručně.
 - **Kvalita a měření:** správci Basaltu uvádějí, že kvalita na Windows
   on Arm není změřená; v upstream datech není ani komunitní běh na N1X.
-- **Smart App Control** může zablokovat nepodepsané nástroje.
-- **Ovladače:** recenze hlásí občasné bliknutí externího displeje
-  a jeden black screen; autor to přičítá ovladačům. Před nasazením
-  do provozu to ověřte na své sestavě.
-- **Co v testech fungovalo:** běžné aplikace, hry a AI nástroje se na
-  Windows on Arm rozjely; starší x86 programy běží přes emulaci, u velkých
-  CAD sestav může být odezva horší a kompatibilita závisí na konkrétní
-  úloze.
 - **Jiné možnosti mimo referenční cestu:** komunitní enginy typu vLLM
   nebo llama.cpp na Windows Arm64 existují, ale nejsou referenční a jejich
   čísla do katalogu nebereme.
@@ -235,12 +205,10 @@ kontextu proti kratšímu je otevřená mezera v datech.
 - **Porty.** Čtyři USB-C (jeden z nich je napájení), HDMI 2.1 a 10G
   LAN. Žádný USB-A, žádný audio jack, žádná čtečka a vše jen na zadní
   straně. Klávesnici s USB-A připojíte přes redukci nebo hub.
-- **Úložiště.** Dodávaný 1TB disk je Gen4: studené načtení 12,8GB
-  modelu trvalo 10,94 s proti 6,7–7,0 s u Gen5 disků v konkurenci.
-  Druhý slot M.2 2280 to řeší běžným diskem z obchodu.
-- **Chlazení.** 140 W v 1,15 litru znamená dva ventilátory. V zátěži
-  jsou slyšet; konkrétní čísla se mezi recenzemi rozcházejí
-  (pod 55 dB vs. 57 dBA) a metodika není popsána.
+- **Úložiště.** Druhý slot M.2 2280 umožní přidat běžný disk z obchodu;
+  přesné parametry dodávaného disku se liší podle konkrétní varianty.
+- **Chlazení.** 140 W v těle o objemu 1,15 litru zajišťuje aktivní
+  chlazení. Změřený hluk a teploty pro tento stroj veřejně nemáme.
 - **Windows/Arm:** referenční Basalt je na Windows 11 Arm64 oficiálně
   podporovaný (CUDA 13.4+, R616+), ale bez upstream měření na N1X;
   starší x86 aplikace běží přes emulaci.
@@ -256,10 +224,6 @@ Ceny jsou bez dopravy, k 21. 12. 2026.
 
 <AlzaCena kategorie="rtx-spark-pocitace" />
 
-## Zkušenosti a recenze
-
-<Zkusenosti id="rtx-spark-mini" />
-
 ## Kudy dál
 
 - [RTX Spark notebook](/zarizeni/rtx-spark-notebook/) — mobilní varianta.
@@ -271,21 +235,10 @@ Ceny jsou bez dopravy, k 21. 12. 2026.
 
 ## Zdroje
 
-- [StorageReview — ASUS ProArt GR1X](https://www.storagereview.com/review/asus-proart-gr1x-review) —
-  laboratorní test stolních RTX Spark, teploty a souběžnost (18. 11. 2026).
-- [Windows Central — ASUS ProArt GR1X](https://www.windowscentral.com/hardware/asus/asus-proart-gr1x-nvidia-rtx-spark-desktop-review) —
-  hluk, throttling a srovnání s notebookem (18. 11. 2026).
-- [DDay.it — ASUS ProArt GR1X](https://www.dday.it/redazione/59503/un-mini-pc-con-rtx-spark-e-128-gb-di-ram-puo-cambiare-il-modi-di-lavorare-la-recensione-dellasus-proart-gr1x) —
-  dělení paměti a spotřeba (18. 11. 2026).
-- [Telepolis — ASUS ProArt GR1X](http://www.telepolis.pl/artykuly/testy-sprzetu/asus-proart-gr1x-minipc-nvidia-rtx-spark-test-recenzja-opinie) —
-  celkové hodnocení (18. 11. 2026).
-- [NeoTeo — souhrn recenzí GR1X](https://www.neoteo.com/en/asus-proart-gr1x-review-local-ai-results-and-trade-offs) —
-  hluk, teploty a porty (19. 11. 2026).
 - [NVIDIA RTX Spark](https://www.nvidia.com/en-us/products/rtx-spark/)
+- [ASUS ProArt GR1X — produktová stránka](https://www.asus.com/us/displays-desktops/mini-pcs/proart-mini-pc-series/proart-gr1x-mini-pc/) — porty, rozměry a chlazení.
 - [NVIDIA RTX Spark porting guide](https://docs.nvidia.com/rtx-spark/rtx-spark-porting-guide/latest/overview.html)
 - [BetterClaw — RTX Spark vs DGX Spark](https://www.betterclaw.io/blog/rtx-spark-vs-dgx-spark)
-- [XDA — CUDA na Windows on Arm je verze 1](https://www.xda-developers.com/things-nobody-tells-you-before-buying-an-rtx-spark-laptop)
-- [NeoTeo — jak Windows dělí unified paměť](https://www.neoteo.com/en/nvidia-rtx-spark-review-how-windows-divides-unified-memory)
 - [Basalt — repozitář a dokumentace](https://github.com/jesdga95/basalt) — licence MIT, aktuální v0.11.0, podpora Windows 11 Arm64 / sm_121, CUDA 13.4+, R616+.
 - [Basalt — releases](https://github.com/jesdga95/basalt/releases)
 - [Basalt — komunitní běhy Qwen3.8 Flash Next](https://github.com/jesdga95/basalt/tree/main/docs/community/runs/qwen3.8-flash-next) — k 26. 12. 2026 bez běhu na N1X.

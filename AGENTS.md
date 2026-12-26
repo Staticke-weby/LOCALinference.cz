@@ -67,6 +67,9 @@ a co od nich čtenář může čekat.
 - Historické a jiné modely jako doporučení.
 - Obecné AI novinky, které se netýkají lokálního provozu.
 - YouTube videa a jejich fronta (pipeline zrušena 26. 12. 2026) — žádná přidaná hodnota.
+- Externí recenze zařízení (recenzní weby o noteboocích a mini PC) — bývají
+  zastaralé vůči referenčním enginům; zařízení popisujeme z oficiálních
+  specifikací, referenčních enginů a doložených měření.
 - Marketingové fráze, affiláty bez označení, „revoluce“ a „game-changer“.
 
 ---
@@ -218,7 +221,7 @@ Toto je nejdůležitější pravidlo projektu.
 | Basalt (NVIDIA): engine, balíky, komunitní běhy | `basaltllm.com`, GitHub `jesdga95/basalt`, `docs/community/runs/` |
 | Halogen (AMD gfx1151): engine, měření, balíky | GitHub `peonist-ai/halogen-flash-server`, `docs/performance.md`, Hugging Face `peonist-ai/*` |
 | oMLX (Apple Silicon): engine, oQ kvantizace, benchmarky | GitHub `jundot/omlx`, `docs/oQ_Quantization.md`, `omlx.ai/benchmarks` |
-| Nezávislé inference benchmarky a recenze | `inferencex.semianalysis.com`, nezávislé recenze a testy |
+| Nezávislé inference benchmarky | `inferencex.semianalysis.com`, nezávislé benchmarky přímo na referenčních enginech |
 | NVIDIA DGX Spark / Station | `nvidia.com`, dokumentace, GTC |
 | NVIDIA RTX Spark | `nvidia.com`, Windows on Arm porting guide, OEM nabídky |
 | AMD Strix Halo / Gorgon Halo | `amd.com`, OEM stránky (GMKtec, Minisforum, HP…) |

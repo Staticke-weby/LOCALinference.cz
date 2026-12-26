@@ -1,6 +1,6 @@
 ---
 title: "DGX Spark 128 GB skladem: cena a kde koupit"
-description: "128 GB unified, 273 GB/s a CUDA. Co na DGX Spark běží s Basaltem, česká cena od 179 990 Kč, zkušenosti majitelů a recenze."
+description: "128 GB unified, 273 GB/s a CUDA. Co na DGX Spark běží s Basaltem, česká cena od 179 990 Kč a co od něj čekat."
 last_verified: 2026-12-26
 sidebar:
   label: DGX Spark
@@ -15,7 +15,6 @@ import TabulkaDgxSparkOem from '../../../components/TabulkaDgxSparkOem.astro';
 import RychlaFakta from '../../../components/RychlaFakta.astro';
 import TabulkaMereni from '../../../components/TabulkaMereni.astro';
 import GenerovaniNaZarizeni from '../../../components/GenerovaniNaZarizeni.astro';
-import Zkusenosti from '../../../components/Zkusenosti.astro';
 
 **Verdikt:** Nejintegrovanější 128GB krabice s [CUDA](/slovnik/software/cuda/) a enterprise
 managementem. Referenční engine je [Basalt](/enginy/basalt/) 0.11.0. Za 159 tis. Kč (6 950 USD, odhad) už není nejlevnější - ale pokud
@@ -178,14 +177,9 @@ z KV cache. Konkrétní počet souběžných streamů, který Basalt 0.11.0 na
   ale horší pro vyměnitelnost.
 - **Souběžnost:** 128 GB je těsné pro dlouhý kontext a víc streamů;
   čísla souběžnosti pro Basalt 0.11.0 zatím nejsou.
-- **Napájení a hluk:** v zátěži modelu 60–90 W ze zásuvky
-  ([ServeTheHome](https://www.servethehome.com/nvidia-dgx-spark-review-the-gb10-machine-is-so-freaking-cool/4/)),
-  při plné GPU zátěži ~160 W
-  ([Tom's Hardware](https://www.tomshardware.com/pc-components/gpus/nvidia-dgx-spark-review/4))
-  a 159 W / 30 dB(A) (Guru3D). Idle 22–45 W podle zdroje a displeje;
-  NVIDIA udává 29 dB(A). Tom's Hardware naměřil 37,5 dBA v 46 cm při
-  šumu podlahy 33 dBA. Vzdálenosti měření se liší, čísla nejdou
-  srovnávat 1:1.
+- **Napájení a hluk:** NVIDIA udává 29 dB(A). Příkon ze zásuvky
+  a nezávisle změřený hluk v zátěži pro DGX Spark veřejně nemáme;
+  chybí v [registru mezer](/zdroje/co-nevime/).
 
 ## Pro koho je DGX Spark 128 GB
 
@@ -202,10 +196,6 @@ z KV cache. Konkrétní počet souběžných streamů, který Basalt 0.11.0 na
 Skladem na Alza.cz k 21. 12. 2026 (ASUS GX10 1TB a 2TB, GIGABYTE ATOM, Lenovo PGX; Dell Pro Max 4TB 1 ks u dodavatele). Cena začíná na 179 990 Kč vč. DPH. ASUS GX10 4TB je na objednávku, Dell Pro Max s GB10 2TB Alza vede jako momentálně nedostupné.
 
 <AlzaCena kategorie="boxy" />
-
-## Zkušenosti a recenze
-
-<Zkusenosti id="dgx-spark" />
 
 ## Kudy dál
 

@@ -1,6 +1,5 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import ZkusenostiEn from '../../components/ZkusenostiEn.astro';
 import {
   getDgxSparkOem,
   getRtxNotebookOem,
@@ -78,7 +77,7 @@ const sourozenci = getZarizeni().filter(
 <StarlightPage
   frontmatter={{
     title: `${z.nazev}: specs and what runs`,
-    description: `${z.nazev}: ${z.pamet_gb} GB unified memory, ${z.bandwidth_gbs} GB/s and its reference engine. What it costs, owner experience and reviews.`,
+    description: `${z.nazev}: ${z.pamet_gb} GB unified memory, ${z.bandwidth_gbs} GB/s and its reference engine. What it costs and what runs on it.`,
   }}
 >
   <p class="li-verdict">{en.verdict}</p>
@@ -299,8 +298,6 @@ const sourozenci = getZarizeni().filter(
       </p>
     </>
   )}
-
-  <ZkusenostiEn id={z.id} />
 
   <h2>More detail</h2>
 

@@ -1,6 +1,6 @@
 ---
 title: "RTX Spark notebook 128 GB skladem: cena a kde koupit"
-description: "Notebook se 128 GB unified a 300 GB/s. Co o RTX Spark notebooku víme, referenční Basalt na Windows Arm64, throttling, zkušenosti a recenze."
+description: "Notebook se 128 GB unified a 300 GB/s. Co o RTX Spark notebooku víme, referenční Basalt na Windows Arm64 a throttling."
 last_verified: 2026-12-26
 typ: zarizeni
 id: rtx-spark-notebook
@@ -18,7 +18,6 @@ import RychlaFakta from '../../../components/RychlaFakta.astro';
 import TabulkaMereni from '../../../components/TabulkaMereni.astro';
 import TabulkaZarizeni from '../../../components/TabulkaZarizeni.astro';
 import GenerovaniNaZarizeni from '../../../components/GenerovaniNaZarizeni.astro';
-import Zkusenosti from '../../../components/Zkusenosti.astro';
 
 **Verdikt:** Notebook se 128 GB unified paměti a CUDA, který si vezmete
 na cesty — ale jen pro jednoho člověka, který ho opravdu využije.
@@ -43,9 +42,9 @@ chybí; detaily na
 Windows po první chat s modelem.
 
 > **Toto jsou převzatá data, ne naše měření.** Parametry pocházejí z oficiální
-> dokumentace NVIDIA, ceny z veřejných nabídek OEM a fyzikální limity
-> z recenzí. Výkon Qwen3.8 Flash Next v referenčním Basaltu na N1X nemá
-> veřejný upstream běh. Podrobnosti v [metodice](/o-webu/metodika/).
+> dokumentace NVIDIA, ceny z veřejných nabídek OEM. Výkon Qwen3.8 Flash Next
+> v referenčním Basaltu na N1X nemá veřejný upstream běh. Podrobnosti
+> v [metodice](/o-webu/metodika/).
 
 <RozcestnikZarizeni navod="/navody/rtx-spark/" />
 
@@ -160,28 +159,21 @@ chování Basaltu na 128k a 262k data zatím nejsou.
 
 - **CUDA na Windows ARM:** referenční Basalt na Windows 11 Arm64
   vyžaduje CUDA 13.4+ a ovladač R616+ (`sm_121`); NVIDIA vede CUDA 13.4
-  pro Windows on Arm jako první verzi, XDA ji popisuje jako „verzi 1“.
+  pro Windows on Arm jako první verzi.
 - **Paměť:** Windows dělí unified pool na GPU-dedikovanou část a shared;
   podíl se nastavuje ručně.
 - **Referenční engine:** Basalt je na Windows 11 Arm64 oficiálně
   podporovaný; jiné enginy na Windows Arm64 jsou komunitní cesta mimo
   referenční katalog.
 - **Smart App Control** může blokovat nepodepsané nástroje.
-- **Windows proti Linuxu:** na MSI Prestige N16 Flip AI+ (N1X, 128 GB)
-  recenzent ověřil, že bez ACPI zařízení „NVIDIA Platform Controllers
-  and Framework“ zůstane GPU na nízkých clockech; přepínačem ve Windows
-  se výkon vrátil. Jeden stroj a jeden recenzent, ale mechanismus je
-  doložený.
 - **Kvalita na Windows:** správci Basaltu uvádějí, že kvalita na Windows
   on Arm není změřená.
 
 ## Na co si dát pozor
 
-- **Throttling:** 45–80 W v tenkém šasi znamená trvalý ventilátor a vyšší
-  povrchovou teplotu. Notebook je stavěný na krátké špičky, ne na osm hodin
-  plné zátěže. Hlučnost a teploty pro tento notebook data zatím nejsou;
-  u stolního mini se stejnou čipovou sadou jsou změřené (viz stránka
-  [RTX Spark mini](/zarizeni/rtx-spark-mini/)).
+- **Throttling:** 45–80 W v tenkém šasi znamená vyšší povrchovou teplotu.
+  Notebook je stavěný na kratší špičky, ne na osm hodin plné zátěže.
+  Hlučnost a teploty pro tento notebook data zatím nejsou.
 - **Baterie:** výdrž při běžné práci a při trvalé inferenci data zatím
   nejsou. Delší agentní úloha pravděpodobně znamená být na kabelu;
   konkrétní čísla neuvádíme, dokud nebudou podložená.
@@ -220,10 +212,6 @@ Na Alza.cz k 21. 12. 2026: Lenovo Yoga Pro 9 128GB/2TB skladem více než 5 ks u
 
 <AlzaCena kategorie="notebooky" />
 
-## Zkušenosti a recenze
-
-<Zkusenosti id="rtx-spark-notebook" />
-
 ## Kudy dál
 
 - [RTX Spark mini](/zarizeni/rtx-spark-mini/) — stolní varianta.
@@ -247,10 +235,6 @@ Na Alza.cz k 21. 12. 2026: Lenovo Yoga Pro 9 128GB/2TB skladem více než 5 ks u
   ceny 128GB konfigurací (10/2026).
 - [BetterClaw — RTX Spark vs DGX Spark](https://www.betterclaw.io/blog/rtx-spark-vs-dgx-spark) —
   cena 128GB konfigurace, srovnání.
-- [XDA — CUDA na Windows on Arm je verze 1](https://www.xda-developers.com/things-nobody-tells-you-before-buying-an-rtx-spark-laptop) —
-  ARM64 stack, Smart App Control (10/2026).
-- [NeoTeo — jak Windows dělí unified paměť](https://www.neoteo.com/en/nvidia-rtx-spark-review-how-windows-divides-unified-memory) —
-  GPU carveout a shared paměť (11/2026).
 - [První ceny RTX Spark notebook](https://news.qq.com/rain/a/20261008A04Z5W00) —
   ASUS ProArt P14 128GB za 148 tis. Kč (6 499 USD, odhad; 10/2026).
 - [Presenc AI — RTX Spark local LLM benchmarks](https://presenc.ai/research/nvidia-rtx-spark-local-llm-benchmarks-2026) —

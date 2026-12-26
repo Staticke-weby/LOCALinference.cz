@@ -2,7 +2,7 @@
 
 *Vygenerováno z `data/chybi.yaml`. Neupravuj ručně — měň YAML a spusť `npm run chybi:zapis`.*
 
-**64 položek** · 15 otevreno · 2 hleda-se · 19 prubezne · 28 hotovo · 6 markerů [DOPLNIT] na 5 stránkách.
+**64 položek** · 14 otevreno · 2 hleda-se · 19 prubezne · 29 hotovo · 6 markerů [DOPLNIT] na 5 stránkách.
 
 ## Souhrn podle dávek
 
@@ -16,7 +16,7 @@
 | 6 | Infrastruktura a publikace | 1 |
 | 7 | Průběžná údržba | 9 |
 | 8 | Abliterace a bezpečnost | 3 |
-| 9 | Zkušenosti a recenze | 1 |
+| 9 | Externí recenze (zrušeno) | 0 |
 | 10 | Referenční enginy a multi-modelový katalog | 6 |
 | 11 | 64 GB tier | 2 |
 
@@ -59,7 +59,7 @@
 - **D02** — Doplněno: DGX Spark TTFT 201–236 ms a prefill 1 825 tok/s (madeye); Strix Halo TTFT 8,19 / 11,42 / 34,44 s na 128 / 2 048 / 16 384 tokenech a decode 31,93 / 31,16 / 30,67 tok/s (AMD HIP EP 0.5.3); RTX Spark mini TTFT 107 ms a prefill 3 197 → 2 504 tok/s (TensorFold). Chybí vlastní TTFT a prefill notebooku a hlavně stejný prompt napříč zařízeními. *Hledat:* madeye, llamaperf, SMF, SparkLab, GitHub
 - **D03** — DGX Spark má 4 souběžné prompty 100,2 tok/s agregát a 6 streamů 91,9 tok/s; RTX Spark mini má 5 souběžných proudů 162,9 tok/s (próza) / 211,1 tok/s (kód) v TensorFoldu. Chybí 4+ souběžně na Strix Halo, na Macu, vlastní čísla notebooku a kdekoli na dlouhém kontextu. *Hledat:* vLLM a SGLang benchmarky, fóra, InferenceX
 - **D04** — Rychlost na dlouhém kontextu je doplněná: RTX Spark mini 128k cold prefill 2 504 tok/s a TTFT ~52,5 s (TensorFold), Strix Halo 15,45 tok/s decode na 128K vstupu (GEEKOM) a 1M kontext ve forku llama.cpp (vahpetr), DGX Spark prefill 1 825 tok/s na 32k (madeye). Chybí hlavně kvalita odpovědí 32k vs 128k vs 262k na konkrétním zařízení. *Hledat:* llamaperf, MRCR a needle testy, komunitní reporty
-- **Z06** — Nemáme nezávislý test Qwen3.8 Flash Next ani větších modelů na Ryzen AI Max+ PRO 495. První komunitní test existuje, ale je sporný: 19–20 tok/s na krátkém promptu, 4,6 tok/s na 249K. Jiní uživatelé hlásí 50–65 tok/s a konfiguraci zpochybňují. *Hledat:* Phoronix, Local LLM Benchmarks, Reddit r/LocalLLaMA, recenze 495
+- **Z06** — Nemáme nezávislý test Qwen3.8 Flash Next ani větších modelů na Ryzen AI Max+ PRO 495. První komunitní test existuje, ale je sporný: 19–20 tok/s na krátkém promptu, 4,6 tok/s na 249K. Jiní uživatelé hlásí 50–65 tok/s a konfiguraci zpochybňují. *Hledat:* Phoronix, Local LLM Benchmarks, Reddit r/LocalLLaMA, nezávislé testy 495
 
 ## Dávka 3 — Kvalita, čeština a provoz
 
@@ -73,7 +73,7 @@
 | D13 | Tool calling a agentní úlohy | P1 | hotovo | /modely/qwen3-8-flash-next/<br>/temata/lokalni-ai-agenti/ |
 
 - **D10** — Anglické benchmarky nestačí. Chybí české úlohy na Qwen3.8. *Hledat:* komunitní testy, OpenWork zkušenosti, veřejné české benchmarky
-- **D12** — Chybí měření hluku, příkonu a teplot pro DGX Spark, Strix Halo, RTX notebooky a stolní RTX Spark. *Hledat:* recenze, fóra, měření uživatelů
+- **D12** — Chybí měření hluku, příkonu a teplot pro DGX Spark, Strix Halo, RTX notebooky a stolní RTX Spark. *Hledat:* oficiální specifikace, nezávislá laboratorní měření, komunitní měření
 
 ## Dávka 4 — Ceny a dostupnost
 
@@ -165,15 +165,14 @@
 - **A04** — Nemáme veřejnou českou sadu 50 benigních a 50 škodlivých promptů se scorerem, takže čísla odmítání nejdou srovnat v češtině. *Hledat:* české safety benchmarky, akademické sady, OWASP
 - **A05** — Chybí měření, jak se projeví n-gramy z SSD při 8k, 32k, 128k a 262k kontextu na 128GB boxu. *Hledat:* NVMe io_uring, vLLM PLE offload, DGX Spark
 
-## Dávka 9 — Zkušenosti a recenze
+## Dávka 9 — Externí recenze (zrušeno)
 
-*Doplnit nezávislá měření k nové sekci Zkušenosti a recenze u zařízení.*
+*Sekce Zkušenosti a recenze byla 26. 12. 2026 odstraněna; externí recenze zařízení nesledujeme.*
 
 | ID | Co chybí | Priorita | Stav | Stránky |
 |---|---|---|---|---|
-| Z01 | Zkušenosti a recenze: chybějící nezávislá měření | P1 | otevreno | /zarizeni/dgx-spark/<br>/zarizeni/rtx-spark-mini/<br>/zarizeni/rtx-spark-notebook/<br>/zarizeni/strix-halo/<br>/zarizeni/mac-studio/<br>/zarizeni/macbook-pro/<br>/zarizeni/gorgon-halo/ |
+| Z01 | Zkušenosti a recenze (zrušeno) | P2 | hotovo | — |
 
-- **Z01** — Sekce Zkušenosti a recenze má u každého zařízení veřejné recenze a reporty majitelů, ale chybí nezávislé měření Qwen3.8 na RTX Spark mini a notebooku, na 128GB Mac Studiu a na 192GB Gorgon Halo při 128k a 262k kontextu. U Strix Halo chybí dB pro konkrétní OEM boxy. *Hledat:* Notebookcheck, Tom's Hardware, Level1Techs, Reddit r/LocalLLaMA, Hugging Face benchmark datasety
 
 ## Dávka 10 — Referenční enginy a multi-modelový katalog
 

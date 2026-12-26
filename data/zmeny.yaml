@@ -931,3 +931,19 @@
     - vyber/kolik-uzivatelu
     - zdroje/zdroje
   zdroj: https://dropcord.localinference.eu/
+
+- datum: 2026-12-26
+  typ: obsah
+  titulek: "Odstranění externích recenzí zařízení"
+  co_se_zmenilo: "Ze webu byla odstraněna sekce Zkušenosti a recenze u všech zařízení včetně dat, komponent a napojených EN stránek. Externí recenze zařízení už necitujeme ani nesledujeme a odebrali jsme na ně napojené zdroje z registru; fyzikální údaje bez oficiálního nebo referenčního zdroje jsou uvedené jako chybějící data. Upraveny popisy, titulky a texty u RTX Spark mini a notebooku a registr mezer."
+  dotcene_stranky:
+    - index
+    - zarizeni/dgx-spark
+    - zarizeni/gorgon-halo
+    - zarizeni/mac-studio
+    - zarizeni/macbook-pro
+    - zarizeni/rtx-spark-mini
+    - zarizeni/rtx-spark-notebook
+    - zarizeni/strix-halo
+    - kde-koupit
+  zdroj: https://www.nvidia.com/en-us/products/rtx-spark/
