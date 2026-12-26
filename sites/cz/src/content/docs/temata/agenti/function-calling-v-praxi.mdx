@@ -1,6 +1,6 @@
 ---
 title: "Function calling v praxi: schéma, parser a validace"
-description: "Jak v praxi zapnout tool calling u Qwen3.8 Flash Next, navrhnout schéma, ověřit argumenty a vyhnout se halucinovaným voláním."
+description: "Jak v praxi zapnout tool calling u modelů katalogu (příklad s Qwen3.8 Flash Next), navrhnout schéma, ověřit argumenty a vyhnout se halucinovaným voláním."
 last_verified: 2026-12-26
 sidebar:
   label: Function calling v praxi
@@ -48,8 +48,11 @@ Příklad:
 
 ## Nastavení v referenčním enginu
 
-Qwen3.8 Flash Next tool calling podporuje. Použijte **referenční engine
-platformy** — [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/),
+Tool calling závisí na modelu a jeho chat šabloně. Příklad níže je pro
+**Qwen3.8 Flash Next (legacy)**, který tool calling podporuje; katalog má
+sedm modelů a u ostatních ověřte podporu v jejich model cardu
+([přehled](/modely/)). Použijte **referenční engine platformy** —
+[Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/),
 nebo [oMLX](/enginy/omlx/) — a jeho OpenAI-kompatibilní endpoint.
 Přesné přepínače pro tool parser se liší podle verze enginu; jsou
 v oficiální dokumentaci příslušného enginu (Basalt, Halogen, oMLX)
@@ -169,7 +172,7 @@ Agent, který běží 40 kroků, není důkaz kvality. Často je to známka,
 - [Bezpečnost agenta](/temata/agenti/bezpecnost-agenta/) — obrana.
 - [Function calling](/slovnik/software/function-calling/) — pojem.
 - [Prompt injection](/slovnik/provoz/prompt-injection/) — riziko.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — model.
+- [Modely katalogu](/modely/) — všech sedm modelů a co který zvládne.
 
 ## Zdroje
 

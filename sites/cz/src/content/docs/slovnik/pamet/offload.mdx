@@ -49,8 +49,9 @@ Radši menší model celý v paměti než velký rozkouskovaný.
 
 U [unified memory](/slovnik/pamet/unified-memory/) sedí model i GPU
 ve stejné paměti. Není co odkládat — a hlavně není kam: není rychlá
-a pomalá vrstva, je jedna společná. Proto se Qwen3.8 Flash Next
-vejde celý a běží plynule.
+a pomalá vrstva, je jedna společná. Proto se na 64 GB box vejde
+menší model (např. Qwen4-35B-A3B) a na 128 GB i legacy Qwen3.8
+Flash Next nebo Mistral 5 Nano — celé a bez offloadu.
 
 To je i odpověď na otázku „proč nekoupit kartu s 24 GB a nedokoupit
 RAM“: offload přes PCIe je mnohonásobně pomalejší než unified paměť.

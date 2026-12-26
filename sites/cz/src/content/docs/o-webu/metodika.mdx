@@ -33,8 +33,9 @@ Od 26. 12. 2026 stojí web na třech referenčních enginech:
   Gorgon Halo) — v0.24.2, proprietární EULA, jen nativní Linux;
   výchozí `v2` checkpoint (`ht43` jen opt-in).
 - **[oMLX](/enginy/omlx/)** pro Apple Silicon (Mac Studio, MacBook Pro)
-  — v0.8.9, Apache-2.0, macOS 15+; referenční balík
-  `Qwen3.8-Flash-Next-oQ4e-mtp`.
+  — v0.8.9, Apache-2.0, macOS 15+; podporuje všech sedm modelů katalogu,
+  referenční balík se liší podle modelu (pro Qwen3.8 Flash Next legacy
+  `Qwen3.8-Flash-Next-oQ4e-mtp`, pro ostatní modely jejich balíky).
 
 Každé zařízení má **jeden referenční engine** a k němu vázaná čísla.
 Ollama, LM Studio, vLLM, llama.cpp, SGLang, TensorFold a forky nejsou
@@ -133,14 +134,16 @@ tok/s ≈ (propustnost paměti × efektivita) / (bajty na token)
 bajty na token ≈ aktivní parametry × bajty na parametr
 ```
 
-Příklad pro Qwen3.8 Flash Next na DGX Spark:
+Příklad pro Qwen3.8 Flash Next na DGX Spark (historická čísla starších
+verzí Basaltu 0.6.x–0.10.0; aktuální 0.11.0 v referenčním balíku
+`NVFP4-DQ6_K` zatím bez měření):
 
 - 6 miliard aktivních parametrů, NVFP4 ≈ 4,25 bitů na parametr,
 - 6 × 4,25 / 8 = 3,19 GB na token,
 - 273 GB/s / 3,19 GB = **85,6 tok/s teoreticky**,
-- doložené komunitní běhy Basaltu: próza 58,9–62,7 tok/s (~69–73 %
-  stropu), vážený decode 90,3–101,6 tok/s (MTP pomáhá na JSON a
-  konverzaci; vážený průměr není próza).
+- starší komunitní běhy Basaltu (0.6.x–0.10.0): próza 58,9–62,7 tok/s
+  (~69–73 % stropu), vážený decode 90,3–101,6 tok/s (MTP pomáhá na JSON a
+  konverzaci; vážený průměr není próza). Nejsou to čísla 0.11.0.
 
 To je fyzikálně konzistentní. Pokud by někdo tvrdil 150 tok/s se stejnou
 kvantizací a stejným zařízením, je to podezřelé — ledaže vysvětlí, co
@@ -163,21 +166,28 @@ ne `namereno`, a vždy ukážeme vstupy.
 ## Rozpory v měření lokální AI
 
 Když dva zdroje tvrdí něco jiného, ukážeme oba. Typický případ:
-Qwen3.8 Flash Next na Strix Halo 128 GB s Halogenem — výrobcem
-publikovaná měření (0.20.7) vs. nezávislý test na Gorgon Halo
-(Petronella, 0.20.7).
+Qwen3.8 Flash Next na Strix Halo 128 GB s Halogenem — **starší**
+výrobcem publikovaná měření (0.20.7) vs. **starší** nezávislý test na
+Gorgon Halo (Petronella, 0.20.7). Pro aktuální Halogen 0.24.2 měření
+zatím nemáme; v tabulce níže se proto ukáže jen archiv „Starší měření“.
 
 <TabulkaMereni zarizeni="strix-halo" model="qwen3-8-flash-next" />
+
+**Jak tabulky čteme:** výchozí řádky ukazují jen měření na aktuální verzi
+referenčního enginu a v referenčním balíku modelu. Starší verze a
+ne-referenční balíky jsou sbalené v sekci „Starší měření“ — jsou
+historické a nepoužívají se jako aktuální doporučení ani pro srovnání
+mezi zařízeními.
 
 **Interpretace:** pro plánování použij **spodní hranici doloženého
 rozsahu** pro daný typ úlohy, ne maximum a ne vlastní odhad. Rozptyl
 není chyba webu; je to realita různých konfigurací, balíků a verzí.
 Kdo tvrdí jedno číslo bez podmínek, ten něco zamlčuje.
 
-U Halogenu je důležitější než decode **prefill** — u Strix Halo ho
-výrobce publikuje pro 8k / 32k / 131k (1 983 / 1 876 / 1 796 tok/s
-cold) a s délkou promptu klesá. Proto u této platformy vždy uvádíme
-TTFT, ne jen tok/s.
+U Halogenu je důležitější než decode **prefill** — u starších měření
+0.20.7 výrobce publikuje 8k / 32k / 131k (1 983 / 1 876 / 1 796 tok/s
+cold) a s délkou promptu klesá. Pro aktuální 0.24.2 čísla chybí; proto
+u této platformy vždy uvádíme TTFT a verzi, ne jen tok/s.
 
 ## Plánovací číslo vs. špička u lokální AI
 

@@ -1,6 +1,6 @@
 ---
-title: "Bezpečná volba: jaký 128GB stroj nekoupit zbytečně drahý"
-description: "Kdy stačí nejlevnější 128GB box, co připlácíte u DGX Spark a proč se vyplatí koupit míň stroje. Rozhodovací tabulka a ceny k datu."
+title: "Bezpečná volba: který AI box nekoupit zbytečně drahý"
+description: "Kdy stačí 64GB konfigurace na menší modely, kdy nejlevnější 128GB box, co připlácíte u DGX Spark a proč se vyplatí koupit míň stroje. Rozhodovací tabulka a ceny k datu."
 last_verified: 2026-12-26
 sidebar:
   label: Bezpečná volba
@@ -8,19 +8,25 @@ sidebar:
 ---
 
 Nejdražší stroj není automaticky nejlepší volba. U lokální AI platí
-skoro vždy: **stejný model běží na všech 128GB zařízeních srovnatelně**
-a rozdíl je v ekosystému, ne ve výkonu.
+skoro vždy: **stejný model běží na zařízeních se stejnou propustností
+paměti srovnatelně** a rozdíl je hlavně v ekosystému, ne ve výkonu.
+Katalog je multi-modelový: na 64 GB běží pět menších modelů, na 128 GB
+všech sedm.
 
 ## Rychlá odpověď
 
-- **Nejlevnější rozumná volba** je Strix Halo: 119 990 Kč vč. DPH.
+- **Nejlevnější rozumná volba** je Strix Halo 128 GB: 119 990 Kč vč. DPH;
+  na pět menších modelů stačí i 64 GB konfigurace (Mac Studio 64 GB od
+  108 990 Kč).
 - **Připlácíte za ekosystém**, ne za rychlost modelu.
-- **128 GB je minimum**; menší stroj model neudrží.
+- **64 GB je minimum pro pět menších modelů**; Qwen3.8 Flash Next (legacy)
+  a Mistral 5 Nano potřebují **128 GB**.
 - **Kupujte podle runtime**, který umíte obsluhovat.
 
 ## Co je bezpečné minimum
 
-- **128 GB unified paměti** — bez toho se Qwen3.8 Flash Next nevejde.
+- **64 GB unified paměti** pro pět menších modelů katalogu; **128 GB** na
+  Qwen3.8 Flash Next (legacy) a Mistral 5 Nano — bez toho se nevejdou.
 - **Propustnost aspoň 250 GB/s** — pod tím už je decode nepříjemný.
 - **Funkční referenční engine platformy** — Basalt (NVIDIA),
   Halogen (AMD gfx1151) nebo oMLX (Apple Silicon), ne „nějak to půjde“.
@@ -36,12 +42,13 @@ na stránce zařízení.
 
 | Zařízení | Cena od | Za co se připlácí |
 |---|---:|---|
-| [Strix Halo](/zarizeni/strix-halo/) | 119 990 Kč | nejnižší cena; Halogen jen nativní Linux |
+| [Mac Studio 64 GB](/zarizeni/64gb/#mac-studio-64) | 108 990 Kč | 64 GB tier: pět menších modelů, oMLX |
+| [Strix Halo](/zarizeni/strix-halo/) | 119 990 Kč | nejnižší cena za 128 GB; Halogen jen nativní Linux |
 | [RTX Spark notebook](/zarizeni/rtx-spark-notebook/) | 144 989 Kč | mobilita, Windows on Arm, Basalt |
-| [Mac Studio](/zarizeni/mac-studio/) | 147 990 Kč | ticho, oMLX, macOS |
-| [DGX Spark](/zarizeni/dgx-spark/) | 179 990 Kč | CUDA, Basalt, ověřené běhy |
+| [Mac Studio 128 GB](/zarizeni/mac-studio/) | 147 990 Kč | všech sedm modelů, ticho, oMLX, macOS |
+| [DGX Spark](/zarizeni/dgx-spark/) | 179 990 Kč | CUDA, Basalt, 128 GB pro všech sedm modelů |
 
-Rozdíl mezi nejlevnějším a nejdražším strojem je **60 000 Kč**. Za to
+Rozdíl mezi nejlevnějším 64GB a nejdražším 128GB strojem je **71 000 Kč**. Za to
 dostanete hlavně software: CUDA, kontejnery a recepty, které někdo
 testoval. Když počítáte na tři roky provozu, je to zhruba
 **14 000 Kč ročně** — což je méně, než stojí den vývojářova času
@@ -50,8 +57,8 @@ stráveného laděním ovladačů. To je **výpočet**, ne cenová nabídka.
 ## Kde se připlácí zbytečně
 
 - **Vyšší třída čipu** — u stejné paměti přinese jednotky procent.
-- **Víc úložiště**, než potřebujete — model má ~100 GB, zbytek je
-  na data.
+- **Víc úložiště**, než potřebujete — Qwen3.8 Flash Next (legacy) má
+  ~100 GB, menší modely 18–25 GB; zbytek disku je na data.
 - **Notebook, který nikdy neopustí kancelář** — platíte za mobilitu,
   kterou nepoužijete.
 - **Serverové funkce** (clustering, správa flotily) u jednoho boxu.
@@ -59,7 +66,8 @@ stráveného laděním ovladačů. To je **výpočet**, ne cenová nabídka.
 
 ## Kde se naopak nevyplácí šetřit
 
-- **Paměť** — 128 GB je minimum, ne cíl.
+- **Paměť** — 64 GB stačí na pět menších modelů, 128 GB potřebují
+  Qwen3.8 Flash Next (legacy) a Mistral 5 Nano; rezerva se hodí.
 - **Chlazení** — tichý stroj, který drží výkon, je pro práci důležitější
   než papírové tok/s.
 - **Podpora** — když stroj spadne, chcete vědět, komu zavolat.
@@ -83,7 +91,7 @@ Dvě věci, aby to nebylo naivní doporučení:
   13.4+ a R616+ a část Python ekosystému potřebuje ARM64 kola.
   První odpoledne padne na instalaci.
 - **Strix Halo** má 50 TOPS NPU, ale Halogen ho nepoužívá. NPU obslouží
-  jen malé modely přes FastFlowLM; Qwen3.8 Flash Next na něm nepojede.
+  jen malé modely přes FastFlowLM; velké modely katalogu na NPU neběží.
   A referenční Halogen běží jen na nativním Linuxu, ne ve Windows/WSL2.
 
 ## Rozhodovací zkratka
@@ -117,6 +125,7 @@ Dvě věci, aby to nebylo naivní doporučení:
 - [Ceny a rozpočet](/vyber/rozpocet/) — kolik co stojí.
 - [Box vs. notebook](/vyber/stolni-vs-notebook/) — forma podle použití.
 - [Srovnání zařízení](/zarizeni/srovnani/) — konkrétní modely.
+- [Modely katalogu](/modely/) — všech sedm modelů a kolik potřebují paměti.
 - [Kolik uživatelů](/vyber/kolik-uzivatelu/) — kapacita týmu.
 - [Provoz a bezpečnost](/temata/provoz/) — co obnáší správa.
 

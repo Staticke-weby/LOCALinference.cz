@@ -1,6 +1,6 @@
 ---
 title: "Mac: jak spustit lokální AI s oMLX (návod)"
-description: "První spuštění Qwen3.8 Flash Next na Macu s Apple Silicon: oMLX 0.8.9, balík oQ4e-mtp, nastavení paměti a MTP, API na portu 8000 a připojení klienta."
+description: "První spuštění modelu na Macu s Apple Silicon (ukázka s Qwen3.8 Flash Next legacy): oMLX 0.8.9, balík oQ4e-mtp, nastavení paměti a MTP, API na portu 8000 a připojení klienta. Katalog má sedm modelů."
 last_verified: 2026-12-26
 sidebar:
   label: Mac
@@ -9,14 +9,16 @@ sidebar:
 
 Na Macu s Apple Silicon běží lokální model přes **oMLX** — referenční
 engine pro Apple Silicon. Není potřeba CUDA ani Linux. Návod platí pro
-Mac Studio i MacBook Pro; doporučená konfigurace v katalogu je **M5 Max
-s 128 GB** unified paměti.
+Mac Studio i MacBook Pro; ukázkový model je **Qwen3.8 Flash Next (legacy)**,
+jeden ze sedmi modelů katalogu ([přehled](/modely/)). Plný balík potřebuje
+**128 GB** unified paměti (doporučená konfigurace M5 Max 40jádrový); na
+**64 GB** (M5 Max 64 GB) běží pět menších modelů katalogu.
 
 ## Co budete potřebovat
 
 - Mac s **Apple Silicon** (M1–M5), **macOS 15** nebo novější.
-- Pro plný Qwen3.8 Flash Next **128 GB unified paměti** (doporučená
-  konfigurace M5 Max 40jádrový).
+- Pro Qwen3.8 Flash Next (legacy) **128 GB unified paměti** (M5 Max 40jádrový);
+  na **64 GB** stačí pět menších modelů katalogu.
 - **~110 GB volného disku** na balík modelu.
 - [oMLX](/enginy/omlx/) v0.8.9 (Apache-2.0) a případně účet na
   [Hugging Face](/slovnik/software/huggingface/) a token.
@@ -58,7 +60,9 @@ Administrace a dashboard běží na `http://localhost:8000/admin`, API na
 ## Krok 3: Stažení modelu
 
 V administraci (`/admin`) otevřete dashboard/downloader a stáhněte
-referenční balík **`Jundot/Qwen3.8-Flash-Next-oQ4e-mtp`**:
+**ukázkový referenční balík `Jundot/Qwen3.8-Flash-Next-oQ4e-mtp`**
+(pro ostatní modely katalogu použijte jejich referenční balíky, viz
+[modely](/modely/)):
 
 - formát **oQ4e-mtp**, 4bit, **4,785 bpw** včetně n-gram tabulky,
 - velikost **100,3 GiB** (107,7 GB).
@@ -113,19 +117,21 @@ v důvěryhodné síti a chraňte přístup podle dokumentace oMLX.
 
 ## Jak rychle to běží (orientačně)
 
-Na **M5 Max 40c, 128 GB**, balík **oQ4e-mtp** s MTP (starší benchmarky
-z verze 0.7.0):
+Na **M5 Max 40c, 128 GB**, oMLX **0.8.9** a referenční balíky (`oQ4e-mtp`):
 
-- Qwen3.8 Flash Next: decode přibližně **67–87 tok/s** při kontextu
-  32k–128k, prefill **~2,4–2,6 tis. tok/s**,
-- [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/): decode **~145–179 tok/s**,
-  prefill **~3,9–5,1 tis. tok/s**,
-- [Qwen3.8-27B](/modely/qwen3-8-27b/): decode **~50–73 tok/s**.
+- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/): 16k **97,5 tok/s**
+  decode / 3 128 prefill (TTFT 5,24 s), 8k 102,8 a 32k 94,6, peak MLX 72,4 GB,
+- [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/): 16k **223,1 / 6 575 tok/s**,
+  64k 139,9 / 6 164, peak 34,9–37,0 GB,
+- [Qwen3.8-27B](/modely/qwen3-8-27b/): 4k **68,3 / 1 024 tok/s**, peak 19,6 GB;
+  Mistral 5 Nano na 16k 90,5 / 2 497 a Muse Glimmer na 32k 67,0 / 791,3 tok/s.
 
-Čísla platí pro uvedenou konfiguraci, balík a verzi; novější verze oMLX
-mohou být rychlejší. Na MacBooku Pro se přidává tepelný throttling — při
-dlouhém zátěži udrží nižší výkon než Mac Studio se stejným čipem. Aktuální
-měření najdete v [měřeních](/zdroje/mereni/).
+Starší čísla z verze 0.7.0 (Qwen3.8 FN 67–87 tok/s, Qwen4 ~145–179,
+Qwen3.8-27B ~50–73) jsou v archivu Starší měření a nejsou aktuální
+doporučení. Čísla platí pro uvedenou konfiguraci, balík a verzi; na MacBooku
+Pro se přidává tepelný throttling — při dlouhé zátěži udrží nižší výkon než
+Mac Studio se stejným čipem a vlastní měření notebooku chybí. Všechna měření
+najdete v [měřeních](/zdroje/mereni/).
 
 *Zdroj: [oMLX — benchmarky](https://omlx.ai/benchmarks/performance).*
 
@@ -150,9 +156,8 @@ všechny platformy.
 - [oMLX](/enginy/omlx/) — engine, licence, kvantizace a verze.
 - [Mac Studio](/zarizeni/mac-studio/) — stolní varianta.
 - [MacBook Pro](/zarizeni/macbook-pro/) — přenosná varianta.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/),
-  [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/),
-  [Qwen3.8-27B](/modely/qwen3-8-27b/).
+- [Modely katalogu](/modely/) — všech sedm modelů a co který zvládne
+  (ukázka v návodu je Qwen3.8 Flash Next legacy).
 
 ## Zdroje
 

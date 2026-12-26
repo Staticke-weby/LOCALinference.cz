@@ -1,7 +1,7 @@
 ---
 title: "Elektřina, hluk a teplo: co lokální AI spotřebuje"
-description: "Kolik wattů berou 128GB stroje, jak spočítat roční spotřebu, proč chybí měření hluku a jak teplo ovlivní throttling."
-last_verified: 2026-11-11
+description: "Kolik wattů berou 64/128/192GB stroje, jak spočítat roční spotřebu, proč chybí měření hluku a jak teplo ovlivní throttling."
+last_verified: 2026-12-26
 sidebar:
   label: Elektřina, hluk a teplo
   order: 3
@@ -27,7 +27,7 @@ jestli si stroj udrží výkon.
 | RTX Spark mini | 140 W | stolní |
 | RTX Spark notebook | 45–80 W | podle režimu |
 | Gorgon Halo | 120 W | špička 160 W |
-| Strix Halo | neuvedeno | výrobci se liší |
+| Strix Halo / Gorgon Halo | neuvedeno | výrobci se liší |
 | Mac Studio | max. 480 W | strop napájení |
 | MacBook Pro | neuvedeno | podle konfigurace |
 
@@ -59,7 +59,7 @@ Proto neuvádíme dB. Co víme:
 
 - **Notebook** má menší chladič a vyšší otáčky.
 - **Box** má větší chladič a bývá tišší.
-- **Mac Studio** je pasivní, hluk minimální.
+- **Mac Studio** má aktivní chlazení, ale v praxi bývá tichý; přesné dB pro zátěž nemáme.
 - **DGX Spark** má aktivní chlazení, konkrétní dB chybí.
 
 Hluk je **D12** v registru mezer. Až se objeví veřejné měření,

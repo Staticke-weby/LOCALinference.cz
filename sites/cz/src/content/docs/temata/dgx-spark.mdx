@@ -1,6 +1,6 @@
 ---
 title: "DGX Spark: cena, výkon a kdy se vyplatí"
-description: "DGX Spark 128 GB: česká cena od 179 990 Kč, výkon Qwen3.8 Flash Next s Basaltem, CUDA a DGX OS, OEM varianty a srovnání s RTX Spark."
+description: "DGX Spark 128 GB: česká cena od 179 990 Kč, výkon s Basaltem, CUDA a DGX OS, OEM varianty a srovnání s RTX Spark; katalog má sedm modelů."
 last_verified: 2026-12-26
 sidebar:
   label: DGX Spark cena
@@ -39,10 +39,11 @@ to nejlevnější cesta k 128 GB — je to cesta k nejzralejšímu CUDA stacku.
 | Příkon | 140 W čip, 240 W napájení |
 | Clustering | ConnectX-7, 200 Gb/s |
 
-Na 128 GB poběží [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/)
-v NVFP4 s rezervou na kontext, dále [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/)
-a [Qwen3.8-27B](/modely/qwen3-8-27b/). Podrobnosti o paměti jsou v
-[128 GB unified memory](/temata/128gb-unified-memory/).
+Na 128 GB poběží všech sedm modelů katalogu s Basaltem — pět menších
+(Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B,
+Inkling 2 Mini) i Qwen3.8 Flash Next (legacy) a Mistral 5 Nano. Přehled je
+v [katalogu modelů](/modely/); menších pět se vejde i na 64 GB. Podrobnosti
+o paměti jsou v [128 GB unified memory](/temata/128gb-unified-memory/).
 
 ## Cena a varianty
 
@@ -59,26 +60,16 @@ zárukou a dostupností, ne čipem. Podrobnosti jsou v
 [konfiguracích](/zarizeni/dgx-spark/) a na stránce
 [DGX Spark](/zarizeni/dgx-spark/).
 
-## Jak rychle běží Qwen3.8 Flash Next
+## Jak rychle běží modely na DGX Spark
 
-Referenční čísla jsou z **upstream komunitních běhů Basaltu**
-(`basalt-bench --community`, preset `community-1`, DGX Spark GB10,
-NVFP4, int8 KV, 140 W). Běhy jsou z 2.–23. 12. 2026, část ještě
-z v0.6.1/0.6.2 — aktuální v0.11.0 je potřeba přeměřit. Podrobnosti a
-konfigurace jsou ve [všech měřeních](/zdroje/mereni/).
-
-| Metrika | Rozsah 5 běhů (NVFP4) | Poznámka |
-|---|---:|---|
-| Decode próza | 58,9–62,7 tok/s | srovnatelné s jinými platformami |
-| Decode konverzace | 62,3–69,5 tok/s | |
-| Decode strukturovaný výstup (JSON) | 107,6–123,9 tok/s | MTP pomáhá na předvídatelném textu |
-| Decode vážený (conv + struct + prose) | 90,3–101,6 tok/s | headline enginu, **není to próza** |
-| Prefill 16k / 64k | 2 433–2 663 / 2 552–2 900 tok/s | cold, int8 KV |
-
-Pro plánování berte **spodní hranici prózy (58,9 tok/s)**, ne vážený
-průměr. Vážený decode míchá JSON a konverzaci, kde MTP pomáhá víc.
-Vyšší decode dává jiná kvantizace (např. IQ1_S), ale to není lepší
-engine — je to jiný balík a nižší kvalita.
+**Aktuální Basalt 0.11.0 v referenčním balíku `NVFP4-DQ6_K` zatím bez čísel.**
+První běh 0.11.0 (23. 12. 2026) je jen v ne-referenčním IQ2_XS, ne v
+referenčním balíku. Starší komunitní běhy (verze 0.6.1–0.10.0, balík
+`NVFP4-DQ6_K`, int8 KV) mají historické hodnoty; najdete je v archivu
+[měření](/zdroje/mereni/) a nepoužívejte je jako aktuální doporučení ani
+spodní hranici pro plánování. Pro 0.11.0 doplníme referenční měření po jeho
+zveřejnění. Vážený decode z historických běhů míchal JSON a konverzaci, kde
+MTP pomáhá víc než v próze — proto se vždy čte próza, kód a JSON zvlášť.
 
 ## Software: proč Basalt
 
@@ -210,8 +201,9 @@ Bez těchto šesti čísel nevíte, jestli box dělá, co jste čekali.
 - **Linux** — nejsou tu Windows aplikace.
 - **Uzavřený stack** — méně svobody než u x86.
 - **Souběžnost** — jeden box pro 1–4 lidi.
-- **Chybějící měření** — TTFT a 4+ streamy na jednotném promptu,
-  běhy jsou zatím z v0.6.1/0.6.2 a v0.11.0 se musí přeměřit.
+- **Chybějící měření** — TTFT a 4+ streamy na jednotném promptu a hlavně
+  celý referenční balík na aktuálním Basaltu 0.11.0; starší běhy
+  (0.6.x–0.10.0) jsou historické v archivu.
 
 <AlzaCena kategorie="boxy" />
 
@@ -238,9 +230,10 @@ Bez těchto šesti čísel nevíte, jestli box dělá, co jste čekali.
 
 - **CUDA a DGX OS** jsou hlavní důvod koupě.
 - **179 990 Kč** (Lenovo ThinkStation PGX 1TB) je nejlevnější GB10, ne referenční DGX.
-- **Basalt 0.11.0** je referenční engine; čísla jsou zatím z běhů
-  v0.6.1/0.6.2 a čekají na přeměření.
-- **Próza 58,9–62,7 tok/s**, vážený decode 90,3–101,6 tok/s (není próza).
+- **Basalt 0.11.0** je referenční engine; aktuální 0.11.0 v referenčním
+  balíku `NVFP4-DQ6_K` zatím nemá veřejné měření (první běh je jen IQ2_XS).
+- **Starší čísla** (0.6.x–0.10.0) jsou historická v archivu měření, ne
+  aktuální doporučení.
 - **Jeden box pro 1–4 lidi**, ne pro tým 20.
 
 ## Kudy dál
@@ -248,7 +241,7 @@ Bez těchto šesti čísel nevíte, jestli box dělá, co jste čekali.
 - [DGX Spark — zařízení](/zarizeni/dgx-spark/) — cena a konfigurace.
 - [Návod pro DGX Spark](/navody/dgx-spark/) — první spuštění.
 - [Basalt](/enginy/basalt/) — referenční engine.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — co na něm poběží.
+- [Modely katalogu](/modely/) — všech sedm modelů; Basalt podporuje všechny.
 - [CUDA](/slovnik/software/cuda/) — proč na ní záleží.
 - [Srovnání zařízení](/zarizeni/srovnani/) — všechny stroje.
 - [Všechna měření](/zdroje/mereni/) — tabulka s konfigurací.
@@ -257,6 +250,6 @@ Bez těchto šesti čísel nevíte, jestli box dělá, co jste čekali.
 
 - [NVIDIA — DGX Spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/)
 - [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt)
-- [Basalt — komunitní běhy Qwen3.8 Flash Next](https://github.com/jesdga95/basalt/tree/main/docs/community/runs/qwen3.8-flash-next)
+- [Basalt — komunitní běhy Qwen3.8 Flash Next (archiv starších verzí)](https://github.com/jesdga95/basalt/tree/main/docs/community/runs/qwen3.8-flash-next)
 - [Basalt — web](https://basaltllm.com/)
 - [Všechna měření](/zdroje/mereni/)

@@ -10,9 +10,11 @@ sidebar:
 import TabulkaMereni from '../../../components/TabulkaMereni.astro';
 
 **Verdikt:** Dense 30B s 1M kontextem, vision i videem a licencí
-Apache-2.0. Na DGX Spark dává v JSON 169,8 tok/s, ale v próze jen ~33
-tok/s — dense model je citlivý na propustnost paměti. Na Macu drží ~75
-tok/s při 32k. Není to náhrada MoE modelů pro maximální propustnost.
+Apache-2.0. Na DGX Spark starší Basalt 0.10.0 dává v JSON 169,8 tok/s,
+ale v próze jen ~33 tok/s — dense model je citlivý na propustnost paměti
+(aktuální 0.11.0 zatím bez veřejného měření). Na Macu s oMLX 0.8.9 drží
+na 8k–16k ~161–164 tok/s a na 32k ~67 tok/s. Není to náhrada MoE modelů
+pro maximální propustnost.
 
 > **Toto jsou převzatá data, ne naše měření.** Specifikace pocházejí
 > z model cardu a dokumentace enginů, rychlosti z veřejných měření výrobců
@@ -25,8 +27,9 @@ tok/s při 32k. Není to náhrada MoE modelů pro maximální propustnost.
 - **Kolik lidí obslouží:** dense model čte při každém tokenu všechny
   parametry, takže propustnost je nižší než u MoE modelů; počítejte spíš
   s jedním až dvěma uživateli.
-- **Co od něj čekat:** na Macu ~75 tok/s při 32k s malým otiskem
-  (~24,6 GB); na DGX Spark silný JSON (169,8 tok/s), slabší próza.
+- **Co od něj čekat:** na Macu (0.8.9) ~161–164 tok/s na 8k–16k a ~67
+  tok/s na 32k s malým otiskem (~24,6 GB); na DGX Spark silný JSON
+  (169,8 tok/s, starší 0.10.0), slabší próza.
 - **Kde nestačí:** AMD gfx1151 (Halogen model nepodporuje); maximální
   kvalita a propustnost — tam patří Qwen3.8 Flash Next nebo Qwen4-35B-A3B.
 
@@ -51,8 +54,8 @@ modelu, verzi enginu a balík.
 **Kontext:** 1 048 576 tokenů je nativní strop, ne doporučený provozní
 bod. Hybridní pozornost (39 sliding-window vrstev po 2 048 tokenech
 a 13 globálních) drží KV cache menší než u čistě globálního modelu, ale
-s rostoucím kontextem rychlost stejně klesá — na Macu ze ~109 tok/s na 8k
-na 53,6 na 64k.
+s rostoucím kontextem rychlost stejně klesá — na Macu (0.8.9) z ~164 tok/s
+na 8k na 53,2 na 64k.
 
 ## Co umí Muse Glimmer 1.5 30B
 
@@ -111,14 +114,14 @@ Basaltu na RTX Sparku 64 GB chybí; Halogen model nepodporuje. Přehled
 
 **Co z čísel plyne pro denní použití:**
 
-- **Basalt / DGX Spark (GB10), 0.10.0 (komunitní běh):** vážený decode
-  87,8 tok/s, próza 33,1, konverzace 47,0, JSON 169,8 tok/s; prefill
-  2 693 tok/s na 16k a 2 138,3 na 64k. Dense model je na GB10 silný
-  v JSON a slabší v próze.
-- **oMLX / M5 Max 40c, 128 GB, 0.8.8:** na 32k prefill 1 421 tok/s,
+- **Basalt / DGX Spark (GB10), starší 0.10.0 (komunitní běh; aktuální
+  0.11.0 zatím bez veřejného měření):** vážený decode 87,8 tok/s, próza
+  33,1, konverzace 47,0, JSON 169,8 tok/s; prefill 2 693 tok/s na 16k
+  a 2 138,3 na 64k. Dense model je na GB10 silný v JSON a slabší v próze.
+- **oMLX / M5 Max 40c, 128 GB, starší 0.8.8:** na 32k prefill 1 421 tok/s,
   decode 74,8 tok/s, TTFT 23,06 s, peak paměti 24,6 GB; na 8k 109,2
   a 16k 112,8, na 64k klesá na 53,6 tok/s.
-- **oMLX 0.8.9 s DFlash (26. 12. 2026):** na 32k decode 67,0 tok/s,
+- **oMLX 0.8.9 s DFlash (26. 12. 2026, aktuální):** na 32k decode 67,0 tok/s,
   prefill 791 tok/s, TTFT 41,4 s, peak 24,1 GB; ale na 8k 164,0 a 16k
   161,3, na 64k 53,2, na 128k 79,3 a na 195k 81,6 tok/s (peak
   24,1–26,2 GB). Batch 2× 87,2 / 4× 125,9 tok/s. Rychlost na Macu se
@@ -129,9 +132,10 @@ Basaltu na RTX Sparku 64 GB chybí; Halogen model nepodporuje. Přehled
 ## Kontext: maximum není doporučení
 
 - **Nativní strop:** 1 048 576 tokenů.
-- **Provozní bod:** na Macu je nejlepší poměr rychlosti a délky kolem 8k–16k
-  (~109–113 tok/s); na 32k ~75 tok/s, na 64k ~54 tok/s. Na DGX Spark je
-  prefill ~2,1–2,7 tis. tok/s na 16k–64k.
+- **Provozní bod:** na Macu (0.8.9) je nejlepší poměr rychlosti a délky
+  kolem 8k–16k (~161–164 tok/s); na 32k ~67 tok/s, na 64k ~53 tok/s,
+  na 128k ~79 tok/s. Na DGX Spark je prefill ~2,1–2,7 tis. tok/s
+  na 16k–64k (starší 0.10.0).
 - **Paměť:** Basalt soubor 17,98 GiB s vision (~14,6 GiB vah na kartě);
   oMLX peak ~23–25 GB.
 - **Kvalita na dlouhém kontextu:** veřejné nezávislé měření kvality na
@@ -142,16 +146,19 @@ Basaltu na RTX Sparku 64 GB chybí; Halogen model nepodporuje. Přehled
 - **Multimodální úlohy (obrázek + video):** ano, vision i video na obou
   referenčních enginech.
 - **Strukturovaný výstup (JSON) na DGX Spark:** ano, 169,8 tok/s je
-  nejvyšší číslo z těchto čtyř modelů.
-- **Dlouhý kontext na Macu:** ano, ale s poklesem na ~54 tok/s při 64k
-  a nižším prefilmem (~1,4–1,5 tis. tok/s).
-- **Próza na DGX Spark:** spíš ne, ~33 tok/s je pod MoE modely.
+  nejvyšší číslo z těchto čtyř modelů (starší Basalt 0.10.0; aktuální
+  0.11.0 zatím bez veřejného měření).
+- **Dlouhý kontext na Macu:** ano, ale s poklesem na ~53 tok/s při 64k
+  a nižším prefilmem (~0,8–1,4 tis. tok/s podle verze).
+- **Próza na DGX Spark:** spíš ne, ~33 tok/s je pod MoE modely (starší 0.10.0).
 - **AMD gfx1151 (Strix Halo):** ne, Halogen model nepodporuje.
 - **Maximální kvalita:** ne, tam je Qwen3.8 Flash Next.
 
 ## Kudy dál
 
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — základní model katalogu.
+- [Modely katalogu](/modely/) — sedm modelů a jejich balíky.
+- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — starší MoE model
+  (legacy) se 180B celkem.
 - [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) — rychlý MoE s 1M kontextem.
 - [Basalt](/enginy/basalt/) a [oMLX](/enginy/omlx/) — referenční enginy.
 - [DGX Spark](/zarizeni/dgx-spark/) a [Mac Studio](/zarizeni/mac-studio/) —

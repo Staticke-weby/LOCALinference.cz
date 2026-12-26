@@ -8,9 +8,14 @@ sidebar:
 
 import TabulkaMereni from '../../../components/TabulkaMereni.astro';
 
-Tohle je jeden přehled všech měření, která na webu používáme. Každý řádek
-má zařízení, model, referenční engine a jeho verzi, balík, kontext, TTFT,
-prefill, decode, typ údaje, důvěryhodnost a zdroj.
+Tohle je jeden přehled měření, která na webu používáme. Ve výchozím
+stavu tabulka ukazuje jen měření na **aktuální verzi referenčního enginu**
+(Basalt 0.11.0, Halogen 0.24.2, oMLX 0.8.9) a v **referenčním balíku
+modelu**. Starší verze enginů a ne-referenční balíky jsou sbalené v sekci
+„Starší měření“ — jsou historické, nedoporučují se podle nich plánovat
+a nesrovnávají se mezi zařízeními. Každý řádek má zařízení, model,
+referenční engine a jeho verzi, balík, kontext, TTFT, prefill, decode,
+typ údaje, důvěryhodnost a zdroj.
 
 > **Toto nejsou naše měření.** Čísla přebíráme z veřejných zdrojů. Kde
 > chybí, je mezera v [Co nevíme](/zdroje/co-nevime/); nic nedopočítáváme
@@ -23,12 +28,21 @@ prefill, decode, typ údaje, důvěryhodnost a zdroj.
 Měření jsou jen z **referenčních enginů** platformy a s uvedenou verzí
 enginu, modelem/revizí a balíkem:
 
-- **Basalt** (NVIDIA) — DGX Spark, komunitní běhy Qwen3.8 Flash Next
-  v `NVFP4-DQ6_K` + int8 KV; RTX Spark zatím bez upstream běhu.
-- **Halogen** (AMD gfx1151) — Strix Halo a Gorgon Halo, výchozí `v2`
-  checkpoint; výrobcem publikovaná měření a nezávislý test na Gorgon Halo.
-- **oMLX** (Apple Silicon) — Mac Studio / MacBook Pro, 4bit balík +
-  MTP podle zvoleného referenčního balíku.
+- **Basalt** (NVIDIA) — DGX Spark / RTX Spark, aktuální 0.11.0. K 26. 12. 2026
+  není v referenčním balíku `NVFP4-DQ6_K` žádný běh na 0.11.0 (první běh
+  0.11.0 je jen v ne-referenčním IQ2_XS); starší komunitní běhy
+  0.6.x–0.10.0 jsou v archivu Starší měření. Na RTX Sparku (N1X) je jen
+  starší Mistral 5 Nano 0.9.0.
+- **Halogen** (AMD gfx1151) — Strix Halo a Gorgon Halo, aktuální 0.24.2;
+  výchozí `v2` checkpoint. K 26. 12. 2026 je bez měření na 0.24.2;
+  výrobcem publikovaná měření (0.20.7–0.22.0) a nezávislé testy (0.20.7,
+  0.23.4) jsou v archivu.
+- **oMLX** (Apple Silicon) — Mac Studio / MacBook Pro, aktuální 0.8.9;
+  aktuální 0.8.9 komunitní session jsou v referenčním balíku pro Qwen3.8
+  Flash Next, Qwen4-35B-A3B, Qwen3.8-27B, Mistral 5 Nano, Muse Glimmer
+  1.5 30B a Inkling 2 Mini; u Gemmy 4 26B A4B je jen starší 0.8.6rc2
+  v archivu. Vlastní měření MacBooku Pro chybí (přenáší se jen orientačně
+  z Mac Studia se stejným čipem).
 
 Měření starých enginů (vLLM, llama.cpp, TensorFold, Gufo, Strata,
 SparkLab, veloGB10, HIP EP a forky) byla z dat odstraněna a do katalogu
@@ -43,7 +57,8 @@ nepatří. Zdůvodnění je ve [slovníku](/slovnik/software/vllm/) a v
   jen na 128 GB; na 64 GB jsou ve [64 GB tieru](/zarizeni/64gb/) menší
   modely (Qwen4, Qwen3.8-27B, Gemma 4, Muse Glimmer, Inkling 2 Mini).
 - **RTX Spark mini i notebook** — upstream Basalt nemá veřejný komunitní
-  běh Qwen3.8 FN (mezera P0).
+  běh v aktuální 0.11.0 v referenčním balíku (jediný starší běh Mistral
+  5 Nano 0.9.0 je v archivu; mezera P0).
 - **Dlouhý kontext u většiny zařízení** — chybí 128k+ měření v jednotné
   matici metrik.
 - **Modelové kombinace, kde engine model nepodporuje** — „ne“ se
@@ -55,13 +70,14 @@ Celý seznam mezer je v [Co nevíme](/zdroje/co-nevime/).
 
 - [Zdroje](/zdroje/zdroje/) — odkud data bereme.
 - [Metodika](/o-webu/metodika/) — jak data čteme.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — referenční model.
-- [Srovnání zařízení](/zarizeni/srovnani/) — co si vybrat.
+- [Modely katalogu](/modely/) — všech sedm modelů a co který zvládne; na 64 GB
+  pět menších, na 128 GB i Qwen3.8 Flash Next (legacy) a Mistral 5 Nano.
+- [Srovnání zařízení](/zarizeni/srovnani/) - co si vybrat.
 
 ## Zdroje
 
 - [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt)
-- [Basalt — komunitní běhy Qwen3.8 Flash Next](https://github.com/jesdga95/basalt/tree/main/docs/community/runs/qwen3.8-flash-next)
-- [Halogen — výkonové parametry](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
-- [Petronella — Gorgon Halo, Halogen 0.20.7](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/)
+- [Basalt - komunitní běhy Qwen3.8 Flash Next (archiv starších verzí)](https://github.com/jesdga95/basalt/tree/main/docs/community/runs/qwen3.8-flash-next)
+- [Halogen - výkonové parametry (starší verze)](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
+- [Petronella - Gorgon Halo, Halogen 0.20.7 (archiv starší verze)](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/)
 - [oMLX — benchmarky](https://omlx.ai/benchmarks/performance)

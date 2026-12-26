@@ -1,7 +1,7 @@
 ---
 title: "VRAM: co to je a proč u 128GB boxů rozhoduje jinak"
 description: "VRAM je paměť grafického čipu. Vysvětlíme, proč u karty rozhoduje o modelu a proč je u DGX Spark, Strix Halo a Macu společná s procesorem."
-last_verified: 2026-11-10
+last_verified: 2026-12-26
 sidebar:
   label: VRAM
   order: 4
@@ -43,10 +43,11 @@ paměti a rychlost spadne, nebo se model vůbec nespustí.
 | Rychlost | vlastní VRAM | sdílená propustnost |
 | Rezerva pro OS | malá | musí se odečíst |
 
-U 128GB stroje tedy neřešíte „vejde se do 16 GB VRAM“, ale **kolik
-zůstane po načtení modelu**. Qwen3.8 Flash Next v NVFP4 má zhruba
-101 GB, takže na 128GB boxu zbývá kolem 27 GB na [KV cache](/slovnik/pamet/kv-cache/),
-aktivace a systém.
+U boxu s 64 nebo 128 GB tedy neřešíte „vejde se do 16 GB VRAM“, ale
+**kolik zůstane po načtení modelu**. Na 64 GB se vejde Qwen4-35B-A3B
+v NVFP4 (~20 GB) nebo Qwen3.8-27B. Na 128 GB se přidá i legacy
+Qwen3.8 Flash Next s ~101 GB v NVFP4, po kterém zbývá kolem 27 GB
+na [KV cache](/slovnik/pamet/kv-cache/), aktivace a systém.
 
 ## Příklad
 
@@ -55,10 +56,11 @@ je to na hraně. Na DGX Spark se vejde do 128 GB unified paměti
 a ještě zbyde na delší kontext nebo druhý model. Na Strix Halo je
 pool menší, protože část zabírá systém a BIOS.
 
-U Qwen3.8 Flash Next je rozdíl ještě větší: na 16GB kartě neběží
-v použitelné kvalitě vůbec, na 128GB boxu běží celý. To je důvod,
-proč tento web nezačíná u grafických karet, ale u hotových 128GB
-strojů.
+U Qwen3.8 Flash Next (legacy) je rozdíl ještě větší: na 16GB kartě
+neběží v použitelné kvalitě vůbec, na 128GB boxu běží celý. Menší
+modely katalogu se přitom vejdou už do 64 GB unified paměti. To je
+důvod, proč tento web nezačíná u grafických karet, ale u hotových
+64 a 128GB strojů.
 
 ## Kdy VRAM rozhoduje nejvíc
 
@@ -94,7 +96,7 @@ projeví méně než rozdíl v propustnosti paměti.
 - [KV cache](/slovnik/pamet/kv-cache/) — co roste s kontextem.
 - [Kontext](/slovnik/pamet/kontext/) — okno, které model vidí.
 - [Obrázky](/generovani/obrazky/) — jaké nároky mají modely.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — kolik zabere.
+- [Modely](/modely/) — kolik který model zabere na 64 a 128 GB.
 
 ## Zdroje
 

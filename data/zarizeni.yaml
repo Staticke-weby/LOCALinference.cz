@@ -39,8 +39,8 @@
   slabe: [vysoká cena, uzavřený stack]
   zdroje:
     - https://www.nvidia.com/en-us/products/workstations/dgx-spark/
-    - https://recipes.vllm.ai/Qwen/Qwen3.8-Flash-Next
-  overeno: 2026-11-04
+    - https://github.com/jesdga95/basalt
+  overeno: 2026-12-26
 
 - id: rtx-spark-mini
   nazev: NVIDIA RTX Spark mini 128 GB
@@ -113,17 +113,16 @@
   prikon_pozn: "45–80 W"
   hmotnost_kg: null
   prodejce: [NVIDIA, ASUS, Dell, HP, Lenovo, Microsoft, MSI]
-  silne: [dedikovaný výkon na cesty, baterie jako UPS, data u sebe, nativní vLLM port]
+  silne: [dedikovaný výkon na cesty, baterie jako UPS, data u sebe, Basalt na Windows 11 Arm64]
   slabe: [throttling, spánek, hluk, bez auditu, Windows/Arm runtime]
   zdroje:
     - https://www.nvidia.com/en-us/products/rtx-spark/
     - https://docs.nvidia.com/rtx-spark/rtx-spark-porting-guide/latest/overview.html
+    - https://github.com/jesdga95/basalt
     - https://www.betterclaw.io/blog/rtx-spark-vs-dgx-spark
     - https://news.qq.com/rain/a/20261008A04Z5W00
-    - https://forums.developer.nvidia.com/t/native-vllm-on-rtx-spark-windows-arm64-2x-faster-than-nvidias-llama-cpp-recipe/387530
-    - https://github.com/devjeonghwan/vllm-for-rtx-spark
     - https://www.tomshardware.com/laptops/nvidia-rtx-spark-devices-are-now-officially-on-sale-secure-the-surface-laptop-ultra-or-other-rtx-spark-laptops-here-starting-at-usd2-599-where-to-buy-pricing-and-availability-revealed-on-several-models
-  overeno: 2026-11-09
+  overeno: 2026-12-26
 
 - id: strix-halo
   nazev: Strix Halo 128 GB (OEM)
@@ -152,18 +151,18 @@
   engine: halogen
   hw_skupina: amd-gfx1151-128
   hw_pozn: "Strix Halo 128 GB (Acemagic, Acer a další OEM): stejný APU Ryzen AI Max+ 395, 256 GB/s; měření Halogenu platí pro řadu, liší se chlazení a UMA carve-out."
-  os: [Windows 11, Linux]
-  software: [Halogen, ROCm]
+  os: [Linux]
+  software: [Halogen]
   prikon_w: null
   hmotnost_kg: null
   prodejce: [GMKtec, Minisforum, Beelink, HP]
   silne: [nejlevnější cesta k 128 GB, x86, otevřenost]
-  slabe: [slabší prefill, ROCm druhá liga, dostupnost]
+  slabe: [jen nativní Linux, slabší prefill, dostupnost]
   zdroje:
     - https://www.gmktec.com/
     - https://www.amd.com/en/products/processors/laptop/ryzen/ai-300-series/amd-ryzen-ai-max-plus-395.html
-    - https://llamaperf.com/gpu/strix-halo-128gb
-  overeno: 2026-11-09
+    - https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md
+  overeno: 2026-12-26
 
 - id: mac-studio
   nazev: Apple Mac Studio 128 GB
@@ -213,8 +212,8 @@
       overeno: 2026-12-21
   zdroje:
     - https://www.apple.com/mac-studio/specs/
-    - https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md
-  overeno: 2026-12-21
+    - https://github.com/jundot/omlx
+  overeno: 2026-12-26
 
 - id: macbook-pro
   nazev: Apple MacBook Pro 16" 128 GB
@@ -258,8 +257,8 @@
       overeno: 2026-12-21
   zdroje:
     - https://www.apple.com/macbook-pro/specs/
-    - https://ml-explore.github.io/mlx/
-  overeno: 2026-12-21
+    - https://github.com/jundot/omlx
+  overeno: 2026-12-26
 
 - id: gorgon-halo
   nazev: Gorgon Halo 192 GB

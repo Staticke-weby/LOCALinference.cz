@@ -32,10 +32,10 @@ měření na 64GB notebooku chybí; detaily na
 
 - **Cena:** od 197 490 Kč vč. DPH za 14" s 128 GB a 2TB SSD
   (Alza, 21. 12. 2026).
-- **Rychlost:** stejný čip jako Mac Studio (M5 Max 40c, 128 GB), tedy
-  na 32k 87,2 tok/s decode / 2 576 prefill, na 64k 79,2 / 2 482 a na
-  128k 67,4 / 2 397 (oMLX 0.7.x, oQ4e + MTP); v tenkém těle ale výkon
-  po čase klesá.
+- **Rychlost:** stejný čip jako Mac Studio (M5 Max 40c, 128 GB), orientačně
+  z oMLX 0.8.9 na Mac Studiu: Qwen3.8 Flash Next 16k 97,5 tok/s decode /
+  3 128 prefill, Qwen4-35B-A3B 16k 223,1 / 6 575, Qwen3.8-27B 4k 68,3 / 1 024;
+  vlastní měření MacBooku chybí a v tenkém těle výkon po čase klesá.
 - **Pro koho:** práce u klienta, demo, cesty, záloha při výpadku proudu.
 - **Kde je limit:** throttling, výdrž baterie, cena a žádná CUDA.
 
@@ -57,10 +57,11 @@ měření na 64GB notebooku chybí; detaily na
 
 ## Co na něm poběží
 
-Qwen3.8 Flash Next s referenčním balíkem oMLX `oQ4e-mtp` (4bit oQe +
-MTP, 4,785 bpw, 100,3 GiB) — stejně jako na Mac Studiu. Další modely
-první vlny: [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) a
-[Qwen3.8-27B](/modely/qwen3-8-27b/), oba v balíku `oQ4e-mtp`. CUDA ani
+Na MacBook Pro s M5 Max a 128 GB běží přes oMLX všech sedm modelů
+katalogu ([přehled](/modely/)): Qwen3.8 Flash Next (legacy) v referenčním
+balíku `oQ4e-mtp` (4bit oQe + MTP, 4,785 bpw, 100,3 GiB), Qwen4-35B-A3B,
+Qwen3.8-27B, Gemma 4 26B A4B, Mistral 5 Nano, Muse Glimmer 1.5 30B a
+Inkling 2 Mini — stejné referenční balíky jako na Mac Studiu. CUDA ani
 NVFP4 ne — ty patří NVIDIA.
 
 **Jiné možnosti mimo referenční cestu:** llama.cpp, Ollama a LM Studio
@@ -71,21 +72,22 @@ katalogu nebereme.
 
 <GenerovaniNaZarizeni zarizeni="macbook-pro" />
 
-## Jak rychle běží Qwen3.8 Flash Next
+## Jak rychle běží modely na MacBooku Pro (orientačně)
 
-MacBook Pro s M5 Max má stejný čip a paměť jako Mac Studio, takže
-referenční čísla jsou stejná (M5 Max 40c, 128 GB, oMLX, balík `oQ4e-mtp`):
+**Co znamená mobilita pro čísla:** MacBook Pro má stejný čip a paměť
+jako Mac Studio, takže se na něj vztahují přenesená orientační čísla
+z Mac Studia (M5 Max 40c, 128 GB, oMLX 0.8.9, balíky `oQ4e-mtp`).
+Vlastní měření MacBooku Pro s throttlingem v katalogu chybí.
 
-| Model | 32k TG / PP | 64k TG / PP | 128k TG / PP | Peak paměti |
-|---|---|---:|---:|---:|
-| [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) | 87,2 / 2 576 | 79,2 / 2 482 | 67,4 / 2 397 | ~71–80 GB |
-| [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) | 178,9 / 5 126 | — | 107,7 / 4 252 | ~36–41 GB |
-| [Qwen3.8-27B](/modely/qwen3-8-27b/) | 72,7 / 651 | 50,6 / 558 | 31,4 / 808 | ~28–42 GB |
+| Model | Orientačně z Mac Studia 0.8.9: TG decode / PP prefill | Peak MLX |
+|---|---|---:|
+| [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) | 16k 97,5 / 3 128 tok/s (8k 102,8, 32k 94,6) | 72,4 GB |
+| [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) | 16k 223,1 / 6 575; 64k 139,9 / 6 164 | 34,9–37,0 GB |
+| [Qwen3.8-27B](/modely/qwen3-8-27b/) | 4k 68,3 / 1 024 | 19,6 GB |
 
-TG je decode, PP je prefill; čísla jsou převzatá z omlx.ai benchmarků
-(0.7.x–0.8.5). Novější komunitní běhy 0.8.x na 128k u Qwen3.8 FN dávají
-~66–77 tok/s. Čísla platí pro stejný čip; v notebooku k nim přistupuje
-throttling a teplo.
+TG je decode, PP je prefill. Jsou to převzatá měření Mac Studia, ne
+vlastní měření notebooku; starší 0.7.x běhy (32k 87,2, 64k 79,2, 128k
+67,4 tok/s) jsou v archivu Starší měření a nejsou aktuální čísla.
 
 **Co to znamená v praxi:** krátký dotaz u klienta je stejně rychlý
 jako na stole. Hodinový přepis nebo dávka generování narazí na
@@ -105,8 +107,9 @@ Proti Mac Studio se stejnou pamětí a 2TB diskem (171 990 Kč) je
 displej a baterii. Je to **výpočet** z cen k 21. 12. 2026, ne nabídka.
 
 Část variant bývá nedostupná a ceny se rychle mění. Před nákupem
-ověřte, že konfigurace má opravdu 128 GB; řada se prodává i s 36
-nebo 48 GB, což je na Qwen3.8 Flash Next málo.
+ověřte, že konfigurace má opravdu 64 GB nebo 128 GB; řada se prodává
+i s 36 nebo 48 GB, což je na modely katalogu s referenčními balíky málo
+(pod 64 GB se do katalogu nevejdou).
 
 ## Kdy notebook a kdy box
 
@@ -129,8 +132,9 @@ platíte za mobilitu, kterou nevyužijete.
   throttlingu data zatím nejsou.
 - **Baterie.** Dlouhý běh na baterii ji vybije rychle; počítejte
   s napájením. Čísla výdrže při inferenci data zatím nejsou.
-- **Paměť.** Stejný referenční balík 100,3 GiB; peak MLX ~71–80 GB,
-  se systémem až ~110–115 GB ze 128 GB.
+- **Paměť.** U Qwen3.8 Flash Next je referenční balík 100,3 GiB a peak
+  MLX 72,4 GB (0.8.9, Mac Studio); se systémem a aplikacemi počítejte
+  s rezervou na 128 GB.
 - **Žádná CUDA.** Referenční engine je oMLX na MLX; NVFP4 na Macu není.
 - **Cena.** 128GB konfigurace je nejdražší varianta řady.
 - **Opravitelnost.** Paměť je připájená.
@@ -148,7 +152,7 @@ nedostupná. Cena od 197 490 Kč vč. DPH.
 - [Návod pro Mac](/navody/mac/) — oMLX krok za krokem.
 - [Enginy: oMLX](/enginy/omlx/) — referenční engine pro Apple Silicon.
 - [Mac Studio](/zarizeni/mac-studio/) — stejný čip na stůl.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/), [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) a [Qwen3.8-27B](/modely/qwen3-8-27b/) — modely první vlny.
+- [Modely katalogu](/modely/) — všech sedm modelů; [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) je legacy jeden z nich.
 - [RTX Spark notebook](/zarizeni/rtx-spark-notebook/) — Windows varianta.
 - [Co je unified memory](/slovnik/pamet/unified-memory/) — proč to na Macu funguje.
 - [Srovnání zařízení](/zarizeni/srovnani/) — všechny 128GB stroje.
@@ -159,6 +163,7 @@ nedostupná. Cena od 197 490 Kč vč. DPH.
 - [Apple — MacBook Pro specifikace](https://www.apple.com/macbook-pro/specs/)
 - [MLX — dokumentace](https://ml-explore.github.io/mlx/)
 - [oMLX — repozitář a dokumentace](https://github.com/jundot/omlx) — licence Apache-2.0, aktuální v0.8.9.
-- [oMLX — benchmark Qwen3.8 Flash Next (oQ4e, 64k)](https://omlx.ai/benchmarks/performance/u1bkaytr)
-- [oMLX — benchmark Qwen4-35B-A3B (oQ4e, 32k)](https://omlx.ai/benchmarks/performance/egdoz225)
-- [oMLX — benchmark Qwen3.8-27B (oQ4e, 64k)](https://omlx.ai/benchmarks/performance/h40nw2do)
+- [oMLX — benchmark Qwen3.8 Flash Next (0.8.9, 16k, Mac Studio)](https://omlx.ai/benchmarks/performance/2xm0l5a9)
+- [oMLX — benchmark Qwen4-35B-A3B (0.8.9, 16k, Mac Studio)](https://omlx.ai/benchmarks/performance/zwh0fi7s)
+- [oMLX — benchmark Qwen3.8-27B (0.8.9, 4k, Mac Studio)](https://omlx.ai/benchmarks/performance/em0kvkmv)
+- [oMLX — starší benchmark Qwen3.8 Flash Next (oQ4e, 64k, 0.7.x)](https://omlx.ai/benchmarks/performance/u1bkaytr) — archiv

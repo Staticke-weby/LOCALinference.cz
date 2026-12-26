@@ -17,16 +17,17 @@ zařízení a chuť měřit, tady je přesně vidět, co by pomohlo.
 ## Mezery referenčních enginů (26. 12. 2026)
 
 Od přechodu na tři referenční enginy (Basalt / Halogen / oMLX) jsou po
-doplnění druhé vlny a nových běhů Basaltu 0.11 / oMLX 0.8.9 největší mezery tyto.
+doplnění dat oMLX 0.8.9 největší mezery tyto — u Basaltu 0.11.0 referenční
+běh v `NVFP4-DQ6_K` stále chybí (existuje jen IQ2_XS).
 Interní registr všech mezer je v `data/chybi.yaml`; níže je jeho veřejný výběr.
 
 | Oblast | Co chybí | Proč to vadí | Priorita |
 |---|---|---|---|
-| **Basalt 0.11.0 na DGX Spark** | referenční balík `NVFP4-DQ6_K` (první běh 0.11.0 je jen v IQ2_XS) a Qwen4-35B-A3B / Qwen3.8-27B | verze mění výkon a non-referenční kvant nejde srovnávat 1:1 | vysoká |
-| **Basalt na RTX Spark mini/notebook** | upstream komunitní běh Qwen3.8 Flash Next | první běh na notebooku je zatím jen Mistral 5 Nano 0.9.0 (MXFP4); čísla forků nejsou referenční data | vysoká |
-| **Halogen 0.24.2 na Strix Halo** | potvrzení výrobních čísel | nezávislý test Pondhouse je z 0.23.4, výrobní čísla z 0.20.7–0.22.0 | vysoká |
-| **Halogen 0.24.2 na Gorgon Halo** | nezávislé měření | dostupný je jen test 0.20.7 (Petronella) | střední |
-| **oMLX 0.8.9 na M5 Max 128 GB** | základní matice pro Qwen3.8 FN, Qwen4 a Qwen3.8-27B je doplněná; chybí Gemma 4 26B A4B a širší TTFT/souběžnostní matice | bez zvoleného balíku se čísla hýbou 60–113 tok/s; jednotlivé session mají různé zrychlení | střední |
+| **Basalt 0.11.0 na DGX Spark** | referenční balík `NVFP4-DQ6_K` (první běh 0.11.0 je jen v IQ2_XS) a běhy 0.11 pro Qwen4-35B-A3B, Qwen3.8-27B a další modely | verze mění výkon a non-referenční kvant nejde srovnávat 1:1 | vysoká |
+| **Basalt na RTX Spark mini/notebook** | upstream komunitní běh v aktuální 0.11.0 v referenčním balíku | jediný starší běh na notebooku je Mistral 5 Nano 0.9.0 (MXFP4, archiv); čísla forků nejsou referenční data | vysoká |
+| **Halogen 0.24.2 na Strix Halo** | potvrzení výrobních čísel | nezávislý test Pondhouse je z 0.23.4, výrobní čísla z 0.20.7–0.22.0 (archiv) | vysoká |
+| **Halogen 0.24.2 na Gorgon Halo** | nezávislé měření | dostupný je jen test 0.20.7 (Petronella, archiv) | střední |
+| **oMLX 0.8.9 na M5 Max 128 GB** | aktuální matice pro Qwen3.8 FN, Qwen4, Qwen3.8-27B, Mistral 5 Nano, Muse Glimmer 1.5 30B a Inkling 2 Mini je doplněná; chybí Gemma 4 26B A4B (jen 0.8.6rc2) a širší TTFT/souběžnostní matice | bez zvoleného balíku se čísla hýbou 60–113 tok/s; jednotlivé session mají různé zrychlení | střední |
 | **Další modely** | Gemma 4 26B A4B (Basalt GB10, oMLX 0.8.9); kandidáti Hy4-flash, Hy4.1-flash, ERNIE-5.5-Flash, GLM-5.3-Flash, DeepSeek-V4.1-Flash a MiniMax M3 — sleduje se podpora v enginech a rychlosti na cílových zařízeních | katalog je multi-modelový; u kandidátů chybí model card, licence nebo měření na GB10/N1X/Strix/M5, u některých i Published balík | střední |
 | **TTFT / souběžnost / 128k** | jednotná matice pro Basalt, Halogen, oMLX | Pondhouse přidal 4 a 8 uživatelů a 131k prefill u Halogenu, chybí ale decode @128k a agregát při 4+ streamech v jednotné konfiguraci | střední |
 | **64 GB tier** | Basalt na RTX Sparku 64 GB, Halogen na Strix Halu 64 GB a vlastní měření MacBook Pro 64 GB | 64 GB je jen pro pět menších modelů (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B, Inkling 2 Mini); Qwen3.8 Flash Next a Mistral 5 Nano zůstávají na 128 GB | vysoká |
@@ -61,7 +62,7 @@ M5 Max 40c, chybí:
 |---|---|---|---|
 | **Souběžnost 4+** | agregát a tok/s na stream | většina reportů je single-stream | vysoká |
 | **Dlouhý kontext** | 128k, 262k v jednotné matici | maximum v datasheetu nic neříká o praxi | vysoká |
-| **Kvalita na 128k** | české a retrieval testy pro Qwen3.8 | benchmarky jsou anglické a značně závisí na úloze | vysoká |
+| **Kvalita na 128k** | české a retrieval testy pro modely katalogu (Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B a další) | benchmarky jsou anglické a značně závisí na úloze | vysoká |
 | **Čeština** | srovnávací testy na českých úlohách | benchmarky v angličtině neřeknou vše | vysoká |
 | **Vision** | reálné testy dokumentů a screenshotů | vision je výchozí, ale kvalita se liší | střední |
 | **Hluk a příkon** | měření v zátěži | rozhoduje o použití v kanceláři/domácnosti | střední |

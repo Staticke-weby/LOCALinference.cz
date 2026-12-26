@@ -1,7 +1,7 @@
 ---
 title: "PDF and scans for RAG: getting clean text out"
 description: "How to process PDFs, scans and tables for RAG. Text layers, OCR, diacritics, quality checks and the language-specific traps."
-last_verified: 2026-11-11
+last_verified: 2026-12-26
 ---
 
 Before a model can answer questions over a document, the document has
@@ -77,7 +77,7 @@ text across the whole archive.
 - **pdfplumber** — tables and layout.
 - **Tesseract** — OCR with a language pack for your language.
 - **PaddleOCR** — an alternative for harder scans.
-- **Qwen3.8 vision** — checking or extracting from an image.
+- **Catalogue vision models** — checking or extracting from an image; see [models](/models/).
 
 The right choice depends on the document type. For tables, pdfplumber
 beats a general-purpose OCR.
@@ -127,7 +127,7 @@ come the chunk text, the metadata and the original files. This is a
 **calculation**, not a measurement; with float16 it is half, and with
 binary vectors less still.
 
-For a 128GB box this is not a problem. What matters is that the index
+For a 64 GB or 128 GB box this is not a problem. What matters is that the index
 stays in memory while queries run, so it counts towards the reserve
 next to the model and the
 [KV cache](/dictionary/memory/kv-cache/).
@@ -162,7 +162,7 @@ next to the model and the
 - [RAG](/topics/rag/) — the whole pipeline.
 - [Vision](/dictionary/software/vision/) — what a model can read from an
   image.
-- [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) — the model.
+- [Models](/models/) — all seven models in the catalogue.
 
 ## Sources
 

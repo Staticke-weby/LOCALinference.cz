@@ -1,6 +1,6 @@
 ---
 title: "MLX: jak běží lokální AI na Apple Silicon"
-description: "MLX je Apple framework pro modely na M čipech. Vysvětlíme, jak funguje, kolik paměti potřebuje Qwen3.8 a že referenčním enginem webu na Macu je oMLX."
+description: "MLX je Apple framework pro modely na M čipech. Vysvětlíme, jak funguje, kolik paměti potřebují modely na 64 a 128 GB Macu a že referenčním enginem webu na Macu je oMLX."
 last_verified: 2026-12-26
 sidebar:
   label: MLX
@@ -9,9 +9,10 @@ sidebar:
 
 **MLX** je framework Applu pro strojové učení na Apple Silicon.
 Na Macu je to nativní základ k lokálnímu modelu: využívá unified
-memory, Metal a optimalizace pro čipy M. Pro Qwen3.8 Flash Next
-znamená hlavně možnost běžet na Mac Studio nebo MacBook Pro
-s 128 GB.
+memory, Metal a optimalizace pro čipy M. Na 64GB Macu (Mac Studio
+nebo MacBook Pro) tak poběží menší modely katalogu — Qwen4-35B-A3B,
+Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B a Inkling 2 Mini.
+Na 128 GB se navíc vejdou Qwen3.8 Flash Next (legacy) a Mistral 5 Nano.
 
 ## Rychlá odpověď
 
@@ -27,16 +28,21 @@ MLX je knihovna pro tenzory a trénink/inferenci na Apple čipech.
 Modely se převádějí do MLX formátu a běží na GPU přes Metal.
 Výhoda je unified memory: model nemusí kopírovat mezi CPU a GPU.
 
-## Na 128 GB Macu
+## Na 64 a 128 GB Macu
 
-Referenční balík oMLX je **`Qwen3.8-Flash-Next-oQ4e-mtp`** —
-4bit, 4,785 bpw včetně n-gram tabulky, 100,275 GiB (107,67 GB).
-`oQ4h` (trellis, jen oMLX, mírně pomalejší decode) a `oQ5e` (vyšší
-kvalita a nároky) jsou jen alternativy.
+Na 64 GB stačí menší modely: například `Qwen4-35B-A3B-oQ4e-mtp` má
+4,8 bpw a kolem 30 GB (peak MLX ~22–40 GB podle kontextu),
+`Qwen3.8-27B-oQ4e-mtp` kolem 16 GB.
 
-Po načtení zbyde místo na kontext a systém. U 128 GB je to těsné:
-systémový peak dosahuje až ~115 GB z 128 GB. Sledujte KV cache a délku
-kontextu.
+Pro 128 GB je tu i Qwen3.8 Flash Next (legacy) s referenčním balíkem
+**`Qwen3.8-Flash-Next-oQ4e-mtp`** — 4bit, 4,785 bpw včetně n-gram
+tabulky, 100,275 GiB (107,67 GB). `oQ4h` (trellis, jen oMLX, mírně
+pomalejší decode) a `oQ5e` (vyšší kvalita a nároky) jsou jen
+alternativy. Mistral 5 Nano má `oQ4e-mtp` ~58,4 GB.
+
+Po načtení zbyde místo na kontext a systém. U 128 GB s legacy
+Flash Next je to těsné: systémový peak dosahuje až ~115 GB z 128 GB.
+Sledujte KV cache a délku kontextu.
 
 ## Software
 
@@ -74,7 +80,8 @@ kontextu.
 - [Mac Studio](/zarizeni/mac-studio/) — box.
 - [MacBook Pro](/zarizeni/macbook-pro/) — notebook.
 - [Unified memory](/slovnik/pamet/unified-memory/) — paměť.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — model.
+- [Modely](/modely/) — přehled modelů a jejich balíků pro 64 a 128 GB.
+- [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) — model pro 64 GB.
 - [Kontext](/slovnik/pamet/kontext/) — dlouhý text.
 
 ## Zdroje
@@ -84,4 +91,5 @@ kontextu.
 - [oMLX — benchmarky](https://omlx.ai/benchmarks/performance)
 - [Apple — MLX dokumentace](https://ml-explore.github.io/mlx/)
 - [MLX — GitHub](https://github.com/ml-explore/mlx)
-- [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
+- [Qwen4-35B-A3B — model card](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+- [Qwen3.8 Flash Next — model card (legacy)](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)

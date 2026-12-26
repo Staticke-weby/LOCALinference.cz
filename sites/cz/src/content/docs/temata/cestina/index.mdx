@@ -1,7 +1,7 @@
 ---
 title: "Čeština a lokální AI: co modely zvládnou"
-description: "Jak lokální modely zvládají češtinu, české dokumenty, shrnutí, extrakci a překlad. Co otestovat a kde je limit Qwen3.8 Flash Next."
-last_verified: 2026-11-10
+description: "Jak lokální modely zvládají češtinu, české dokumenty, shrnutí, extrakci a překlad. Co otestovat a kde jsou limity modelů katalogu."
+last_verified: 2026-12-26
 sidebar:
   label: Čeština a dokumenty
   order: 8
@@ -15,8 +15,8 @@ a jak s českými dokumenty pracovat.
 
 ## Rychlá odpověď
 
-- **Čeština není automaticky dobrá.** Qwen3.8 Flash Next je
-  multilingvní, ale veřejný český benchmark nemáme.
+- **Čeština není automaticky dobrá.** Modely katalogu jsou multilingvní,
+  ale veřejný český benchmark pro ně nemáme.
 - **Rozhoduje úloha, ne jazyk.** Shrnutí, extrakce a překlad mají
   různá kritéria a různá rizika.
 - **Testujte na svých datech.** 20–50 úloh z praxe řekne víc než
@@ -78,8 +78,10 @@ se vrátí první měsíc.
 
 ## Co k tomu potřebujete
 
-- **Qwen3.8 Flash Next** na 128GB boxu — model, který zvládne
-  dokumenty i tool calling.
+- **Některý z modelů katalogu** — na 64 GB Qwen4-35B-A3B, Qwen3.8-27B,
+  Gemma 4 26B A4B, Muse Glimmer 1.5 30B nebo Inkling 2 Mini; na 128 GB
+  Qwen3.8 Flash Next (legacy) nebo Mistral 5 Nano. Všechny zvládají
+  dokumenty i tool calling podle matice podpory.
 - **Dost kontextu** — 32k pro běžné dokumenty, 128k pro delší.
 - **RAG** — pokud dokumentů přibývá a nechcete posílat všechno.
 - **Kontrolu** — člověk, který ověří fakta a čísla.
@@ -89,10 +91,12 @@ se vrátí první měsíc.
 
 **Víme:**
 
-- Qwen3.8 Flash Next je multimodální a multilingvní.
-- Model má 180B parametrů celkem a 6B aktivních.
-- Vision zvládne dokumenty a screenshoty.
-- Tool calling a strukturovaný výstup jsou podporované.
+- Modely katalogu jsou multimodální a multilingvní. Například Qwen3.8
+  Flash Next (legacy) má 180B parametrů celkem a 6B aktivních; Qwen4-35B-A3B
+  má 35B celkem a ~3B aktivní.
+- Vision zvládají všechny modely katalogu; nese dokumenty a screenshoty.
+- Tool calling a strukturovaný výstup jsou u modelů katalogu podporované
+  v referenčních enginech podle matice podpory.
 
 **Nevíme:**
 
@@ -135,7 +139,8 @@ svých úlohách. Metodika je v [hodnocení kvality](/temata/cestina/hodnoceni-k
 - [Extrakce dat](/temata/cestina/extrakce-dat/) — faktury a formuláře.
 - [Překlad a korektura](/temata/cestina/preklad-a-korektura/) — styl.
 - [Hodnocení kvality](/temata/cestina/hodnoceni-kvality/) — jak měřit.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — co model umí.
+- [Modely katalogu](/modely/) — který model je vhodný pro vaše úlohy.
+- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — co umí jeden ze sedmi modelů (legacy).
 - [RAG](/slovnik/software/rag/) — dokumenty v kontextu.
 
 ## Zdroje

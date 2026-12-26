@@ -1,13 +1,13 @@
 ---
 title: "Model routing: local model, cloud and fallback"
 description: "Routing sends tasks where they make sense: locally, to the cloud, or to a fallback model. The rules, the risks and when it is not worth it."
-last_verified: 2026-11-11
+last_verified: 2026-12-26
 ---
 
-**Model routing** decides which model gets a task. It can be the local
-Qwen3.8, a smaller model for simple work, or a cloud model as a
-fallback. The goal is not "smart" routing but predictable behaviour
-and explicit rules.
+**Model routing** decides which model gets a task. It can be a local
+catalogue model, a smaller model for simple work, or a cloud model as a
+fallback. The goal is not "smart" routing but predictable behaviour and
+explicit rules.
 
 ## Short answer
 
@@ -25,7 +25,7 @@ and explicit rules.
 | **Task complexity** | routine | extreme |
 | **Latency** | predictable | depends on the network |
 | **Cost** | fixed hardware | per token |
-| **Quality** | good on 128 GB | higher ceiling |
+| **Quality** | good on the local box (64 GB or 128 GB) | higher ceiling |
 
 Routing should not guess. When you are unsure where a task belongs,
 it belongs locally with manual approval.
@@ -47,16 +47,16 @@ Keep the rules in the application, not in the prompt. Simplified:
 
 ```yaml
 routing:
-  default: local-qwen38
+  default: local-model
   fallback: null          # none for sensitive data
   rules:
     - when: "data == public"
-      model: local-qwen38
+      model: local-model
     - when: "data == internal"
-      model: local-qwen38
+      model: local-model
       fallback: cloud-only-after-approval
     - when: "data == sensitive"
-      model: local-qwen38
+      model: local-model
       fallback: stop
   log:
     model: true
@@ -144,7 +144,7 @@ Routing is road signage, not the engine.
 
 - [Topics](/topics/) — overview.
 - [Observability](/topics/observability/) — trace and audit.
-- [Model](/models/qwen3-8-flash-next/) — the local model.
+- [Models](/models/) — the local model.
 - [Speed](/speed/roofline/) — the ceiling of local speed.
 - [Methodology](/about/methodology/) — how we treat sources.
 

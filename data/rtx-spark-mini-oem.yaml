@@ -1,7 +1,7 @@
 # České maloobchodní ceny stolních počítačů s NVIDIA RTX Spark N1X (desktop N1X), 128 GB.
 # Ceny jsou z nabídky Alza.cz, kategorie „Počítače s NVIDIA RTX Spark“ (18925089), ověřeno 21. 12. 2026 na produktových stránkách (ceny, dostupnost, objednací kód).
 # Nejde o ceny z amerického trhu; ty jsou v data/zarizeni.yaml.
-# Zařazujeme jen 128GB konfigurace: na 64GB se Qwen3.8 Flash Next nevejde v použitelné kvalitě.
+# 128GB konfigurace pro všech sedm modelů katalogu; 64GB varianty patří do 64 GB tieru (pět menších modelů).
 # Ceny kolísají a část nabídky je bez ceny. Před nákupem ověřte aktuální stav.
 
 - id: asus-proart-gr1x-128-2tb
@@ -19,7 +19,7 @@
   overeno: 2026-12-21
   poznamka: "1,15 l (150×150×51 mm), 1,48 kg, adaptér 240 W přes USB-C PD, TDP 140 W. Dva sloty M.2 2280 (až 4 TB), 10G LAN, Wi-Fi 7, 4× USB-C (jeden napájecí) a HDMI 2.1; žádný USB-A, žádný audio jack, vše jen na zadní straně."
   titulek: "ASUS ProArt GR1X 128GB/2TB: cena, výkon a co na něm poběží"
-  description: "Stolní RTX Spark s 128 GB unified paměti za 194 990 Kč vč. DPH. Specifikace, porty a co na něm poběží z Qwen3.8 Flash Next."
+  description: "Stolní RTX Spark s 128 GB unified paměti za 194 990 Kč vč. DPH. Specifikace, porty a co na něm poběží z modelů katalogu."
   popis: "První stolní RTX Spark v české nabídce a zatím jediný, který má cenu: 128 GB unified paměti, Windows 11 Pro a dva sloty M.2 v těle o objemu 1,15 litru. Stejný čip N1X jako notebook, stolní provedení s vyšším power limitem (140 W) a větším chladičem."
   pro_koho: "Pro vývojáře a malý tým, který chce CUDA a Windows na stole. Ne na cesty a ne pro toho, kdo hledá nejnižší cenu za 128 GB."
   silne:

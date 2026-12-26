@@ -1,7 +1,7 @@
 ---
 title: "Co je decode a proč je pomalejší než čtení zadání"
 description: "Decode je generování odpovědi token po tokenu. Vysvětlíme, proč ho limituje propustnost paměti, jak se liší od prefillu a co znamená pro tok/s."
-last_verified: 2026-11-04
+last_verified: 2026-12-26
 sidebar:
   label: Decode
   order: 6
@@ -23,10 +23,12 @@ a pak odpovídá pomalu. Nebo naopak.
 
 ## Proč je decode pomalý
 
-U Qwen3.8 Flash Next se na každý token načte z paměti přibližně
-6 miliard aktivních parametrů v dané kvantizaci. Na stroji s 273 GB/s
-to dává teoretický strop kolem 70 tok/s; reálně se dostanete níž podle
-kontextu a [throttlingu](/slovnik/provoz/throttling/).
+Například u legacy Qwen3.8 Flash Next se na každý token načte z paměti
+přibližně 6 miliard aktivních parametrů v dané kvantizaci. Na stroji
+s 273 GB/s to dává teoretický strop kolem 90 tok/s; reálně se dostanete
+níž podle verze enginu, kontextu a [throttlingu](/slovnik/provoz/throttling/).
+Menší MoE modely mají nižší počet aktivních parametrů — Qwen4-35B-A3B
+má 3 miliardy aktivní, takže na token čte zhruba polovinu dat.
 
 Čím menší kvantizace, tím méně dat se čte, tím rychlejší decode.
 To je celý důvod, proč se modely kvantují.
@@ -53,6 +55,7 @@ naměřeno. Jinak je to číslo bez kontextu.
 - [Co je tok/s](/slovnik/vykon/tok-s/) — stejná věc z pohledu čísla.
 - [Co je propustnost paměti](/slovnik/vykon/propustnost-pameti/) — proč limituje.
 - [Roofline](/rychlost/roofline/) — výpočet stropu.
+- [Modely](/modely/) — přehled modelů a jejich aktivních parametrů.
 - [Slovník](/slovnik/) — všechny pojmy na jednom místě.
 
 ## Zdroje

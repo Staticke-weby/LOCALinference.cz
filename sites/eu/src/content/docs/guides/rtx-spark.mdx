@@ -9,15 +9,15 @@ Its reference engine is **[Basalt](/engines/basalt/)** on Windows
 Arm64 (upstream, MIT, version 0.11.0 as of 26 December 2026).
 
 > **What you need:** Windows 11 Arm64, an NVIDIA driver R616 or newer
-> with CUDA 13.4+, space for the model pack (about 100 GB for the
-> reference Qwen3.8 Flash Next pack plus overhead) and a stable power
-> connection on a notebook.
+> with CUDA 13.4+, space for the model pack (about 100 GB for the legacy
+> Qwen3.8 Flash Next reference pack plus overhead; smaller models use
+> less) and a stable power connection on a notebook.
 
 **Read this first:** Basalt officially supports Windows on Arm64 for
 RTX Spark (N1X, `sm_121`) from version 0.7.2. However, as of
-**26 December 2026 there is no upstream community run of Qwen3.8 Flash
-Next on RTX Spark** in the Basalt repository, and the maintainers say
-Windows quality has not been measured. **Performance data for this
+**26 December 2026 there is no upstream community run of the legacy
+Qwen3.8 Flash Next model on RTX Spark** in the Basalt repository, and the
+maintainers say Windows quality has not been measured. **Performance data for this
 combination is therefore not yet available.** Numbers from forks or
 community builds are a different engine and are not used in this
 catalogue.
@@ -60,9 +60,10 @@ CPU fallback or an old driver, fix that before downloading weights.
 
 ## Step 3: download the reference pack
 
-The reference pack for **Qwen3.8 Flash Next** is
+The reference pack for **Qwen3.8 Flash Next (legacy)** is
 `Qwen3.8-Flash-Next` in `NVFP4-DQ6_K`, with `--kv int8`, the default
-MTP drafter and thinking off. Use the Hugging Face download reference
+MTP drafter and thinking off. Other catalogue models have their own
+packs on [models](/models/). Use the Hugging Face download reference
 and `basalt_config.json` from the Basalt documentation. The pack is
 about 101 GB; set `HF_HOME` to another drive first if you need to.
 
@@ -110,7 +111,7 @@ endpoint should not be open on the LAN. Point clients at
 - [RTX Spark notebook](/devices/rtx-spark-notebook/) — specs and price.
 - [RTX Spark mini](/devices/rtx-spark-mini/) — desktop variant.
 - [Basalt](/engines/basalt/) — engine, licence and supported models.
-- [Model](/models/qwen3-8-flash-next/) — context and limits.
+- [Models](/models/) — context and limits.
 
 ## Sources
 

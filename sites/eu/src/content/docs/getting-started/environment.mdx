@@ -1,6 +1,6 @@
 ---
 title: "Environment: what you need before the first model"
-description: "What you need before running local AI: a 128GB machine, drivers, the reference engine, disk and a Hugging Face account."
+description: "What you need before running local AI: a 64 GB or 128 GB machine, drivers, the reference engine, disk and a Hugging Face account."
 last_verified: 2026-12-26
 ---
 
@@ -8,10 +8,12 @@ Before the first model, check the machine, the drivers and the disk.
 
 ## Hardware
 
-- **128 GB unified memory** — the minimum for the baseline Qwen3.8
-  Flash Next; smaller machines are not in the catalogue.
+- **64 GB or more of unified memory** — 64 GB fits the five smaller
+  models (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5
+  30B, Inkling 2 Mini); Qwen3.8 Flash Next (legacy) and Mistral 5 Nano
+  need 128 GB instead. Smaller machines are not in the catalogue.
 - **Free disk** — about 100 GB for the Qwen3.8 Flash Next reference
-  pack, more for video and 3D.
+  pack, much less for the smaller models; more for video and 3D.
 - **Stable power and cooling** — laptops throttle under long runs.
 
 ## Software
@@ -35,4 +37,4 @@ Before the first model, check the machine, the drivers and the disk.
 
 - [First run guides](/guides/) — per platform.
 - [Devices](/devices/) — what to buy.
-- [Model](/models/qwen3-8-flash-next/) — memory and context.
+- [Models](/models/) — memory and context.

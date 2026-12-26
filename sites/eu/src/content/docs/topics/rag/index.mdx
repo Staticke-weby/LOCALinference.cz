@@ -81,7 +81,7 @@ how to spend the window.
 
 ## What you need
 
-- **A model:** Qwen3.8 Flash Next on a 128GB box.
+- **A model:** any of the seven catalogue models that fits your box - five smaller models on 64 GB, or legacy Qwen3.8 Flash Next / Mistral 5 Nano on 128 GB. See [models](/models/).
 - **An embedding model:** a smaller model that produces the vectors.
 - **A vector database:** FAISS, Chroma, Qdrant, pgvector.
 - **Ingest:** PDF, DOCX, e-mail, scans.
@@ -116,7 +116,7 @@ the whole archive.
 
 ## What it costs
 
-RAG on a 128GB box needs no extra hardware. The costs are:
+RAG on a local AI box needs no extra hardware. The costs are:
 
 - **time to prepare the data** — the largest item,
 - **the embedding model** — small, often on the CPU,

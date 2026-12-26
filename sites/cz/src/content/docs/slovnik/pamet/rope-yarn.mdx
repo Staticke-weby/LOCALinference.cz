@@ -1,6 +1,6 @@
 ---
 title: "RoPE a YaRN: jak model rozšiřuje kontext"
-description: "RoPE dává modelu pozici tokenů, YaRN rozšiřuje kontext. Vysvětlíme, co to znamená pro Qwen3.8 a kdy rozšíření použít."
+description: "RoPE dává modelu pozici tokenů, YaRN rozšiřuje kontext. Vysvětlíme, co to znamená pro modely katalogu a kdy rozšíření použít."
 last_verified: 2026-12-26
 sidebar:
   label: RoPE a YaRN
@@ -9,8 +9,9 @@ sidebar:
 
 **RoPE** (Rotary Position Embedding) je způsob, jak model ví, kde
 v textu se token nachází. **YaRN** je metoda, která umožní modelu
-pracovat s delším kontextem, než na jaký byl trénovaný. Qwen3.8 Flash
-Next má nativních 262k a s YaRN až 1M tokenů.
+pracovat s delším kontextem, než na jaký byl trénovaný. Legacy
+Qwen3.8 Flash Next má nativních 262k a s YaRN až 1M tokenů;
+Qwen4-35B-A3B má nativně 1M a Qwen3.8-27B nativně 262k.
 
 ## Rychlá odpověď
 
@@ -28,7 +29,7 @@ Je to součást architektury, ne nastavení enginu.
 ## YaRN
 
 YaRN upraví frekvence RoPE tak, aby model zvládl delší sekvence.
-U Qwen3.8 se používá:
+U legacy Qwen3.8 Flash Next se používá:
 
 - **nativní 262 144 tokenů**,
 - **1 000 000 s YaRN** a `factor` 4.
@@ -68,12 +69,14 @@ informaci uprostřed. YaRN je nástroj pro extrém, ne výchozí stav.
 - [Kontext](/slovnik/pamet/kontext/) — tři čísla.
 - [KV cache](/slovnik/pamet/kv-cache/) — paměť.
 - [Prefill](/slovnik/vykon/prefill/) — čtení.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — model.
+- [Modely](/modely/) — přehled modelů a jejich kontextu.
+- [Qwen3.8 Flash Next (legacy)](/modely/qwen3-8-flash-next/) — model s YaRN 1M.
 - [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
 
 ## Zdroje
 
-- [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
+- [Qwen4-35B-A3B — model card](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+- [Qwen3.8 Flash Next — model card (legacy)](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
 - [YaRN — arXiv](https://arxiv.org/abs/2309.00071)
 - [RoPE — arXiv](https://arxiv.org/abs/2104.09864)
 - [Halogen — konfigurace](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/configuration.md)

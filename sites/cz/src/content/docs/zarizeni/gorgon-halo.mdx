@@ -1,5 +1,5 @@
 ---
-title: "Gorgon Halo 192 GB: prostor pro Qwen3.8 Flash Next, ne pro obří modely"
+title: "Gorgon Halo 192 GB: delší kontext a víc souběžnosti, ne pro obří modely"
 description: "192 GB unified paměti pro delší kontext. Co na Gorgon Halo běží s Halogenem, kolik stojí a co od něj čekat."
 last_verified: 2026-12-26
 sidebar:
@@ -11,30 +11,36 @@ import RychlaFakta from '../../../components/RychlaFakta.astro';
 import TabulkaZarizeni from '../../../components/TabulkaZarizeni.astro';
 
 **Verdikt:** Gorgon Halo není vstupenka k obřím modelům ani
-k nejvyšší kvantizaci. 192 GB je prostor navíc pro **Qwen3.8 Flash
-Next** s referenčním [Halogenem](/enginy/halogen/): delší kontext a víc
-souběžných požadavků. Model, který 192 GB potřebuje v rozumné kvalitě,
+k nejvyšší kvantizaci. 192 GB je prostor navíc pro **modely katalogu**
+s delším kontextem a víc souběžných požadavků přes referenční
+[Halogen](/enginy/halogen/): Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B
+nebo Qwen3.8-27B. Model, který 192 GB potřebuje v rozumné kvalitě,
 patří do serverovny.
 
 <aside class="tip">
-**Pro koho:** kdo chce Qwen3.8 Flash Next provozovat s dlouhým
-kontextem nebo pro víc lidí naráz — na nativním Linuxu s Halogenem.
+**Pro koho:** kdo chce modely katalogu provozovat s dlouhým kontextem
+nebo pro víc lidí naráz — na nativním Linuxu s Halogenem.
 **Pro koho ne:** kdo hledá „nějaký velký model“ (na ten je potřeba
-server, ne stolní box) nebo kdo potřebuje Windows. **Minimum pro denní
-práci:** i tady Qwen3.8 Flash Next na 128 GB.
+server, ne stolní box) nebo kdo potřebuje Windows.
+**Modely:** Halogen podporuje tři modely katalogu (Qwen3.8 Flash Next (legacy),
+Qwen4-35B-A3B, Qwen3.8-27B); ostatní modely katalogu vyžadují jiný engine.
+Pět menších modelů se vejde i na 64 GB, Qwen3.8 Flash Next a Mistral 5 Nano
+potřebují 128 GB.
 </aside>
 
 > **Toto jsou převzatá data, ne naše měření.** Specifikace jsou
-> z oficiálních zdrojů AMD a výrobců, rychlosti z nezávislého testu
-> Petronella (Halogen 0.20.7, 21. 11. 2026). Výrobce Gorgon Halo engine
-> nejmenuje; jde o stejnou gfx1151. Podrobnosti v
-> [metodice](/o-webu/metodika/).
+> z oficiálních zdrojů AMD a výrobců, rychlosti ze **staršího** nezávislého
+> testu Petronella (Halogen 0.20.7, 21. 11. 2026). Pro aktuální 0.24.2
+> měření nemáme. Výrobce Gorgon Halo engine nejmenuje; jde o stejnou
+> gfx1151. Podrobnosti v [metodice](/o-webu/metodika/).
 
 ## Co to znamená v praxi
 
 - **Pro jaké úlohy:** Qwen3.8 Flash Next s delším kontextem, víc
-  souběžných požadavků, případně další model první vlny (Qwen4-35B-A3B,
-  Qwen3.8-27B) v paměti pro agentní práci.
+  souběžných požadavků, případně další modely katalogu podporované
+  Halogenem (Qwen4-35B-A3B, Qwen3.8-27B) v paměti pro agentní práci.
+  Ostatní modely katalogu (Gemma 4 26B A4B, Mistral 5 Nano, Muse Glimmer
+  1.5 30B, Inkling 2 Mini) Halogen nepodporuje.
 - **Kolik lidí obslouží:** 2–4 podle kontextu; na víc přidejte box.
 - **Co to stojí:** od 141 430 Kč bez DPH (6 199 USD, odhad kurzem
   ČNB 22,815 Kč/USD); americké
@@ -66,7 +72,7 @@ s pamětí navíc uděláte:
 | Qwen3.8 FN, výchozí Halogen v2 | referenční konfigurace | nic navíc |
 | delší kontext (262k, 1M opt-in) | víc KV cache, delší dokumenty | pomalejší první token |
 | víc souběžných požadavků | obsluha týmu (v testu 16 streamů) | každý stream bere paměť |
-| Qwen4-35B-A3B / Qwen3.8-27B | další modely první vlny | balíky Halogenu (ht4/ht5); čísla pro Gorgon Halo zatím nejsou |
+| Qwen4-35B-A3B / Qwen3.8-27B | další modely katalogu podporované Halogenem | balíky Halogenu (ht4/ht5); čísla pro Gorgon Halo zatím nejsou |
 
 **192 GB není automaticky rychlejší.** Stejná propustnost paměti jako
 u Strix Halo znamená, že decode zůstává stejný; paměť navíc se hodí na
@@ -80,7 +86,13 @@ kvantizace, tím víc model ztrácí přesnost a tím víc „vymýšlí“. Mod
 který potřebuje 192 GB i v rozumné kvantizaci, patří na HBM do
 serverovny, ne na stůl.
 
-## Jak rychle
+## Jak rychle (starší měření)
+
+**Aktuální Halogen 0.24.2 zatím nemá na Gorgon Halo veřejné měření.**
+Tabulka níže jsou **historická data** z nezávislého testu Petronella
+Technology Group na Gorgon Halo 192 GB s **Halogenem 0.20.7** (21. 11. 2026).
+Jsou to starší verze a jiný engine build než aktuální 0.24.2 — nepoužívejte
+je jako aktuální doporučení.
 
 | Metrika (Petronella, Halogen 0.20.7, Gorgon Halo 192 GB) | Hodnota |
 |---|---|
@@ -89,28 +101,29 @@ serverovny, ne na stůl.
 | 16 souběžných streamů | 163 tok/s celkem |
 | Prefill @9k / @37k | 2 314 / 2 257 tok/s |
 | Kontext | nativně 262 144, 1M opt-in |
-| Verze Halogenu v testu | 0.20.7 (21. 11. 2026); na 0.24.2 potvrdit |
+| Verze Halogenu v testu | 0.20.7 (21. 11. 2026); na 0.24.2 chybí měření |
 
-Čísla jsou z **nezávislého testu Petronella Technology Group** na
-Gorgon Halo 192 GB s Halogenem 0.20.7. Výrobce Gorgon Halo engine
-nejmenuje — je to stejná gfx1151, proto Halogen bereme jako referenční
-engine platformy. Je to jeden nezávislý zdroj (střední důvěryhodnost);
-pro aktuální 0.24.2 nezávislé měření zatím není.
+Výrobce Gorgon Halo engine nejmenuje — je to stejná gfx1151, proto
+Halogen bereme jako referenční engine platformy. Je to jeden nezávislý
+zdroj (střední důvěryhodnost) ze starší verze; pro aktuální 0.24.2
+nezávislé ani výrobní měření zatím není.
 
-**Co z toho plyne:** próza 69,4 a kód 89,9 tok/s jsou pohodlné na denní
-práci. Souběžnost roste ze 115 tok/s (4 streamy) na 163 tok/s (16
-streamů) celkem — na čtení a lehkou agentní práci ano, ale není to
-lineární škálování. Prefill 2 314 tok/s na 9k a 2 257 tok/s na 37k je
-srovnatelný se Strix Halo.
+**Co z historických čísel plyne:** próza 69,4 a kód 89,9 tok/s (0.20.7)
+byly pohodlné na denní práci; pro aktuální 0.24.2 čísla chybí. Prefill
+2 314 tok/s na 9k a 2 257 tok/s na 37k byl srovnatelný se Strix Halo.
+Stejná propustnost paměti jako Strix Halo znamená, že vyšší kvantizace
+ani 192 GB decode nezrychlí — paměť navíc je na delší kontext a víc
+souběžných požadavků.
 
 ## Kde jsou data a co chybí
 
 - **Halogen 0.24.2 na Gorgon Halo:** nezávislé měření zatím není;
   tabulka výše je z 0.20.7. Výrobce Gorgon Halo engine nejmenuje,
   spadá pod stejnou gfx1151.
-- **Strix Halo 128 GB (stejný engine):** výrobce Halogenu uvádí
-  kód 100 / próza 70 tok/s, prefill 1 983 / 1 876 / 1 796 tok/s
-  (8k/32k/131k) a agentní tah medián 2,1 s (0.20.7; 0.22.0 potvrzeno).
+- **Strix Halo 128 GB (stejný engine, starší verze):** výrobce Halogenu
+  uvádí kód 100 / próza 70 tok/s, prefill 1 983 / 1 876 / 1 796 tok/s
+  (8k/32k/131k) a agentní tah medián 2,1 s pro 0.20.7 (0.22.0 potvrzeno);
+  pro aktuální 0.24.2 měření chybí.
 - **Další modely:** Halogen podporuje Qwen4-35B-A3B (ht4/ht5) a
   Qwen3.8-27B (ht4); čísla pro Gorgon Halo pro tyto modely data zatím
   nejsou.
@@ -123,10 +136,10 @@ srovnatelný se Strix Halo.
 |---|---|
 | Qwen3.8 Flash Next s dlouhým kontextem | **Ano** |
 | Víc lidí naráz na jednom boxu | **Ano**, ale ověřit souběžnost |
-| Další model první vlny (Qwen4-35B-A3B, Qwen3.8-27B) | **Ano** podle balíků Halogenu; čísla na Gorgon Halo zatím nejsou |
+| Další modely katalogu podporované Halogenem (Qwen4-35B-A3B, Qwen3.8-27B) | **Ano** podle balíků Halogenu; čísla na Gorgon Halo zatím nejsou |
 | Provozovat 300B+ model v nízké kvantizaci | **Ne** — patří do serverovny |
 | Windows je podmínka | **Ne** — Halogen je jen nativní Linux |
-| Denní chat a kód s Q38FN | **Ne** — 128GB Strix Halo je stejně rychlý a levnější |
+| Denní chat a kód | Spíš 128GB Strix Halo — stejná propustnost a nižší cena; aktuální 0.24.2 čísla na Gorgon Halo nemáme |
 
 ## Na co si dát pozor
 
@@ -137,9 +150,8 @@ srovnatelný se Strix Halo.
   nativní Linux na gfx1151 (ne Windows, ne WSL2), UMA carve-out na
   minimum a jádro se SVM. `ht43` je jen opt-in paměťová varianta.
 - **Windows:** referenční cesta neexistuje — stejně jako u Strix Halo.
-  Komunitní llama.cpp / Lemonade jsou výrazně pomalejší
-  (u Strix Halo ~38 tok/s) a nejsou referenční engine. Kdo Windows
-  potřebuje, ať zváží jiný stroj.
+  Komunitní llama.cpp / Lemonade jsou výrazně pomalejší a nejsou
+  referenční engine. Kdo Windows potřebuje, ať zváží jiný stroj.
 - **Nízká kvantizace** u velkých modelů znamená horší kvalitu a chybějící
   referenční balík; čím menší kvantizace, tím víc model „šumí“.
 - **Cena.** 6 199–7 499 USD je blízko DGX Spark a RTX Spark.
@@ -156,7 +168,7 @@ srovnatelný se Strix Halo.
 
 - [Strix Halo](/zarizeni/strix-halo/) — 128 GB, stejný engine, nižší cena.
 - [Enginy: Halogen](/enginy/halogen/) — referenční engine pro gfx1151.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/), [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) a [Qwen3.8-27B](/modely/qwen3-8-27b/) — modely první vlny.
+- [Modely katalogu](/modely/) — všech sedm modelů; Halogen podporuje Qwen3.8 Flash Next, Qwen4-35B-A3B a Qwen3.8-27B.
 - [Srovnání zařízení](/zarizeni/srovnani/) — všechny stroje v katalogu.
 - [Kvantizace](/slovnik/software/kvantizace/) — co která ztrácí.
 
@@ -165,8 +177,8 @@ srovnatelný se Strix Halo.
 - [AMD Ryzen AI Max+ PRO 495](https://www.amd.com/en/products/processors/laptop/ryzen-pro/ai-max-pro-400-series/amd-ryzen-ai-max-plus-pro-495.html)
 - [VideoCardz — první Gorgon Halo PC, 7 399 USD](https://videocardz.com/newz/first-amd-gorgon-halo-pc-with-max-pro-495-launches-at-7399-comes-with-192gb-of-memory) (28. 9. 2026)
 - [VideoCardz — BOSGAME M5 Max 192 GB za 6 199 USD](https://videocardz.com/newz/bosgame-m5-max-with-192gb-ram-launches-at-6199-over-1100-cheaper-than-amd-ryzen-ai-halo) (4. 11. 2026)
-- [Petronella Technology Group — Gorgon Halo 192 GB s Halogenem 0.20.7](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/) (21. 11. 2026)
+- [Petronella Technology Group — Gorgon Halo 192 GB s Halogenem 0.20.7 (historické měření)](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/) (21. 11. 2026)
 - [Halogen — repozitář a dokumentace](https://github.com/peonist-ai/halogen-flash-server) — aktuální v0.24.2, jen nativní Linux / gfx1151.
-- [Halogen — performance](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md) — kód 100 / próza 70 tok/s, prefill (0.20.7; 0.22.0 potvrzeno).
+- [Halogen — performance](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md) — starší čísla 0.20.7/0.22.0; aktuální 0.24.2 bez měření.
 - [Halogen — licence EULA](https://github.com/peonist-ai/halogen-flash-server/blob/main/LICENSE.md) — proprietární, použití zdarma.
 - [Halogen — CHANGELOG](https://github.com/peonist-ai/halogen-flash-server/blob/main/CHANGELOG.md)

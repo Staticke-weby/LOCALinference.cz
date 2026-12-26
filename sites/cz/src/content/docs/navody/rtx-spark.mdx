@@ -1,6 +1,6 @@
 ---
 title: "RTX Spark: jak spustit lokální AI s Basaltem na Windows (návod)"
-description: "První spuštění Qwen3.8 Flash Next na RTX Spark mini i notebooku: Windows 11 Arm64, CUDA 13.4+, ovladač R616+, Basalt 0.11.0 windows-arm64 a připojení klienta."
+description: "První spuštění modelu na RTX Spark mini i notebooku (ukázka s Qwen3.8 Flash Next legacy): Windows 11 Arm64, CUDA 13.4+, ovladač R616+, Basalt 0.11.0 windows-arm64 a připojení klienta. Katalog má sedm modelů."
 last_verified: 2026-12-26
 sidebar:
   label: RTX Spark
@@ -21,8 +21,9 @@ na nabíječce.
   `windows-arm64`. Podrobnosti na [stránce Basaltu](/enginy/basalt/).
 - **Oficiální podpora je, čísla ale chybí.** Basalt RTX Spark oficiálně
   podporuje, ale **kvalita běhu na Windows není autory změřená** a
-  v upstream repozitáři zatím nejsou žádná měření Qwen3.8 Flash Next na
-  RTX Sparku. Čísla z forků nebo jiných enginů proto do katalogu
+  v upstream repozitáři zatím nejsou žádná měření v aktuální verzi 0.11.0
+  v referenčním balíku na N1X (existuje jen starší běh Mistral 5 Nano
+  0.9.0, archiv). Čísla z forků nebo jiných enginů proto do katalogu
   nedáváme. Až komunitní běhy přibudou, doplníme je do
   [měření](/zdroje/mereni/).
 
@@ -74,8 +75,10 @@ než budete pokračovat.
 
 ## Krok 3: Stažení modelu
 
-Referenční balík je **`Qwen3.8-Flash-Next`** ve variantě **NVFP4-DQ6_K**
-z repozitáře `jesdga/Qwen3.8-Flash-Next-Basalt` na Hugging Face:
+**Ukázkový balík v tomto návodu je `Qwen3.8-Flash-Next` (legacy)** ve
+variantě **NVFP4-DQ6_K** z repozitáře `jesdga/Qwen3.8-Flash-Next-Basalt`
+na Hugging Face. Katalog má sedm modelů a Basalt na Windows Arm64
+podporuje všechny — přehled je v [katalogu modelů](/modely/).
 
 ```powershell
 $env:HF_TOKEN = "váš_token"
@@ -145,9 +148,11 @@ dokumentace Basaltu.
 
 ## Co od toho čekat
 
-Na RTX Sparku zatím nemáme referenční čísla pro Qwen3.8 Flash Next
-s Basaltem. Upstream repozitář nemá komunitní běh na N1X a autoři sami
-uvádějí, že kvalita běhu na Windows není změřená. Dokud čísla nepřibudou,
+Na RTX Sparku zatím nemáme referenční čísla pro aktuální Basalt 0.11.0
+v referenčním balíku na N1X (ani pro Qwen3.8 Flash Next, ani pro ostatní
+modely katalogu). Upstream repozitář nemá běh v 0.11.0 na N1X a autoři
+sami uvádějí, že kvalita běhu na Windows není změřená; jediný starší
+upstream běh je Mistral 5 Nano 0.9.0 (archiv). Dokud čísla nepřibudou,
 berte RTX Spark jako **funkční, ale výkonově neověřenou** cestu
 s Basaltem. Notebook se při dlouhém zatížení může zahřívat a snižovat
 výkon — proto nabíječka a chlazení.
@@ -174,9 +179,8 @@ všechny platformy.
 
 ## Co dál
 
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — co model zvládne.
-- [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) a
-  [Qwen3.8-27B](/modely/qwen3-8-27b/) — další modely první vlny.
+- [Modely katalogu](/modely/) — všech sedm modelů a co který zvládne
+  (ukázka v návodu je Qwen3.8 Flash Next legacy).
 - [Basalt](/enginy/basalt/) — engine, licence a stav podpory.
 - [Měření](/zdroje/mereni/) — doložené běhy s podmínkami.
 

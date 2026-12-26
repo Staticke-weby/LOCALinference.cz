@@ -1,6 +1,6 @@
 ---
 title: "DGX Spark first run: Basalt from unboxing to the first query"
-description: "DGX Spark first run on Basalt: DGX OS updates, GPU check, Basalt Linux Arm64 setup, Qwen3.8 Flash Next NVFP4 pack and API access from another machine."
+description: "DGX Spark first run on Basalt: DGX OS updates, GPU check, Basalt Linux Arm64 setup, legacy Qwen3.8 Flash Next NVFP4 pack, other models and API access from another machine."
 last_verified: 2026-12-26
 ---
 
@@ -14,7 +14,9 @@ working model on Basalt.
 - DGX Spark with 128 GB unified memory (GB10, Linux Arm64).
 - Network access and a Hugging Face account.
 - Free NVMe space for the reference pack: the `NVFP4-DQ6_K` pack for
-  Qwen3.8 Flash Next is about 101 GB, plus room for the OS and KV cache.
+  the legacy Qwen3.8 Flash Next model is about 101 GB, plus room for the
+  OS and KV cache. The smaller catalogue models use smaller packs; see
+  [models](/models/) for their packs and minimum versions.
 
 ## Step 1: update DGX OS
 
@@ -48,9 +50,10 @@ release notes and documentation.
 
 ## Step 4: download the reference pack and configure it
 
-The reference pack for **Qwen3.8 Flash Next** is
+The reference pack for **Qwen3.8 Flash Next (legacy)** is
 `Qwen3.8-Flash-Next` in `NVFP4-DQ6_K`, run with `--kv int8`, the
-default MTP drafter and thinking off. The pack is published on Hugging
+default MTP drafter and thinking off. For another catalogue model use
+its own reference pack from [models](/models/). The pack is published on Hugging
 Face by the Basalt project. Follow the Basalt model page for the
 download reference and the `basalt_config.json` keys; do not substitute
 a different quantization and expect the same numbers.
@@ -83,8 +86,10 @@ Then point clients at `http://127.0.0.1:8000/v1` through the tunnel.
 
 ## What to expect
 
-Public upstream community runs of Qwen3.8 Flash Next on DGX Spark
-(`basalt-bench --community`, NVFP4, int8 KV, December 2026) measured:
+Public upstream community runs of Qwen3.8 Flash Next (legacy) on DGX
+Spark (`basalt-bench --community`, NVFP4, int8 KV, December 2026) are
+from **older Basalt versions**; the current 0.11.0 reference-pack run is
+missing. They measured:
 
 - prose decode **58.9–62.7 tok/s** and conversation **62.3–69.5 tok/s**;
 - structured output (JSON) **107.6–123.9 tok/s**;
@@ -92,9 +97,9 @@ Public upstream community runs of Qwen3.8 Flash Next on DGX Spark
 - cold prefill **2,433–2,663 tok/s** at 16k and **2,552–2,900 tok/s**
   at 64k.
 
-These runs span Basalt v0.6.1–0.10.0; the current 0.11.0 release
-still needs re-measuring. For planning, use the lower end of the prose
-or code range, not the weighted headline.
+These runs span older Basalt v0.6.1–0.10.0; the current 0.11.0
+reference-pack run still needs measuring. For planning, use the lower
+end of the prose or code range, not the weighted headline.
 
 ## Where it falls short
 
@@ -109,7 +114,7 @@ or code range, not the weighted headline.
 
 - [DGX Spark](/devices/dgx-spark/) — specs and price.
 - [Basalt](/engines/basalt/) — engine, licence and supported models.
-- [Model](/models/qwen3-8-flash-next/) — context and limits.
+- [Models](/models/) — context and limits.
 - [Qwen4-35B-A3B](/models/qwen4-35b-a3b/) — faster MoE in the same
   catalogue.
 

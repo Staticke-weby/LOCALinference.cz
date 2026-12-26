@@ -22,8 +22,8 @@ import GenerovaniNaZarizeni from '../../../components/GenerovaniNaZarizeni.astro
 **Verdikt:** Notebook se 128 GB unified paměti a CUDA, který si vezmete
 na cesty — ale jen pro jednoho člověka, který ho opravdu využije.
 Referenční engine je [Basalt](/enginy/basalt/) 0.11.0 pro Windows 11
-Arm64; čísla pro Qwen3.8 Flash Next na N1X v upstream datech zatím
-chybí. Na sdílený provoz a audit je to špatná volba.
+Arm64; v aktuální 0.11.0 v referenčním balíku na N1X zatím chybí měření
+pro všechny modely katalogu. Na sdílený provoz a audit je to špatná volba.
 
 **Nová 64GB varianta:** Microsoft Surface Laptop Ultra 64 GB / 2 TB
 stojí **133 990 Kč vč. DPH** (Alza.cz, 26. 12. 2026, na objednávku;
@@ -35,16 +35,18 @@ chybí; detaily na
 <aside class="tip">
 **Pro koho:** jeden náročný uživatel, práce offline, data nesmí opustit stroj.
 **Pro koho ne:** sdílený pool, batch přes noc, tým s požadavkem na audit.
-**Minimum pro denní práci:** Qwen3.8 Flash Next na 128 GB.
+**Modely:** všech sedm modelů katalogu (Basalt je podporuje); pět menších
+se vejde i na 64 GB, Qwen3.8 Flash Next (legacy) a Mistral 5 Nano potřebují
+128 GB.
 </aside>
 
 **První spuštění:** [návod krok za krokem](/navody/rtx-spark/) — od
 Windows po první chat s modelem.
 
 > **Toto jsou převzatá data, ne naše měření.** Parametry pocházejí z oficiální
-> dokumentace NVIDIA, ceny z veřejných nabídek OEM. Výkon Qwen3.8 Flash Next
-> v referenčním Basaltu na N1X nemá veřejný upstream běh. Podrobnosti
-> v [metodice](/o-webu/metodika/).
+> dokumentace NVIDIA, ceny z veřejných nabídek OEM. Výkon v referenčním Basaltu
+> na N1X nemá k 26. 12. 2026 veřejný upstream běh v aktuální verzi 0.11.0.
+> Podrobnosti v [metodice](/o-webu/metodika/).
 
 <RozcestnikZarizeni navod="/navody/rtx-spark/" />
 
@@ -55,7 +57,8 @@ Windows po první chat s modelem.
 - **Kolik lidí obslouží:** jednoho náročného uživatele; není to sdílený
   server.
 - **Co to stojí:** od 135 tis. Kč (5 899,99 USD, odhad) bez DPH; nižší
-  ceny jsou 24GB konfigurace, které Qwen3.8 neunesou.
+  ceny jsou 24GB konfigurace, které modely katalogu v použitelné kvalitě
+  neunesou.
 - **Kde narazíte:** throttling, spánek, hluk a vyšší cena za mobilitu.
 
 ## Rychlá fakta
@@ -70,9 +73,11 @@ přehledu variant níže.
 
 ## Konfigurace
 
-Katalog řeší **jen 128GB verzi**. Menší konfigurace do katalogu
-nezařazujeme, protože na nich Qwen3.8 Flash Next neběží. U notebooku
-navíc rozhoduje throttling: dlouhý 128k běh není totéž co krátký chat.
+Katalog vede RTX Spark notebook **128 GB**; 64GB varianta Microsoft
+Surface Laptop Ultra je v [64 GB tieru](/zarizeni/64gb/#rtx-spark-notebook-64)
+pro pět menších modelů (Qwen3.8 Flash Next a Mistral 5 Nano potřebují
+128 GB). U notebooku navíc rozhoduje throttling: dlouhý 128k běh není
+totéž co krátký chat.
 
 ## Ceny a varianty: 6 notebooků
 
@@ -86,7 +91,7 @@ displejem, úložištěm, zárukou a tím, jestli je adaptér v balení.
 - **Nejlevnější:** Lenovo Yoga Pro 9 128GB/2TB za 144 989 Kč; ASUS ProArt P14 128GB/1TB je za 147 990 Kč.
 - **Surface Laptop Ultra** je nejdražší, ale má nejlepší displej.
 
-## Co na RTX Spark notebook poběží: Qwen3.8 Flash Next
+## Co na RTX Spark notebook poběží: sedm modelů katalogu
 
 <TabulkaMereni zarizeni="rtx-spark-notebook" />
 
@@ -96,35 +101,34 @@ displejem, úložištěm, zárukou a tím, jestli je adaptér v balení.
 
 **Referenční engine:** [Basalt](/enginy/basalt/) 0.11.0 (upstream, MIT).
 Basalt oficiálně podporuje Windows 11 Arm64 na N1X (`sm_121`) a vyžaduje
-CUDA 13.4+ a ovladač R616+. Referenční balík pro Qwen3.8 Flash Next je
+CUDA 13.4+ a ovladač R616+. Podporuje všech sedm modelů katalogu
+([přehled](/modely/)); referenční balík pro Qwen3.8 Flash Next (legacy) je
 `NVFP4-DQ6_K` s `--kv int8`, výchozím drafterem (MTP) a thinking off.
 
-**Čísla pro Qwen3.8 Flash Next zatím nejsou.** V upstream repozitáři Basaltu
-není k 26. 12. 2026 žádný komunitní běh Qwen3.8 Flash Next na N1X (mini ani
-notebook). Čísla z forků ani jiných, nereferenčních enginů do katalogu
-nebereme. První upstream běh na RTX Spark notebooku je ale už doložený:
-Mistral 5 Nano na Basaltu 0.9.0 (Surface Laptop Ultra, Windows 11 Arm64,
-128 GiB UMA, MXFP4) dává prózu 55,7 tok/s, vážený 77,6, JSON 87,6 a prefill
-16k 2 348 / 64k 2 712,5 tok/s. Tabulka měření na této stránce ho už
-zachycuje; výkon Qwen3.8 Flash Next doplníme po upstream datech.
+**Aktuální čísla pro N1X zatím nejsou.** V upstream repozitáři Basaltu
+není k 26. 12. 2026 žádný komunitní běh v aktuální verzi 0.11.0 v
+referenčním balíku na N1X (mini ani notebook). Čísla z forků ani jiných,
+nereferenčních enginů do katalogu nebereme. Existuje jen **starší** běh
+Mistral 5 Nano na Basaltu 0.9.0 (Surface Laptop Ultra, MXFP4), který je
+v archivu Starší měření; není to číslo aktuální 0.11.0.
 
-**Co víme:** 128 GB se vejde na Qwen3.8 Flash Next v referenčním balíku
-(kolem sta GB na váhy); zbytek paměti je na kontext a systém. Je to
-z model cardu a [BetterClaw](https://www.betterclaw.io/blog/rtx-spark-vs-dgx-spark),
-ne z měření.
+**Co víme:** na 128 GB se vejdou všechny modely katalogu včetně Qwen3.8
+Flash Next (legacy) a Mistral 5 Nano, jejichž referenční balíky zaberou
+kolem 60–100 GB. Zbytek paměti je na kontext a systém. Je to z model cardů
+a dat balíků, ne z měření aktuálního enginu.
 
 ## Co na něm poběží z generativních modelů
 
 <GenerovaniNaZarizeni zarizeni="rtx-spark-notebook" />
 
-## Jak rychle běží Qwen3.8 Flash Next na RTX Spark notebook
+## Jak rychle běží modely na RTX Spark notebook
 
-**Qwen3.8 Flash Next zatím bez čísel.** Ke 26. 12. 2026 nemá upstream Basalt
-komunitní běh Qwen3.8 Flash Next na N1X. Stejný čip a paměť jako mini
+**Aktuální 0.11.0 zatím bez čísel.** Ke 26. 12. 2026 nemá upstream Basalt
+komunitní běh v aktuální verzi 0.11.0 na N1X. Stejný čip a paměť jako mini
 znamenají, že až upstream běh bude, budou čísla platit pro oba — v notebooku
 je ale omezí teplo a baterie. Čísla forků a jiných, nereferenčních enginů do
-katalogu nepatří. První upstream běh na notebooku (Mistral 5 Nano, 0.9.0)
-už existuje a je v tabulce výše i v [měřeních](/zdroje/mereni/).
+katalogu nepatří. Jediný starší upstream běh na notebooku (Mistral 5 Nano,
+Basalt 0.9.0) je v archivu Starší měření; není to aktuální referenční číslo.
 
 **Co by mezeru uzavřelo:** komunitní běh `basalt-bench --community`
 (preset `community-1`) na N1X s referenčním balíkem `NVFP4-DQ6_K`,
@@ -184,7 +188,7 @@ chování Basaltu na 128k a 262k data zatím nejsou.
 - **Audit:** logy žijí na jednom disku. Bez registru verzí a telemetrie
   nevíte, který model a s jakými daty běžel.
 - **Cena:** 128GB konfigurace začíná kolem 135 tis. Kč (5 900 USD, odhad), ne na 59 tis. Kč (2 599 USD).
-  Nižší ceny jsou 24GB modely, které Qwen3.8 Flash Next neunesou.
+  Nižší ceny jsou 24GB modely, které modely katalogu v použitelné kvalitě neunesou.
 
 ## Pro koho je RTX Spark notebook 128 GB
 
@@ -200,9 +204,9 @@ chování Basaltu na 128k a 262k data zatím nejsou.
 
 <TabulkaZarizeni filtr={["rtx-spark-notebook", "rtx-spark-mini"]} />
 
-Stejná paměť, bandwidth i systém, takže decode Qwen3.8 FN v Basaltu má
-být stejný; v upstream datech ale běh na N1X zatím není ani pro jedno
-zařízení. Rozhoduje forma a trvalý výkon: notebook vyhraje na cestách,
+Stejná paměť, bandwidth i systém, takže decode modelů v Basaltu má být
+stejný; v upstream datech ale běh v aktuální 0.11.0 na N1X zatím není pro
+žádný model. Rozhoduje forma a trvalý výkon: notebook vyhraje na cestách,
 mini drží clocky při dlouhém běhu. Konkrétní rozdíl v trvalém výkonu
 data zatím nejsou.
 
@@ -217,8 +221,8 @@ Na Alza.cz k 21. 12. 2026: Lenovo Yoga Pro 9 128GB/2TB skladem více než 5 ks u
 - [RTX Spark mini](/zarizeni/rtx-spark-mini/) — stolní varianta.
 - [Návod pro RTX Spark](/navody/rtx-spark/) — první spuštění.
 - [Enginy: Basalt](/enginy/basalt/) — referenční engine pro NVIDIA zařízení.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/), [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) a [Qwen3.8-27B](/modely/qwen3-8-27b/) — modely první vlny.
-- [Srovnání zařízení](/zarizeni/srovnani/) — všechny 128GB stroje.
+- [Modely katalogu](/modely/) — všech sedm modelů, co který zvládne.
+- [Srovnání zařízení](/zarizeni/srovnani/) — všechny 64GB, 128GB a 192GB stroje.
 - [Co nevíme](/zdroje/co-nevime/) — chybějící měření.
 
 ## Zdroje
@@ -241,6 +245,6 @@ Na Alza.cz k 21. 12. 2026: Lenovo Yoga Pro 9 128GB/2TB skladem více než 5 ks u
   proč zatím nejsou veřejná měření.
 - [Basalt — repozitář a dokumentace](https://github.com/jesdga95/basalt) — licence MIT, aktuální v0.11.0, podpora Windows 11 Arm64 / sm_121, CUDA 13.4+, R616+.
 - [Basalt — releases](https://github.com/jesdga95/basalt/releases)
-- [Basalt — komunitní běhy Qwen3.8 Flash Next](https://github.com/jesdga95/basalt/tree/main/docs/community/runs/qwen3.8-flash-next) — k 26. 12. 2026 bez běhu Qwen3.8 na N1X.
-- [Basalt — běh na RTX Spark notebooku (Mistral 5 Nano, 0.9.0)](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/mistral-5-nano/a4a01f293677.json)
+- [Basalt — komunitní běhy Qwen3.8 Flash Next](https://github.com/jesdga95/basalt/tree/main/docs/community/runs/qwen3.8-flash-next) — k 26. 12. 2026 bez běhu v 0.11.0 na N1X.
+- [Basalt — starší běh na RTX Spark notebooku (Mistral 5 Nano, 0.9.0)](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/mistral-5-nano/a4a01f293677.json)
 - [Basalt — komunitní měření](https://basaltllm.com/community/)

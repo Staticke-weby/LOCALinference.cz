@@ -2,7 +2,12 @@
 import {
   duveryhodnostLabel,
   formatCislo,
+  formatDatum,
+  getEngineById,
   getMereni,
+  getStarsiMereni,
+  jeAktualniMereni,
+  jeReferencniBalik,
   mereniRychlost,
   nazevModelu,
   nazevZarizeni,
@@ -18,54 +23,131 @@ interface Props {
 
 const { zarizeni, model, limit } = Astro.props;
 const vse = getMereni({ zarizeni, model });
-const mereni = typeof limit === 'number' ? vse.slice(0, limit) : vse;
+const aktualniVse = vse.filter(jeAktualniMereni);
+const starsiVse = vse.filter((m) => !jeAktualniMereni(m));
+const mereni = typeof limit === 'number' ? aktualniVse.slice(0, limit) : aktualniVse;
+const starsi = typeof limit === 'number' ? starsiVse.slice(0, limit) : starsiVse;
 const showZarizeni = !zarizeni;
 const showModel = !model;
 
 function cislo(v: number | null, jednotka: string): string {
   return v == null ? '—' : `${formatCislo(v)} ${jednotka}`;
 }
+
+function duvodStarsi(m: (typeof vse)[number]): string {
+  const engine = getEngineById(m.engine);
+  const casti: string[] = [];
+  if (!engine || engine.verze !== m.engine_verze) {
+    casti.push(engine ? `starší engine ${engine.nazev} ${m.engine_verze} (aktuální ${engine.verze})` : `engine ${m.engine} ${m.engine_verze}`);
+  }
+  if (!jeReferencniBalik(m)) casti.push('ne-referenční balík');
+  return casti.join(' · ');
+}
 ---
 
-<div class="li-tabulka-obal">
-  <table class="li-tabulka">
-    <caption>Převzatá měření, ne naše. Konfigurace je u každého řádku; zdroj otevírá detail.</caption>
-    <thead>
-      <tr>
-        {showZarizeni && <th>Zařízení</th>}
-        {showModel && <th>Model</th>}
-        <th>Balík</th>
-        <th>Engine</th>
-        <th>Fixtura</th>
-        <th>Kontext</th>
-        <th>TTFT</th>
-        <th>Prefill</th>
-        <th>Decode</th>
-        <th>Typ</th>
-        <th>Důvěryhodnost</th>
-        <th>Zdroj</th>
-      </tr>
-    </thead>
-    <tbody>
-      {mereni.map((m) => (
-        <tr>
-          {showZarizeni && <td>{nazevZarizeni(m.zarizeni)}</td>}
-          {showModel && <td>{nazevModelu(m.model)}</td>}
-          <td>{m.balik}</td>
-          <td>{m.engine} {m.engine_verze}</td>
-          <td>{m.fixtura}</td>
-          <td class="li-cislo">{m.kontext ? `${formatCislo(m.kontext)}` : '-'}</td>
-          <td class="li-cislo">{cislo(m.ttft_ms, 'ms')}</td>
-          <td class="li-cislo">{cislo(m.prefill_toks, 'tok/s')}</td>
-          <td class="li-cislo">{mereniRychlost(m)}</td>
-          <td><span class={`li-stitek li-stitek--${m.typ}`}>{typLabel(m.typ)}</span></td>
-          <td>{duveryhodnostLabel(m.duveryhodnost)}</td>
-          <td><a href={m.zdroj} target="_blank" rel={relOdkazu(m.zdroj)}>zdroj</a></td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
-</div>
+{
+  mereni.length > 0 ? (
+    <div class="li-tabulka-obal">
+      <table class="li-tabulka">
+        <caption>
+          Převzatá měření na aktuální verzi referenčního enginu a v referenčním balíku, ne naše.
+          Konfigurace je u každého řádku; zdroj otevírá detail.
+        </caption>
+        <thead>
+          <tr>
+            <th>Datum</th>
+            {showZarizeni && <th>Zařízení</th>}
+            {showModel && <th>Model</th>}
+            <th>Balík</th>
+            <th>Engine</th>
+            <th>Fixtura</th>
+            <th>Kontext</th>
+            <th>TTFT</th>
+            <th>Prefill</th>
+            <th>Decode</th>
+            <th>Typ</th>
+            <th>Důvěryhodnost</th>
+            <th>Zdroj</th>
+          </tr>
+        </thead>
+        <tbody>
+          {mereni.map((m) => (
+            <tr>
+              <td>{formatDatum(m.datum)}</td>
+              {showZarizeni && <td>{nazevZarizeni(m.zarizeni)}</td>}
+              {showModel && <td>{nazevModelu(m.model)}</td>}
+              <td>{m.balik}</td>
+              <td>{m.engine} {m.engine_verze}</td>
+              <td>{m.fixtura}</td>
+              <td class="li-cislo">{m.kontext ? `${formatCislo(m.kontext)}` : '-'}</td>
+              <td class="li-cislo">{cislo(m.ttft_ms, 'ms')}</td>
+              <td class="li-cislo">{cislo(m.prefill_toks, 'tok/s')}</td>
+              <td class="li-cislo">{mereniRychlost(m)}</td>
+              <td><span class={`li-stitek li-stitek--${m.typ}`}>{typLabel(m.typ)}</span></td>
+              <td>{duveryhodnostLabel(m.duveryhodnost)}</td>
+              <td><a href={m.zdroj} target="_blank" rel={relOdkazu(m.zdroj)}>zdroj</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  ) : (
+    <p class="li-pozn">
+      Pro tento výběr zatím nemáme měření na aktuální verzi referenčního enginu a v jeho
+      referenčním balíku. Čísla z starších verzí nebo jiných balíků nepoužíváme jako aktuální stav.
+    </p>
+  )
+}
+
+{
+  starsi.length > 0 && (
+    <details class="li-archiv">
+      <summary>Starší měření ({starsi.length}) — jiné verze enginů nebo ne-referenční balíky</summary>
+      <p class="li-pozn">
+        Historická data pro dohledání kontextu. Nejsou to čísla aktuálních referenčních
+        enginů, proto se nepoužívají pro doporučení ani srovnání mezi zařízeními.
+      </p>
+      <div class="li-tabulka-obal">
+        <table class="li-tabulka">
+          <thead>
+            <tr>
+              <th>Datum</th>
+              {showZarizeni && <th>Zařízení</th>}
+              {showModel && <th>Model</th>}
+              <th>Balík</th>
+              <th>Engine</th>
+              <th>Fixtura</th>
+              <th>Kontext</th>
+              <th>TTFT</th>
+              <th>Prefill</th>
+              <th>Decode</th>
+              <th>Proč starší</th>
+              <th>Zdroj</th>
+            </tr>
+          </thead>
+          <tbody>
+            {starsi.map((m) => (
+              <tr>
+                <td>{formatDatum(m.datum)}</td>
+                {showZarizeni && <td>{nazevZarizeni(m.zarizeni)}</td>}
+                {showModel && <td>{nazevModelu(m.model)}</td>}
+                <td>{m.balik}</td>
+                <td>{m.engine} {m.engine_verze}</td>
+                <td>{m.fixtura}</td>
+                <td class="li-cislo">{m.kontext ? `${formatCislo(m.kontext)}` : '-'}</td>
+                <td class="li-cislo">{cislo(m.ttft_ms, 'ms')}</td>
+                <td class="li-cislo">{cislo(m.prefill_toks, 'tok/s')}</td>
+                <td class="li-cislo">{mereniRychlost(m)}</td>
+                <td>{duvodStarsi(m)}</td>
+                <td><a href={m.zdroj} target="_blank" rel={relOdkazu(m.zdroj)}>zdroj</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  )
+}
 
 <style>
   .li-tabulka-obal {
@@ -77,5 +159,18 @@ function cislo(v: number | null, jednotka: string): string {
     color: var(--sl-color-gray-3);
     font-size: var(--sl-text-xs);
     padding-top: 0.35rem;
+  }
+  .li-archiv {
+    margin-top: 1rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.4rem;
+    padding: 0.55rem 0.75rem;
+  }
+  .li-archiv summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .li-archiv[open] summary {
+    margin-bottom: 0.5rem;
   }
 </style>

@@ -39,7 +39,9 @@ Když přijdou čtyři požadavky, server je může zpracovat:
 
 ## Na 128 GB
 
-Qwen3.8 v NVFP4 má ~101 GB. Zbytek je na KV cache. Čím větší batch,
+Na 128GB boxu zabírá legacy Qwen3.8 Flash Next v NVFP4 ~101 GB; zbytek
+je na KV cache. Na 64 GB stačí menší modely (např. Qwen4-35B-A3B
+v NVFP4 ~20 GB), takže jim zbyde víc místa. Čím větší batch,
 tím víc cache. Proto se **u referenčních enginů** nastavují KV
 pool/slots a limity souběžnosti v jejich konfiguraci (Basalt: KV cache
 a `--kv int8`, Halogen: KV pool/slots, oMLX: nastavení paměti).
@@ -74,4 +76,5 @@ Hodnoty závisí na kontextu a kvantizaci.
 ## Zdroje
 
 - [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy
-- [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
+- [Qwen4-35B-A3B — model card](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+- [Qwen3.8 Flash Next — model card (legacy)](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)

@@ -45,7 +45,7 @@ for an agent; it is a layer underneath it.
 
 ## What you need
 
-- **Model:** Qwen3.8 Flash Next, Qwen4-35B-A3B or Qwen3.8-27B with tool calling.
+- **Model:** a catalogue model with tool calling. Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B and Qwen3.8-27B are supported by all three reference engines; the other four by Basalt and oMLX only. Five smaller models fit 64 GB, legacy Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB; see [models](/models/).
 - **Engine:** the reference engine for your platform — Basalt, Halogen or oMLX — with tool support.
 - **Tools:** files, git, databases, email, APIs.
 - **Permissions:** what the agent may and may not do.
@@ -189,7 +189,7 @@ about competitors as the vendor's claims. Dates and links are in
 Sources.
 
 An agent on a laptop does not need its own GPU: when the model runs at
-home on a 128GB box, [Dropcord](https://dropcord.localinference.eu/)
+home on a 64 GB or 128 GB box, [Dropcord](https://dropcord.localinference.eu/)
 brings it to the laptop over the internet without opening ports.
 OpenCode, Codex, Claude Code and OpenAI-compatible clients connect with
 one link and compute on the home box. It works with Basalt.

@@ -1,7 +1,7 @@
 ---
 title: "Sandboxing agentů: jak izolovat model, který koná"
 description: "Agent s nástroji může škodit víc než chat. Vysvětlíme vrstvy izolace, kontejner vs. microVM vs. gVisor, sítě, tokeny, schvalování a testy obrany."
-last_verified: 2026-11-11
+last_verified: 2026-12-26
 sidebar:
   label: Sandbox agentů
   order: 7
@@ -370,11 +370,13 @@ modelu nebo oprávnění. Jeden průchod nestačí.
 
 ## Kolik to stojí
 
-**Paměť na 128GB boxu** (ilustrativní výpočet):
+**Paměť na 128GB boxu** (ilustrativní výpočet pro velký model, např.
+Qwen3.8 Flash Next legacy v NVFP4; menší modely katalogu mají výrazně
+menší otisk):
 
 | Položka | GB |
 |---|---:|
-| model Qwen3.8 v NVFP4 | ~100 |
+| model v NVFP4 (např. Qwen3.8 Flash Next) | ~100 |
 | KV cache pro 32k a 4 požadavky | ~12 |
 | systém a kontejner runtime | ~3 |
 | sandbox a nástroje | ~1 |

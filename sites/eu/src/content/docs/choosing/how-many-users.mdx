@@ -1,11 +1,13 @@
 ---
-title: "How many users can one 128GB box serve?"
-description: "One 128GB device is comfortable for one to four concurrent users. Why more users need another box, not a bigger one."
+title: "How many users can one local AI box serve?"
+description: "One local AI box is comfortable for one to four concurrent users. Why more users need another box, not a bigger one, and what changes on 64 GB."
 last_verified: 2026-12-26
 ---
 
-One 128GB box is comfortable for **one to four concurrent users**.
-Above that, per-user speed falls and memory pressure rises. The
+One local AI box is comfortable for **one to four concurrent users**.
+Above that, per-user speed falls and memory pressure rises. A 64 GB
+box that runs the five smaller models has less room for context and
+concurrent sessions than a 128 GB box; see [models](/models/). The
 reference engines expose concurrency controls (Halogen slots and KV
 pool, oMLX batch settings, Basalt server configuration) — sizing them
 is part of the setup.
@@ -24,8 +26,8 @@ is part of the setup.
 
 - **1–4 users:** one box is fine.
 - **5–10 users:** add a second box and split workloads.
-- **20+ users:** this is a server problem; a single 128GB box is not the
-  right shape.
+- **20+ users:** this is a server problem; a single local AI box is not
+  the right shape.
 
 For colleagues on the road and your own devices outside the office, you
 do not need a second box right away:

@@ -16,22 +16,25 @@ model. Tady jsou návody pro každou platformu v katalogu. Cíl je stejný:
 Každá platforma má **jeden referenční engine**. Čísla v katalogu jsou jen
 z něj, takže se nemíchají různé enginy a nastavení:
 
-| Zařízení | OS | Referenční engine | Model |
+| Zařízení | OS | Referenční engine | Ukázkový model v návodu |
 |---|---|---|---|
-| [DGX Spark](/navody/dgx-spark/) | DGX OS (Linux Arm64) | [Basalt](/enginy/basalt/) | Qwen3.8 Flash Next, balík NVFP4-DQ6_K |
-| [RTX Spark mini/notebook](/navody/rtx-spark/) | Windows 11 Arm64 | [Basalt](/enginy/basalt/) | Qwen3.8 Flash Next (podpora je, čísla zatím ne) |
-| [Strix Halo](/navody/strix-halo/) a Gorgon Halo | nativní Linux | [Halogen](/enginy/halogen/) | Qwen3.8 Flash Next, výchozí v2 |
-| Mac Studio / MacBook Pro | macOS 15+ | [oMLX](/enginy/omlx/) | Qwen3.8 Flash Next, balík oQ4e-mtp |
+| [DGX Spark](/navody/dgx-spark/) | DGX OS (Linux Arm64) | [Basalt](/enginy/basalt/) | Qwen3.8 Flash Next (legacy), balík NVFP4-DQ6_K; Basalt podporuje všech sedm modelů |
+| [RTX Spark mini/notebook](/navody/rtx-spark/) | Windows 11 Arm64 | [Basalt](/enginy/basalt/) | Qwen3.8 Flash Next (legacy); Basalt podporuje všech sedm modelů, čísla v 0.11.0 zatím nejsou |
+| [Strix Halo](/navody/strix-halo/) a Gorgon Halo | nativní Linux | [Halogen](/enginy/halogen/) | Qwen3.8 Flash Next (legacy), výchozí v2; Halogen podporuje i Qwen4-35B-A3B a Qwen3.8-27B |
+| Mac Studio / MacBook Pro | macOS 15+ | [oMLX](/enginy/omlx/) | Qwen3.8 Flash Next (legacy), balík oQ4e-mtp; oMLX podporuje všech sedm modelů |
 
 ## Co mají návody společné
 
-- **Začínáme základním modelem.** První spuštění míří na
-  [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/). Na všech třech enginech
-  běží i další modely první vlny:
-  [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) a
-  [Qwen3.8-27B](/modely/qwen3-8-27b/).
-- **Plný model je velký.** Qwen3.8 Flash Next má přes 100 GB a první načtení
-  trvá dlouho. Není to známka poruchy.
+- **Návody ukazují první spuštění na Qwen3.8 Flash Next (legacy).** Je to
+  jeden ze sedmi modelů katalogu. Katalog je multi-modelový: na **64 GB**
+  se vejdou menší modely (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B,
+  Muse Glimmer 1.5 30B, Inkling 2 Mini), Qwen3.8 Flash Next a Mistral
+  5 Nano potřebují **128 GB**. Přehled všech sedmi je v
+  [katalogu modelů](/modely/); Basalt a oMLX podporují všech sedm, Halogen
+  tři modely katalogu (Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B).
+- **Plný model je velký.** Qwen3.8 Flash Next (legacy) má přes 100 GB a první
+  načtení trvá dlouho. Menší modely mají zhruba 18–25 GB; na 64 GB je výchozí
+  praktickou volbou Qwen4-35B-A3B. Není to známka poruchy.
 - **API je kompatibilní s OpenAI.** Halogen navíc nabízí i Anthropic
   rozhraní. Klienti typu Open WebUI, OpenCode nebo `curl` se připojí na
   `/v1`.
@@ -50,7 +53,8 @@ z něj, takže se nemíchají různé enginy a nastavení:
   Linux a [Halogen](/enginy/halogen/). Na Windows referenční cesta není;
   výkon tam je výrazně nižší.
 - **Mac** (Apple Silicon M1–M5, macOS 15+) jede přes
-  [oMLX](/enginy/omlx/). Doporučená konfigurace je M5 Max s 128 GB.
+  [oMLX](/enginy/omlx/). Pro všech sedm modelů je potřeba Mac s 128 GB
+  (M5 Max); na 64 GB Macu běží pět menších modelů katalogu.
 
 Krátká poznámka k jiným cestám: Ollama, LM Studio, vLLM, llama.cpp ani
 SGLang v návodech nedoporučujeme. Čísla z nich se s referenčními enginy
@@ -60,8 +64,8 @@ nemíchají; vysvětlení najdete ve
 ## Kde začít s lokální AI
 
 - **Nemáte ještě stroj?** Začněte [výběrem podle rozpočtu](/vyber/rozpocet/).
-- **Nevíte, co model zvládne?** Přečtěte si
-  [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/).
+- **Nevíte, co model zvládne?** Přečtěte si přehled
+  [modelů katalogu](/modely/) — všech sedm modelů, na 64 GB pět menších.
 - **Řešíte, kolik lidí to obslouží?** Podívejte se na
   [kolik uživatelů zvládne box](/vyber/kolik-uzivatelu/).
 

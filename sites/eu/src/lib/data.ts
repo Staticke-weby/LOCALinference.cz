@@ -92,7 +92,7 @@ export type Model = {
     poznamka?: string;
   }[];
   podpora: Record<'basalt' | 'halogen' | 'omlx', { ano: boolean; balik?: string | null; od_verze?: string | null; poznamka?: string }>;
-  role: 'minimum' | 'vyssi' | 'special';
+  role: 'minimum' | 'legacy' | 'vyssi' | 'special';
   stav: 'doporuceny' | 'pod-hranici' | 'jen-pro-velke' | 'referencni';
   stranka?: string;
   zdroje: string[];
@@ -155,6 +155,7 @@ export type StrixHaloOem = {
 };
 
 export type RtxNotebookOem = StrixHaloOem;
+export type RtxMiniOem = StrixHaloOem;
 
 export type GenerativniModel = {
   id: string;
@@ -353,6 +354,14 @@ export function getRtxNotebookOem(): RtxNotebookOem[] {
   );
 }
 
+export function getRtxSparkMiniOem(): RtxMiniOem[] {
+  return (load<RtxMiniOem[]>('rtx-spark-mini-oem.yaml') ?? []).sort(
+    (a, b) =>
+      (a.cena_czk_s_dph ?? Number.POSITIVE_INFINITY) - (b.cena_czk_s_dph ?? Number.POSITIVE_INFINITY) ||
+      b.uloziste_gb - a.uloziste_gb,
+  );
+}
+
 export function formatKc(value: number): string {
   return new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 0 }).format(value);
 }
@@ -377,6 +386,33 @@ export function getMereni(filter: { zarizeni?: string; model?: string } = {}): M
   return (load<Mereni[]>('mereni.yaml') ?? [])
     .filter((m) => (!filter.zarizeni || m.zarizeni === filter.zarizeni) && (!filter.model || m.model === filter.model))
     .sort((a, b) => isoDate(b.datum).localeCompare(isoDate(a.datum)));
+}
+
+function normalizujBalik(s: string): string {
+  return s.toLowerCase().replace(/[^a-z0-9]+/g, '');
+}
+
+export function jeReferencniBalik(m: Mereni): boolean {
+  const model = getModelById(m.model);
+  if (!model) return false;
+  const pack = model.baliky.find((b) => b.engine === m.engine && b.referencni);
+  if (!pack) return false;
+  const bal = normalizujBalik(m.balik);
+  const naz = normalizujBalik(pack.nazev);
+  return bal.length > 0 && (naz.includes(bal) || bal.includes(naz));
+}
+
+export function jeAktualniMereni(m: Mereni): boolean {
+  const engine = getEngineById(m.engine);
+  return !!engine && engine.verze === m.engine_verze && jeReferencniBalik(m);
+}
+
+export function getAktualniMereni(filter: { zarizeni?: string; model?: string } = {}): Mereni[] {
+  return getMereni(filter).filter(jeAktualniMereni);
+}
+
+export function getStarsiMereni(filter: { zarizeni?: string; model?: string } = {}): Mereni[] {
+  return getMereni(filter).filter((m) => !jeAktualniMereni(m));
 }
 
 export function getZdroje(): Zdroj[] {

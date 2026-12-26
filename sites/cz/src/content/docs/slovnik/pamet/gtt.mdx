@@ -1,7 +1,7 @@
 ---
 title: "GTT: jak Strix Halo přiděluje paměť grafice"
 description: "GTT je část systémové paměti, kterou na AMD vidí grafika. Vysvětlíme, proč na Strix Halo rozhoduje BIOS a jak velký model se vejde."
-last_verified: 2026-11-10
+last_verified: 2026-12-26
 sidebar:
   label: GTT
   order: 4
@@ -43,8 +43,11 @@ volba „iGPU memory“ nebo „UMA frame buffer“, je to ono.
 
 ## Proč na tom záleží
 
-Qwen3.8 Flash Next v NVFP4 má kolem 101 GB. Na 128GB stroji zbývá
-přibližně 20 GB na KV cache, systém a aplikace. Když GPU nevidí
+Na Strix Halo běží referenční Halogen s vlastními `.hgn` balíky —
+NVFP4 je záležitost NVIDIA. Menší modely mají malou stopu: Qwen4-35B-A3B
+v `ht4` má ~18,4 GB, Qwen3.8-27B v `ht4` ~12,8 GiB. Legacy Qwen3.8
+Flash Next používá checkpoint v2: ~62,1 GiB vah plus ~47,7 GiB
+n-gramové tabulky (paged), takže na 128 GB je to těsné. Když GPU nevidí
 dost paměti, model se nenačte — a chybová hláška přitom mluví
 o „out of memory“, ne o GTT.
 

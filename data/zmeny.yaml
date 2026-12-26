@@ -947,3 +947,20 @@
     - zarizeni/strix-halo
     - kde-koupit
   zdroj: https://www.nvidia.com/en-us/products/rtx-spark/
+
+- datum: 2026-12-26
+  typ: obsah
+  titulek: "Multi-modelový katalog bez výchozího Flash Next a jen aktuální měření"
+  co_se_zmenilo: "Web přestal stavět Qwen3.8 Flash Next jako výchozí, jediný a dostupnostní benchmark. Katalog je sedm modelů: na 64 GB pět menších (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B, Inkling 2 Mini), na 128 GB se přidají Qwen3.8 Flash Next (legacy) a Mistral 5 Nano. Upraveny všechny české i anglické stránky, tabulky, šablony konfigurací, sitemap, přesměrování a datové overlaye; měřicí tabulky a přehled výchozí zobrazují jen měření na aktuální referenční verzi enginu a v referenčním balíku (Basalt 0.11.0, Halogen 0.24.2, oMLX 0.8.9) a starší měření jsou oddělená v archivu. Odebrány staré vLLM/llama.cpp zdroje z dat zařízení."
+  dotcene_stranky:
+    - index
+    - modely
+    - modely/qwen3-8-flash-next
+    - temata/qwen3-8-flash-next
+    - temata/128gb-unified-memory
+    - zarizeni/64gb
+    - zarizeni/srovnani
+    - zdroje/mereni
+    - data
+    - navody
+  zdroj: https://github.com/jesdga95/basalt

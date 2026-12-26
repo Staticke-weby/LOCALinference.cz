@@ -212,7 +212,7 @@ export const model = z.object({
     halogen: podporaEnginu,
     omlx: podporaEnginu,
   }),
-  role: z.enum(['minimum', 'vyssi', 'special']),
+  role: z.enum(['minimum', 'legacy', 'vyssi', 'special']),
   stav: z.enum(['doporuceny', 'pod-hranici', 'jen-pro-velke', 'referencni']),
   stranka: z.string().optional(),
   zdroje: z.array(url).min(1),

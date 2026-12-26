@@ -10,16 +10,19 @@ Windows, no WSL2); current version **0.24.2**. Where it supports a model it is
 by far the fastest path on this silicon, which is why it is the reference.
 
 > **Third-party data, not our own measurement.** Numbers are from the vendor's
-> `docs/performance.md` and independent tests: Petronella on Gorgon Halo
-> 192 GB (0.20.7) and Pondhouse Data on Strix Halo 128 GB (0.23.4).
+> `docs/performance.md` and independent tests. All published figures below
+> are from **older versions** (0.20.7, 0.21.0, 0.22.0 and 0.23.4); the
+> current 0.24.2 still awaits re-measurement.
 
 ## What Halogen runs
 
 - Kernels written for one GPU (gfx1151) and model families; no generic
-  fallback. Default image serves **Qwen3.8 Flash Next** (default v2
-  checkpoint), plus **Qwen4-35B-A3B** (ht4 since 0.22.0, ht5 since 0.24.0,
-  vision since 0.22.2) and **Qwen3.8-27B** (ht4 since 0.21.0). Flint and
-  Inkling 2 Mini previews are not reference.
+  fallback. Default image serves **Qwen3.8 Flash Next (legacy)** (default
+  v2 checkpoint), plus **Qwen4-35B-A3B** (ht4 since 0.22.0, ht5 since
+  0.24.0, vision since 0.22.2) and **Qwen3.8-27B** (ht4 since 0.21.0).
+  Halogen has no reference support for Gemma 4 26B A4B, Mistral 5 Nano,
+  Muse Glimmer 1.5 30B or Inkling 2 Mini; Flint and Inkling 2 Mini
+  previews are not reference.
 - OpenAI and Anthropic compatible API on port 8731, prompt cache, KV pool,
   parallel slots.
 - Licence is a **proprietary EULA** (Peonist, LLC): free to use including
@@ -33,33 +36,35 @@ by far the fastest path on this silicon, which is why it is the reference.
 - Podman/Docker; first start downloads ~113 GiB of weights. Image
   `ghcr.io/peonist-ai/halogen-flash-server:0.24.2`.
 - **Windows is not supported:** community llama.cpp/Lemonade deliver about
-  38 tok/s decode for Qwen3.8 Flash Next on Strix Halo (non-reference) versus
+  38 tok/s decode for Qwen3.8 Flash Next (legacy) on Strix Halo (non-reference) versus
   ~100 code / 70 prose in Halogen. If you need Windows, consider another
   machine.
 
-## Speed (Qwen3.8 Flash Next, default v2, ~85 W)
+## Speed (Qwen3.8 Flash Next legacy, default v2, ~85 W)
 
-| Metric | Strix Halo 128 GB (v0.20.7) | Gorgon Halo 192 GB (Petronella, v0.20.7) |
+**Older engine versions only (current 0.24.2 awaits re-measurement).**
+
+| Metric | Strix Halo 128 GB (older v0.20.7) | Gorgon Halo 192 GB (Petronella, older v0.20.7) |
 |---|---:|---:|
 | Code decode, 1 stream | 100 tok/s | 89.9 tok/s |
 | Prose decode, 1 stream | 70 tok/s | 69.4 tok/s |
 | Prefill 8K / 32K / 131K | 1,983 / 1,876 / 1,796 tok/s | 2,314 @9K / 2,257 @37K |
 | Aggregate 4 / 16 streams | — | 115 / 163 tok/s |
 
-Vendor says v0.22.0 kept quality and speed unchanged; current 0.24.2 awaits
-re-measurement. Qwen4-35B-A3B (0.22.0, ht4): ~161 tok/s single-stream code,
+Vendor says older v0.22.0 kept quality and speed unchanged; current 0.24.2
+still awaits re-measurement. Qwen4-35B-A3B (older 0.22.0, ht4): ~161 tok/s single-stream code,
 436–449 tok/s at 64 streams, prefill 3,417–3,856 tok/s @8K. Qwen3.8-27B
-(0.21.0, ht4): 37.9 tok/s with drafting (15.1 without).
+(older 0.21.0, ht4): 37.9 tok/s with drafting (15.1 without).
 
-**Independent tests (Pondhouse Data, Strix Halo 128 GB, Halogen 0.23.4):**
-Qwen3.8 Flash Next — code editing 125.5 tok/s, new code 94.7, German prose
-66.3; 4 users 107.1 tok/s total (29.1 per stream, TTFT 0.51 s), 8 users
-130.9 total (17.7 per stream); prefill 20k tokens 1,839 tok/s (TTFT 11.0 s),
-131k tokens 1,658 tok/s (TTFT 79.1 s). Qwen4-35B-A3B — 4 users 190.2 tok/s
-total (52.4 per stream), 16 streams 465.6 tok/s, 32 streams 511.0 tok/s,
-126k tokens read in 40.2 s. These use different methods and versions from
-the vendor figures; raw values and conditions are in
-[measurements](/sources/measurements/).
+**Independent tests (Pondhouse Data, Strix Halo 128 GB, older Halogen 0.23.4):**
+Qwen3.8 Flash Next (legacy) — code editing 125.5 tok/s, new code 94.7,
+German prose 66.3; 4 users 107.1 tok/s total (29.1 per stream, TTFT 0.51
+s), 8 users 130.9 total (17.7 per stream); prefill 20k tokens 1,839 tok/s
+(TTFT 11.0 s), 131k tokens 1,658 tok/s (TTFT 79.1 s). Qwen4-35B-A3B — 4
+users 190.2 tok/s total (52.4 per stream), 16 streams 465.6 tok/s, 32
+streams 511.0 tok/s, 126k tokens read in 40.2 s. These are older-version
+independent tests with different methods from the vendor figures; raw
+values and conditions are in [measurements](/sources/measurements/).
 
 ## Read next
 

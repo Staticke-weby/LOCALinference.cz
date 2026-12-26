@@ -1,7 +1,7 @@
 ---
 title: "PDF a skeny pro RAG: jak dostat český text"
 description: "Jak zpracovat PDF, skeny a tabulky pro RAG. Textová vrstva, OCR, diakritika, kontrola kvality a česká specifika."
-last_verified: 2026-11-10
+last_verified: 2026-12-26
 sidebar:
   label: PDF a skeny
   order: 1
@@ -72,7 +72,8 @@ text po celém archivu.
 - **pdfplumber** — tabulky a rozvržení.
 - **Tesseract** — OCR s českým jazykovým modelem.
 - **PaddleOCR** — alternativa pro složitější skeny.
-- **Qwen3.8 vision** — kontrola nebo extrakce z obrázku.
+- **Vision modelu** — kontrola nebo extrakce z obrázku (vision má většina
+  modelů katalogu včetně Qwen3.8 Flash Next; ověřte v model cardu).
 
 Konkrétní volba závisí na typu dokumentů. U tabulek je lepší
 pdfplumber než univerzální OCR.
@@ -148,11 +149,10 @@ a [KV cache](/slovnik/pamet/kv-cache/).
 - [Oprávnění a bezpečnost](/temata/rag/opravneni-a-bezpecnost/) — kdo co vidí.
 - [RAG](/temata/rag/) — celý pipeline.
 - [Vision](/slovnik/software/vision/) — co umí model z obrázku.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — model.
+- [Modely katalogu](/modely/) — všech sedm modelů a co který zvládne.
 
 ## Zdroje
 
 - [pypdf — dokumentace](https://pypdf.readthedocs.io/)
 - [pdfplumber — dokumentace](https://github.com/jsvine/pdfplumber)
 - [Tesseract — dokumentace](https://tesseract-ocr.github.io/)
-- [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)

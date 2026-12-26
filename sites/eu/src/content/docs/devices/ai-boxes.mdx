@@ -17,19 +17,19 @@ The 128 GB (and 192 GB Gorgon Halo) variants are below; the separate
 | [DGX Spark](/devices/dgx-spark/) | [Basalt](/engines/basalt/) (DGX OS, Linux Arm64) | 273 GB/s | Integrated NVIDIA stack |
 | [Strix Halo](/devices/strix-halo/) | [Halogen](/engines/halogen/) (native Linux only) | 256 GB/s | Lowest price, if you run Linux |
 | [Gorgon Halo 192 GB](/devices/gorgon-halo/) | [Halogen](/engines/halogen/) (native Linux only) | 273 GB/s | Headroom for context and concurrency |
-| [RTX Spark mini](/devices/rtx-spark-mini/) | [Basalt](/engines/basalt/) (Windows 11 Arm64) | 300 GB/s | Windows desktop; Qwen3.8 FN data not available yet |
+| [RTX Spark mini](/devices/rtx-spark-mini/) | [Basalt](/engines/basalt/) (Windows 11 Arm64) | 300 GB/s | Windows desktop; upstream Basalt runs not available yet |
 | [Mac Studio](/devices/mac-studio/) | [oMLX](/engines/omlx/) (macOS 15+) | 614 GB/s | Quiet, efficient images |
 
 On 64 GB there are desktop configurations of the **Mac Studio M5 Max
 64 GB**, **RTX Spark mini 64 GB** (ASUS ProArt GR1X) and **GMKtec
 EVO-X2 64 GB** (Strix Halo). They fit the five smaller catalogue models;
-Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB. See the
+Qwen3.8 Flash Next (legacy) and Mistral 5 Nano need 128 GB. See the
 [64 GB devices page](/devices/64gb/).
 
 ## What they have in common
 
 - **64 GB or more of unified memory** — the five smaller models fit on
-  64 GB; Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB.
+  64 GB; Qwen3.8 Flash Next (legacy) and Mistral 5 Nano need 128 GB.
 - **No discrete VRAM ceiling** — the model can use the whole pool.
 - **One to four users** — more users need another box.
 
@@ -37,8 +37,8 @@ Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB. See the
 
 - **Basalt vs Halogen vs oMLX.** Tool support and operating system
   differ more than raw speed. Halogen requires native Linux; RTX Spark
-  Basalt support is documented but upstream Qwen3.8 Flash Next numbers
-  are not available yet.
+  Basalt support is documented but upstream Basalt community runs are
+  not available yet.
 - **Memory ceiling.** 192 GB on Gorgon Halo buys precision, context and
   concurrency. It does not make huge models usable.
 - **Cooling and noise.** A desktop stays quieter under sustained load.
@@ -50,5 +50,5 @@ Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB. See the
 - [64 GB devices](/devices/64gb/) — 64 GB configurations and what fits
 - [Compare devices](/devices/compare/) — full table.
 - [Engines](/engines/) — Basalt, Halogen and oMLX.
-- [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) — baseline model.
+- [Models](/models/) — all seven models in the catalogue.
 - [Qwen4-35B-A3B](/models/qwen4-35b-a3b/) — fast MoE.

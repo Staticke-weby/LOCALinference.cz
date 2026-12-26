@@ -1,6 +1,6 @@
 ---
 title: "Qwen3.8 Flash Next na Strix Halo 128 GB s Halogenem: co říkají měření"
-description: "Datová karta Halogenu na Strix Halo 128 GB: výchozí v2, kód 100 / próza 70 tok/s (výrobce), nezávislý test Pondhouse 0.23.4, prefill 1 796–1 983 tok/s, Petronella na Gorgon Halu a co z čísel plyne."
+description: "Datová karta Strix Halo 128 GB: historická měření Halogenu (0.20.7 výrobce, Pondhouse 0.23.4, Petronella 0.20.7 na Gorgon Halu) a co z nich plyne. Aktuální Halogen 0.24.2 zatím bez měření."
 last_verified: 2026-12-26
 typ: data
 id: qwen3-8-flash-next-strix-halo
@@ -14,41 +14,52 @@ import TabulkaMereni from '../../../components/TabulkaMereni.astro';
 **Souhrn:** Referenční cestou na Strix Halo 128 GB je **Halogen 0.24.2**
 (nativní Linux, gfx1151) s výchozím checkpointem `v2`
 (`qwen38-flash-next-v2.hgn` + ngram tabulka + drafter, 62,1 GiB váhy,
-průměrně 4,16 bpw). Výrobce uvádí pro 0.20.7 (výchozí `v2`, greedy,
+průměrně 4,16 bpw). Pro **aktuální 0.24.2 zatím nemáme veřejné měření**;
+všechna čísla níže jsou **historická měření starších verzí** a nejsou to
+čísla aktuální 0.24.2. Výrobce uvádí pro 0.20.7 (výchozí `v2`, greedy,
 thinking off) **kód 100 a prózu 70 tok/s**; v 0.22.0 potvrzuje stejnou
 kvalitu i rychlost. Prefill je **1 983 / 1 876 / 1 796 tok/s** na
 8k / 32k / 131k, agentní tah (kontext 30–96k) má medián 2,1 s a první
-token 1,2 s. Nezávislý test Petronella na Gorgon Halo 192 GB s Halogenem
-0.20.7 naměřil 89,9 kód / 69,4 próza tok/s, 4 streamy 115 tok/s celkem,
-16 streamů 163 tok/s a prefill 2 314 tok/s @9k / 2 257 @37k. Nezávislý
-test Pondhouse Data na **Strix Halo 128 GB** (Halogen 0.23.4, 22. 12. 2026)
-naměřil editaci kódu **125,5 tok/s**, nový kód 94,7, německou prózu 66,3;
-4 uživatelé 107,1 tok/s celkem (29,1 na stream, TTFT 0,51 s), 8 uživatelů
-130,9 tok/s celkem (17,7 na stream); prefill 20 tisíc tokenů 1 839 tok/s
-(TTFT 11,0 s) a 131 tisíc tokenů 1 658 tok/s (TTFT 79,1 s).
+token 1,2 s (0.20.7). Nezávislý test Petronella na Gorgon Halo 192 GB
+s Halogenem 0.20.7 naměřil 89,9 kód / 69,4 próza tok/s, 4 streamy
+115 tok/s celkem, 16 streamů 163 tok/s a prefill 2 314 tok/s @9k /
+2 257 @37k. Nezávislý test Pondhouse Data na **Strix Halo 128 GB**
+(Halogen 0.23.4, 22. 12. 2026) naměřil editaci kódu **125,5 tok/s**,
+nový kód 94,7, německou prózu 66,3; 4 uživatelé 107,1 tok/s celkem
+(29,1 na stream, TTFT 0,51 s), 8 uživatelů 130,9 tok/s celkem (17,7 na
+stream); prefill 20 tisíc tokenů 1 839 tok/s (TTFT 11,0 s) a 131 tisíc
+tokenů 1 658 tok/s (TTFT 79,1 s). Tato čísla nejsou výsledky aktuální
+0.24.2 a nepoužívejte je jako aktuální doporučení.
 
 > **Toto není naše měření.** Čísla pocházejí z dokumentace výrobce
 > Halogenu a z nezávislých testů Petronella Technology Group a Pondhouse
-> Data. Naše je jejich srovnání, kontrola roofline a interpretace.
+> Data. Jsou to historická data starších verzí (0.20.7, 0.23.4); naše je
+> jejich srovnání, kontrola roofline a interpretace.
 
-## Co tvrdí zdroje
+## Historická měření (starší verze)
+
+> **Tabulka:** výchozí stav ukazuje jen měření na aktuální verzi
+> referenčního enginu a v referenčním balíku. Pro Halogen 0.24.2 zatím
+> žádné není, proto se historická data zobrazí po rozbalení
+> „Starší měření“; níže je jejich podmíněný rozbor.
 
 <TabulkaMereni zarizeni="strix-halo" model="qwen3-8-flash-next" />
 
-**Podmínky:** výchozí image Halogenu, výchozí `v2` checkpoint, prompt
-cache zapnutá, greedy, thinking off, přibližně 85 W sustained (u výrobce).
-Pondhouse měřil 0.23.4 s `HALOGEN_CTX=32768`, `HALOGEN_MAX_TOK=4096`,
-4 sloty pro 4 uživatele a 131 072 pro 131k test, teplota 0, thinking off;
-128GB stroj měl 512 MiB UMA carve-out a ~85,9 GiB GTT. Čísla z různých
-verzí enginu (0.20.7, 0.22.0, 0.23.4, 0.24.2) a různých strojů (Strix
-Halo 128 GB vs. Gorgon Halo 192 GB) se nepřepočítávají; uvádíme raw
-hodnotu a podmínky.
+**Podmínky (historická měření):** výchozí image Halogenu, výchozí `v2`
+checkpoint, prompt cache zapnutá, greedy, thinking off, přibližně 85 W
+sustained (u výrobce). Pondhouse měřil 0.23.4 s `HALOGEN_CTX=32768`,
+`HALOGEN_MAX_TOK=4096`, 4 sloty pro 4 uživatele a 131 072 pro 131k test,
+teplota 0, thinking off; 128GB stroj měl 512 MiB UMA carve-out a ~85,9 GiB
+GTT. Čísla z různých verzí enginu (0.20.7, 0.22.0, 0.23.4) a různých
+strojů (Strix Halo 128 GB vs. Gorgon Halo 192 GB) se nepřepočítávají;
+uvádíme raw hodnotu a podmínky. Žádné z nich není měření 0.24.2.
 
 ## Důvěryhodnost
 
-- **Důvěryhodnost:** střední. Pro Strix Halo existuje výrobcem publikované
-  měření i nezávislý test (Pondhouse Data, 0.23.4); pro Gorgon Halo jen
-  nezávislý test Petronella se starší 0.20.7.
+- **Důvěryhodnost (historická data):** střední. Pro Strix Halo existuje
+  výrobcem publikované měření (0.20.7/0.22.0) i nezávislý test (Pondhouse
+  Data, 0.23.4); pro Gorgon Halo jen nezávislý test Petronella se starší
+  0.20.7. Pro aktuální 0.24.2 data nejsou.
 - **Kód / próza (Strix Halo, výrobce):** 100 / 70 tok/s (0.20.7,
   potvrzeno beze změny v 0.22.0).
 - **Prefill (Strix Halo, výrobce):** 1 983 / 1 876 / 1 796 tok/s na
@@ -78,11 +89,12 @@ o 8 GiB menší (~53,7 GiB) a prefill o 6–10 % pomalejší. Reference je
 
 Strix Halo 128 GB má propustnost paměti **256 GB/s**. Qwen3.8 Flash Next
 aktivuje 6B parametrů; při průměrných 4,16 bitu na parametr v `v2` je to
-**~3,12 GB na token** (výpočet: 6e9 × 4,16 / 8).
+**~3,12 GB na token** (výpočet: 6e9 × 4,16 / 8). Roofline je kontrola
+historických čísel starších verzí (0.20.7/0.23.4):
 
 ```
 256 GB/s / 3,12 GB = ~82 tok/s teoreticky (jeden token na průchod)
-100 / 70 tok/s naměřeno = 122 % / 85 % tohoto stropu
+100 / 70 tok/s naměřeno (0.20.7) = 122 % / 85 % tohoto stropu
 ```
 
 - **70 tok/s próza** je ~85 % naivní roofline — dává smysl pro běžný
@@ -99,9 +111,12 @@ aktivuje 6B parametrů; při průměrných 4,16 bitu na parametr v `v2` je to
   66,3 tok/s v německé próze — tedy stejný obraz: próza pod naivní
   roofline, kód s draftingem nad ním.
 
-## Co z toho plyne pro denní použití
+## Co z historických čísel plyne pro denní použití
 
-| Prompt | Prefill (výrobce) | TTFT jen z prefillu (výpočet) |
+**Následující tabulka je výpočet z historického prefillu výrobce (verze
+0.20.7), ne z aktuální 0.24.2.**
+
+| Prompt | Prefill (výrobce 0.20.7) | TTFT jen z prefillu (výpočet) |
 |---|---|---|
 | 8k | 1 983 tok/s | ~4 s |
 | 32k | 1 876 tok/s | ~17 s |
@@ -116,22 +131,28 @@ Výrobcem uváděný agentní tah má první token 1,2 s a medián 2,1 s na
 kontextu 30–96k — to je jiný režim (prompt cache na opakovaném
 předponovém kontextu), ne studený 96k prompt.
 
-- **Chat:** 70–100 tok/s (výrobce) je pohodlné čtení bez problému;
-  nezávislý test dává 66,3 tok/s v německé próze a 125,5 při editaci kódu.
-- **Agent:** 100 tok/s na krátkém kontextu je velmi dobré; na dlouhém
-  studeném promptu počítejte s desítkami sekund před prvním tokenem
-  (131k ~79 s v nezávislém testu).
-- **Dlouhé dokumenty:** 32k prompt ~17 s, 128k prompt ~73–79 s jen z
-  prefillu. Prompt cache pomáhá, ale první dotaz je pomalý.
-- **Souběžnost:** 4 souběžné streamy dávaly ~113 tok/s celkem
+**Pro aktuální 0.24.2 tato čísla neplatí** — jsou to historická data starších
+verzí (0.20.6–0.23.4), ne aktuální doporučení.
+
+- **Chat (historicky 0.20.7/0.23.4):** 70–100 tok/s (výrobce) bylo pohodlné
+  čtení bez problému; nezávislý test dával 66,3 tok/s v německé próze a
+  125,5 při editaci kódu.
+- **Agent (historicky):** 100 tok/s na krátkém kontextu bylo velmi dobré;
+  na dlouhém studeném promptu počítejte s desítkami sekund před prvním
+  tokenem (131k ~79 s v nezávislém testu 0.23.4).
+- **Dlouhé dokumenty (historicky):** 32k prompt ~17 s, 128k prompt ~73–79 s
+  jen z prefillu. Prompt cache pomáhá, ale první dotaz je pomalý.
+- **Souběžnost (historicky):** 4 souběžné streamy dávaly ~113 tok/s celkem
   (0.20.6) = ~28 tok/s na stream (výpočet); nezávislý test 0.23.4 dal
   107,1 tok/s celkem / 29,1 na stream (4 uživatelé, TTFT 0,51 s) a
   130,9 celkem / 17,7 na stream (8 uživatelů); 16 streamů na Gorgon Halu
   163 tok/s = ~10 tok/s na stream (výpočet, jiný stroj a verze).
-- **Plánovací číslo:** pro jednoho uživatele berte spodní hranici
-  výrobcem uváděného rozsahu **70 tok/s (próza)** a pro dlouhé studené
-  vstupy tabulku prefillu; 100–125 tok/s kódu je špička s draftingem, ne
-  univerzální hodnota pro kapacitní plánování.
+- **Historické plánovací číslo (0.20.7/0.23.4, ne 0.24.2):** tehdy se pro
+  jednoho uživatele brala spodní hranice výrobcem uváděného rozsahu
+  **70 tok/s (próza)** a pro dlouhé studené vstupy tabulka prefillu;
+  100–125 tok/s kódu byla špička s draftingem, ne univerzální hodnota pro
+  kapacitní plánování. Pro aktuální 0.24.2 čísla chybí — neplánujte podle
+  nich.
 
 ## Kde je nejistota
 

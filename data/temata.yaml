@@ -32,7 +32,7 @@
 - id: dgx-spark
   nazev: DGX Spark cena a výkon
   hledany_vyraz: "DGX Spark cena"
-  popis: "DGX Spark 128 GB: cena v Kč, výkon, Qwen3.8 Flash Next a české OEM varianty."
+  popis: "DGX Spark 128 GB: cena v Kč, výkon modelů katalogu a české OEM varianty."
   priorita: vysoka
   stav: hotovo
   stranky:
@@ -46,7 +46,7 @@
 - id: strix-halo
   nazev: Strix Halo cena a výkon
   hledany_vyraz: "Strix Halo cena"
-  popis: "Strix Halo 128 GB: nejlevnější cesta k Qwen3.8 Flash Next, české ceny a limity ROCm."
+  popis: "Strix Halo 128 GB: nejlevnější cesta k 128 GB, modely s Halogenem, české ceny a limity."
   priorita: vysoka
   stav: hotovo
   stranky:
@@ -60,7 +60,7 @@
 - id: rtx-spark
   nazev: RTX Spark cena a výkon
   hledany_vyraz: "RTX Spark cena"
-  popis: "RTX Spark mini a notebook 128 GB: české ceny, výkon a návod na Qwen3.8 Flash Next."
+  popis: "RTX Spark mini a notebook 128 GB: české ceny, výkon a návod na první spuštění modelu."
   priorita: vysoka
   stav: hotovo
   stranky:
@@ -72,9 +72,9 @@
   overeno: 2026-11-04
 
 - id: qwen3-8-flash-next
-  nazev: Qwen3.8 Flash Next na 128 GB
+  nazev: Qwen3.8 Flash Next (legacy)
   hledany_vyraz: "Qwen3.8 Flash Next"
-  popis: "Jediný model katalogu: jak běží na 128GB boxech, kolik potřebuje paměti a jak ho provozovat."
+  popis: "Jeden ze sedmi modelů katalogu (legacy, 128 GB): kolik potřebuje paměti, kde běží a co od něj čekat."
   priorita: vysoka
   stav: hotovo
   stranky:
@@ -87,7 +87,7 @@
 - id: 128gb-unified-memory
   nazev: 128 GB unified memory
   hledany_vyraz: "128 GB unified memory"
-  popis: "Proč je 128 GB minimum pro Qwen3.8 Flash Next a co to znamená pro kontext a souběžnost."
+  popis: "Co zvládne 64 GB na pět menších modelů a proč 128 GB potřebují Qwen3.8 Flash Next a Mistral 5 Nano."
   priorita: stredni
   stav: hotovo
   stranky:
@@ -109,7 +109,7 @@
     - /zarizeni/rtx-spark-notebook/
     - /zarizeni/strix-halo/
     - /navody/rtx-spark/
-  chybi: "Chybí měření Qwen3.8 Flash Next na Windows ARM64 proti Linuxu."
+  chybi: "Chybí měření modelů katalogu na Windows ARM64 proti Linuxu."
   overeno: 2026-11-04
 
 - id: lokalni-ai-na-obrazky
@@ -274,7 +274,7 @@
 - id: abliterace
   nazev: Abliterované modely
   hledany_vyraz: "abliterovaný model"
-  popis: "Co je abliterace a odmítání, jak se modely upravují, jaká je cena v kvalitě a bezpečnosti a které buildy Qwen3.8 se vejdou na 128 GB."
+  popis: "Co je abliterace a odmítání, jak se modely upravují, jaká je cena v kvalitě a bezpečnosti a které buildy Qwen3.8 Flash Next (legacy) se vejdou na 128 GB."
   priorita: vysoka
   stav: hotovo
   stranky:

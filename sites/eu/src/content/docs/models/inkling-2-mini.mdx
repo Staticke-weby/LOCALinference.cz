@@ -64,31 +64,38 @@ benchmarks and licence terms.
 
 ## How fast it runs
 
+### Current version: oMLX 0.8.9
+
 | Engine / device | Pack | Context | Decode | Prefill | Source |
 |---|---|---|---|---|---|
-| oMLX 0.8.9 / M5 Max 40c, 64 GB | `Inkling-2-Mini-oQ4e-mtp` | 4K | 107.4 tok/s | — | [oMLX](https://omlx.ai/benchmarks/performance/fumi6ar0) |
-| Basalt 0.6.2 / DGX Spark | `Inkling-2-Mini-NVFP4-MX8` | 16K | 51.5 prose / 63.4 conv / 121.6 JSON / 99.2 weighted tok/s | 4,042.8 tok/s | [Basalt run](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/inkling-2-mini/81dbc6913198.json) |
-| Basalt 0.6.2 / DGX Spark | `Inkling-2-Mini-NVFP4-MX8` | 64K | — | 3,605.3 tok/s | [Basalt run](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/inkling-2-mini/81dbc6913198.json) |
-| oMLX 0.8.3 / M5 Max 40c, 128 GB | `oQ4e-mtp` | 32K | 68.6 tok/s | 1,721 tok/s (TTFT 19.04 s) | [oMLX](https://omlx.ai/benchmarks/performance/6esjo6oc) |
-| oMLX 0.8.3 / M5 Max 40c, 128 GB | `oQ4e-mtp` | 16K / 128K | 80.6 / 34.6 tok/s | — | [oMLX](https://omlx.ai/benchmarks/performance/6esjo6oc) |
-| oMLX 0.8.3 / M5 Max 40c, 128 GB | `oQ4e-mtp` | batch 4× | 100.8 tok/s aggregate | — | [oMLX](https://omlx.ai/benchmarks/performance/6esjo6oc) |
+| oMLX 0.8.9 / M5 Max 40c, 64 GB | `Inkling-2-Mini-oQ4e-mtp` | 4K | 107.4 tok/s | - | [oMLX](https://omlx.ai/benchmarks/performance/fumi6ar0) |
 | oMLX 0.8.9 / M5 Max 40c, 128 GB | `Inkling-2-Mini-oQ4e-mtp` | 4K | 97.4 tok/s | 3,312 tok/s (TTFT 1.24 s) | [oMLX](https://omlx.ai/benchmarks/performance/qa7azddj) |
-| oMLX 0.8.9 / M5 Max 40c, 128 GB | `Inkling-2-Mini-oQ4e-mtp` | 1K / batch 2× / 4× | 84.6 / 102.6 / 94.7 tok/s | — | [oMLX](https://omlx.ai/benchmarks/performance/qa7azddj) |
+| oMLX 0.8.9 / M5 Max 40c, 128 GB | `Inkling-2-Mini-oQ4e-mtp` | 1K / batch 2× / 4× | 84.6 / 102.6 / 94.7 tok/s | - | [oMLX](https://omlx.ai/benchmarks/performance/qa7azddj) |
 
-- **Basalt / DGX Spark (NVFP4-MX8, int8 KV, v0.6.2):** **51.5 tok/s
-  prose**, **63.4** conversation, **121.6** JSON and **99.2 weighted**
-  decode; prefill **4,042.8 tok/s** at 16K and **3,605.3 tok/s** at
-  64K.
-- **oMLX on M5 Max 40c, 128 GB (`oQ4e-mtp`, v0.8.3):** **68.6 tok/s code
-  decode** at 32K with **1,721 tok/s prefill**, TTFT 19.04 s and peak
-  MLX memory 21.8 GB. Decode is 80.6 at 16K and 34.6 at 128K; batch 4×
-  reaches 100.8 tok/s.
 - **oMLX 0.8.9 on M5 Max 40c, 128 GB (`Inkling-2-Mini-oQ4e-mtp`,
   TurboQuant KV 4-bit + Lightning MTP, community session, 25 December
   2026):** **97.4 tok/s decode** at 4K with **3,312 tok/s prefill**, TTFT
   1.24 s and peak MLX **19.6 GB**; 1K measured 84.6 tok/s and batch 2×
-  102.6 / 4× 94.7 tok/s. The older 0.8.3 data above are kept; context and
-  setup differ.
+  102.6 / 4× 94.7 tok/s. On 64 GB, the 0.8.9 4K session measured **107.4
+  tok/s decode** and peak MLX **19.5 GB**.
+
+### Older versions (not current; Basalt 0.11.0 reference-pack run missing)
+
+| Engine / device | Pack | Context | Decode | Prefill | Source |
+|---|---|---|---|---|---|
+| Basalt 0.6.2 (older) / DGX Spark | `Inkling-2-Mini-NVFP4-MX8` | 16K | 51.5 prose / 63.4 conv / 121.6 JSON / 99.2 weighted tok/s | 4,042.8 tok/s | [Basalt run](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/inkling-2-mini/81dbc6913198.json) |
+| Basalt 0.6.2 (older) / DGX Spark | `Inkling-2-Mini-NVFP4-MX8` | 64K | - | 3,605.3 tok/s | [Basalt run](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/inkling-2-mini/81dbc6913198.json) |
+| oMLX 0.8.3 (older) / M5 Max 40c, 128 GB | `oQ4e-mtp` | 32K | 68.6 tok/s | 1,721 tok/s (TTFT 19.04 s) | [oMLX](https://omlx.ai/benchmarks/performance/6esjo6oc) |
+| oMLX 0.8.3 (older) / M5 Max 40c, 128 GB | `oQ4e-mtp` | 16K / 128K | 80.6 / 34.6 tok/s | - | [oMLX](https://omlx.ai/benchmarks/performance/6esjo6oc) |
+| oMLX 0.8.3 (older) / M5 Max 40c, 128 GB | `oQ4e-mtp` | batch 4× | 100.8 tok/s aggregate | - | [oMLX](https://omlx.ai/benchmarks/performance/6esjo6oc) |
+
+- **Basalt / DGX Spark (NVFP4-MX8, int8 KV, older v0.6.2):** **51.5 tok/s
+  prose**, **63.4** conversation, **121.6** JSON and **99.2 weighted**
+  decode; prefill **4,042.8 tok/s** at 16K and **3,605.3 tok/s** at 64K.
+- **oMLX on M5 Max 40c, 128 GB (`oQ4e-mtp`, older v0.8.3):** **68.6 tok/s
+  code decode** at 32K with **1,721 tok/s prefill**, TTFT 19.04 s and peak
+  MLX memory 21.8 GB. Decode is 80.6 at 16K and 34.6 at 128K; batch 4×
+  reaches 100.8 tok/s.
 
 These are public engine or community numbers, not our tests. Speeds
 are tied to the engine version and pack.
@@ -100,7 +107,8 @@ NVFP4-MX8 pack is 19.6 GB and the oMLX pack peaks at 19.5 GB at 4K. On
 **oMLX, M5 Max 40c / 64 GB, 0.8.9**, the 4K session measured **107.4
 tok/s decode** and peak MLX **19.5 GB**. Basalt on RTX Spark 64 GB has
 no public measurement yet, and Halogen has no reference support. Qwen3.8
-Flash Next and Mistral 5 Nano do not fit on 64 GB.
+Flash Next (legacy) and Mistral 5 Nano need 128 GB and do not fit on
+64 GB.
 
 ## Where it pays off, and where it does not
 
@@ -113,7 +121,7 @@ Flash Next and Mistral 5 Nano do not fit on 64 GB.
 
 ## Where next
 
-- [Qwen4-35B-A3B](/models/qwen4-35b-a3b/) — the fast MoE baseline.
+- [Qwen4-35B-A3B](/models/qwen4-35b-a3b/) — the fast MoE choice.
 - [Mistral 5 Nano](/models/mistral-5-nano/) — 95B MoE with 1M context.
 - [Basalt](/engines/basalt/) and [oMLX](/engines/omlx/) — reference
   engines that support it.

@@ -23,12 +23,14 @@ sedí.
 
 ## Kde se potká
 
-- **[Basalt](/enginy/basalt/)** — výchozí drafter (MTP) je součástí
-  referenčního nasazení Qwen3.8 Flash Next na NVIDIA.
-- **[Halogen](/enginy/halogen/)** — výchozí `v2` checkpoint obsahuje
-  drafter r2.
-- **[oMLX](/enginy/omlx/)** — referenční balík `oQ4e-mtp` má MTP
-  zapnuté.
+- **[Basalt](/enginy/basalt/)** — MTP/DFlash drafter je součástí
+  referenčních `.basalt` balíků (např. Qwen4-35B-A3B, Qwen3.8-27B;
+  u legacy Qwen3.8 Flash Next výchozí `NVFP4-DQ6_K`).
+- **[Halogen](/enginy/halogen/)** — balíky mají vlastní draftery:
+  Qwen3.8 Flash Next (legacy) `v2` checkpoint obsahuje drafter r2,
+  Qwen4-35B-A3B `ht5` má vlastní drafter od 0.24.0.
+- **[oMLX](/enginy/omlx/)** — balíky `oQ4e-mtp` (např. Qwen4-35B-A3B,
+  Qwen3.8-27B, Gemma 4 26B A4B) mají MTP/Lightning MTP zapnuté.
 - **Starší enginy (výklad):** vLLM a llama.cpp MTP také podporují,
   ale nejsou referenční cesta webu.
 - **Naměřená čísla** se proto rozcházejí: s MTP a bez něj může být
@@ -52,7 +54,8 @@ Pokud se návrhy neshodují, výhoda mizí.
 
 ## Zdroje
 
-- [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
+- [Qwen4-35B-A3B — model card](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+- [Qwen3.8 Flash Next — model card (legacy)](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
 - [Basalt — komunitní běhy](https://github.com/jesdga95/basalt/tree/main/docs/community/runs/qwen3.8-flash-next)
 - [Halogen — GitHub](https://github.com/peonist-ai/halogen-flash-server)
 - [oMLX — oQ kvantizace](https://github.com/jundot/omlx/blob/main/docs/oQ_Quantization.md)

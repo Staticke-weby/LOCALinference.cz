@@ -13,7 +13,7 @@
   slug: decode
   title: "Decode: generating the answer"
   description: "Decode is the token-by-token generation of the answer. Memory bandwidth sets its ceiling."
-  text: "Decode produces one token per step and is limited by memory bandwidth, not raw compute. That is why a 128GB box with 273 GB/s cannot match a data-centre GPU."
+  text: "Decode produces one token per step and is limited by memory bandwidth, not raw compute. That is why a unified-memory box with 273 GB/s cannot match a data-centre GPU."
 - group: performance
   slug: tokens-per-second
   title: "Tokens per second"
@@ -23,11 +23,11 @@
   slug: concurrency
   title: "Concurrency: users at once"
   description: "Concurrency is how many requests a box serves at the same time without falling apart."
-  text: "A single 128GB box is comfortable for one to four users. More users share the same memory bandwidth, so each stream slows down. Aggregated throughput can rise while per-user speed falls."
+  text: "A single local box is comfortable for one to four users; 64 GB configurations suit fewer concurrent sessions than 128 GB. More users share the same memory bandwidth, so each stream slows down. Aggregated throughput can rise while per-user speed falls."
 - group: performance
   slug: parallelism
   title: "Parallelism: splitting a model"
-  description: "Parallelism splits a model across GPUs. On a single 128GB box it is usually unnecessary."
+  description: "Parallelism splits a model across GPUs. On a single 64 GB or 128 GB box it is usually unnecessary."
   text: "Tensor parallelism splits layers across devices and needs fast interconnects. This site does not cover multi-box pools; models that need them are outside the catalogue."
 - group: performance
   slug: memory-bandwidth
@@ -48,7 +48,7 @@
 
     The trade is visible in the numbers. Aggregate tokens per second grow with the batch; time to first token may grow too; the KV cache grows with every extra request, and memory can run out. Short requests can also end up queued behind long ones.
 
-    On a 128 GB box the limit is the KV cache, not compute. Qwen3.8 in NVFP4 takes about 101 GB, so the rest is what the cache may use — which is why vLLM exposes max-num-seqs, max-num-batched-tokens and gpu-memory-utilization. Sensible values depend on context length and quantization.
+    On a unified-memory box the limit is the KV cache, not compute. Qwen4-35B-A3B takes roughly 20 GB of weights in its Basalt NVFP4 pack, so it leaves useful headroom on 64 GB for cache; Qwen3.8 Flash Next (legacy) takes about 101 GB in its Basalt NVFP4 pack and needs 128 GB. The reference engines expose batching controls whose names and sensible values depend on the engine, engine version, pack and context length.
 
     Measure TTFT at one, two and four requests, the aggregate, memory, error rate and who waits. With a single user, short queries and no monitoring, leave the defaults alone.
 
@@ -60,28 +60,28 @@
 - group: software
   slug: rocm
   title: "ROCm"
-  description: "ROCm is AMD's compute platform. It works, but is less mature than CUDA."
-  text: "ROCm supports Strix Halo through gfx1151. Some optimizations are missing and FP8 can be unstable. Budget time for drivers and kernel versions."
+  description: "ROCm is AMD's open compute platform. It is not the reference route for local models on this site."
+  text: "ROCm can run some non-reference inference tools on AMD GPUs, including gfx1151. It is not the reference engine here: Halogen is the reference route for AMD gfx1151 devices (Strix Halo, Gorgon Halo) and runs only on native Linux. ROCm is useful as background for how AMD GPU compute works, not as the catalogue path."
 - group: software
   slug: vllm
   title: "vLLM"
-  description: "vLLM is a production server for local models with an OpenAI-compatible API."
-  text: "It batches requests, shares KV cache and serves several users. It is the official path for Qwen3.8 Flash Next on DGX Spark. For a single user, llama.cpp is often simpler."
+  description: "vLLM is a non-reference inference server with an OpenAI-compatible API."
+  text: "vLLM batches requests, shares KV cache and serves several users on an OpenAI-compatible API. It is not one of the three reference engines of this site (Basalt, Halogen, oMLX), and its measurements are not used in the catalogue. It remains a useful explanation of techniques such as continuous batching and PagedAttention; on supported devices follow the reference engine page instead."
 - group: software
   slug: llamacpp
   title: "llama.cpp"
-  description: "llama.cpp is the simplest way to run a GGUF model locally."
-  text: "It runs on CPU, CUDA, Vulkan and Metal. It is a good first step and a solid single-user server. Throughput at high concurrency is lower than vLLM."
+  description: "llama.cpp is a non-reference project for running GGUF models on CPU and GPUs."
+  text: "llama.cpp runs on CPU, CUDA, Vulkan and Metal and is a common way to load GGUF files outside the reference engines. It is not the reference route on this site (Basalt, Halogen, oMLX), so its numbers are not in the catalogue. It is useful for understanding GGUF quantization and for machines outside the catalogue."
 - group: software
   slug: quantization
   title: "Quantization"
   description: "Quantization shrinks model weights to 4 or 8 bits. It saves memory and can speed up inference."
-  text: "A 125B model at 4-bit fits in 128 GB; at 16-bit it does not. Quality loss is usually small but not zero, and some formats are faster on specific hardware."
+  text: "A roughly 30B model at 4-bit fits comfortably in 64 GB; at 16-bit it would not. Qwen3.8 Flash Next (legacy) at 4-bit takes around 100 GB in its reference packs, which is why it needs 128 GB. Quality loss is usually small but not zero, and each reference engine uses its own pack formats and quantization: Basalt uses NVFP4 packs, Halogen uses .hgn checkpoints and oMLX uses MLX formats with oQe quantization."
 - group: software
   slug: gguf
   title: "GGUF"
-  description: "GGUF is the file format used by llama.cpp and many local tools."
-  text: "A GGUF file contains weights and metadata. Quantized variants are named Q4_K_M, Q8_0 and similar. It is the most portable format for local inference."
+  description: "GGUF is the file format used by llama.cpp and other non-reference local tools."
+  text: "A GGUF file contains weights and metadata. Quantized variants are named Q4_K_M, Q8_0 and similar. It is not the pack format of the three reference engines on this site: Basalt uses .basalt packs, Halogen uses .hgn and oMLX uses MLX safetensors with oQe quantization. GGUF is useful for explaining quantized local models; catalogue numbers do not come from GGUF runs."
 - group: software
   slug: huggingface
   title: "Hugging Face"
@@ -91,7 +91,7 @@
   slug: nvfp4
   title: "NVFP4"
   description: "NVFP4 is NVIDIA's 4-bit format for Blackwell GPUs."
-  text: "It keeps a 125B model under 128 GB on DGX Spark and runs through vLLM. It is NVIDIA-specific; AMD and Apple use other formats."
+  text: "Basalt uses NVFP4 in its reference packs for NVIDIA devices. Qwen4-35B-A3B is about 20 GB in its NVFP4 pack and fits on 64 GB; Qwen3.8 Flash Next (legacy) is about 101 GB in NVFP4-DQ6_K and needs 128 GB. NVFP4 is NVIDIA-specific: oMLX on Apple Silicon uses MLX quantization and Halogen on AMD gfx1151 uses its own .hgn packs, so NVFP4 does not describe those engines."
 - group: software
   slug: mtp
   title: "MTP: multi-token prediction"
@@ -100,18 +100,18 @@
 - group: software
   slug: ollama
   title: "Ollama"
-  description: "Ollama is the easiest way to run a model locally."
-  text: "One command downloads and serves a model. It is good for a first query and simple apps. For production, vLLM or llama.cpp give more control."
+  description: "Ollama is a non-reference local runner built around llama.cpp."
+  text: "It downloads and serves models with a simple command, mainly in GGUF format. It is useful as a quick test or for explaining local serving, but it is not one of the reference engines on this site (Basalt, Halogen, oMLX) and its measurements are not in the catalogue. For catalogue devices, use the reference engine page."
 - group: software
   slug: vulkan
   title: "Vulkan"
-  description: "Vulkan is a graphics API used for local inference on AMD and Windows."
-  text: "llama.cpp can use Vulkan on Strix Halo and other AMD GPUs. It is often more stable than ROCm on Windows, but slower on some workloads."
+  description: "Vulkan is a graphics API used by some non-reference inference tools."
+  text: "Vulkan can be used by non-reference tools such as llama.cpp on AMD GPUs and Windows. It is not the catalogue route for AMD gfx1151 devices: Halogen is the reference engine for Strix Halo and Gorgon Halo, runs only on native Linux and does not support Windows or WSL2."
 - group: software
   slug: wsl2
   title: "WSL2"
   description: "WSL2 runs Linux inside Windows. It is useful when a tool has no native Windows build."
-  text: "It gives you a Linux userland without dual boot. GPU access works on NVIDIA, but memory and driver behavior differ from native Linux."
+  text: "It gives you a Linux userland without dual boot. GPU access works on NVIDIA, but memory and driver behavior differ from native Linux. Halogen on AMD gfx1151 requires native Linux; WSL2 is not supported for it."
 - group: software
   slug: rag
   title: "RAG: retrieval-augmented generation"
@@ -121,7 +121,7 @@
   slug: vision
   title: "Vision"
   description: "Vision means the model can read images as well as text."
-  text: "Qwen3.8 Flash Next accepts images and documents. Quality varies by task: screenshots and charts are easier than dense scans."
+  text: "Vision is standard across the seven catalogue models: all accept images, and Muse Glimmer 1.5 30B also accepts video. Quality varies by task: screenshots and charts are easier than dense scans."
 - group: software
   slug: agentic-tasks
   title: "Agentic tasks"
@@ -171,7 +171,7 @@
 
     Refusal is learned late in training and shows up as a direction in the activations that means "this is harmful". Abliteration finds that direction and subtracts it, usually from attention and expert layers. The common methods are diff-in-means, orthogonalisation, a small LoRA adapter, or an automated search such as Heretic.
 
-    The parameter count stays the same, so the model fits in the same memory: Qwen3.8 Flash Next is 125B main parameters, 6B active, 51B n-grams and 4B MTP, around 96 GiB in NVFP4. What you pay is quality and safety. Refusals drop, but so can performance on hard tasks, tool calling can break, and MTP acceptance may fall.
+    The parameter count stays the same, so the model fits in the same memory: an abliterated build needs the same 128 GB for Qwen3.8 Flash Next (legacy) or 64 GB for a smaller model such as Qwen4-35B-A3B. What you pay is quality and safety. Refusals drop, but so can performance on hard tasks, tool calling can break, and MTP acceptance may fall.
 
     Keep it away from a public service, work with people, or anything that needs predictable answers.
 - group: software
@@ -185,7 +185,7 @@
 
     Mixing up the layers is the usual source of disappointment. "The model is slow" may be the engine. "The agent ignores me" may be the harness or the chat template.
 
-    On a 128 GB box the harness runs on the CPU and takes hundreds of MB to a few GB. It does not compete with the model for the GPU, but its context handling decides how fast you fill the window.
+    On a local box the harness runs on the CPU and takes hundreds of MB to a few GB. It does not compete with the model for the GPU, but its context handling decides how fast you fill the window.
 - group: software
   slug: ai-workspace
   title: "AI workspace: the screen where agent work is reviewed"
@@ -203,7 +203,7 @@
   text: |
     A chat template is the format that turns a conversation into the exact string the model receives. Every model expects its own markers for role, start and end of message. Get them wrong and a strong model behaves like a confused one.
 
-    Without the template the model gets plain text. What it expects looks more like a system block, a user block and an assistant block, each wrapped in special tokens — some models use [INST], others use their own. You cannot guess them. They live in the model repository, usually tokenizer_config.json under chat_template, and vLLM, llama.cpp and Ollama can load them for you.
+    Without the template the model gets plain text. What it expects looks more like a system block, a user block and an assistant block, each wrapped in special tokens — some models use [INST], others use their own. You cannot guess them. They live in the model repository, usually tokenizer_config.json under chat_template, and the reference engines (Basalt, Halogen, oMLX) load them for you.
 
     When the format is wrong the model continues your text instead of answering, ignores the system prompt, repeats the question, returns empty output, or stops calling tools, because function calling has its own format inside the same template.
 
@@ -215,7 +215,7 @@
   text: |
     An embedding turns a piece of text into a vector — a few hundred or a few thousand numbers. Texts with a similar meaning end up close together even when they share no words, which is why a search for "contract for work" can find a page that only talks about "the contractor and the client".
 
-    In a RAG pipeline you split documents into chunks, embed each chunk, store the vectors and at query time embed the question and take the nearest chunks. Similarity is usually cosine similarity. The embedding model is small, often hundreds of MB to a few GB, and can run on the CPU beside Qwen3.8 Flash Next — which is a chat model, not an embedding model, and is not used for this step.
+    In a RAG pipeline you split documents into chunks, embed each chunk, store the vectors and at query time embed the question and take the nearest chunks. Similarity is usually cosine similarity. The embedding model is small, often hundreds of MB to a few GB, and can run on the CPU beside a chat model such as Qwen4-35B-A3B on 64 GB or Qwen3.8 Flash Next (legacy) on 128 GB — the chat model is not an embedding model and is not used for this step.
 
     Embeddings are weak on exact identifiers: an invoice number or a company ID is better found by full-text search, so most systems combine both and add a reranker.
 
@@ -229,7 +229,7 @@
 
     It does not add parameters and does not improve quality. It saves memory and bandwidth, which matters most when the context is long: little difference under 8k, a visible gain around 32k, a large one at 128k. Under batching the main benefit is memory, because more requests fit.
 
-    vLLM enables it automatically depending on version and platform; SGLang supports it; llama.cpp has its own attention kernels that differ by backend; MLX has Apple Silicon optimisations. Support is most mature on CUDA, and an older build on ROCm may quietly take the slow path. It is not a substitute for memory — the weights and the KV cache still have to fit.
+    How it is enabled depends on the engine, version and platform: the reference engines Basalt (NVIDIA), Halogen (AMD gfx1151) and oMLX (Apple Silicon) each ship their own attention kernels, and a lower-memory path can change speed and memory use. Exact behaviour belongs to the engine version, not to a generic tuning flag. It is not a substitute for memory — the weights and the KV cache still have to fit.
 - group: software
   slug: function-calling
   title: "Function calling: how a model asks for a tool"
@@ -239,7 +239,7 @@
 
     Arguments are JSON, which is what makes validation and auditing possible. The application gives the model a list of tools with schemas, the model returns a name and arguments, and the application decides whether to honour them. That is also where the risk sits: a hallucinated path or ID, a document that talks the model into a different call, a tool with access to the whole disk, or an unvalidated response passed straight through.
 
-    Function calling is not MCP. It is the model's ability; MCP is the protocol that offers and transports tools. On a 128 GB box, Qwen3.8 Flash Next supports it — in vLLM through --enable-auto-tool-choice and the qwen3_coder parser — but every call adds a round trip, another entry in the history and more KV cache.
+    Function calling is not MCP. It is the model's ability; MCP is the protocol that offers and transports tools. Support depends on the model, pack and engine version: for example Qwen3.8 Flash Next (legacy) is a 128 GB catalogue model with tool use, while the reference engines expose tool calling only where their version and model page say so. Every call adds a round trip, another entry in the history and more KV cache.
 - group: software
   slug: mcp
   title: "MCP: one protocol for tools and data"
@@ -255,11 +255,11 @@
   title: "MLX: local inference on Apple Silicon"
   description: "MLX is Apple's framework for models on M chips. It uses unified memory and Metal."
   text: |
-    MLX is Apple's framework for machine learning on Apple Silicon. On a Mac it is the native route to a local model: it uses unified memory, Metal and optimisations written for the M chips, so the model does not have to be copied between CPU and GPU. For Qwen3.8 Flash Next it is what makes a 128 GB Mac Studio or MacBook Pro a candidate at all.
+    MLX is Apple's framework for machine learning on Apple Silicon. On a Mac it uses unified memory, Metal and optimisations written for the M chips, so the model does not have to be copied between CPU and GPU. oMLX is the reference engine of this site for Apple Silicon, built on MLX; the smaller catalogue models fit on 64 GB Macs, while Qwen3.8 Flash Next (legacy) and Mistral 5 Nano need 128 GB.
 
-    In MLX at 4-bit the model takes roughly 88 GB, which leaves room for context and the system on a 128 GB machine. That is workable for one user; watch the KV cache when the context gets long. The stack is MLX itself, mlx-lm for inference and serving, community tools and benchmarks around it, and llama.cpp with Metal as the alternative.
+    In the reference oMLX pack, Qwen3.8 Flash Next (legacy) is about 100 GiB and needs a 128 GB machine, leaving tight headroom for context and the system; the smaller catalogue models fit on 64 GB. Watch the KV cache when the context gets long. MLX is the framework; oMLX is the reference server with its own oQ/oQe/oQh quantization.
 
-    It is Apple only. There is no CUDA, no NVFP4, and fewer tools than the NVIDIA ecosystem, and memory is soldered so it cannot grow. Choose it for silence, low power and data that stays on the desk.
+    It is Apple only. There is no CUDA and no NVFP4, and memory is soldered so it cannot grow. Choose it for silence, low power and data that stays on the desk.
 - group: software
   slug: ocr
   title: "OCR: turning a scanned page into text a model can read"
@@ -289,7 +289,7 @@
   title: "Reasoning: when thinking before answering pays off"
   description: "Reasoning makes a model write its thoughts before the answer. It helps hard tasks and costs time."
   text: |
-    Reasoning is a mode where the model writes an internal chain of thought before the answer. Qwen3.8 Flash Next has it on by default and exposes it through enable_thinking and reasoning_effort. It helps on problems that need several steps and it costs time and tokens on the ones that do not.
+    Reasoning is a mode where the model writes an internal chain of thought before the answer. Some models and engines make it optional and expose controls for switching thinking on or off and setting effort. It helps on problems that need several steps and it costs time and tokens on the ones that do not.
 
     Multi-step tasks, maths, logic, code and debugging, agent planning and analyses where the path matters all benefit. Field extraction, short summaries, classification and quick chat usually get slower and noisier. The thoughts are tokens: they fill the context, raise time to first token, enlarge the KV cache and keep the box busy longer.
 
@@ -313,7 +313,7 @@
   text: |
     Structured output means the model returns data in a shape you defined, not free text. Instead of a sentence about an invoice you get fields for supplier, company ID and amount, ready for the next program in the chain.
 
-    The shape is described by JSON Schema: types, required fields, enums for fixed choices, limits on length and range, and descriptions the model can read. Guided decoding then restricts generation to tokens that keep the output valid — vLLM calls it structured outputs, llama.cpp uses grammars, Ollama support depends on the version.
+    The shape is described by JSON Schema: types, required fields, enums for fixed choices, limits on length and range, and descriptions the model can read. Guided decoding then restricts generation to tokens that keep the output valid. How it is exposed depends on the reference engine (Basalt, Halogen, oMLX) and its version; check the engine page for supported schema features and limits.
 
     Valid is not correct. The model can put a wrong company ID into a field that matches the schema perfectly, so validation stays mandatory: parse it, check the schema, apply business rules such as VAT arithmetic and totals, compare against the source document, retry with the specific error, and put a human in front of sensitive data.
 
@@ -327,7 +327,7 @@
 
     The model first scores every possible next token. Temperature flattens or sharpens those scores. Top_p keeps only the tokens inside a cumulative probability, top_k keeps the strongest k, min_p cuts everything below a relative threshold. At temperature 0 the choice is deterministic.
 
-    Guidance, not a manufacturer's recommendation: 0 to 0.2 for extraction and JSON, 0 to 0.3 for code, RAG and citations, 0.2 to 0.5 for summaries, 0.7 to 1.0 for brainstorming, 0.8 to 1.2 for creative writing. For Qwen3.8 Flash Next use the values in the model card. A seed makes runs repeatable within one engine version, not across upgrades.
+    Guidance, not a manufacturer's recommendation: 0 to 0.2 for extraction and JSON, 0 to 0.3 for code, RAG and citations, 0.2 to 0.5 for summaries, 0.7 to 1.0 for brainstorming, 0.8 to 1.2 for creative writing. For a specific catalogue model, start from the values in the model card and the reference engine's defaults; Qwen3.8 Flash Next (legacy) is one example. A seed makes runs repeatable within one engine version, not across upgrades.
 
     Higher temperature does not mean longer answers — max_tokens does that.
 - group: software
@@ -341,18 +341,18 @@
 
     Small collections work with exact search; larger ones use approximate indexes such as HNSW or IVF, which are faster but can miss results. The usual choices are FAISS as a library, Chroma or LanceDB embedded, Qdrant as a server, and pgvector if you already run PostgreSQL. That list is not a ranking.
 
-    On a 128 GB box a small or medium collection fits in RAM and the CPU is enough, though the index and the source documents need disk and backups. You do not need one for a single document, for exact codes and numbers, or for fewer than a hundred short texts.
+    On a local box (64 GB or 128 GB) a small or medium collection fits in RAM and the CPU is enough, though the index and the source documents need disk and backups. You do not need one for a single document, for exact codes and numbers, or for fewer than a hundred short texts.
 
 - group: memory
   slug: context
   title: "Context"
   description: "Context is how much text a model can keep in view at once."
-  text: "Qwen3.8 Flash Next supports 262K natively and 1M with YaRN. 128K is the recommended operating point. More context costs memory and speed."
+  text: "All seven catalogue models support at least 262K natively; Qwen4-35B-A3B, Mistral 5 Nano, Muse Glimmer 1.5 30B and Inkling 2 Mini reach about 1M, Qwen3.8 Flash Next (legacy) reaches 1M with YaRN, and Qwen3.8-27B and Gemma 4 26B A4B stop at 262K. 128K is the recommended operating point. More context costs memory and speed."
 - group: memory
   slug: kv-cache
   title: "KV cache"
   description: "KV cache stores attention state so the model does not reread the whole prompt."
-  text: "It grows with context length and concurrency. Two 262K sessions can use most of a 128GB box. That is why long context and many users compete for memory."
+  text: "It grows with context length and concurrency. On a 64 GB box the pool is half the size of 128 GB, so long context and many users compete for memory; two very long sessions can exhaust even a 128 GB machine."
 - group: memory
   slug: unified-memory
   title: "Unified memory"
@@ -361,8 +361,8 @@
 - group: memory
   slug: vram
   title: "VRAM"
-  description: "VRAM is GPU memory. On 128GB boxes it is shared with the system."
-  text: "A model card that asks for 16 GB VRAM fits a 24GB card. On a unified-memory box the model can use tens of GB, but bandwidth is shared."
+  description: "VRAM is GPU memory. On unified-memory boxes it is shared with the system."
+  text: "A model card that asks for 16 GB VRAM fits a 24GB card. On a unified-memory box (64 GB, 128 GB or 192 GB) the model can use a large part of the same pool as the CPU, but bandwidth is shared and the system and KV cache need room too."
 - group: memory
   slug: context-rot
   title: "Context rot: why a longer context gives worse answers"
@@ -370,7 +370,7 @@
   text: |
     A model with a longer context does not automatically answer better. Context rot is the point where the extra text starts to hurt: the model skips the sentence that mattered, cites the wrong page, or mixes two documents into one answer. It comes from attention itself — the model has no unlimited working memory, and every added token is more noise around the signal.
 
-    The practical test is quality, not fit. Send the same question at 32k, 128k and 262k and check whether the correct passage still appears in the answer. In most everyday work a retrieval step over short, relevant chunks beats filling the whole window; Qwen3.8 Flash Next is designed for 128K as the operating point, with 262K native and 1M with YaRN as the ceiling.
+    The practical test is quality, not fit. Send the same question at 32k, 128k and 262k and check whether the correct passage still appears in the answer. In most everyday work a retrieval step over short, relevant chunks beats filling the whole window; for the catalogue models 128K is the recommended operating point, while their native maxima (262K to 1M) are ceilings, not targets.
 
     Keep the long context for a single document that cannot be split, for legal or technical analysis, or for an agent that needs its history. Do not use it as a default for chat.
 - group: memory
@@ -380,19 +380,19 @@
   text: |
     A graphics card normally has its own memory. On AMD's Strix Halo there is no separate VRAM: the GPU shares the system pool, and the GTT (Graphics Translation Table) is the map that tells it which pages it may address. Set the window too small in the BIOS and the model will not load, even when the box has memory free — and the error will say out of memory, not name the GTT.
 
-    The usual options are called shared graphics memory, iGPU memory or UMA frame buffer. Qwen3.8 Flash Next in NVFP4 takes about 101 GB, which leaves roughly 20 GB on a 128 GB machine for the KV cache, the system and applications; the GPU must be allowed to see enough of the pool. GTT does not make anything faster — it is memory management, not compute.
+    The usual options are called shared graphics memory, iGPU memory or UMA frame buffer. On Strix Halo the reference engine is Halogen, which runs only on native Linux. For Qwen3.8 Flash Next (legacy) the Halogen v2 checkpoint has 62.1 GiB of weights, plus a 47.7 GiB paged n-gram table and a 1.39 GiB drafter, so it needs a 128 GB machine; the smaller Qwen models Qwen4-35B-A3B and Qwen3.8-27B fit on 64 GB. The GPU must be allowed to see enough of the pool. GTT does not make anything faster — it is memory management, not compute.
 
-    Check the engine log at startup, rocminfo or dmesg on Linux, and Task Manager on Windows. A BIOS update can reset the value. Devices with dedicated memory, such as DGX Spark or a Mac, do not have this setting.
+    Check the engine log at startup, rocminfo or dmesg on Linux. A BIOS update can reset the value. DGX Spark and Macs also share one memory pool, but they manage it differently and do not have this setting.
 - group: memory
   slug: ngram-embeddings
   title: "N-gram table (PLE): 51B parameters beside the weights"
-  description: "Qwen3.8 Flash Next carries a 51B n-gram table. It explains why a 128 GB box needs the table on NVMe."
+  description: "Qwen3.8 Flash Next (legacy) carries a 51B n-gram table. It explains why its reference packs need a 128 GB box and fast local storage."
   text: |
-    Qwen3.8 Flash Next carries a large lookup table of per-layer embeddings (PLE). It is not a second model and it does not compute like the expert weights: the model reads a few rows per token and adds them to the representation. The table has 51B parameters, about 47.7 GiB in FP8 and roughly twice that in BF16.
+    Qwen3.8 Flash Next (legacy) carries a large lookup table of per-layer embeddings (PLE). It is not a second model and it does not compute like the expert weights: the model reads a few rows per token and adds them to the representation. The table has 51B parameters, about 47.7 GiB in FP8 and roughly twice that in BF16.
 
-    That size is the problem on a 128 GB box. The NVFP4 weights take around 96 GiB, so a 48 GiB table in memory leaves no room for context. The usual fix is to keep the table in a file on NVMe, map it into memory and let the page cache hold the hot rows. A token touches only about 16 rows, roughly 2.5 KB, so most of the table stays cold.
+    That size is part of why the model needs 128 GB. The reference packs account for it differently: Halogen lists 62.1 GiB of weights plus a 47.7 GiB paged n-gram table and a 1.39 GiB drafter; oMLX's reference pack is 100.275 GiB including the n-gram table; Basalt's NVFP4-DQ6_K pack is about 101 GB. Keeping the table or pack on fast local NVMe, not a network share, matters when it is paged in from storage; a cold cache can cost throughput.
 
-    In a vLLM benchmark the disk-backed table was about 8% slower at one stream and about 17% at 32, with TTFT unchanged; a cold cache halved throughput. Keep the table on fast local NVMe, not a network share.
+    A token touches only a small part of the table, so most of it can stay cold on disk. Do not expect disk-backed access to match an in-memory pack, and measure TTFT and decode on the actual pack before planning production.
 - group: memory
   slug: offload
   title: "Offload: when the model fits but runs slowly"
@@ -400,19 +400,19 @@
   text: |
     Offload means part of the model does not fit in graphics memory and is pushed into system RAM. The model still runs, but every layer that sits outside the GPU has to cross the bus on each step, so speed drops — mildly with a few percent offloaded, badly with a third, and to CPU speed when most of it is out.
 
-    In llama.cpp you control it with --n-gpu-layers; vLLM has --cpu-offload-gb. On a 16 or 24 GB card this is the only way to run a large model at all. On a 128 GB unified-memory box there is nothing to offload: the CPU and GPU share one pool, which is the main reason such a machine exists. Buying a small card and adding RAM is not the same thing, because PCIe transfers are far slower than unified memory.
+    Non-reference tools expose offload controls, for example llama.cpp's --n-gpu-layers or vLLM's --cpu-offload-gb; they are background examples, not the catalogue route. On a 16 or 24 GB card offload is the only way to run a large model at all. On a unified-memory box (64 GB, 128 GB or 192 GB) there is nothing to offload: the CPU and GPU share one pool, which is the main reason such a machine exists. Buying a small card and adding RAM is not the same thing, because PCIe transfers are far slower than unified memory.
 
     Use offload for a one-off test or a batch job where time does not matter. Do not use it for daily work, for several users or for agents. A smaller model that fits whole is the better answer.
 - group: memory
   slug: paged-attention
-  title: "PagedAttention: how vLLM saves memory for context"
+  title: "PagedAttention: block-based KV cache for context"
   description: "PagedAttention stores the KV cache in small blocks. Less fragmentation means more users at once."
   text: |
     Every request needs room for its KV cache — the attention state that lets the model avoid rereading the prompt. If each request reserves one large contiguous block sized for the maximum context, most of that memory sits unused, and the server refuses new work long before the box is actually full.
 
-    PagedAttention, the technique behind vLLM, splits the cache into small fixed-size blocks, keeps a table that maps logical positions to physical ones, and gives a request only as many blocks as it currently needs. Shared prefixes can point at the same blocks, and freed blocks return to the pool.
+    PagedAttention is a KV-cache management technique associated with vLLM, a non-reference engine on this site. It splits the cache into small fixed-size blocks, keeps a table that maps logical positions to physical ones, and gives a request only as many blocks as it currently needs. Shared prefixes can point at the same blocks, and freed blocks return to the pool. The reference engines (Basalt, Halogen, oMLX) manage KV cache with their own batching and cache schemes; check the engine pages for their behaviour and limits.
 
-    The gain is more concurrent requests on the same memory, less fragmentation and better use of a long context. It does not improve model quality and does not add bandwidth, and the bookkeeping has its own cost. llama.cpp does not use it. It pays off for a team of two to four people, RAG with many short queries, or long context shared by several users.
+    The gain is more concurrent requests on the same memory, less fragmentation and better use of a long context. It does not improve model quality and does not add bandwidth, and the bookkeeping has its own cost. It pays off for a team of two to four people, RAG with many short queries, or long context shared by several users.
 - group: memory
   slug: prefix-caching
   title: "Prefix caching: reuse the part you already paid for"
@@ -430,7 +430,7 @@
   text: |
     RoPE (rotary position embedding) is how a model knows where a token sits in the text: it rotates the vectors by position, so attention can tell the first word from the last. Without it the model would see a bag of tokens. RoPE is part of the architecture, not a setting you tune in the engine.
 
-    YaRN stretches that mechanism. It rescales the RoPE frequencies so the model can handle sequences longer than it was trained on. Qwen3.8 Flash Next is native at 262,144 tokens and reaches 1,000,000 with YaRN at factor 4, configured through the engine — vLLM and SGLang need rope_parameters and max-model-len set correctly.
+    YaRN stretches that mechanism. It rescales the RoPE frequencies so the model can handle sequences longer than it was trained on. In the catalogue, Qwen3.8 Flash Next (legacy) is native at 262,144 tokens and reaches 1,000,000 with YaRN as an opt-in extension; Qwen4-35B-A3B, Mistral 5 Nano, Muse Glimmer 1.5 30B and Inkling 2 Mini already reach about 1M natively, while Qwen3.8-27B and Gemma 4 26B A4B stop at 262,144. Configure YaRN through the reference engine (Basalt, Halogen, oMLX) according to its version and the model page.
 
     Treat 1M as an experiment, not an operating point. Quality drops before the window ends, information in the middle of a long text is harder to find, and the KV cache grows with every token. Test quality at 32k, 128k and 262k before you promise a long context to anyone. Static YaRN can also degrade short prompts.
 
@@ -459,14 +459,14 @@
   slug: basalt
   title: "Basalt"
   description: "Basalt is the reference inference engine for NVIDIA Blackwell: DGX Spark and RTX Spark."
-  text: "Basalt runs local models on NVIDIA Blackwell (DGX Spark, RTX Spark mini and laptop) over OpenAI and Anthropic compatible APIs. It is the reference engine of this site for NVIDIA devices, MIT licensed, distributed as .basalt packs (Qwen3.8 Flash Next uses NVFP4-DQ6_K by default). See the Basalt engine page for requirements, versions and measurements."
+  text: "Basalt is the reference inference engine of this site for NVIDIA devices (DGX Spark, RTX Spark mini and notebook) on Linux Arm64 and Windows 11 Arm64. It runs local models over OpenAI and Anthropic-compatible APIs, is MIT licensed and distributes models as .basalt packs. All seven catalogue models have Basalt packs; for Qwen3.8 Flash Next (legacy) the reference pack is NVFP4-DQ6_K, while the smaller models use their own NVFP4/MXFP4 packs. Current version: 0.11.0. See the Basalt engine page for requirements and measurements."
 - group: software
   slug: halogen
   title: "Halogen"
   description: "Halogen is the reference inference engine for AMD gfx1151: Strix Halo and Gorgon Halo."
-  text: "Halogen is a proprietary but free-to-use inference engine (EULA) for AMD Ryzen AI Max+ / gfx1151, native Linux only. It is the reference engine of this site for AMD devices and serves Qwen3.8 Flash Next (default v2 checkpoint), Qwen4-35B-A3B and Qwen3.8-27B. Windows is not supported; see the Halogen engine page for details."
+  text: "Halogen is a proprietary but free-to-use inference engine (EULA) for AMD Ryzen AI Max+ / gfx1151, native Linux only (no Windows or WSL2). It is the reference engine of this site for AMD devices and serves the Qwen models in the catalogue: Qwen3.8 Flash Next (legacy, default v2 checkpoint), Qwen4-35B-A3B and Qwen3.8-27B. Gemma 4, Mistral 5 Nano and Muse Glimmer are not supported; Inkling 2 Mini has only a non-reference preview. Current version: 0.24.2. See the Halogen engine page for details."
 - group: software
   slug: omlx
   title: "oMLX"
   description: "oMLX is the reference inference server for Apple Silicon Macs."
-  text: "oMLX is an Apache-2.0 inference server for Apple Silicon (macOS 15+) with continuous batching, tiered KV cache and its own oQ/oQe/oQh quantization. It is the reference engine of this site for Mac Studio and MacBook Pro. The reference Qwen3.8 Flash Next pack is oQ4e-mtp (standard MLX 4-bit, recommended default); oQ4h is an oMLX-only trellis variant and oQ5e is a higher-quality, larger pack."
+  text: "oMLX is an Apache-2.0 inference server for Apple Silicon (macOS 15+) with continuous batching, tiered KV cache and its own oQ/oQe/oQh quantization. It is the reference engine of this site for Mac Studio and MacBook Pro, and supports all seven catalogue models. The smaller models fit on 64 GB Macs; Qwen3.8 Flash Next (legacy) and Mistral 5 Nano need 128 GB. For Qwen3.8 Flash Next (legacy) the reference pack is oQ4e-mtp (standard MLX 4-bit, recommended default); oQ4h is an oMLX-only trellis variant and oQ5e is a higher-quality, larger pack. Current version: 0.8.9."

@@ -1,6 +1,6 @@
 ---
 title: "Jak funguje lokální AI: váhy, kvantizace a tokeny"
-description: "Proč lokální model potřebuje 128 GB paměti, co dělá kvantizace a proč rychlost nezávisí na počtu parametrů. Vysvětlení bez magie, s referenčními enginy."
+description: "Proč lokální model potřebuje 64 nebo 128 GB paměti, co dělá kvantizace a proč rychlost nezávisí na počtu parametrů. Vysvětlení bez magie, s referenčními enginy."
 last_verified: 2026-12-26
 sidebar:
   label: Jak to funguje
@@ -22,7 +22,8 @@ záhadou.
   odkládá a rychlost spadne.
 - **Kvantizace ho zmenší.** 4 bity jsou dnes standard pro lokální provoz.
 - **Rychlost určuje propustnost paměti**, ne jen počet parametrů.
-- **128 GB je minimum** pro Qwen3.8 Flash Next včetně rozumného kontextu.
+- **Na 64 GB se vejdou menší modely**; **128 GB** potřebují Qwen3.8 Flash
+  Next (legacy) a Mistral 5 Nano včetně rozumného kontextu.
 - **Engine rozhoduje:** každá platforma má jeden referenční — Basalt pro
   NVIDIA, Halogen pro AMD gfx1151, oMLX pro Apple Silicon.
 
@@ -62,18 +63,19 @@ Každý z referenčních enginů má vlastní balík — viz
 [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/) a
 [oMLX](/enginy/omlx/).
 
-## Proč se model musí vejít celý do 128 GB
+## Proč se model musí vejít celý do paměti
 
 Malá zařízení — DGX Spark, Strix Halo, RTX Spark — mají **unified paměť**.
 Procesor a GPU sdílejí jeden velký bazén. Když se model do něj nevejde,
 začne se část vah odkládat do pomalejší paměti nebo na disk. Rychlost
 spadne řádově, často na jednotky tokenů za sekundu.
 
-To je důvod, proč je 128 GB magická hranice. Qwen3.8 Flash Next potřebuje
-kolem 101 GB na váhy v NVFP4. Zbývá zhruba 27 GB na KV cache a aktivace.
-Vejde se. Na menších strojích se nevejde vůbec. **128 GB je minimum** pro
-Qwen3.8 Flash Next včetně rozumného kontextu. Menší zařízení do katalogu
-nezařazujeme.
+Menší modely katalogu (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B,
+Muse Glimmer 1.5 30B a Inkling 2 Mini) se vejdou na **64 GB**. Větší
+model **Qwen3.8 Flash Next** (legacy) potřebuje kolem 101 GB na váhy
+v NVFP4. Z 128 GB pak zbývá zhruba 27 GB na KV cache a aktivace.
+Vejde se na 128 GB, na 64GB stroje ne. Stejně tak **Mistral 5 Nano**
+potřebuje 128 GB. Menší zařízení do katalogu nezařazujeme.
 
 ## Paměť a výpočet: dvě úzká hrdla lokální AI
 
@@ -123,7 +125,8 @@ z toho daný setup skutečně dostane.
 Model se do paměti vejde, ale každý token vyžaduje přečtení celých 35 GB.
 To je fyzikální limit, ne špatné nastavení. Proto jsou dnes na těchto
 zařízeních zajímavé jen řídké MoE modely — a pro dense modely je
-[Qwen3.8-27B](/modely/qwen3-8-27b/) kompromis, ne náhrada za Qwen3.8 Flash Next.
+[Qwen3.8-27B](/modely/qwen3-8-27b/) kompromis s malým otiskem, ne náhrada
+MoE modelů, jako jsou Qwen4-35B-A3B nebo Qwen3.8 Flash Next.
 
 ## Kontext a KV cache: kolik paměti zabere
 
@@ -157,7 +160,9 @@ počítají s **thinking off**.
 
 ## Co z toho plyne pro výběr 128GB AI boxu
 
-- **128 GB** je dnes minimum pro Qwen3.8 Flash Next a denní práci.
+- **64 GB** stačí na pět menších modelů katalogu (Qwen4-35B-A3B,
+  Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B, Inkling 2 Mini).
+  **128 GB** potřebují Qwen3.8 Flash Next (legacy) a Mistral 5 Nano.
 - **MoE s malým počtem aktivních parametrů** je jediná cesta, jak na
   omezené propustnosti paměti dostat rozumnou kvalitu i rychlost.
 - **4bitová kvantizace** je standard; kvalitu si ověřte na svých úlohách.
@@ -191,8 +196,9 @@ počítají s **thinking off**.
   v praxi.
 - [Roofline kalkulačka](/rychlost/roofline/) — spočítejte si výpočet pro
   svoje zařízení.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — referenční model
-  a jeho skutečné nároky.
+- [Modely katalogu](/modely/) — sedm modelů a jejich skutečné nároky.
+- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — jeden ze sedmi
+  modelů (legacy) a jeho nároky.
 - [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
 
 ## Zdroje

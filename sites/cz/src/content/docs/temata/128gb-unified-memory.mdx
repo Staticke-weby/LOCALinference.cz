@@ -1,6 +1,6 @@
 ---
-title: "128 GB unified memory: proč je minimum pro lokální AI"
-description: "Proč 128 GB unified paměti stačí na Qwen3.8 Flash Next, co se do ní vejde, jak souvisí s kontextem, a co naopak zvládne 64 GB tier pro menší modely."
+title: "128 GB unified memory: proč je potřeba pro větší modely"
+description: "Proč 128 GB unified paměti potřebují Qwen3.8 Flash Next (legacy) a Mistral 5 Nano, co se do ní vejde, jak souvisí s kontextem, a co naopak zvládne 64 GB pro pět menších modelů."
 last_verified: 2026-12-26
 sidebar:
   label: 128 GB paměti
@@ -9,19 +9,19 @@ sidebar:
 
 import AlzaCena from '../../../components/AlzaCena.astro';
 
-**128 GB unified paměti** je minimum pro Qwen3.8 Flash Next
-v použitelné kvalitě. Model má přes 100 GB vah a k tomu potřebuje
-místo na [KV cache](/slovnik/pamet/kv-cache/). **64 GB** je nově
-zařazený tier pro menší modely katalogu (Qwen4-35B-A3B, Qwen3.8-27B,
-Gemma 4, Muse Glimmer 1.5 a Inkling 2 Mini) — viz
-[64 GB zařízení](/zarizeni/64gb/); Qwen3.8 Flash Next a Mistral 5 Nano
-zůstávají jen na 128 GB. Menší zařízení než 64 GB do katalogu nebereme.
+**128 GB unified paměti** potřebují dva náročnější modely katalogu —
+Qwen3.8 Flash Next (legacy) a Mistral 5 Nano. Qwen3.8 Flash Next má
+přes 100 GB vah a k tomu potřebuje místo na [KV cache](/slovnik/pamet/kv-cache/).
+**64 GB** je tier pro pět menších modelů katalogu (Qwen4-35B-A3B,
+Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B a Inkling 2 Mini) —
+viz [64 GB zařízení](/zarizeni/64gb/). Menší zařízení než 64 GB do
+katalogu nebereme.
 
 ## Rychlá odpověď
 
-- **128 GB = váhy + KV cache + režie.** Samotné váhy v NVFP4 mají
-  ~101 GB; zbytek je na kontext, aktivace a systém.
-- **64 GB nestačí** na Qwen3.8 Flash Next v rozumné kvantizaci, ale
+- **128 GB = váhy + KV cache + režie.** U Qwen3.8 Flash Next mají samotné
+  váhy v NVFP4 ~101 GB; zbytek je na kontext, aktivace a systém.
+- **64 GB nestačí** na Qwen3.8 Flash Next ani Mistral 5 Nano, ale
   stačí na pět menších modelů katalogu s referenčními balíky (měření
   zatím hlavně oMLX).
 - **192 GB není o rychlosti.** Je to prostor pro delší kontext a víc
@@ -46,10 +46,12 @@ model „vejde“.
 
 ## Co se do 128 GB vejde
 
-- **Qwen3.8 Flash Next** v referenčním balíku platformy (Basalt
-  NVFP4-DQ6_K, Halogen v2, oMLX oQ4e-mtp) — ano, to je základ.
-- **Menší modely** pro specializované úlohy — ano, pokud jim dáte
-  dost místa na kontext.
+- **Qwen3.8 Flash Next (legacy)** v referenčním balíku platformy (Basalt
+  NVFP4-DQ6_K, Halogen v2, oMLX oQ4e-mtp) — ano, vejde se.
+- **Mistral 5 Nano** v referenčním balíku platformy (Basalt MXFP4,
+  oMLX oQ4e-mtp) — ano, ~55–60 GB vah.
+- **Menší modely** katalogu na 64 i 128 GB pro specializované úlohy —
+  ano, pokud jim dáte dost místa na kontext.
 - **Generativní modely** na obrázky, audio nebo 3D — ano, ale jeden
   model v paměti najednou.
 - **Dense model 70B** — ne v použitelné kvalitě a rychlosti.
@@ -60,13 +62,13 @@ model „vejde“.
 
 | Paměť | Co umožní | Kde je limit |
 |---|---|---|
-| **64 GB** | menší modely katalogu (Qwen4, Qwen3.8-27B, Gemma 4, Muse Glimmer, Inkling 2 Mini); Qwen3.8 Flash Next ne | Qwen3.8 Flash Next a Mistral 5 Nano potřebují 128 GB |
-| **128 GB** | Q38FN, 128k kontext, 1–4 uživatelé | delší kontext a víc lidí naráží |
+| **64 GB** | pět menších modelů katalogu (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4, Muse Glimmer, Inkling 2 Mini); Qwen3.8 Flash Next a Mistral 5 Nano ne | Qwen3.8 Flash Next a Mistral 5 Nano potřebují 128 GB |
+| **128 GB** | Qwen3.8 Flash Next (legacy) a Mistral 5 Nano, 128k kontext, 1–4 uživatelé | delší kontext a víc lidí naráží |
 | **192 GB** | delší kontext, víc souběžných požadavků | pořád neobslouží obří modely rychle |
 
 192 GB není „lepší verze 128 GB“ za každou cenu. Je to jiný kompromis:
-více paměti za vyšší cenu a často stejnou propustnost. Pro Q38FN
-znamená hlavně delší kontext a rezervu, ne vyšší tok/s.
+více paměti za vyšší cenu a často stejnou propustnost. Pro Qwen3.8 Flash
+Next znamená hlavně delší kontext a rezervu, ne vyšší tok/s.
 
 ## Unified memory: výhoda i limit
 
@@ -234,7 +236,8 @@ v rámci platformy.
 
 ## Co si zapamatovat
 
-- **128 GB je minimum**, ne maximum.
+- **128 GB potřebují větší modely katalogu** (Qwen3.8 Flash Next
+  a Mistral 5 Nano), ne maximum; menší modely se vejdou i na 64 GB.
 - **Váhy jsou jen začátek** — rozhoduje KV cache a souběžnost.
 - **128k je provoz**, 262k je strop.
 - **192 GB je prostor**, ne rychlost.
@@ -243,10 +246,11 @@ v rámci platformy.
   nebo software chtít víc.
 - **128 GB není cíl, je to vstupenka.** Rozhoduje software a kontext.
 - **128 GB je dnes rozumný kompromis** mezi cenou, kontextem a tím,
-  co Qwen3.8 potřebuje.
+  co potřebují větší modely katalogu (Qwen3.8 Flash Next a Mistral 5 Nano).
 
 ## Kudy dál
 
+- [Modely katalogu](/modely/) — všech sedm modelů a co potřebují.
 - [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — kolik potřebuje.
 - [Srovnání zařízení](/zarizeni/srovnani/) — všechny stroje vedle sebe.
 - [KV cache](/slovnik/pamet/kv-cache/) — co bere kontext.

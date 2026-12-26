@@ -2,6 +2,8 @@
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import {
   getDgxSparkOem,
+  getEngineById,
+  getRtxSparkMiniOem,
   getRtxNotebookOem,
   getStrixHaloOem,
   getZarizeni,
@@ -45,7 +47,9 @@ const konfigurace =
       ? getStrixHaloOem()
       : id === 'rtx-spark-notebook'
         ? getRtxNotebookOem()
-        : [];
+        : id === 'rtx-spark-mini'
+          ? getRtxSparkMiniOem()
+          : [];
 
 const datum = new Intl.DateTimeFormat('en-US', {
   day: 'numeric',
@@ -53,22 +57,11 @@ const datum = new Intl.DateTimeFormat('en-US', {
   year: 'numeric',
 }).format(new Date(z.overeno));
 
-const engines: Record<string, { name: string; slug: string; version: string }> = {
-  'dgx-spark': { name: 'Basalt', slug: 'basalt', version: '0.11.0' },
-  'rtx-spark-mini': { name: 'Basalt', slug: 'basalt', version: '0.11.0' },
-  'rtx-spark-notebook': { name: 'Basalt', slug: 'basalt', version: '0.11.0' },
-  'strix-halo': { name: 'Halogen', slug: 'halogen', version: '0.24.2' },
-  'gorgon-halo': { name: 'Halogen', slug: 'halogen', version: '0.24.2' },
-  'mac-studio': { name: 'oMLX', slug: 'omlx', version: '0.8.9' },
-  'macbook-pro': { name: 'oMLX', slug: 'omlx', version: '0.8.9' },
-  'mac-studio-64': { name: 'oMLX', slug: 'omlx', version: '0.8.9' },
-  'macbook-pro-64': { name: 'oMLX', slug: 'omlx', version: '0.8.9' },
-  'rtx-spark-mini-64': { name: 'Basalt', slug: 'basalt', version: '0.11.0' },
-  'rtx-spark-notebook-64': { name: 'Basalt', slug: 'basalt', version: '0.11.0' },
-  'strix-halo-64': { name: 'Halogen', slug: 'halogen', version: '0.24.2' },
-};
-
-const engine = engines[z.id];
+const engineRecord = getEngineById(z.engine);
+const engine = engineRecord
+  ? { name: engineRecord.nazev, slug: engineRecord.id, version: engineRecord.verze }
+  : undefined;
+const jeLegacyZdroj = (url: string) => /vllm|llama\.cpp|llamaperf|ollama|tensorfold|sglang|gguf/i.test(url);
 const sourozenci = getZarizeni().filter(
   (x) => x.id !== z.id && z.hw_skupina && x.hw_skupina === z.hw_skupina,
 );
@@ -110,14 +103,16 @@ const sourozenci = getZarizeni().filter(
 
   {z.pamet_gb >= 128 ? (
     <p>
-      The first wave of the catalogue is <strong>Qwen3.8 Flash Next</strong>
-      (baseline), <strong>Qwen4-35B-A3B</strong> (fast MoE) and
-      <strong>Qwen3.8-27B</strong> (dense compromise). {engine ? `${engine.name} is the reference engine for this platform; ` : ''}
-      use 128K tokens as the recommended operating context. Read the
-      <a href="/models/qwen3-8-flash-next/">model page</a>,
-      <a href="/models/qwen4-35b-a3b/">Qwen4-35B-A3B</a> or
-      <a href="/models/qwen3-8-27b/">Qwen3.8-27B</a> for memory, context and
-      limits.
+      The catalogue has seven models. Five fit on 64 GB and also run here:
+      <a href="/models/qwen4-35b-a3b/">Qwen4-35B-A3B</a>,
+      <a href="/models/qwen3-8-27b/">Qwen3.8-27B</a>,
+      <a href="/models/gemma-4-26b-a4b/">Gemma 4 26B A4B</a>,
+      <a href="/models/muse-glimmer-1-5-30b/">Muse Glimmer 1.5 30B</a> and
+      <a href="/models/inkling-2-mini/">Inkling 2 Mini</a>.
+      <strong>Qwen3.8 Flash Next (legacy) and Mistral 5 Nano</strong> need
+      128 GB. {engine ? `${engine.name} is the reference engine for this platform; ` : ''}
+      use 128K tokens as the recommended operating context. See the
+      <a href="/models/">model overview</a> for engine support, packs and limits.
     </p>
   ) : (
     <>
@@ -132,9 +127,10 @@ const sourozenci = getZarizeni().filter(
         memory headroom is smaller than on 128 GB.
       </p>
       <p>
-        <strong>Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB.</strong>
+        <strong>Qwen3.8 Flash Next (legacy) and Mistral 5 Nano need 128 GB.</strong>
         Their reference packs do not fit on 64 GB with usable KV cache.
-        See the <a href="/devices/64gb/">64 GB tier</a> for the comparison.
+        See the <a href="/devices/64gb/">64 GB tier</a> and
+        <a href="/models/">model overview</a> for the comparison.
       </p>
     </>
   )}
@@ -147,13 +143,12 @@ const sourozenci = getZarizeni().filter(
   {z.hw_skupina && (
     <>
       <h2>Same hardware family: {z.hw_skupina}</h2>
-      {z.hw_pozn && <p>{z.hw_pozn}</p>}
+      <p>Devices in this family share the same chip and memory bandwidth.</p>
       {sourozenci.length > 0 && (
         <ul>
           {sourozenci.map((s) => (
             <li>
               <a href={`/devices/${s.id}/`}>{s.nazev}</a>
-              {s.hw_pozn ? ` — ${s.hw_pozn}` : ''}
             </li>
           ))}
         </ul>
@@ -190,11 +185,12 @@ const sourozenci = getZarizeni().filter(
           CUDA 13.4+ and driver R616+.
         </li>
         <li>
-          <strong>Performance data is not yet available.</strong> As of
-          26 December 2026 there is no upstream community run of Qwen3.8
-          Flash Next on RTX Spark in the Basalt repository, and Windows
-          quality has not been measured. Numbers from forks are a different
-          engine and are not used in this catalogue.
+          <strong>Performance data for current versions is still thin.</strong>
+          The only public upstream Basalt run on RTX Spark hardware is Mistral 5
+          Nano on the notebook with older Basalt 0.9.0; there is no upstream
+          run for Qwen3.8 Flash Next, no current 0.11.0 reference-pack run and
+          Windows quality has not been measured. Numbers from forks are a
+          different engine and are not used in this catalogue.
         </li>
         <li>
           <strong>Memory:</strong> Windows splits the unified pool into a
@@ -217,7 +213,8 @@ const sourozenci = getZarizeni().filter(
         Halogen does not run on Windows, and WSL2 is not supported. On 64 GB
         the fit is tight and no public Halogen measurement exists yet; use
         the halved KV pool and UMA carve-out advice in the engine docs.
-        Qwen3.8 Flash Next (62.1 GiB weights) does not fit on 64 GB.
+        Qwen3.8 Flash Next (legacy, 62.1 GiB weights) and Mistral 5 Nano
+        need 128 GB; five smaller models fit on 64 GB.
       </p>
     </>
   )}
@@ -228,18 +225,15 @@ const sourozenci = getZarizeni().filter(
       <p>
         <strong>The reference path is native Linux with Halogen.</strong>{' '}
         Halogen does not run on Windows, and WSL2 is not supported. On
-        Windows there is no reference-quality path: community
-        llama.cpp/ROCm or Lemonade reach roughly 38 tok/s decode for
-        Qwen3.8 Flash Next, against about 100 tok/s code / 70 tok/s prose
-        on Halogen, and require patches. Those community numbers are not
-        used in the catalogue. If you need Windows, consider a different
+        Windows there is no reference-quality path; community forks are not
+        used for catalogue numbers. If you need Windows, consider a different
         machine.
       </p>
       <h2>What the NPU actually does</h2>
       <p>
         The advertised 50 TOPS is an INT8 figure for a specific runtime, not
         for your model. <strong>Halogen does not use the NPU</strong> —
-        Qwen3.8 Flash Next runs on the GPU. The NPU needs FastFlowLM or the
+        catalogue models run on the GPU. The NPU needs FastFlowLM or the
         Ryzen AI SDK, plus XRT and firmware on Linux.
       </p>
       <p>
@@ -264,20 +258,21 @@ const sourozenci = getZarizeni().filter(
 
   {z.id === 'mac-studio' || z.id === 'macbook-pro' ? (
     <>
-      <h2>Memory is tight on 128 GB</h2>
+      <h2>Memory on 128 GB</h2>
       <p>
-        oMLX uses <code>Qwen3.8-Flash-Next-oQ4e-mtp</code>, a 100.275 GiB
-        (107.67 GB) 4-bit pack. Public runs show MLX peak memory of
-        73–91 GB and system peaks up to about 115 GB of 128 GB. Keep the
-        operating context at 128K and close memory-hungry apps before a
-        long run.
+        The largest legacy model, Qwen3.8 Flash Next, uses the
+        <code>Qwen3.8-Flash-Next-oQ4e-mtp</code> pack at about 100 GiB
+        (107.7 GB), so on 128 GB keep the operating context at 128K and close
+        memory-hungry apps before a long run. The smaller catalogue models need
+        much less memory and most of them also fit on 64 GB. See the
+        <a href="/models/">model overview</a> for current 0.8.9 measurements.
       </p>
     </>
   ) : null}
 
   {z.pamet_gb === 64 && (
     <>
-      <h2>64 GB fits the smaller models, not Qwen3.8 Flash Next</h2>
+      <h2>64 GB fits five smaller models</h2>
       <p>
         Measured 64 GB oMLX sessions on an M5 Max 40c at 4K sit at 58–133
         tok/s with 17–24 GB peak MLX memory for Qwen4-35B-A3B, Qwen3.8-27B,
@@ -302,18 +297,18 @@ const sourozenci = getZarizeni().filter(
   <h2>More detail</h2>
 
   <p>
-    Reference measurements and their configuration are in the
-    <a href="/sources/measurements/">measurement table</a> and on the
-    <a href="/models/qwen3-8-flash-next/">model page</a>. The engine's
-    licence, supported models and sources are on the
+    Reference measurements on the current reference engine version and pack
+    are in the <a href="/sources/measurements/">measurement table</a> and on the
+    <a href="/models/">model pages</a>. Older engine versions are archived
+    separately. The engine's licence, supported models and sources are on the
     {engine ? <a href={`/engines/${engine.slug}/`}>{engine.name} page</a> : 'engine page'}.
   </p>
 
-  {z.zdroje?.filter((s) => !jeAlza(s)).length > 0 && (
+  {z.zdroje?.filter((s) => !jeAlza(s) && !jeLegacyZdroj(s)).length > 0 && (
     <>
       <h2>Sources</h2>
       <ul>
-        {z.zdroje.filter((s) => !jeAlza(s)).map((s) => (
+        {z.zdroje.filter((s) => !jeAlza(s) && !jeLegacyZdroj(s)).map((s) => (
           <li><a href={s} target="_blank" rel="noopener noreferrer">{s}</a></li>
         ))}
       </ul>

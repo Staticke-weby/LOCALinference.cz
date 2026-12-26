@@ -89,8 +89,9 @@ Když chcete opravdu offline, vypněte tyhle nástroje.
 
 ## Limity
 
-- **Jen modely, které se vejdou.** U 128 GB je to menší model
-  než Qwen3.8 Flash Next, pokud nepočítáte s offloadem.
+- **Jen modely, které se vejdou.** U 128 GB je to model, který se vejde
+  do dostupné paměti (menší než největší modely katalogu), pokud
+  nepočítáte s offloadem.
 - **64k minimum** — menší kontext Hermes odmítne.
 - **Méně kontroly** než u ručního llama.cpp; některé knobs
   nejsou.
@@ -101,7 +102,7 @@ Když chcete opravdu offline, vypněte tyhle nástroje.
 
 - Když potřebujete přesně ladit kvantizaci a KV cache.
 - Když chcete Qwen3.8 Flash Next na 128 GB v NVFP4; to je jiná
-  cesta.
+  cesta (referenční Basalt/oMLX, viz [modely](/modely/)).
 - Když provozujete agenta pro tým na serveru.
 - Když chcete úplně offline bez síťových nástrojů.
 
@@ -118,7 +119,7 @@ Když chcete opravdu offline, vypněte tyhle nástroje.
 - [OpenClaw](/temata/agenti/nastroje/openclaw/) — gateway.
 - [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
 - [Kontext](/slovnik/pamet/kontext/) — proč 64k.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — model.
+- [Modely katalogu](/modely/) — všech sedm modelů a co který zvládne.
 
 ## Zdroje
 

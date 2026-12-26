@@ -1,6 +1,6 @@
 ---
 title: "RTX Spark mini 128 GB: cena, parametry a co na něm poběží"
-description: "Stolní RTX Spark s 128 GB unified paměti. Česká cena 194 990 Kč vč. DPH, referenční engine Basalt pro Windows Arm64, chlazení, porty a co na něm poběží z Qwen3.8 Flash Next."
+description: "Stolní RTX Spark s 128 GB unified paměti. Česká cena 194 990 Kč vč. DPH, referenční engine Basalt pro Windows Arm64, chlazení, porty a co na něm poběží ze sedmi modelů katalogu."
 last_verified: 2026-12-26
 typ: zarizeni
 id: rtx-spark-mini
@@ -33,15 +33,17 @@ modely (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5
 <aside class="tip">
 **Pro koho:** malý pool, 1–4 lidé, CUDA, stálý provoz.
 **Pro koho ne:** práce na cestě, 20+ uživatelů, Linux a DGX OS.
-**Minimum pro denní práci:** Qwen3.8 Flash Next na 128 GB.
+**Modely:** všech sedm modelů katalogu (Basalt je podporuje); pět menších
+se vejde i na 64 GB, Qwen3.8 Flash Next (legacy) a Mistral 5 Nano potřebují
+128 GB.
 </aside>
 
 **První spuštění:** [návod krok za krokem](/navody/rtx-spark/) — od
 Windows po první chat s modelem.
 
 > **Toto jsou převzatá data, ne naše měření.** Specifikace jsou
-> z oficiální dokumentace NVIDIA a z nabídky prodejce. Výkon Qwen3.8 Flash
-> Next v referenčním Basaltu na N1X zatím nemá veřejný upstream běh; čísla
+> z oficiální dokumentace NVIDIA a z nabídky prodejce. Výkon modelů
+> v referenčním Basaltu na N1X zatím nemá veřejný upstream běh; čísla
 > forků do katalogu nepatří. Podrobnosti v [metodice](/o-webu/metodika/).
 
 <RozcestnikZarizeni navod="/navody/rtx-spark/" />
@@ -66,8 +68,10 @@ Windows po první chat s modelem.
 ## Ceny a varianty: tři 128GB konfigurace
 
 Alza.cz má od listopadu 2026 vlastní kategorii **Počítače s NVIDIA RTX
-Spark**. K 30. 11. 2026 v ní bylo šest položek; katalog zajímají jen
-128GB konfigurace, protože menší na Qwen3.8 Flash Next nestačí.
+Spark**. K 30. 11. 2026 v ní bylo šest položek; katalog vede 128GB
+konfigurace a 64GB variantu najdete v [64 GB tieru](/zarizeni/64gb/#rtx-spark-mini-64)
+pro pět menších modelů (Qwen3.8 Flash Next a Mistral 5 Nano potřebují
+128 GB).
 
 <TabulkaRtxMiniOem />
 
@@ -76,8 +80,9 @@ Spark**. K 30. 11. 2026 v ní bylo šest položek; katalog zajímají jen
 - **MSI EdgeMesa N AI+** (2 a 4 TB) je v nabídce bez ceny a jako
   momentálně nedostupná. Vedeme ji proto, že existuje; koupit se dnes
   nedá.
-- **64GB varianta** ASUS GR1X stojí 129 990 Kč, ale do katalogu
-  nepatří: model se na ni v použitelné kvantizaci nevejde.
+- **64GB varianta** ASUS GR1X stojí 129 990 Kč a je v katalogu jako
+  [64 GB zařízení](/zarizeni/64gb/#rtx-spark-mini-64): vejdou se na ni
+  menší modely, Qwen3.8 Flash Next ne.
 - **Pozor na srovnání s notebookem.** Stejných 128 GB v notebooku
   začíná na 144 989 Kč, tedy o 50 tis. Kč méně. V USA je přitom
   pořadí opačné (desktop od 4 399 USD, notebook od 5 899,99 USD).
@@ -86,41 +91,45 @@ Spark**. K 30. 11. 2026 v ní bylo šest položek; katalog zajímají jen
 
 ## Konfigurace
 
-Katalog řeší **jen 128GB verzi**. U stolního stroje navíc rozhoduje
+Katalog vede **128GB verzi** RTX Spark mini; 64GB varianta ASUS GR1X je
+v [64 GB tieru](/zarizeni/64gb/#rtx-spark-mini-64). U stolního stroje navíc rozhoduje
 chlazení: 140 W v těle o objemu 1,15 litru je víc než u notebooku
 (45–80 W), ale pořád míň než u serveru. Změřený rozdíl v trvalém výkonu
 Basaltu proti notebooku ale data zatím nemáme.
 
-## Co na RTX Spark mini poběží: Qwen3.8 Flash Next
+## Co na RTX Spark mini poběží: sedm modelů katalogu
 
 **Hardware:** stolní N1X má 20 jader Grace, GPU Blackwell RTX s 6 144
 jádry a 128 GB LPDDR5X-9400 (300 GB/s) — stejně jako RTX Spark notebook,
-včetně Windows 11 Arm a CUDA. Decode u Qwen3.8 Flash Next proto nemá
+včetně Windows 11 Arm a CUDA. Decode modelů v Basaltu proto nemá
 důvod být jiný: rozhoduje propustnost paměti a engine, ne skříň.
 
 **Referenční engine:** [Basalt](/enginy/basalt/) 0.11.0 (upstream, MIT).
 Basalt oficiálně podporuje Windows 11 Arm64 na N1X (architektura
-`sm_121`) a vyžaduje CUDA 13.4+ a ovladač R616+. Referenční balík pro
-Qwen3.8 Flash Next je `NVFP4-DQ6_K` s `--kv int8`, výchozím drafterem
-(MTP) a thinking off — stejný jako na DGX Sparku.
+`sm_121`) a vyžaduje CUDA 13.4+ a ovladač R616+. Podporuje všech sedm
+modelů katalogu ([přehled](/modely/)); referenční balík pro Qwen3.8 Flash
+Next (legacy) je `NVFP4-DQ6_K` s `--kv int8`, výchozím drafterem (MTP) a
+thinking off — stejný jako na DGX Sparku.
 
 **Výkon zatím nevíme.** V upstream repozitáři Basaltu není k 26. 12. 2026
-žádný komunitní běh Qwen3.8 Flash Next na N1X (RTX Spark mini ani
-notebook). Čísla z forků ani jiných, nereferenčních enginů do katalogu
-nebereme. Výkon mini i notebooku doplníme, až bude k dispozici upstream
-měření; do té doby tok/s neuvádíme.
+žádný komunitní běh v aktuální verzi 0.11.0 v referenčním balíku na N1X
+(RTX Spark mini ani notebook). Jediný starší upstream běh na notebooku je
+Mistral 5 Nano na Basaltu 0.9.0 (historická verze, archiv). Čísla z forků
+ani jiných, nereferenčních enginů do katalogu nebereme. Výkon mini i
+notebooku doplníme, až bude k dispozici upstream měření v aktuální verzi;
+do té doby tok/s neuvádíme.
 
 **Co se na mini liší fyzikou:** stolní provedení má vyšší power limit
 (140 W) a větší chladič než notebook se stejným čipem. O kolik bude
 trvalý decode v Basaltu vyšší, data zatím nejsou.
 
-## Jak rychle běží Qwen3.8 Flash Next na RTX Spark mini
+## Jak rychle běží modely na RTX Spark mini
 
 **Zatím bez čísel.** Ke 26. 12. 2026 nemá upstream Basalt žádný
-komunitní běh Qwen3.8 Flash Next na N1X. Čísla forků ani jiných,
-nereferenčních enginů do katalogu nepatří; až bude upstream běh (nebo ho
-dodá komunita), doplníme sem decode, prefill, TTFT i souběžnost pro
-mini i notebook.
+komunitní běh v aktuální verzi 0.11.0 v referenčním balíku na N1X.
+Čísla forků ani jiných, nereferenčních enginů do katalogu nepatří; až
+bude upstream běh (nebo ho dodá komunita), doplníme sem decode, prefill,
+TTFT i souběžnost pro mini i notebook.
 
 | Metrika (referenční Basalt, `NVFP4-DQ6_K`, int8 KV) | Stav pro RTX Spark mini |
 |---|---|
@@ -162,8 +171,9 @@ měření. Chybějící data jsou v [registru mezer](/zdroje/co-nevime/).
 
 ## Kontext, který zařízení reálně udrží
 
-Váhy modelu zaberou kolem sta GB ze 128 GB. Zbytek se dělí mezi KV
-cache, systém a aplikace, proto je dlouhý kontext vždy kompromis.
+U největších modelů (Qwen3.8 Flash Next, Mistral 5 Nano) váhy zaberou
+kolem 60–100 GB ze 128 GB. Zbytek se dělí mezi KV cache, systém a
+aplikace, proto je dlouhý kontext vždy kompromis.
 
 | Kontext | Co se stane |
 |---|---|
@@ -229,8 +239,8 @@ Ceny jsou bez dopravy, k 21. 12. 2026.
 - [RTX Spark notebook](/zarizeni/rtx-spark-notebook/) — mobilní varianta.
 - [DGX Spark](/zarizeni/dgx-spark/) — levnější, ale Linux a DGX OS.
 - [Enginy: Basalt](/enginy/basalt/) — referenční engine pro NVIDIA zařízení.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/), [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) a [Qwen3.8-27B](/modely/qwen3-8-27b/) — modely první vlny.
-- [Srovnání zařízení](/zarizeni/srovnani/) — všechny 128GB stroje.
+- [Modely katalogu](/modely/) — všech sedm modelů, co který zvládne.
+- [Srovnání zařízení](/zarizeni/srovnani/) — všechny 64GB, 128GB a 192GB stroje.
 - [Co nevíme](/zdroje/co-nevime/) — chybějící měření.
 
 ## Zdroje
@@ -241,5 +251,5 @@ Ceny jsou bez dopravy, k 21. 12. 2026.
 - [BetterClaw — RTX Spark vs DGX Spark](https://www.betterclaw.io/blog/rtx-spark-vs-dgx-spark)
 - [Basalt — repozitář a dokumentace](https://github.com/jesdga95/basalt) — licence MIT, aktuální v0.11.0, podpora Windows 11 Arm64 / sm_121, CUDA 13.4+, R616+.
 - [Basalt — releases](https://github.com/jesdga95/basalt/releases)
-- [Basalt — komunitní běhy Qwen3.8 Flash Next](https://github.com/jesdga95/basalt/tree/main/docs/community/runs/qwen3.8-flash-next) — k 26. 12. 2026 bez běhu na N1X.
+- [Basalt — komunitní běhy Qwen3.8 Flash Next](https://github.com/jesdga95/basalt/tree/main/docs/community/runs/qwen3.8-flash-next) — k 26. 12. 2026 bez běhu v 0.11.0 na N1X; starší běh Mistral 5 Nano 0.9.0 je v archivu.
 - [Basalt — komunitní měření](https://basaltllm.com/community/)

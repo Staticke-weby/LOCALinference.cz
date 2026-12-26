@@ -64,8 +64,8 @@
       balik: Qwen3.8-Flash-Next-oQ4e-mtp
       od_verze: "0.6.3"
       poznamka: "oQ4e-mtp; MTP/Lightning MTP, vision, 262K kontext."
-  role: minimum
-  stav: referencni
+  role: legacy
+  stav: doporuceny
   stranka: /modely/qwen3-8-flash-next/
   zdroje:
     - https://huggingface.co/Qwen/Qwen3.8-Flash-Next

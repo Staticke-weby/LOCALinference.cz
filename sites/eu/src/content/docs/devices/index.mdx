@@ -9,8 +9,8 @@ import TabulkaZarizeniEn from '../../../components/TabulkaZarizeniEn.astro';
 The catalogue covers **turnkey devices with 64 GB or more of unified
 memory**. It starts at **64 GB** for the five smaller models
 (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B and
-Inkling 2 Mini); **Qwen3.8 Flash Next** and **Mistral 5 Nano** need
-**128 GB**. No whiteboxes, no racks and no 24GB graphics cards: the model
+Inkling 2 Mini); **Qwen3.8 Flash Next (legacy)** and **Mistral 5 Nano**
+need **128 GB**. No whiteboxes, no racks and no 24GB graphics cards: the model
 has to fit on one machine, including KV cache and a useful context. See
 the [64 GB tier](/devices/64gb/) for the five 64 GB configurations.
 
@@ -34,7 +34,7 @@ price; the [64 GB overview](/devices/64gb/) compares them in detail:
 The five smaller models fit by pack size on every platform. The only
 published 64 GB measurements are oMLX sessions on M5 Max 40c / 64 GB;
 Basalt on RTX Spark 64 GB and Halogen on Strix Halo 64 GB have no public
-runs yet. Qwen3.8 Flash Next and Mistral 5 Nano stay on 128 GB.
+runs yet. Qwen3.8 Flash Next (legacy) and Mistral 5 Nano stay on 128 GB.
 
 ## What the numbers mean
 
@@ -47,10 +47,12 @@ runs yet. Qwen3.8 Flash Next and Mistral 5 Nano stay on 128 GB.
 
 ## What runs on them
 
-The catalogue has a small, multi-model first wave: **Qwen3.8 Flash
-Next** as the baseline, **Qwen4-35B-A3B** as the fast MoE and
-**Qwen3.8-27B** as the dense compromise. All three are supported by the
-three reference engines.
+The catalogue has **seven models**. Five smaller models fit on 64 GB:
+**Qwen4-35B-A3B**, **Qwen3.8-27B**, **Gemma 4 26B A4B**, **Muse Glimmer
+1.5 30B** and **Inkling 2 Mini**. **Qwen3.8 Flash Next (legacy)** and
+**Mistral 5 Nano** need 128 GB. Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B and
+Qwen3.8-27B are supported by all three reference engines; the other
+four by Basalt and oMLX only. See [models](/models/).
 
 Each platform has **one reference engine**:
 
@@ -62,16 +64,16 @@ Each platform has **one reference engine**:
 
 Other engines (vLLM, llama.cpp, Ollama, LM Studio, TensorFold and
 forks) are not the reference route on this site. The
-[model page](/models/qwen3-8-flash-next/) explains the trade-offs, and
-each device page lists the reference engine and the measured numbers
-we have.
+[models page](/models/) explains the trade-offs, and each device page
+lists the reference engine and the measured numbers we have.
 
 ## Where the limits are
 
-- **Long context** costs memory and speed. 128K is a working point,
-  262K is the ceiling for Qwen3.8 Flash Next; Qwen4-35B-A3B has a 1M
-  ceiling and Qwen3.8-27B 262K. On 64 GB, 4K is the measured context;
-  treat 32K–64K as the practical range to test.
+- **Long context** costs memory and speed. 128K is the working point
+  for all seven models. Native ceilings are 262K for Qwen3.8 Flash Next
+  (legacy), Qwen3.8-27B and Gemma 4 26B A4B, and 1M for Qwen4-35B-A3B,
+  Mistral 5 Nano, Muse Glimmer 1.5 30B and Inkling 2 Mini. On 64 GB, 4K
+  is the measured context; treat 32K–64K as the practical range to test.
 - **Concurrency** is limited by memory bandwidth. One box is for one to
   four users, not a department.
 - **Availability** differs by country. This edition does not link to

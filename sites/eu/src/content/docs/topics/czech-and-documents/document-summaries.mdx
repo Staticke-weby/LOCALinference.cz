@@ -1,6 +1,6 @@
 ---
 title: "Summarising a Czech document locally: procedure and limits"
-description: "How to summarise a Czech contract, report or minutes with a local model. Procedure, prompt, fact checking and context choice on 128 GB."
+description: "How to summarise a Czech contract, report or minutes with a local model. Procedure, prompt, fact checking and context choice on 64 GB or 128 GB."
 last_verified: 2026-12-26
 ---
 
@@ -16,8 +16,9 @@ formal style on top of that.
 - **Always state the purpose of the summary** — for whom, how long,
   what it must contain.
 - **Check facts, numbers and names** against the source.
-- **128 GB is enough** for documents and models; the limit is context
-  and quality.
+- **64 GB or 128 GB is enough** for document work on the five smaller
+  models; legacy Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB. The
+  limit is context and quality.
 
 ## Procedure
 
@@ -156,7 +157,9 @@ go through them against the document.
 
 ## What you need
 
-- **Model:** Qwen3.8 Flash Next on a 128GB box.
+- **Model:** any catalogue model that fits your device: five smaller
+  models on 64 GB, legacy Qwen3.8 Flash Next or Mistral 5 Nano on 128 GB.
+  See [models](/models/).
 - **Engine:** the reference engine for your platform — Basalt on NVIDIA (DGX Spark, RTX Spark), Halogen on Strix/Gorgon Halo (native Linux only) or oMLX on Mac.
 - **Context:** 32k for ordinary documents, 128k for longer ones.
 - **A check:** a person who knows the document.
@@ -175,7 +178,7 @@ go through them against the document.
 - [Data extraction](/topics/czech-and-documents/data-extraction/) — structured fields.
 - [Quality evaluation](/topics/czech-and-documents/quality-evaluation/) — how to measure.
 - [How it handles Czech](/topics/czech-and-documents/czech-language/) — the limits.
-- [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) — the model.
+- [Models](/models/) — all seven models in the catalogue.
 - [Context](/dictionary/memory/context/) — how much fits.
 - [RAG](/dictionary/software/rag/) — long archives.
 

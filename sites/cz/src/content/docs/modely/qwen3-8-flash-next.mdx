@@ -1,6 +1,6 @@
 ---
 title: "Qwen3.8 Flash Next: výkon na 128 GB, kontext a provoz"
-description: "Referenční MoE model s 180B / 6B aktivních parametrů, 262k kontextem a vision. Co umí, kolik potřebuje paměti a jak rychle běží na Basaltu, Halogenu a oMLX."
+description: "Qwen3.8 Flash Next (legacy): MoE model s 180B / 6B aktivních parametrů, 262k kontextem a vision. Co umí, kolik potřebuje paměti a jak rychle běží na Basaltu, Halogenu a oMLX."
 last_verified: 2026-12-26
 sidebar:
   label: Qwen3.8 Flash Next
@@ -11,10 +11,12 @@ import AlzaCena from '../../../components/AlzaCena.astro';
 
 import TabulkaMereni from '../../../components/TabulkaMereni.astro';
 
-**Verdikt:** Spodní hranice, která dnes stačí na denní práci — a referenční
-bod pro srovnání s dalšími modely katalogu. Není to nejlepší model na světě,
-ale je to první model, u kterého se na 128GB zařízení dá mluvit o použitelném
-kompromisu mezi kvalitou, rychlostí a pamětí.
+**Verdikt:** Starší model Qwen3.8 (legacy), jeden ze sedmi modelů katalogu.
+Má 180B parametrů celkem a 6B aktivních a na 128 GB se vejde včetně
+rozumného kontextu. Není to výchozí ani jediný model katalogu — katalog je
+multi-modelový a volba závisí na úloze, paměti (64/128 GB) a matici podpory
+enginů. Není to nejlepší model na světě, ale na 128GB zařízení je to
+použitelný kompromis mezi kvalitou, rychlostí a pamětí.
 
 > **Toto jsou převzatá data, ne naše měření.** Specifikace pocházejí
 > z model cardu a Qwen blogu, rychlosti z veřejných měření výrobců enginů
@@ -28,7 +30,8 @@ kompromisu mezi kvalitou, rychlostí a pamětí.
 - **Co od něj čekat:** rychlost, kterou člověk pohodlně čte; kvalitu
   na úrovni dobrého univerzálního modelu, ne špičkového frontier modelu.
 - **Kde nestačí:** nejtěžší reasoning, špičková kreativa a provoz pro
-  20 lidí. Na to potřebujete cloud nebo víc specializovaných modelů.
+  20 lidí. Na to potřebujete cloud nebo víc specializovaných modelů. Na
+  rozdíl od menších modelů katalogu se nevejde na 64 GB.
 
 ## Qwen3.8 Flash Next: specifikace a kontext
 
@@ -141,40 +144,43 @@ podle jednoho čísla „vejde se“.
 
 **Co z čísel plyne pro denní použití:**
 
-- **Basalt / DGX Spark:** komunitní upstream běhy
-  (`basalt-bench --community`, NVFP4-DQ6_K, int8 KV) z v0.6.1–0.10.0
-  (2.–23. 12. 2026) dávají vážený decode 90,3–101,6 tok/s, prózu
-  58,9–62,7, konverzaci 62,3–69,5 a JSON 107,6–123,9 tok/s; prefill 16k
-  je 2 433–2 663 a 64k 2 552–2 900 tok/s. Vážený decode není próza.
-  První běh 0.11.0 (23. 12. 2026) je v kvantizaci IQ2_XS: próza 61,4,
-  vážený 103,5, JSON 126,4, prefill 16k 2 783,5 a 64k 2 953,7 tok/s;
-  není to referenční balík, proto ho nesrovnávat 1:1. Referenční
-  NVFP4-DQ6_K na 0.11.0 stále čeká na přeměření.
-- **Halogen / Strix Halo:** výrobcem publikované hodnoty 0.20.7
-  (výchozí `v2`, greedy, thinking off) jsou kód 100 a próza 70 tok/s,
-  prefill 1 983 / 1 876 / 1 796 tok/s na 8k / 32k / 131k; v 0.22.0
-  výrobce potvrzuje stejnou kvalitu i rychlost. Nezávislý test Petronella
+- **Basalt / DGX Spark:** aktuální 0.11.0 má veřejný jen komunitní běh
+  v kvantizaci IQ2_XS (ne referenční balík NVFP4-DQ6_K): próza 61,4,
+  vážený decode 103,5, JSON 126,4, prefill 16k 2 783,5 a 64k 2 953,7 tok/s.
+  Referenční balík `NVFP4-DQ6_K` na 0.11.0 zatím čeká na veřejné měření.
+  Starší komunitní běhy (`basalt-bench --community`, NVFP4-DQ6_K, int8 KV)
+  z v0.6.1–0.10.0 (2.–23. 12. 2026) dávaly vážený decode 90,3–101,6 tok/s,
+  prózu 58,9–62,7, konverzaci 62,3–69,5 a JSON 107,6–123,9; prefill 16k
+  2 433–2 663 a 64k 2 552–2 900 tok/s. Jsou to starší verze enginu, vážený
+  decode není próza.
+- **Halogen / Strix Halo a Gorgon Halo:** dostupná měření jsou ze starších
+  verzí (0.20.7–0.23.4); aktuální 0.24.2 zatím nemá veřejné měření.
+  Výrobce pro 0.20.7 (výchozí `v2`, greedy, thinking off) uvádí kód 100
+  a prózu 70 tok/s, prefill 1 983 / 1 876 / 1 796 tok/s na 8k / 32k / 131k;
+  v 0.22.0 potvrzuje stejnou kvalitu i rychlost. Nezávislý test Petronella
   na Gorgon Halo 192 GB (0.20.7) naměřil 89,9 kód / 69,4 próza.
   Nezávislý test Pondhouse Data na Strix Halo 128 GB (0.23.4, 22. 12. 2026)
   naměřil editaci kódu 125,5, nový kód 94,7 a německou prózu 66,3 tok/s;
   4 uživatelé 107,1 celkem (29,1 na stream, TTFT 0,51 s), 131 tisíc
   tokenů přečteno za 79,1 s (1 658 tok/s).
-- **oMLX / M5 Max 40c, 128 GB:** komunitní benchmarky s 4bitem a MTP
-  se podle balíku a nastavení pohybují zhruba mezi 60 a 113 tok/s
-  na jednom streamu; peak paměti systému dosahuje 73–91 GB a u
-  systémového stropu až ~115 GB z 128 GB. Novější session 0.8.9
-  (`oQ4e-mtp`, DFlash2 + INT8 Activation Prefill) dává na 16k 97,5 tok/s,
-  prefill 3 128 tok/s, TTFT 5,24 s a peak MLX 72,4 GB; v téže session
-  8k 102,8 a 32k 94,6 tok/s. Je to jiná metoda než starší 0.7.0 data.
+- **oMLX / M5 Max 40c, 128 GB:** starší komunitní benchmarky (0.7.0–0.8.6rc2)
+  se podle balíku a nastavení pohybují zhruba mezi 60 a 113 tok/s na
+  jednom streamu; peak paměti systému dosahuje 73–91 GB a u systémového
+  stropu až ~115 GB z 128 GB. Aktuální session 0.8.9 (`oQ4e-mtp`, DFlash2
+  + INT8 Activation Prefill) dává na 16k 97,5 tok/s, prefill 3 128 tok/s,
+  TTFT 5,24 s a peak MLX 72,4 GB; v téže session 8k 102,8 a 32k 94,6 tok/s.
+  Je to jiná metoda než starší 0.7.0 data.
 - **RTX Spark:** upstream Basalt zatím nemá žádný komunitní běh
   Qwen3.8 Flash Next na N1X; čísla z forků do katalogu nedáváme. Tato
   mezera je otevřená.
 
 **Pozor na konflikt:** starší veřejné zdroje uváděly na DGX Sparku
-kolem 70 tok/s (NVFP4 + MTP) proti 36,8–45,8 tok/s z jiných enginů.
-Rozdíl byl konfigurace, workload a délka běhu — ne fyzika. Dnes se v
-katalogu držíme jednoho referenčního enginu na platformu a jeho
-naměřeného rozsahu. Pro plánování berte spodní hranici naměřeného rozsahu.
+kolem 70 tok/s (NVFP4 + MTP) proti výrazně nižším číslům z jiných,
+ne-referenčních enginů. Rozdíl byl konfigurace, workload a délka běhu —
+ne fyzika. Dnes se v katalogu držíme jednoho referenčního enginu na
+platformu a jeho naměřeného rozsahu; čísla z non-referenčních enginů
+do katalogu nebereme. Pro plánování berte spodní hranici naměřeného
+rozsahu.
 
 ## Kontext: maximum není doporučení
 
@@ -198,20 +204,21 @@ naměřeného rozsahu. Pro plánování berte spodní hranici naměřeného rozs
 
 ## Kde Qwen3.8 Flash Next nestačí
 
-- Menší zařízení než 128 GB nejsou v katalogu.
+- Menší zařízení než 128 GB: na 64 GB se tento model nevejde, tam běží pět menších modelů katalogu.
 - Na zařízeních bez dostatečného prefillu bude první token trvat dlouho.
 - Na RTX Sparku chybí upstream měření; podpora je doložená, čísla ne.
 - Na české úlohy nemáme veřejný test, kvalitu je potřeba ověřit vlastní sadou.
 
 ## Kudy dál
 
+- [Modely katalogu](/modely/) — sedm modelů a jejich balíky.
 - [Enginy: Basalt, Halogen, oMLX](/enginy/) — referenční enginy podle platformy.
 - [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) — rychlý MoE s 1M kontextem.
 - [Qwen3.8-27B](/modely/qwen3-8-27b/) — dense kompromis s nižší souběžností.
 - [Abliterovaná varianta](/modely/qwen3-8-flash-next-abliterated/) —
   co je doložené a co ne.
 - [Data: Qwen3.8 FN na Strix Halo](/data/qwen3-8-flash-next-strix-halo/) —
-  rozptyl a podmínky Halogenu na Strix Halo.
+  rozptyl a podmínky staršího měření Halogenu 0.23.4 na Strix Halo.
 - [Kvantizace v praxi](/temata/kvantizace-v-praxi/) — jak vybrat formát.
 - [Jak čteme data](/zaciname/jak-cteme-data/) — TTFT, prefill a rozpětí.
 - [Metodika](/o-webu/metodika/) — proč neodhadujeme.

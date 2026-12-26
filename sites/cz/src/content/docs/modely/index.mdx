@@ -1,6 +1,6 @@
 ---
-title: "Modely lokální AI na 128 GB: přehled katalogu"
-description: "Které modely poběží na 128GB zařízeních s referenčními enginy Basalt, Halogen a oMLX: Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Mistral 5 Nano, Muse Glimmer 1.5 30B a Inkling 2 Mini."
+title: "Modely lokální AI na 64 a 128 GB: přehled katalogu"
+description: "Které modely poběží na 64 a 128 GB zařízeních s referenčními enginy Basalt, Halogen a oMLX: pět menších modelů na 64 GB a Qwen3.8 Flash Next (legacy) s Mistral 5 Nano na 128 GB."
 last_verified: 2026-12-26
 sidebar:
   label: Přehled modelů
@@ -11,18 +11,20 @@ Katalog webu staví na **třech referenčních enginech** — jeden na platformu
 [Basalt](/enginy/basalt/) pro NVIDIA (DGX Spark, RTX Spark),
 [Halogen](/enginy/halogen/) pro AMD gfx1151 (Strix Halo, Gorgon Halo,
 nativní Linux) a [oMLX](/enginy/omlx/) pro Apple Silicon (Mac Studio,
-MacBook Pro). Do katalogu patří jen hotová zařízení se 128 GB paměti a víc
+MacBook Pro). Katalog je **multi-modelový** — sedm modelů. Do katalogu
+patří jen hotová zařízení se 64 GB paměti a víc (64 GB tier pro pět
+menších modelů; Qwen3.8 Flash Next a Mistral 5 Nano potřebují 128 GB)
 a jen modely, které se celé vejdou na jedno zařízení včetně KV cache.
 
 > **Toto jsou převzatá data, ne naše měření.** Specifikace pocházejí
 > z model cardů, rychlosti z veřejných měření výrobců enginů a komunity.
 > Čísla platí pro uvedenou verzi modelu, verzi enginu a balík.
 
-## První vlna modelů
+## Sedm modelů katalogu
 
 | Model | Typ | Aktivní parametry | Kontext | Vision | Licence | Stránka |
 |---|---|---|---|---|---|---|
-| Qwen3.8 Flash Next | MoE (180B celkem) | 6B | 262 144 (1M s YaRN) | ano | Qwen Community License 1.0 | [detail](/modely/qwen3-8-flash-next/) |
+| [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) (legacy) | MoE (180B celkem) | 6B | 262 144 (1M s YaRN) | ano | Qwen Community License 1.0 | [detail](/modely/qwen3-8-flash-next/) |
 | Qwen4-35B-A3B | MoE (35B celkem) | ~3B | 1 048 576 | ano | Qwen Community License 1.0 | [detail](/modely/qwen4-35b-a3b/) |
 | Qwen3.8-27B | dense (27B) | 27B | 262 144 | ano | Qwen Community License 1.0 | [detail](/modely/qwen3-8-27b/) |
 | [Gemma 4 26B A4B](/modely/gemma-4-26b-a4b/) | MoE (25,2B celkem) | 3,8B | 262 144 | ano | Apache-2.0 | [detail](/modely/gemma-4-26b-a4b/) |
@@ -30,19 +32,23 @@ a jen modely, které se celé vejdou na jedno zařízení včetně KV cache.
 | [Muse Glimmer 1.5 30B](/modely/muse-glimmer-1-5-30b/) | dense (30B) | 30B | 1 048 576 | ano (i video) | Apache-2.0 | [detail](/modely/muse-glimmer-1-5-30b/) |
 | [Inkling 2 Mini](/modely/inkling-2-mini/) | loopovaný MoE (26,4B celkem) | 5,4B | 1 048 576 | ano | Apache-2.0 | [detail](/modely/inkling-2-mini/) |
 
-První tři modely podporují všechny tři referenční enginy; Gemma 4 26B A4B,
-Mistral 5 Nano, Muse Glimmer 1.5 30B a Inkling 2 Mini jsou v katalogu pro
-Basalt a oMLX, Halogen je nepodporuje (u Inklingu existuje jen starý
-preview mimo referenční cestu). Konkrétní balíky a minimální verze enginů
-jsou v maticích podpory na stránkách modelů. Ostatní enginy (vLLM,
-llama.cpp, Ollama, LM Studio, SGLang, TensorFold a forky) nejsou
-referenční cesta ani zdroj čísel v katalogu.
+Na **64 GB** se vejde pět menších modelů: Qwen4-35B-A3B, Qwen3.8-27B,
+Gemma 4 26B A4B, Muse Glimmer 1.5 30B a Inkling 2 Mini. **128 GB** potřebují
+Qwen3.8 Flash Next (legacy) a Mistral 5 Nano. První tři modely v tabulce
+podporují všechny tři referenční enginy; Gemma 4 26B A4B, Mistral 5 Nano,
+Muse Glimmer 1.5 30B a Inkling 2 Mini jsou v katalogu pro Basalt a oMLX,
+Halogen je nepodporuje (u Inklingu existuje jen starý preview mimo
+referenční cestu). Konkrétní balíky a minimální verze enginů jsou
+v maticích podpory na stránkách modelů. Ostatní enginy (vLLM, llama.cpp,
+Ollama, LM Studio, SGLang, TensorFold a forky) nejsou referenční cesta
+ani zdroj čísel v katalogu.
 
 ## Který model kdy
 
-- **[Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/)** — základní model
-  katalogu. Největší kapacita (180B celkem), hodí se na složitější
-  úlohy, kód, RAG a agenty.
+- **[Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/)** — jeden ze sedmi
+  modelů, starší řada (legacy). Největší kapacita (180B celkem, 6B aktivních),
+  vejde se na 128 GB; hodí se na složitější úlohy, kód, RAG a agenty,
+  pokud sáhnete po tomto starším modelu.
 - **[Qwen4-35B-A3B](/modely/qwen4-35b-a3b/)** — nejrychlejší MoE díky
   ~3B aktivním parametrům a 1M kontextu; vhodný na rychlý chat, kód,
   agentní smyčky a víc souběžných uživatelů.

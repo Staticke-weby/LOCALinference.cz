@@ -140,7 +140,8 @@ Pokud chcete vlastní číslo:
 - [Roofline](/rychlost/roofline/) — vzorec a příklady.
 - [Metodika](/o-webu/metodika/) — jak přebíráme a srovnáváme data.
 - [Co nevíme](/zdroje/co-nevime/) — kde data chybí.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — konkrétní čísla.
+- [Modely katalogu](/modely/) — konkrétní čísla podle modelu.
+- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — jeden ze sedmi modelů (legacy).
 
 ## Zdroje
 

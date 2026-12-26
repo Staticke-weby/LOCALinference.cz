@@ -1,6 +1,6 @@
 ---
 title: "Strix Halo a Gorgon Halo: jak spustit lokální AI s Halogenem (návod)"
-description: "První spuštění Qwen3.8 Flash Next na AMD gfx1151 s Halogenem 0.24.2: nativní Linux, BIOS UMA carve-out na minimum, jádro se SVM, Podman a připojení klienta."
+description: "První spuštění modelu na AMD gfx1151 (ukázka s Qwen3.8 Flash Next legacy) s Halogenem 0.24.2: nativní Linux, BIOS UMA carve-out na minimum, jádro se SVM, Podman a připojení klienta. Katalog má sedm modelů."
 last_verified: 2026-12-26
 sidebar:
   label: Strix Halo
@@ -71,6 +71,11 @@ Halogen se distribuuje jako kontejnerový obraz na GHCR. První start
 stáhne váhy (přibližně **113 GiB**) do svazku `~/halogen-models`; dejte mu
 čas a místo na disku.
 
+**Ukázkový model v tomto návodu je Qwen3.8 Flash Next (legacy).** Halogen
+dále podporuje Qwen4-35B-A3B a Qwen3.8-27B; ostatní modely katalogu
+(Gemma 4 26B A4B, Mistral 5 Nano, Muse Glimmer 1.5 30B, Inkling 2 Mini)
+Halogen nepodporuje — přehled všech sedmi je v [katalogu modelů](/modely/).
+
 ```bash
 podman run --rm -p 8731:8731 \
   --device /dev/kfd --device /dev/dri \
@@ -129,23 +134,24 @@ port 8731 ve firewallu jen pro důvěryhodnou síť a v klientovi použijte
 `http://adresa-stroje:8731/v1` (OpenAI) nebo `http://adresa-stroje:8731`
 (Anthropic). **Bez API klíče server nevystavujte mimo localhost.**
 
-## Orientační čísla
+## Orientační čísla (starší měření)
 
-Výrobcem publikované hodnoty pro výchozí konfiguraci (v2 checkpoint,
-prompt cache on, greedy, thinking off) na Strix Halo 128 GB, verze 0.20.7:
+**Aktuální Halogen 0.24.2 zatím nemá veřejné měření na Strix Halo ani
+Gorgon Halo.** Níže jsou historická data starších verzí, ne aktuální
+doporučení:
 
-- decode kód **100 tok/s** / próza **70 tok/s**,
-- prefill **1 983 / 1 876 / 1 796 tok/s** na 8k / 32k / 131k kontextu.
+- výrobce pro výchozí v2 checkpoint na Strix Halo 128 GB, **verze 0.20.7**
+  (prompt cache on, greedy, thinking off): decode kód **100 tok/s** /
+  próza **70 tok/s**, prefill **1 983 / 1 876 / 1 796 tok/s** na 8k / 32k /
+  131k; v 0.22.0 potvrzeno beze změny,
+- nezávislý test Pondhouse Data na Strix Halo 128 GB (**Halogen 0.23.4**,
+  22. 12. 2026): editace kódu 125,5 tok/s, 4 uživatelé 107,1 tok/s celkem
+  (29,1 na stream), prefill 131k 1 658 tok/s,
+- nezávislý test Petronella na Gorgon Halo 192 GB (**Halogen 0.20.7**,
+  21. 11. 2026): 89,9 kód / 69,4 próza tok/s, prefill ~2,3 tis. tok/s.
 
-Nezávislé testy: na Gorgon Halo 192 GB (Petronella, Halogen 0.20.7,
-21. 11. 2026, 1 stream) dal **89,9 / 69,4 tok/s** (kód / próza) a prefill
-přibližně **2,3 tis. tok/s**. Na Strix Halo 128 GB (Pondhouse Data,
-Halogen 0.23.4, 22. 12. 2026) naměřili u Qwen3.8 Flash Next **editaci
-kódu 125,5 tok/s**, nový kód 94,7, německou prózu 66,3; **4 uživatelé
-107,1 tok/s celkem** (29,1 na stream, TTFT 0,51 s); **20 tisíc tokenů
-za 11,0 s** (1 839 tok/s) a **131 tisíc tokenů za 79,1 s** (1 658 tok/s).
-Jsou to jiné metody než čísla výrobce; na aktuální 0.24.2 je třeba
-potvrzení. Podrobnosti a podmínky jsou v [měřeních](/zdroje/mereni/).
+Na aktuální 0.24.2 je třeba měření potvrdit; podmínky a raw data jsou
+v [archivu měření](/zdroje/mereni/).
 
 *Zdroj: [Halogen — docs/performance.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md),
 [Petronella Technology Group — Gorgon Halo](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/),
@@ -155,10 +161,10 @@ potvrzení. Podrobnosti a podmínky jsou v [měřeních](/zdroje/mereni/).
 
 Na Windows není referenční cesta. Halogen neběží na Windows ani ve **WSL2**
 — vyžaduje nativní Linux s gfx1151. Komunitní cesty na Windows (llama.cpp
-nebo Lemonade) dávají u Qwen3.8 Flash Next zhruba **38 tok/s** decode, tedy
-výrazně méně než Halogen na Linuxu; jsou to jiné, non-referenční enginy a
-jejich čísla do katalogu nedáváme. Pokud Strix Halo potřebujete s Windows,
-zvažte jiný stroj, nebo počítejte s násobně nižším výkonem.
+nebo Lemonade) jsou výrazně pomalejší než Halogen na Linuxu; jsou to jiné,
+non-referenční enginy a jejich čísla do katalogu nedáváme. Pokud Strix Halo
+potřebujete s Windows, zvažte jiný stroj, nebo počítejte s násobně nižším
+výkonem.
 
 *Vysvětlení a kontext: [Halogen — README](https://github.com/peonist-ai/halogen-flash-server).*
 
@@ -180,9 +186,8 @@ a v [řešení problémů](/temata/provoz/reseni-problemu/).
 
 ## Co dál
 
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — co model zvládne.
-- [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) a
-  [Qwen3.8-27B](/modely/qwen3-8-27b/) — další modely první vlny.
+- [Modely katalogu](/modely/) — všech sedm modelů a co který zvládne
+  (Halogen podporuje Qwen3.8 Flash Next, Qwen4-35B-A3B a Qwen3.8-27B).
 - [Halogen](/enginy/halogen/) — licence, verze a podpora modelů.
 - [Měření](/zdroje/mereni/) — doložené běhy s podmínkami.
 

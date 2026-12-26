@@ -1,18 +1,20 @@
 ---
 title: "Why MoE: sparse models on one box"
-description: "Mixture-of-experts models activate only a few parameters per token. Why that makes 180B models practical on 128 GB and how the first-wave models differ."
+description: "Mixture-of-experts models activate only a few parameters per token. Why that makes 180B models practical on 128 GB, why smaller MoE and dense models fit 64 GB and how the seven catalogue models differ."
 last_verified: 2026-12-26
 ---
 
 A **mixture-of-experts (MoE)** model has many parameters but activates
-only a few per token. **Qwen3.8 Flash Next** has 180B parameters in
-total and activates **6B per token**. **Qwen4-35B-A3B** has 35B in
-total and about 3B active per token.
+only a few per token. **Qwen3.8 Flash Next (legacy)** has 180B parameters
+in total and activates **6B per token**. **Qwen4-35B-A3B** has 35B in
+total and about 3B active per token. Other catalogue MoE models follow
+the same idea: Gemma 4 26B A4B activates 3.8B of 25.2B, Mistral 5 Nano
+about 7B of 95B and Inkling 2 Mini 5.4B of 26.4B.
 
 ## Why it matters
 
-- **Memory** still has to hold all weights: about 101 GB for
-  Qwen3.8 Flash Next on Basalt, about 20 GB for Qwen4-35B-A3B.
+- **Memory** still has to hold all weights: about 101 GB for Qwen3.8
+  Flash Next (legacy) on Basalt, about 20 GB for Qwen4-35B-A3B.
 - **Compute per token** is closer to the active parameter count, so
   decode is faster.
 - **Bandwidth** still limits decode: each token reads the active
@@ -22,15 +24,18 @@ total and about 3B active per token.
 
 MoE is efficient at inference but needs more memory than a dense model
 of the same active size. **Qwen3.8-27B** is the dense model in the
-first wave: all 27B parameters are active for every token, so it fits
-in a small footprint but serves fewer concurrent users at speed.
+catalogue: all 27B parameters are active for every token, so it fits in
+a small footprint but serves fewer concurrent users at speed. Muse
+Glimmer 1.5 30B is the other dense model.
 
-That is exactly why 128 GB is the minimum for the baseline: enough
-memory for the weights, with room for KV cache.
+That is why the memory tier depends on the model, not on one baseline:
+five smaller models fit on **64 GB**, while the 180B MoE Qwen3.8 Flash
+Next (legacy) and Mistral 5 Nano need **128 GB** for their weights plus
+KV cache. See [models](/models/) for packs and device tiers.
 
 ## Where next
 
-- [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/)
+- [Models](/models/) — all seven models in the catalogue.
 - [Qwen4-35B-A3B](/models/qwen4-35b-a3b/)
 - [Qwen3.8-27B](/models/qwen3-8-27b/)
 - [How it works](/getting-started/how-it-works/)

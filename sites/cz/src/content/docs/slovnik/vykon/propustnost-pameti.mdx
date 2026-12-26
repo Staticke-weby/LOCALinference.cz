@@ -1,7 +1,7 @@
 ---
 title: "Co je propustnost paměti a proč určuje tok/s"
-description: "Propustnost paměti v GB/s je strop rychlosti generování. Vysvětlíme, proč 273 GB/s znamená kolem 70 tok/s a proč výpočetní výkon nestačí."
-last_verified: 2026-11-04
+description: "Propustnost paměti v GB/s je strop rychlosti generování. Vysvětlíme, proč 273 GB/s určuje strop kolem 90 tok/s a proč výpočetní výkon nestačí."
+last_verified: 2026-12-26
 sidebar:
   label: Propustnost paměti
   order: 7
@@ -23,10 +23,11 @@ Zjednodušeně:
 tok/s ≈ propustnost paměti / bajty na token
 ```
 
-Qwen3.8 Flash Next má 6 miliard aktivních parametrů. Ve 4bitové
+Legacy Qwen3.8 Flash Next má 6 miliard aktivních parametrů. Ve 4bitové
 kvantizaci je to zhruba 3 GB na token. Na 273 GB/s tedy vychází strop
-kolem 90 tok/s; reálně kolem 70, protože část kapacity spotřebuje
-obsluha a kontext.
+kolem 90 tok/s; reálně se dostanete níž podle verze enginu, konfigurace
+a kontextu. Qwen4-35B-A3B má 3 miliardy aktivních parametrů, takže na
+token čte zhruba polovinu dat a jeho teoretický strop je vyšší.
 
 ## Čísla v katalogu
 
@@ -54,6 +55,7 @@ engine vytáhne z paměti víc.
 - [Co je decode](/slovnik/vykon/decode/) — kde se propustnost projeví.
 - [Co je TFLOPS](/slovnik/vykon/tflops/) — druhý výkon, který tolik neznamená.
 - [Co je unified memory](/slovnik/pamet/unified-memory/) — proč je paměť společná.
+- [Modely](/modely/) — přehled modelů a jejich aktivních parametrů.
 - [Slovník](/slovnik/) — všechny pojmy na jednom místě.
 
 ## Zdroje

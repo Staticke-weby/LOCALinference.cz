@@ -1,7 +1,7 @@
 ---
 title: "OCR: jak převést český sken na text pro AI"
 description: "OCR převádí obrázek na text. Vysvětlíme, jak funguje, kde selhává u češtiny a jak kvalitu ověřit před RAG."
-last_verified: 2026-11-10
+last_verified: 2026-12-26
 sidebar:
   label: OCR
   order: 29
@@ -41,7 +41,8 @@ které nemají textovou vrstvu. Když OCR selže, všechno další je
 
 - **Tesseract** — open-source, český model.
 - **PaddleOCR** — alternativa pro složité dokumenty.
-- **Qwen3.8 vision** — kontrola nebo extrakce z obrázku.
+- **Vision model katalogu** (např. Qwen4-35B-A3B, Qwen3.8-27B,
+  Gemma 4 26B A4B) — kontrola nebo extrakce z obrázku.
 - **pdfplumber** — tabulky v textovém PDF.
 
 ## Česká specifika
@@ -66,10 +67,9 @@ které nemají textovou vrstvu. Když OCR selže, všechno další je
 - [Vision](/slovnik/software/vision/) — model.
 - [RAG](/temata/rag/) — pipeline.
 - [Prompt injection](/slovnik/provoz/prompt-injection/) — riziko.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — model.
+- [Modely](/modely/) — přehled modelů s vision.
 
 ## Zdroje
 
 - [Tesseract — dokumentace](https://tesseract-ocr.github.io/)
 - [PaddleOCR — dokumentace](https://www.paddleocr.ai/)
-- [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)

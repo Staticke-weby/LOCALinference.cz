@@ -1,19 +1,23 @@
 ---
-title: "FAQ: local AI on 128 GB"
-description: "Answers to common questions about local AI on 128GB devices: 64 GB, device choice, speed, models, Czech, licenses and operation."
+title: "FAQ: local AI on 64 GB and 128 GB"
+description: "Answers to common questions about local AI on 64 GB and 128 GB devices: device choice, speed, models, Czech, licenses and operation."
 last_verified: 2026-12-26
 ---
 
 ## Is 64 GB enough?
 
-No. Qwen3.8 Flash Next needs about 100 GB for weights at 4-bit, plus
-KV cache. 64 GB is not enough for usable quality.
+It depends on the model. The five smaller catalogue models —
+Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B and
+Inkling 2 Mini — fit on 64 GB with their reference packs. Qwen3.8 Flash
+Next (legacy) needs about 101 GB for its reference weights on Basalt,
+and Mistral 5 Nano about 55–58 GB; both need 128 GB with room for KV
+cache. See the [64 GB tier](/devices/64gb/) and [models](/models/).
 
 ## Can I use my own PC or a whitebox?
 
 This site covers **turnkey devices with 64 GB or more** (the 64 GB tier
-fits the smaller models; Qwen3.8 Flash Next and Mistral 5 Nano need
-128 GB). Whiteboxes, racks and 24GB graphics cards are outside the
+fits the smaller models; Qwen3.8 Flash Next (legacy) and Mistral 5
+Nano need 128 GB). Whiteboxes, racks and 24GB graphics cards are outside the
 catalogue: the model does not fit on one card. See
 [64 GB devices](/devices/64gb/).
 
@@ -34,29 +38,34 @@ not the reference route on this site.
 
 ## Which models run?
 
-The first wave has three models: **Qwen3.8 Flash Next** (baseline
-180B MoE), **Qwen4-35B-A3B** (fast MoE, 35B total) and
-**Qwen3.8-27B** (dense compromise). All three are supported by Basalt,
-Halogen and oMLX. See the
-[model page](/models/qwen3-8-flash-next/).
+There are **seven models** in the catalogue. On 64 GB: **Qwen4-35B-A3B**,
+**Qwen3.8-27B**, **Gemma 4 26B A4B**, **Muse Glimmer 1.5 30B** and
+**Inkling 2 Mini**. On 128 GB: **Qwen3.8 Flash Next (legacy)** and
+**Mistral 5 Nano**. Qwen3.8 Flash Next, Qwen4-35B-A3B and Qwen3.8-27B
+are supported by Basalt, Halogen and oMLX; the other four by Basalt and
+oMLX only. See [models](/models/) for the support matrix and packs.
 
 ## Is it as fast as ChatGPT?
 
-No. A local 128GB box is a desk-side machine. Decode is tens of tokens
+No. A local box is a desk-side machine. Decode is tens of tokens
 per second; cloud APIs are faster and shared.
 
-## Does Qwen3.8 Flash Next speak Czech?
+## Do the local models speak Czech?
 
-It is multilingual, but we do not have public Czech benchmarks. Do not
-assume English-level quality for legal or medical text.
+The Qwen models are multilingual, but we do not have public Czech
+benchmarks for any catalogue model. Do not assume English-level quality
+for legal or medical text; test on your own documents.
 
 ## Can I use outputs commercially?
 
 It depends on the model license. Z-Image, FLUX.2 klein, Wan 2.2 and
-TRELLIS.2 are safe; Qwen Research and Tencent Hunyuan are not. Qwen3.8
-Flash Next uses the **Qwen Community License 1.0**: commercial use is
-allowed, but offering it as a service or as a standalone AI work
-assistant needs a separate license. See
+TRELLIS.2 are safe; Qwen Research and Tencent Hunyuan are not. For the
+seven catalogue models: Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B and
+Qwen3.8-27B use the **Qwen Community License 1.0** (commercial use is
+allowed, but offering the model as a service or as a standalone AI work
+assistant needs a separate license); Gemma 4 26B A4B, Muse Glimmer 1.5
+30B and Inkling 2 Mini are Apache-2.0; Mistral 5 Nano uses the Mistral
+5 Ecosystem Open-Weight License (modified MIT). Check the model card and
 [licensing](/generation/licensing/).
 
 ## Where next

@@ -54,9 +54,11 @@ Paměť pro KV cache roste **lineárně s délkou kontextu** a s počtem
 souběžných dotazů. Záleží také na počtu vrstev, hlav, dimenzi a typu
 dat (FP16, FP8, Q8_0).
 
-U Qwen3.8 Flash Next v NVFP4 zabírají váhy zhruba **101 GB**. Na
-128GB boxu zbývá kolem **27 GB** na KV cache, aktivace a režii.
+U legacy Qwen3.8 Flash Next v NVFP4 zabírají váhy zhruba **101 GB**.
+Na 128GB boxu zbývá kolem **27 GB** na KV cache, aktivace a režii.
 To stačí na 128k kontext, ale ne na mnoho dlouhých dotazů najednou.
+Na 64 GB stačí menší modely (např. Qwen4-35B-A3B v NVFP4 ~20 GB),
+takže jim zbyde výrazně víc prostoru pro KV cache a souběžnost.
 
 | Provoz | Co se stane |
 |---|---|
@@ -118,6 +120,7 @@ když se dotazy opakují.
 ## Zdroje
 
 - [vLLM — PagedAttention (výklad pojmu)](https://docs.vllm.ai/en/latest/design/kernel/paged_attention.html)
-- [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
+- [Qwen4-35B-A3B — model card](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+- [Qwen3.8 Flash Next — model card (legacy)](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
 - [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt)
 - [Metodika](/o-webu/metodika/)

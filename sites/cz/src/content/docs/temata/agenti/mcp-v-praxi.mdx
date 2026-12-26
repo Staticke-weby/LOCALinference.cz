@@ -1,7 +1,7 @@
 ---
 title: "MCP v praxi: jak připojit lokální model k nástrojům"
 description: "MCP propojí model se soubory, gitem nebo databází. Vysvětlíme architekturu, první server, oprávnění, testování a provoz."
-last_verified: 2026-11-10
+last_verified: 2026-12-26
 sidebar:
   label: MCP v praxi
   order: 1
@@ -26,7 +26,7 @@ a disciplína.
 |---|---|---|
 | **Klient** | spouští model, přijímá volání | chat, IDE, agent |
 | **Server** | nabízí nástroje a data | soubory, git, DB |
-| **Model** | rozhoduje, co zavolat | Qwen3.8 Flash Next |
+| **Model** | rozhoduje, co zavolat | některý ze sedmi modelů katalogu ([přehled](/modely/)) |
 | **Aplikace** | volání provede a vrátí výsledek | váš kód |
 
 Server může běžet lokálně (`stdio`) nebo jako síťová služba. Lokální
@@ -139,7 +139,7 @@ TLS, token, logy a rate limit.
 - [Coding agent](/temata/agenti/coding-agent/) — práce s kódem.
 - [MCP](/slovnik/software/mcp/) — základní pojem.
 - [Prompt injection](/slovnik/provoz/prompt-injection/) — riziko.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — model.
+- [Modely katalogu](/modely/) — všech sedm modelů a co který zvládne.
 
 ## Zdroje
 

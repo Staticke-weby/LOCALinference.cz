@@ -26,7 +26,8 @@ Když si stáhnete „model.gguf“, máte všechno, co llama.cpp potřebuje.
 - **GGUF** je přenosný mezi platformami: CPU, Vulkan, CUDA, ROCm, Metal;
   používá ho llama.cpp a starší enginy — není referenční.
 - **Basalt** používá vlastní balík `NVFP4-DQ6_K` (+ int8 KV) na NVIDIA.
-- **Halogen** používá vlastní `.hgn` checkpoint (v2, `ht43` opt-in) na
+- **Halogen** používá vlastní `.hgn` checkpoint (v2 pro legacy Qwen3.8
+  Flash Next, `ht4`/`ht5` pro Qwen4-35B-A3B, `ht4` pro Qwen3.8-27B) na
   AMD gfx1151.
 - **oMLX** používá MLX `oQ4e-mtp` na Apple Silicon.
 - **Kvalita** závisí na zvolené kvantizaci, ne na formátu samotném.
@@ -48,7 +49,7 @@ doporučení pro katalog.
 - [Co je llama.cpp](/slovnik/software/llamacpp/) — engine, který ho čte.
 - [Co je kvantizace](/slovnik/software/kvantizace/) — co znamená Q4_K_M.
 - [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy a jejich formáty.
-- [Kolik paměti potřebuje model](/modely/qwen3-8-flash-next/) — velikosti.
+- [Modely](/modely/) — velikosti balíků a paměťové nároky.
 - [Slovník](/slovnik/) — všechny pojmy na jednom místě.
 
 ## Zdroje

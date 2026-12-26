@@ -1,7 +1,7 @@
 ---
 title: "Kontext: co to je a proč maximum není doporučená hodnota"
 description: "Kontext je okno textu, které si model pamatuje. Vysvětlíme rozdíl mezi nativním maximem, doporučeným provozem a tím, co 128GB box reálně udrží."
-last_verified: 2026-11-10
+last_verified: 2026-12-26
 sidebar:
   label: Kontext
   order: 3
@@ -17,15 +17,16 @@ paměť, která něco stojí.
 
 - **Kontext = pracovní okno modelu.** Všechno, co model v daném dotazu
   „vidí“, se musí vejít sem.
-- **Maximum z datasheetu není doporučený provoz.** U Qwen3.8 Flash Next
-  je nativní maximum 262k, doporučený provoz 128k a reálný strop závisí
-  na KV cache a souběžnosti.
+- **Maximum z datasheetu není doporučený provoz.** Například legacy
+  Qwen3.8 Flash Next má nativní maximum 262k, doporučený provoz 128k
+  a reálný strop závisí na KV cache a souběžnosti; Qwen4-35B-A3B má
+  nativní maximum 1M a doporučený provoz 128k.
 - **Delší kontext = víc paměti, pomalejší první token a často horší
   kvalita.** Maximum je strop, ne cíl.
 
 ## Tři čísla, která se pletou
 
-| Číslo | Co znamená | U Qwen3.8 Flash Next |
+| Číslo | Co znamená | Příklad: Qwen3.8 Flash Next (legacy) |
 |---|---|---|
 | **Nativní maximum** | co model umí papírově | 262 144 tokenů |
 | **Doporučený provoz** | kde kvalita a rychlost drží | 128 000 tokenů |
@@ -53,7 +54,7 @@ ho v enginu, ne odhadem.
 ## Proč delší kontext bolí
 
 - **Paměť** — [KV cache](/slovnik/pamet/kv-cache/) roste s délkou
-  kontextu. Na 128GB boxu tím ubývá prostor pro souběžnost.
+  kontextu. Na 64 i 128GB boxu tím ubývá prostor pro souběžnost.
 - **Čas** — [prefill](/slovnik/vykon/prefill/) dlouhého dokumentu
   znamená delší [TTFT](/slovnik/vykon/ttft/).
 - **Kvalita** — model se v dlouhém textu hůř soustředí. Výzkum
@@ -106,7 +107,8 @@ pro rozhodování o kontextu potřebujete skutečné číslo.
 
 ## Zdroje
 
-- [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
+- [Qwen4-35B-A3B — model card](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+- [Qwen3.8 Flash Next — model card (legacy)](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
 - [Lost in the Middle — arXiv](https://arxiv.org/abs/2307.03172)
 - [vLLM — dokumentace](https://docs.vllm.ai/)
 - [Jak čteme data](/zaciname/jak-cteme-data/) — kontext a měření.

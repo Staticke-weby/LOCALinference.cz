@@ -1,6 +1,6 @@
 ---
-title: "Časté dotazy k lokální AI: 128 GB, ceny a provoz"
-description: "Odpovědi na časté otázky o lokální AI na 128GB zařízeních: stačí 64 GB, které zařízení vybrat, jak rychle to běží, čeština, licence a provoz."
+title: "Časté dotazy k lokální AI: 64 a 128 GB, ceny a provoz"
+description: "Odpovědi na časté otázky o lokální AI na 64/128GB zařízeních: stačí 64 GB, které zařízení vybrat, jak rychle to běží, čeština, licence a provoz."
 last_verified: 2026-12-26
 sidebar:
   label: Časté dotazy
@@ -12,11 +12,13 @@ podrobnější stránky, kde je zdroj a datum.
 
 ## Stačí 64 GB paměti?
 
-Pro Qwen3.8 Flash Next ne. Model má 180 miliard parametrů (6 miliard
-aktivních) a do 128 GB se vejde včetně KV cache pro rozumný kontext. Na
-64 GB se nevejde v použitelné kvalitě, ale vejdou se tam menší modely
-katalogu (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4, Muse Glimmer, Inkling 2
-Mini) — viz [64 GB zařízení](/zarizeni/64gb/). Podrobnosti jsou u
+Záleží na modelu — katalog je **multi-modelový**. Na 64 GB se vejdou menší
+modely katalogu: Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer
+1.5 30B a Inkling 2 Mini — viz [64 GB zařízení](/zarizeni/64gb/).
+**Qwen3.8 Flash Next** (legacy) a **Mistral 5 Nano** potřebují **128 GB**:
+Qwen3.8 Flash Next má 180 miliard parametrů (6 miliard aktivních) a do
+128 GB se vejde včetně KV cache pro rozumný kontext, na 64 GB se
+v použitelné kvalitě nevejde. Podrobnosti jsou u
 [modelu](/modely/qwen3-8-flash-next/).
 
 ## Můžu použít vlastní počítač nebo whitebox?
@@ -36,9 +38,10 @@ ceny se mění. Srovnání všech strojů je v [přehledu](/zarizeni/srovnani/).
 ## Bude to rychlé jako ChatGPT?
 
 Lokální model běží na vašem stroji, takže rychlost závisí na
-zařízení, referenčním enginu, balíku a délce kontextu. U Qwen3.8 Flash Next se
-decode pohybuje v desítkách tok/s podle stroje. Čísla a konfigurace
-jsou u [měření](/zdroje/mereni/); nejsou to benchmarky z cloudu.
+modelu, zařízení, referenčním enginu, balíku a délce kontextu. Decode se
+u modelů katalogu pohybuje od desítek po stovky tok/s podle těchto podmínek.
+Čísla a konfigurace jsou u [měření](/zdroje/mereni/); nejsou to benchmarky
+z cloudu.
 
 ## Umí Qwen3.8 Flash Next česky?
 
@@ -117,11 +120,12 @@ kontrolujeme průběžně, zdroje týdně.
 
 ## Proč tu nejsou levnější modely a menší zařízení?
 
-Protože se na ně Qwen3.8 Flash Next nevejde celý. Katalog je
-multi-modelový (Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B a další
-podle matice podpory referenčních enginů), ale web není katalog všeho,
-co existuje — je to průvodce tím, co na 128 GB dává smysl. Menší modely
-zmiňujeme jen jako varování nebo srovnání.
+Zařízení pod 64 GB do katalogu nebereme. Katalog je multi-modelový —
+sedm modelů s referenčními enginy Basalt, Halogen a oMLX: pět menších
+se vejde na 64 GB, Qwen3.8 Flash Next (legacy) a Mistral 5 Nano potřebují
+128 GB. Web není katalog všeho, co existuje — je to průvodce tím, co na
+64–128 GB dává smysl. Ještě menší modely zmiňujeme jen jako varování
+nebo srovnání.
 
 ## Rozhodovací tabulka
 
@@ -155,7 +159,7 @@ Podrobnosti jsou v [bezpečné volbě](/vyber/bezpecna-volba/) a
       name: 'Stačí 64 GB paměti?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Pro Qwen3.8 Flash Next a Mistral 5 Nano ne: potřebují 128 GB. Na 64 GB funguje Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4, Muse Glimmer a Inkling 2 Mini.',
+        text: 'Záleží na modelu. Katalog je multi-modelový: na 64 GB se vejdou Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B a Inkling 2 Mini. Qwen3.8 Flash Next (legacy) a Mistral 5 Nano potřebují 128 GB.',
       },
     },
     {

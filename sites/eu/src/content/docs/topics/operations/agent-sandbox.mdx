@@ -1,7 +1,7 @@
 ---
 title: "Sandboxing agents: how to isolate a model that acts"
 description: "An agent with tools can do more harm than a chat. The layers of isolation, container vs. microVM vs. gVisor, networks, tokens, approvals and defence tests."
-last_verified: 2026-11-11
+last_verified: 2026-12-26
 ---
 
 An agent that only answers is a risk of text. An agent that calls tools
@@ -382,16 +382,17 @@ prompt, model or permissions. One pass is not enough.
 
 | Item | GB |
 |---|---:|
-| the Qwen3.8 model in NVFP4 | ~100 |
+| a 180B MoE model such as legacy Qwen3.8 Flash Next in NVFP4 | ~100 |
 | KV cache for 32k and 4 requests | ~12 |
 | the system and the container runtime | ~3 |
 | the sandbox and tools | ~1 |
 | **reserve** | **~12** |
 
 The numbers are a **calculation** with sample inputs, not a measurement.
-A sandbox does not take memory from the model; the container runtime and
-the tools do. When the reserve is small, you limit the context or the
-concurrency, not the sandbox.
+The five smaller catalogue models use much less memory and fit on 64 GB;
+see [models](/models/). A sandbox does not take memory from the model;
+the container runtime and the tools do. When the reserve is small, you
+limit the context or the concurrency, not the sandbox.
 
 **Time per task** (an illustrative calculation): 8 steps, each 400
 tokens at 25 tok/s, plus 1 s per tool:

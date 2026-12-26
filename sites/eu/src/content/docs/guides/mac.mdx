@@ -11,10 +11,13 @@ CUDA.
 
 ## What you need
 
-- Apple Silicon Mac with 128 GB unified memory (Mac Studio or MacBook
-  Pro), M1–M5.
+- Apple Silicon Mac with 64 GB or 128 GB unified memory (Mac Studio or
+  MacBook Pro), M1-M5. 64 GB fits the five smaller catalogue models;
+  Qwen3.8 Flash Next (legacy) and Mistral 5 Nano need 128 GB.
 - **macOS 15 or newer.**
-- Free disk for the reference pack: about **107.7 GB** (100.275 GiB).
+- Free disk for the Qwen3.8 Flash Next legacy reference pack: about
+  **107.7 GB** (100.275 GiB); smaller models need less. See
+  [models](/models/).
 
 ## Step 1: install oMLX
 
@@ -26,7 +29,7 @@ and sees the Apple Silicon GPU and memory.
 
 ## Step 2: download the reference pack
 
-The reference pack for **Qwen3.8 Flash Next** is
+The reference pack for **Qwen3.8 Flash Next (legacy)** is
 **`Qwen3.8-Flash-Next-oQ4e-mtp`**: oQe 4-bit, 4.785 bpw including the
 n-gram table, 100.275 GiB (107.67 GB), MTP preserved, standard MLX
 format. Set the model directory in oMLX and let it download the pack.
@@ -62,20 +65,26 @@ the 262K ceiling.
 ## What to expect
 
 On an **M5 Max 40c with 128 GB** and the reference 4-bit + MTP setup,
-public oMLX benchmarks put the models at roughly:
+current oMLX **0.8.9** community sessions give these figures:
 
-| Model | Decode, 1 stream |
-|---|---:|
-| Qwen3.8 Flash Next | ~67–87 tok/s at 32k–128k (older 0.7.0 benchmark) |
-| Qwen4-35B-A3B | ~145–179 tok/s |
-| Qwen3.8-27B | ~50–73 tok/s |
+| Model | Context | Decode, 1 stream | Prefill |
+|---|---:|---:|---:|
+| Qwen3.8 Flash Next (legacy) | 16K | 97.5 tok/s | 3,128 tok/s |
+| Qwen4-35B-A3B | 16K | 223.1 tok/s | 6,575 tok/s |
+| Qwen4-35B-A3B | 64K | 139.9 tok/s | 6,164 tok/s |
+| Qwen3.8-27B | 4K | 68.3 tok/s | 1,024 tok/s |
 
-Prefill is in the low thousands of tokens per second (around
+**Older oMLX versions (not current):** a 0.7.0 benchmark put Qwen3.8
+Flash Next (legacy) at ~67–87 tok/s at 32k–128k; Qwen4-35B-A3B was
+~145–179 tok/s across 0.8.5 and older sessions, and Qwen3.8-27B ~50–73
+tok/s. Prefill is in the low thousands of tokens per second (around
 2,000–2,700 tok/s at 8k–32k for Qwen3.8 Flash Next across oQ4e/oQ4h
-runs). Across packs and versions oMLX decode ranges from about 60 to
-113 tok/s depending on pack and context; batch throughput scales about
-1.5× at 4 streams and 1.9× at 8 streams (oQ4h, 32k, 0.8.4). These are
-community numbers, not our tests.
+older runs). Across older packs and versions oMLX decode ranges from
+about 60 to 113 tok/s depending on pack and context; batch throughput
+scales about 1.5× at 4 streams and 1.9× at 8 streams (oQ4h, 32k, older
+0.8.4). The 64 GB tier and current 0.8.9 model sessions are in
+[measurements](/sources/measurements/). These are community numbers, not
+our tests.
 
 For image generation, Z-Image-Turbo takes about 22 s at 1344×768 on an
 M5 Pro.
@@ -94,7 +103,7 @@ M5 Pro.
 - [Mac Studio](/devices/mac-studio/) — desktop specs.
 - [MacBook Pro](/devices/macbook-pro/) — portable specs.
 - [oMLX](/engines/omlx/) — engine, licence and supported models.
-- [Model](/models/qwen3-8-flash-next/) — context and limits.
+- [Models](/models/) — context and limits.
 - [macOS recipe](/generation/recipes/macos/) — ComfyUI and Metal.
 
 ## Sources

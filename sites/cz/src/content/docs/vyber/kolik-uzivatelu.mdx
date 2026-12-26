@@ -1,14 +1,16 @@
 ---
-title: "Kolik uživatelů zvládne jeden 128GB box"
-description: "Jeden malý AI box obslouží zhruba 1–4 souběžné uživatele. Pro víc lidí se škáluje počtem boxů, ne dražším strojem. Výpočty a tabulky podle referenčních enginů."
+title: "Kolik uživatelů zvládne jeden AI box (64 GB a 128 GB)"
+description: "Jeden malý AI box obslouží zhruba 1–4 souběžné uživatele (64 GB spíš 1–2). Pro víc lidí se škáluje počtem boxů, ne dražším strojem. Výpočty a tabulky podle referenčních enginů."
 last_verified: 2026-12-26
 sidebar:
   label: Kolik uživatelů
   order: 3
 ---
 
-Cíl projektu jsou **malé 128GB boxy za dosažitelnou cenu**. Pro víc
+Cíl projektu jsou **malé 64GB a 128GB boxy za dosažitelnou cenu**. Pro víc
 uživatelů se škáluje **počtem boxů**, ne nákupem dražšího stroje.
+Na 64 GB (pět menších modelů katalogu) počítejte spíš s jedním až dvěma
+uživateli; 128 GB je potřeba na Qwen3.8 Flash Next a Mistral 5 Nano.
 
 ## Rychlá odpověď
 
@@ -26,12 +28,15 @@ Co je [souběžnost](/slovnik/vykon/soubeznost/) a proč ji omezuje paměť, je 
 - **4+ uživatelů** = další box, ne větší model.
 - **Fronta a priority** patří do gatewaye, ne do jednotlivých boxů.
 
-Doložená čísla pro souběžnost jsou zatím hlavně u Halogenu na Strix Halo:
-**4 souběžné streamy kódu ~113 tok/s celkem** (0.20.6, výrobce) a na
-Gorgon Halo 192 GB **4 streamy 115 tok/s, 16 streamů 163 tok/s**
-(Petronella, Halogen 0.20.7, nezávislý test). U Basaltu na DGX Spark a
-u oMLX je to veřejná mezera ([Co nevíme](/zdroje/co-nevime/)); plánujte
-konzervativně a měřte vlastní provoz.
+Doložená čísla souběžnosti pro aktuální referenční verze jsou zatím
+hlavně u oMLX 0.8.9 a jen pro jednotlivé konfigurace. U Halogenu jsou
+k dispozici jen **starší měření na 0.20.6 (výrobce) a 0.20.7 (Petronella)**;
+aktuální **0.24.2 zatím nemá veřejné měření souběžnosti**. Historická
+data: 4 souběžné streamy kódu ~113 tok/s celkem (výrobce 0.20.6) a na
+Gorgon Halo 192 GB 4 streamy 115 tok/s, 16 streamů 163 tok/s
+(Petronella, Halogen 0.20.7). U Basaltu na DGX Spark a u oMLX je širší
+matice souběžnosti veřejná mezera ([Co nevíme](/zdroje/co-nevime/));
+plánujte konzervativně a měřte vlastní provoz.
 
 ## Co znamená „souběžný uživatel“
 
@@ -49,10 +54,11 @@ Deset lidí v kanceláři, kteří se ptají občas, tedy neznamená deset
 souběžných požadavků. Jeden analytik, který pustí noční dávku na
 tisíc dokumentů, znamená víc práce než celá kancelář.
 
-## Výpočet: kolik tok/s zbude na uživatele
+## Výpočet: kolik tok/s zbude na uživatele (ilustrace na starším měření)
 
-Z doloženého agregátu při čtyřech streamech (~113 tok/s na Strix Halo
-s Halogenem, 0.20.6) vychází **výpočet** průměru:
+Z **historického** agregátu při čtyřech streamech (~113 tok/s na Strix Halo
+s Halogenem 0.20.6, dnes už jen archiv; aktuální 0.24.2 čeká na měření)
+vychází **výpočet** průměru:
 
 | Souběžné požadavky | Agregát | Na požadavek |
 |---:|---:|---:|
@@ -152,6 +158,7 @@ pro 20 lidí — na tu pořád platí další box.
 - [Výběr podle rozpočtu](/vyber/rozpocet/) — co za co dostanete.
 - [Srovnání zařízení](/zarizeni/srovnani/) — 128GB boxy.
 - [Monitoring](/temata/provoz/monitoring/) — jak měřit provoz.
+- [Modely katalogu](/modely/) — kolik modelů se vejde na 64 a 128 GB.
 - [Souběžnost](/slovnik/vykon/soubeznost/) — co to je.
 - [Jak čteme data](/zaciname/jak-cteme-data/) — souběžnost a TTFT.
 - [Metodika](/o-webu/metodika/) — proč neodhadujeme.
@@ -159,5 +166,5 @@ pro 20 lidí — na tu pořád platí další box.
 ## Zdroje
 
 - [Halogen — výkonové parametry](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
-- [Petronella — Gorgon Halo, Halogen 0.20.7](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/)
+- [Petronella — Gorgon Halo, Halogen 0.20.7 (historické měření)](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/)
 - [NVIDIA DGX Spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/)

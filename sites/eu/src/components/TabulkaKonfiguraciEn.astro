@@ -1,10 +1,11 @@
 ---
-import { getDgxSparkOem, getRtxNotebookOem, getStrixHaloOem } from '../lib/data';
+import { getDgxSparkOem, getRtxNotebookOem, getRtxSparkMiniOem, getStrixHaloOem } from '../lib/data';
 
 const rodiny = [
   { nazev: 'DGX Spark', id: 'dgx-spark', polozky: getDgxSparkOem() },
   { nazev: 'Strix Halo', id: 'strix-halo', polozky: getStrixHaloOem() },
   { nazev: 'RTX Spark notebook', id: 'rtx-spark-notebook', polozky: getRtxNotebookOem() },
+  { nazev: 'RTX Spark mini', id: 'rtx-spark-mini', polozky: getRtxSparkMiniOem() },
 ];
 ---
 

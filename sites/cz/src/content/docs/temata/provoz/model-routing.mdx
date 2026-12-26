@@ -1,15 +1,16 @@
 ---
 title: "Model routing: lokální model, cloud a fallback"
 description: "Routing posílá úlohy tam, kde dávají smysl: lokálně, do cloudu, nebo na záložní model. Vysvětlíme pravidla, rizika a kdy to nemá smysl."
-last_verified: 2026-11-11
+last_verified: 2026-12-26
 sidebar:
   label: Model routing
   order: 8
 ---
 
 **Model routing** rozhoduje, který model úlohu dostane. Může to
-být lokální Qwen3.8, menší model na jednoduché úkoly, nebo
-cloudový model jako záloha. Cílem není „chytrý“ routing, ale
+být lokální model z katalogu (větší na složité úkoly, menší na
+jednoduché — přehled všech sedmi je v [katalogu modelů](/modely/)),
+nebo cloudový model jako záloha. Cílem není „chytrý“ routing, ale
 předvídatelné chování a jasná pravidla.
 
 ## Rychlá odpověď
@@ -158,7 +159,7 @@ Routing je dopravní značení, ne motor.
 - [Observability](/temata/provoz/observability/) — jak to měřit.
 - [API server](/temata/provoz/api-server/) — přístup.
 - [Monitoring](/temata/provoz/monitoring/) — metriky.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — lokální model.
+- [Modely katalogu](/modely/) — všech sedm modelů; vyberte podle úlohy.
 - [OpenClaw](/temata/agenti/nastroje/openclaw/) — gateway.
 
 ## Zdroje

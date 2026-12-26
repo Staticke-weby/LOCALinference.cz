@@ -1,6 +1,7 @@
 ---
 import {
-  getMereni,
+  getAktualniMereni,
+  getStarsiMereni,
   nazevZarizeni,
   nazevModelu,
   mereniRychlost,
@@ -11,7 +12,8 @@ import {
   formatCislo,
 } from '../lib/data';
 
-const mereni = getMereni();
+const mereni = getAktualniMereni();
+const starsichPocet = getStarsiMereni().length;
 
 const zarizeni = [...new Set(mereni.map((m) => m.zarizeni))].sort((a, b) =>
   nazevZarizeni(a).localeCompare(nazevZarizeni(b), 'cs'),
@@ -115,9 +117,11 @@ const x = (v: number) => levy + (v / maxHodnota) * (pravy - levy);
 
   <h3>Decode podle zařízení a modelu</h3>
   <p class="li-pozn">
-    Rozsah všech měření v tabulce, čára uprostřed je medián. Různé fixtury
-    (kód, próza, JSON), kontexty a verze enginů se sčítají do jednoho pruhu,
-    proto slouží k orientaci, ne k porovnání výkonu za stejných podmínek.
+    Jen měření na <strong>aktuální verzi referenčního enginu</strong> a v referenčním
+    balíku ({mereni.length}). Rozsah v tabulce, čára uprostřed je medián. Různé fixtury
+    (kód, próza, JSON) a kontexty se v pruhu sčítají, proto slouží k orientaci, ne
+    k přesnému srovnání za stejných podmínek. Starší měření ({starsichPocet}) jsou
+    v archivu na stránce <a href="/zdroje/mereni/">měření</a>.
   </p>
   <div class="li-tabulka-obal">
     <svg

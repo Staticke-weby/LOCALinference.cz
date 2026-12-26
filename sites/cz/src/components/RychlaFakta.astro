@@ -11,7 +11,7 @@ const z = getZarizeniById(id);
 if (!z) throw new Error(`Neznámé zařízení: ${id}`);
 const engine = getEngineById(z.engine);
 // Alza je zdroj ceny, ne podklad pro parametry; v seznamu zdrojů se neuvádí.
-const zdroje = z.zdroje.filter((u) => !jeAlza(u));
+const zdroje = z.zdroje.filter((u) => !jeAlza(u) && !/vllm|llama\.cpp|llamaperf|ollama|tensorfold|sglang|gguf/i.test(u));
 ---
 
 <table class="li-tabulka">

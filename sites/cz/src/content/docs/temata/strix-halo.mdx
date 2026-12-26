@@ -1,6 +1,6 @@
 ---
 title: "Strix Halo: cena, výkon a kdy se vyplatí"
-description: "Strix Halo 128 GB: česká cena 119 990 Kč, Qwen3.8 Flash Next s Halogenem na nativním Linuxu, slabší prefill a kde je limit při dlouhém kontextu."
+description: "Strix Halo 128 GB: česká cena 119 990 Kč, Halogen 0.24.2 na nativním Linuxu, podpora modelů, slabší prefill a kde je limit při dlouhém kontextu. Katalog má sedm modelů."
 last_verified: 2026-12-26
 sidebar:
   label: Strix Halo cena
@@ -42,7 +42,12 @@ s Halogenem ve výchozím `v2` checkpointu (`.hgn` + ngram tabulka +
 drafter r2, průměrně 4,16 bpw). `ht43` je jen opt-in paměťová varianta
 (~8 GiB méně, prefill o 6–10 % pomalejší), ne referenční. Halogen
 podporuje i [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) (`ht4`/`ht5`) a
-[Qwen3.8-27B](/modely/qwen3-8-27b/) (`ht4`).
+[Qwen3.8-27B](/modely/qwen3-8-27b/) (`ht4`); ostatní modely katalogu
+(Gemma 4 26B A4B, Mistral 5 Nano, Muse Glimmer 1.5 30B, Inkling 2 Mini)
+Halogen nepodporuje. Pět menších modelů katalogu se vejde i na 64 GB
+varianta GMKtec EVO-X2 ([64 GB zařízení](/zarizeni/64gb/#strix-halo-64));
+Qwen3.8 Flash Next a Mistral 5 Nano potřebují 128 GB. Přehled všech sedmi
+modelů je v [katalogu modelů](/modely/).
 
 ## Cena a varianty
 
@@ -57,33 +62,30 @@ zárukou a dostupností. Podrobnosti jsou v
 [konfiguracích](/zarizeni/strix-halo/) a na stránce
 [Strix Halo](/zarizeni/strix-halo/).
 
-## Jak rychle běží Qwen3.8 Flash Next
+## Jak rychle běží modely na Strix Halo (stav měření)
 
-Referenční čísla jsou z výrobcem publikovaných měření Halogenu
-(výchozí konfigurace, v2 checkpoint, prompt cache on, greedy, thinking
-off, ~85 W sustained; verze 0.20.7, v0.22.0 potvrzeno beze změny;
-ověřit na 0.24.2):
+**Aktuální Halogen 0.24.2 zatím nemá veřejné měření na Strix Halo ani
+Gorgon Halo.** Níže jsou **historická čísla starších verzí** (výchozí
+konfigurace, v2 checkpoint, prompt cache on, greedy, thinking off,
+~85 W sustained); nepoužívejte je jako aktuální doporučení:
 
-| Metrika | Hodnota | Poznámka |
-|---|---:|---|
-| Decode kód / próza | 100 / 70 tok/s | 0.20.7 |
-| Prefill 8k / 32k / 131k | 1 983 / 1 876 / 1 796 tok/s | cold, `sweep` |
-| Agentní tah (kontext 30–96k) | medián 2,1 s, první token 1,2 s | 0.20.7 |
-| 4 souběžné streamy, kód | ~113 tok/s celkem | 0.20.6, konzervativnější než součet 4× |
-| Kontext | 262 144 nativně, 1M opt-in | 1M je YaRN konfigurace, ne default |
+- **verze 0.20.7 (výrobce):** decode kód 100 / próza 70 tok/s; prefill
+  1 983 / 1 876 / 1 796 tok/s na 8k / 32k / 131k; 0.22.0 potvrdilo stejnou
+  kvalitu i rychlost; 4 souběžné streamy kódu ~113 tok/s celkem (0.20.6),
+- **verze 0.23.4 (Pondhouse Data, Strix Halo 128 GB):** kód 125,5 tok/s
+  při editaci, německá próza 66,3, 4 uživatelé 107,1 tok/s celkem
+  (29,1 na stream), prefill 131k 1 658 tok/s,
+- **verze 0.20.7 (Petronella, Gorgon Halo 192 GB):** 89,9 kód / 69,4 próza
+  tok/s, 4 streamy 115 / 16 streamů 163 tok/s celkem.
 
-Čísla jsou převzatá od výrobce enginu a z nezávislých testů (Petronella
-na Gorgon Halo 192 GB, 0.20.7; Pondhouse Data na Strix Halo 128 GB,
-0.23.4 — kód 125,5 tok/s, německá próza 66,3, 4 uživatelé 107,1 celkem
-/ 29,1 na stream, 20tisícový tender přečten za 11,0 s, 131 tisíc tokenů
-za 79,1 s). Konfigurace a všechny raw hodnoty jsou v
-[měřeních](/zdroje/mereni/) a na stránce [Strix Halo](/zarizeni/strix-halo/).
+Konfigurace a raw hodnoty jsou v [archivu měření](/zdroje/mereni/) a na
+stránce [Strix Halo](/zarizeni/strix-halo/). Na 0.24.2 je třeba měření
+potvrdit. Kontext je nativně 262 144 tokenů, 1M jen opt-in (YaRN).
 
 **Windows:** referenční cesta tam není. Komunitní llama.cpp/ROCm nebo
-Lemonade dávají na Strix Halo kolem 38 tok/s decode u Qwen3.8 FN
-(proti ~100 kód / 70 próza u Halogenu) a vyžadují patche. Není to
-referenční engine a čísla se do katalogu nepřenášejí. Kdo Windows
-potřebuje, ať zváží jiný stroj.
+Lemonade jsou výrazně pomalejší než Halogen na Linuxu a vyžadují patche.
+Nejsou to referenční enginy a jejich čísla se do katalogu nepřenášejí.
+Kdo Windows potřebuje, ať zváží jiný stroj.
 
 ## Software: Halogen na nativním Linuxu
 
@@ -164,7 +166,7 @@ Pokud potřebujete stroj hned, ani jeden není skladem.
 |---|---|---|
 | Instalace | jednodušší pro běžného uživatele | více práce |
 | Referenční Halogen | **ne** (ani WSL2) | **ano** |
-| Výkon Qwen3.8 FN | výrazně nižší (komunitní cesty) | referenční čísla (~100/70 tok/s) |
+| Výkon modelů v Halogenu | výrazně nižší (komunitní cesty) | starší referenční měření 0.20.7 (~100/70 tok/s); aktuální 0.24.2 bez měření |
 | ROCm | omezené | plnohodnotné |
 | Stabilita | záleží na ovladačích | záleží na distribuci |
 
@@ -185,7 +187,7 @@ jiný stroj (RTX Spark) nebo Windows jako sekundární systém.
 
 1. **Acemagic, nebo Acer?** Oba jsou na cestě (> 5 ks) bez uvedeného termínu.
 2. **Jste ochotni provozovat nativní Linux?** Halogen jinde neběží.
-3. **Stačí vám Halogen a jeho tři hlavní modely?** Podpora modelů je užší než u Basaltu nebo oMLX.
+3. **Stačí vám Halogen a jeho tři modely katalogu?** Podpora modelů je užší než u Basaltu nebo oMLX.
 4. **Jaký kontext?** 32k, 128k, nebo 262k?
 5. **Jaký je příkon a hluk konkrétního OEM?**
 6. **Nepotřebujete CUDA?** Pokud ano, berte jiný stroj.
@@ -209,7 +211,7 @@ jiný stroj (RTX Spark) nebo Windows jako sekundární systém.
 
 - **Halogen jen Linux** — Windows a WSL2 nejsou referenční cesta.
 - **Prefill** — dlouhý dokument zdržuje.
-- **Užší podpora modelů** — Halogen má tři hlavní modely a dva preview.
+- **Užší podpora modelů** — Halogen má tři modely katalogu (Qwen3.8 Flash Next legacy, Qwen4-35B-A3B a Qwen3.8-27B).
 - **Dostupnost** — oba OEM boxy jsou na cestě bez termínu.
 - **Příkon a hluk** — výrobci neuvádějí jednotně.
 - **Souběžnost** — jeden box pro 1–4 lidi.
@@ -246,7 +248,7 @@ jiný stroj (RTX Spark) nebo Windows jako sekundární systém.
 - [Strix Halo — zařízení](/zarizeni/strix-halo/) — cena a konfigurace.
 - [Návod pro Strix Halo](/navody/strix-halo/) — první spuštění.
 - [Halogen](/enginy/halogen/) — referenční engine.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — co na něm poběží.
+- [Modely katalogu](/modely/) — všech sedm modelů; Halogen podporuje Qwen3.8 Flash Next, Qwen4-35B-A3B a Qwen3.8-27B.
 - [Prefill](/slovnik/vykon/prefill/) — proč dlouhý dokument zdržuje.
 - [Srovnání zařízení](/zarizeni/srovnani/) — všechny stroje.
 
@@ -256,7 +258,7 @@ jiný stroj (RTX Spark) nebo Windows jako sekundární systém.
 - [Halogen — GitHub (peonist-ai/halogen-flash-server)](https://github.com/peonist-ai/halogen-flash-server)
 - [Halogen — výkonové parametry](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
 - [Halogen — konfigurace](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/configuration.md)
-- [Pondhouse Data — Qwen3.8 Flash Next na Strix Halo (Halogen 0.23.4)](https://www.pondhouse-data.com/blog/qwen38-flash-next-benchmark-strix-halo)
-- [Pondhouse Data — Halogen 0.23.4 update review (Qwen4, 13. 12. 2026)](https://www.pondhouse-data.com/blog/halogen-flash-server-0234-strix-halo-benchmark)
-- [Petronella Technology Group — Gorgon Halo 192 GB (Halogen 0.20.7)](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/)
+- [Pondhouse Data — Qwen3.8 Flash Next na Strix Halo (Halogen 0.23.4, starší verze)](https://www.pondhouse-data.com/blog/qwen38-flash-next-benchmark-strix-halo)
+- [Pondhouse Data — Halogen 0.23.4 update review (Qwen4, starší verze)](https://www.pondhouse-data.com/blog/halogen-flash-server-0234-strix-halo-benchmark)
+- [Petronella Technology Group — Gorgon Halo 192 GB (Halogen 0.20.7, starší verze)](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/)
 - [Všechna měření](/zdroje/mereni/)

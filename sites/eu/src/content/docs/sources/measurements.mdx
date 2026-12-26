@@ -1,6 +1,6 @@
 ---
 title: "Measurements: local AI performance data"
-description: "Measured local AI performance for Qwen3.8 Flash Next, the first-wave models and the smaller 64 GB tier models, with reference engine, pack, configuration and source."
+description: "Measured local AI performance for all seven catalogue models, including legacy Qwen3.8 Flash Next, with current reference engine version, reference pack, configuration and source; older versions are collapsed archive."
 last_verified: 2026-12-26
 ---
 
@@ -10,15 +10,27 @@ and source.
 
 ## What is in the table
 
-- **First-wave models** — Qwen3.8 Flash Next, Qwen4-35B-A3B and
-  Qwen3.8-27B on DGX Spark, Strix Halo, Gorgon Halo, RTX Spark and Mac.
-- **64 GB tier** — oMLX 0.8.9 sessions on M5 Max 40c / 64 GB for
-  Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B and
-  Inkling 2 Mini; Basalt and Halogen 64 GB measurements are still open
-  gaps. Qwen3.8 Flash Next and Mistral 5 Nano remain 128 GB models.
+The measurement table shows **current data only**: measurements on the
+current reference engine version (Basalt 0.11.0, Halogen 0.24.2 or oMLX
+0.8.9) and in the model's reference pack. Older engine versions and
+non-reference packs are kept in a collapsed archive with an explicit
+label; they are not current figures and are not used for recommendations
+or comparisons.
+
+- **Seven models** — Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse
+  Glimmer 1.5 30B and Inkling 2 Mini on 64 GB, plus **Qwen3.8 Flash Next
+  (legacy)** and **Mistral 5 Nano** on 128 GB. Current data exist where a
+  current-version, reference-pack measurement has been published; gaps
+  are listed in [what we do not know](/sources/what-we-dont-know/).
+- **64 GB tier** — current oMLX 0.8.9 sessions on M5 Max 40c / 64 GB for
+  Qwen4-35B-A3B, Qwen3.8-27B, Muse Glimmer 1.5 30B and Inkling 2 Mini.
+  Gemma 4 26B A4B has only an older 0.8.6rc2 session, so it is in the
+  older-version archive until a 0.8.9 run appears; Basalt and Halogen
+  64 GB measurements are still open gaps. Qwen3.8 Flash Next (legacy)
+  and Mistral 5 Nano are 128 GB models.
 - **Reference engine only** — Basalt on NVIDIA, Halogen on AMD gfx1151
   and oMLX on Apple Silicon. Other engines are not used in the
-  catalogue.
+  catalogue; their numbers are not mixed with reference-engine data.
 - **Image generation** — Z-Image, FLUX and Qwen-Image.
 - **Video and 3D** — Wan, LTX, HunyuanVideo and TRELLIS.2.
 
@@ -31,15 +43,16 @@ and source.
   performance by tens of percent; every record names its version and
   pack.
 - **Missing data is stated.** For example, there is no upstream Basalt
-  community run of Qwen3.8 Flash Next on RTX Spark as of 26 December
-  2026.
+  community run of legacy Qwen3.8 Flash Next on RTX Spark as of
+  26 December 2026, and a current Basalt 0.11.0 reference-pack run for
+  it on DGX Spark is still missing.
 
 Every figure on this site links to its source and carries a date, so
 you can check it without leaving the page.
 
 ## Where next
 
-- [Model](/models/qwen3-8-flash-next/) — context and memory.
+- [Models](/models/) — context and memory.
 - [Engines](/engines/) — Basalt, Halogen and oMLX.
 - [Devices](/devices/compare/) — bandwidth by device.
 - [What we do not know](/sources/what-we-dont-know/) — gaps.

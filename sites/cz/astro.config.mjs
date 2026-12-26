@@ -221,9 +221,8 @@ export default defineConfig({
     '/zarizeni/dgx-spark-oem/': '/zarizeni/dgx-spark/',
     '/zarizeni/strix-halo-oem/': '/zarizeni/strix-halo/',
     '/zarizeni/rtx-spark-notebook-oem/': '/zarizeni/rtx-spark-notebook/',
-    // Modely a stránky vyřazené z katalogu: Google je ještě zná a hlásí 404.
-    '/modely/gemma-4-26b-a4b/': '/modely/qwen3-8-flash-next/',
-    '/modely/qwen3-6-35b-a3b/': '/modely/qwen3-8-flash-next/',
+    // Staré slugy modelů: Google je ještě zná a hlásí 404.
+    '/modely/qwen3-6-35b-a3b/': '/modely/qwen4-35b-a3b/',
     '/modely/srovnani/': '/zarizeni/srovnani/',
     '/zaciname/slovnik/': '/slovnik/',
     // Index konfigurací nemá vlastní stránku; Google ho zná jako 404.
@@ -414,7 +413,7 @@ export default defineConfig({
               label: 'Datové karty',
               items: [
                 { label: 'Přehled', link: '/data/' },
-                { label: 'Qwen3.8 na Strix Halo', link: '/data/qwen3-8-flash-next-strix-halo/' },
+                { label: 'Data: modely na Strix Halo', link: '/data/qwen3-8-flash-next-strix-halo/' },
               ],
             },
           ],
@@ -439,7 +438,7 @@ export default defineConfig({
                 { label: 'RTX Spark', link: '/temata/rtx-spark/' },
               ],
             },
-            { label: 'Qwen3.8 na 128 GB', link: '/temata/qwen3-8-flash-next/' },
+            { label: 'Modely katalogu', link: '/modely/' },
             { label: 'Context engineering', link: '/temata/kontext-engineering/' },
             { label: 'Kvantizace v praxi', link: '/temata/kvantizace-v-praxi/' },
             { label: 'Elektřina, hluk a teplo', link: '/temata/elektrina-hluk-teplo/' },

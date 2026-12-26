@@ -63,35 +63,46 @@ benchmarks and licence terms.
 
 ## How fast it runs
 
+### Current version: oMLX 0.8.9
+
 | Engine / device | Pack | Context | Decode | Prefill | Source |
 |---|---|---|---|---|---|
-| Basalt 0.10.0 / DGX Spark | `Mistral-5-Nano-Preview-MXFP4` | 16K | 46.1 prose / 45.3 conv / 70.2 JSON / 62.2 weighted tok/s | 2,976.6 tok/s | [Basalt run](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/mistral-5-nano/cd6b7a41574c.json) |
-| Basalt 0.10.0 / DGX Spark | `Mistral-5-Nano-Preview-MXFP4` | 64K | — | 2,939.1 tok/s | [Basalt run](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/mistral-5-nano/cd6b7a41574c.json) |
-| Basalt 0.9.0 / RTX Spark notebook | `Mistral-5-Nano-Preview-MXFP4` | 16K | 55.7 prose / 59.1 conv / 87.6 JSON / 77.6 weighted tok/s | 2,348 tok/s | [Basalt run](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/mistral-5-nano/a4a01f293677.json) |
-| Basalt 0.9.0 / RTX Spark notebook | `Mistral-5-Nano-Preview-MXFP4` | 64K | — | 2,712.5 tok/s | [Basalt run](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/mistral-5-nano/a4a01f293677.json) |
 | oMLX 0.8.9 / M5 Max 40c, 128 GB | `oQ4e-mtp` | 16K | 90.5 tok/s | 2,497 tok/s (TTFT 6.56 s) | [oMLX](https://omlx.ai/benchmarks/performance/33m098e2) |
 | oMLX 0.8.9 / M5 Max 40c, 128 GB | `oQ4e-mtp` | 128K | 127.5 tok/s | 2,529 tok/s (TTFT 51.8 s) | [oMLX](https://omlx.ai/benchmarks/performance/uplrgfma) |
-| oMLX 0.8.6rc2 / M5 Max 40c, 128 GB | `oQ4e-mtp` | 4K / 32K / 64K | 132.4 / 86.3 / 73.8 tok/s | — | [oMLX](https://omlx.ai/benchmarks/performance/ag64o9vu) |
 
-- **Basalt / DGX Spark (MXFP4, int8 KV, MTP, v0.10.0):** **46.1 tok/s
-  prose**, **45.3** conversation, **70.2** JSON and **62.2 weighted**
-  decode; prefill **2,976.6 tok/s** at 16K and **2,939.1 tok/s** at 64K.
-  An older v0.9.0 run measured **45.2 tok/s** prose.
-- **Basalt / RTX Spark notebook (Surface Laptop Ultra, Windows 11
-  Arm64, 128 GiB UMA, v0.9.0, MXFP4, preset community-1, soka):** the
-  first upstream Basalt run on an RTX Spark notebook measured **55.7
-  tok/s prose**, **59.1** conversation, **87.6** JSON and **77.6
-  weighted** decode; prefill **2,348 tok/s** at 16K and **2,712.5
-  tok/s** at 64K, with all experts resident. Note that this is v0.9.0,
-  not the current 0.11.
 - **oMLX on M5 Max 40c, 128 GB (`oQ4e-mtp`, v0.8.9):** **127.5 tok/s
   code decode** at 128K with **2,529 tok/s prefill**, TTFT 51.8 s and
   peak MLX memory 59.5 GB. A separate 26 December 2026 0.8.9 session
   with Lightning MTP measured **90.5 tok/s** at 16K with **2,497 tok/s
   prefill**, TTFT 6.56 s and peak MLX 58.2 GB; in the same session 4K
   was 85.4 and 1K 97.4 tok/s, and batch 4× reached **160.0 tok/s**
-  aggregate. An older 0.8.6rc2 session measured 73.8 at 64K, 86.3 at
-  32K and 132.4 at 4K; batch 4× reaches 180.1 and 8× 262.9 tok/s.
+  aggregate.
+
+### Older versions (not current; Basalt 0.11.0 reference-pack run missing)
+
+| Engine / device | Pack | Context | Decode | Prefill | Source |
+|---|---|---|---|---|---|
+| Basalt 0.10.0 (older) / DGX Spark | `Mistral-5-Nano-Preview-MXFP4` | 16K | 46.1 prose / 45.3 conv / 70.2 JSON / 62.2 weighted tok/s | 2,976.6 tok/s | [Basalt run](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/mistral-5-nano/cd6b7a41574c.json) |
+| Basalt 0.10.0 (older) / DGX Spark | `Mistral-5-Nano-Preview-MXFP4` | 64K | - | 2,939.1 tok/s | [Basalt run](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/mistral-5-nano/cd6b7a41574c.json) |
+| Basalt 0.9.0 (older) / RTX Spark notebook | `Mistral-5-Nano-Preview-MXFP4` | 16K | 55.7 prose / 59.1 conv / 87.6 JSON / 77.6 weighted tok/s | 2,348 tok/s | [Basalt run](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/mistral-5-nano/a4a01f293677.json) |
+| Basalt 0.9.0 (older) / RTX Spark notebook | `Mistral-5-Nano-Preview-MXFP4` | 64K | - | 2,712.5 tok/s | [Basalt run](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/mistral-5-nano/a4a01f293677.json) |
+| oMLX 0.8.6rc2 (older) / M5 Max 40c, 128 GB | `oQ4e-mtp` | 4K / 32K / 64K | 132.4 / 86.3 / 73.8 tok/s | - | [oMLX](https://omlx.ai/benchmarks/performance/ag64o9vu) |
+
+- **Basalt / DGX Spark (MXFP4, int8 KV, MTP, older v0.10.0):** **46.1
+  tok/s prose**, **45.3** conversation, **70.2** JSON and **62.2 weighted**
+  decode; prefill **2,976.6 tok/s** at 16K and **2,939.1 tok/s** at 64K.
+  An older v0.9.0 run measured **45.2 tok/s** prose. The current 0.11.0
+  reference-pack run is still missing.
+- **Basalt / RTX Spark notebook (Surface Laptop Ultra, Windows 11
+  Arm64, 128 GiB UMA, older v0.9.0, MXFP4, preset community-1, soka):**
+  the first upstream Basalt run on an RTX Spark notebook measured **55.7
+  tok/s prose**, **59.1** conversation, **87.6** JSON and **77.6
+  weighted** decode; prefill **2,348 tok/s** at 16K and **2,712.5
+  tok/s** at 64K, with all experts resident. This is older v0.9.0, not
+  the current 0.11.
+- **Older oMLX 0.8.6rc2 session:** measured 73.8 at 64K, 86.3 at 32K and
+  132.4 at 4K; batch 4× reached 180.1 and 8× 262.9 tok/s. The current
+  0.8.9 figures are above.
 
 These are public engine or community numbers, not our tests. Speeds
 are tied to the engine version and pack.
@@ -108,7 +119,7 @@ are tied to the engine version and pack.
 
 ## Where next
 
-- [Qwen4-35B-A3B](/models/qwen4-35b-a3b/) — the fast MoE baseline.
+- [Qwen4-35B-A3B](/models/qwen4-35b-a3b/) — the fast MoE choice.
 - [Gemma 4 26B A4B](/models/gemma-4-26b-a4b/) — compact MoE with vision.
 - [Basalt](/engines/basalt/) and [oMLX](/engines/omlx/) — reference
   engines that support it.

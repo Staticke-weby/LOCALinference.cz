@@ -64,34 +64,41 @@ benchmarks and licence terms.
 
 ## How fast it runs
 
+### Current version: oMLX 0.8.9
+
 | Engine / device | Pack | Context | Decode | Prefill | Source |
 |---|---|---|---|---|---|
-| oMLX 0.8.9 / M5 Max 40c, 64 GB | `oQ4e` | 4K | 91.6 tok/s | — | [oMLX](https://omlx.ai/benchmarks/performance/b1sj5du0) |
-| Basalt 0.10.0 / DGX Spark | `Muse-Glimmer-1.5-30B-NVFP4` | 16K | 33.1 prose / 47.0 conv / 169.8 JSON / 87.8 weighted tok/s | 2,693 tok/s | [Basalt run](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/muse-glimmer-1.5-30b/8ee918553f00.json) |
-| Basalt 0.10.0 / DGX Spark | `Muse-Glimmer-1.5-30B-NVFP4` | 64K | — | 2,138.3 tok/s | [Basalt run](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/muse-glimmer-1.5-30b/8ee918553f00.json) |
-| oMLX 0.8.8 / M5 Max 40c, 128 GB | `oQ4e` | 32K | 74.8 tok/s | 1,421 tok/s (TTFT 23.06 s) | [oMLX](https://omlx.ai/benchmarks/performance/csj0noxc) |
-| oMLX 0.8.8 / M5 Max 40c, 128 GB | `oQ4e` | 8K / 16K / 64K | 109.2 / 112.8 / 53.6 tok/s | — | [oMLX](https://omlx.ai/benchmarks/performance/csj0noxc) |
+| oMLX 0.8.9 / M5 Max 40c, 64 GB | `oQ4e` | 4K | 91.6 tok/s | - | [oMLX](https://omlx.ai/benchmarks/performance/b1sj5du0) |
 | oMLX 0.8.9 / M5 Max 40c, 128 GB | `oQ4e` | 32K | 67.0 tok/s | 791 tok/s (TTFT 41.4 s) | [oMLX](https://omlx.ai/benchmarks/performance/5c6p14et) |
-| oMLX 0.8.9 / M5 Max 40c, 128 GB | `oQ4e` | 8K / 16K / 64K / 128K / 195K | 164.0 / 161.3 / 53.2 / 79.3 / 81.6 tok/s | — | [oMLX](https://omlx.ai/benchmarks/performance/5c6p14et) |
+| oMLX 0.8.9 / M5 Max 40c, 128 GB | `oQ4e` | 8K / 16K / 64K / 128K / 195K | 164.0 / 161.3 / 53.2 / 79.3 / 81.6 tok/s | - | [oMLX](https://omlx.ai/benchmarks/performance/5c6p14et) |
 
-- **Basalt / DGX Spark (NVFP4, int8 KV, DFlash 2, v0.10.0):** **33.1 tok/s
-  prose**, **47.0** conversation, **169.8** JSON and **87.8 weighted**
+- **oMLX 0.8.9 on M5 Max 40c, 128 GB (`Muse-Glimmer-1.5-30B-oQ4e`, DFlash,
+  community session, 26 December 2026):** **67.0 tok/s decode** at 32K
+  with **791 tok/s prefill**, TTFT 41.4 s and peak MLX **24.1 GB**. In the
+  same session 8K was **164.0**, 16K 161.3, 64K 53.2, 128K 79.3 and 195K
+  81.6 tok/s; peak MLX was 24.1–26.2 GB, and batch 2× 87.2 / 4× 125.9
+  tok/s. For daily work on a Mac, **8–16K** is the fast point (~161–164
+  tok/s); 32K is ~67 and 64K ~53 tok/s, while 128K+ sits around 79–82
+  tok/s. Prefill remains weak (~600–920 tok/s).
+
+### Older versions (not current; Basalt 0.11.0 reference-pack run missing)
+
+| Engine / device | Pack | Context | Decode | Prefill | Source |
+|---|---|---|---|---|---|
+| Basalt 0.10.0 (older) / DGX Spark | `Muse-Glimmer-1.5-30B-NVFP4` | 16K | 33.1 prose / 47.0 conv / 169.8 JSON / 87.8 weighted tok/s | 2,693 tok/s | [Basalt run](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/muse-glimmer-1.5-30b/8ee918553f00.json) |
+| Basalt 0.10.0 (older) / DGX Spark | `Muse-Glimmer-1.5-30B-NVFP4` | 64K | - | 2,138.3 tok/s | [Basalt run](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/muse-glimmer-1.5-30b/8ee918553f00.json) |
+| oMLX 0.8.8 (older) / M5 Max 40c, 128 GB | `oQ4e` | 32K | 74.8 tok/s | 1,421 tok/s (TTFT 23.06 s) | [oMLX](https://omlx.ai/benchmarks/performance/csj0noxc) |
+| oMLX 0.8.8 (older) / M5 Max 40c, 128 GB | `oQ4e` | 8K / 16K / 64K | 109.2 / 112.8 / 53.6 tok/s | - | [oMLX](https://omlx.ai/benchmarks/performance/csj0noxc) |
+
+- **Basalt / DGX Spark (NVFP4, int8 KV, DFlash 2, older v0.10.0):** **33.1
+  tok/s prose**, **47.0** conversation, **169.8** JSON and **87.8 weighted**
   decode; prefill **2,693 tok/s** at 16K and **2,138.3 tok/s** at 64K.
   Prose is slow for a dense 30B on GB10's narrow memory bandwidth; JSON
   and weighted decode are much higher.
-- **oMLX on M5 Max 40c, 128 GB (`oQ4e`, v0.8.8):** **74.8 tok/s code
+- **oMLX on M5 Max 40c, 128 GB (`oQ4e`, older v0.8.8):** **74.8 tok/s code
   decode** at 32K with **1,421 tok/s prefill**, TTFT 23.06 s and peak
   MLX memory 24.6 GB. Decode is 109.2 at 8K, 112.8 at 16K and 53.6 at
   64K.
-- **oMLX 0.8.9 on M5 Max 40c, 128 GB (`Muse-Glimmer-1.5-30B-oQ4e`,
-  DFlash, community session, 26 December 2026):** **67.0 tok/s decode**
-  at 32K with **791 tok/s prefill**, TTFT 41.4 s and peak MLX **24.1
-  GB**. In the same session 8K was **164.0**, 16K 161.3, 64K 53.2, 128K
-  79.3 and 195K 81.6 tok/s; peak MLX was 24.1–26.2 GB, and batch 2× 87.2
-  / 4× 125.9 tok/s. For daily work on a Mac, **8–16K** is the fast point
-  (~161–164 tok/s); 32K is ~67 and 64K ~53 tok/s, while 128K+ sits around
-  79–82 tok/s. Prefill remains weak (~600–920 tok/s). Older 0.8.8 figures
-  are kept above.
 
 These are public engine or community numbers, not our tests. Speeds
 are tied to the engine version and pack.
@@ -103,8 +110,8 @@ Basalt NVFP4 pack is 17.98 GiB with vision and DFlash 2, and the oMLX
 pack peaks at 23.9 GB at 4K. On **oMLX, M5 Max 40c / 64 GB, 0.8.9**, the
 4K session measured **91.6 tok/s decode** and peak MLX **23.9 GB**.
 Basalt on RTX Spark 64 GB has no public measurement yet, and Halogen
-does not support the model. Qwen3.8 Flash Next and Mistral 5 Nano do not
-fit on 64 GB.
+does not support the model. Qwen3.8 Flash Next (legacy) and Mistral 5
+Nano need 128 GB and do not fit on 64 GB.
 
 ## Where it pays off, and where it does not
 
@@ -118,7 +125,7 @@ fit on 64 GB.
 
 ## Where next
 
-- [Qwen4-35B-A3B](/models/qwen4-35b-a3b/) — the fast MoE baseline.
+- [Qwen4-35B-A3B](/models/qwen4-35b-a3b/) — the fast MoE choice.
 - [Gemma 4 26B A4B](/models/gemma-4-26b-a4b/) — compact MoE with vision.
 - [Basalt](/engines/basalt/) and [oMLX](/engines/omlx/) — reference
   engines that support it.

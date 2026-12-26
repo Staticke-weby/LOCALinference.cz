@@ -16,7 +16,7 @@ const { entry } = Astro.props as {
   frontmatter={{
     title: entry.title,
     description: entry.description,
-    last_verified: new Date('2026-11-05'),
+    last_verified: new Date('2026-12-26'),
   }}
 >
   <p class="li-uvod">{entry.description}</p>
@@ -25,11 +25,11 @@ const { entry } = Astro.props as {
   <h2>Where next</h2>
   <ul>
     <li><a href="/dictionary/">Dictionary overview</a></li>
-    <li><a href="/models/qwen3-8-flash-next/">Qwen3.8 Flash Next</a></li>
-    <li><a href="/devices/compare/">Compare 128GB devices</a></li>
+    <li><a href="/models/">Models overview</a></li>
+    <li><a href="/devices/compare/">Compare 64/128/192GB devices</a></li>
   </ul>
 
-  <p><em>Last verified: 5 November 2026.</em></p>
+  <p><em>Last verified: 26 December 2026.</em></p>
 </StarlightPage>
 
 <style>

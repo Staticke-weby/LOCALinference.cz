@@ -1,7 +1,7 @@
 ---
 title: "TFLOPS: co to je a proč u lokální AI rozhoduje míň, než se zdá"
 description: "TFLOPS je výpočetní výkon čipu. Vysvětlíme, proč u generování textu nestačí, kdy záleží a jak ho srovnat s propustností paměti."
-last_verified: 2026-11-10
+last_verified: 2026-12-26
 sidebar:
   label: TFLOPS
   order: 8
@@ -43,12 +43,13 @@ Základní kontrola je jednoduchá:
 
 > **teoretické tok/s ≈ propustnost paměti / bajty na token**
 
-Qwen3.8 Flash Next má **6B aktivních parametrů**. Při 4bitových
+Legacy Qwen3.8 Flash Next má **6B aktivních parametrů**. Při 4bitových
 vahách se na jeden token čte řádově **3 GB** (6 miliard × 0,5 B).
 DGX Spark má propustnost **273 GB/s**, takže teoretický strop vychází
-kolem **90 tok/s**. Reálná měření jsou **36–70 tok/s** podle
-konfigurace, enginu a MTP. Rozdíl je režie, kvantizace KV cache a to,
-že se nečte jen jeden ideální tensor.
+kolem **90 tok/s**. Reálná měření zůstávají pod stropem a liší se podle
+verze enginu, konfigurace a MTP. Rozdíl je režie, kvantizace KV cache
+a to, že se nečte jen jeden ideální tensor. Qwen4-35B-A3B má 3B aktivní
+parametry, takže čte na token zhruba polovinu dat.
 
 To je [výpočet](/rychlost/roofline/), ne měření. Ukazuje ale, proč
 nemá smysl čekat od vyšších TFLOPS zázrak: pokud je úzkým hrdlem
@@ -107,10 +108,12 @@ Bez těchto tří údajů je TFLOPS jen orientační číslo do marketingu.
 - [Co je decode](/slovnik/vykon/decode/) — fáze, kde se to projeví.
 - [Roofline](/rychlost/roofline/) — jak spočítat strop.
 - [Co je NVFP4](/slovnik/software/nvfp4/) — formát, který mění čísla.
+- [Modely](/modely/) — přehled modelů a jejich aktivních parametrů.
 - [Slovník](/slovnik/) — všechny pojmy na jednom místě.
 
 ## Zdroje
 
 - [NVIDIA — DGX Spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/)
 - [Roofline](/rychlost/roofline/)
-- [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
+- [Qwen4-35B-A3B — model card](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+- [Qwen3.8 Flash Next — model card (legacy)](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)

@@ -3,6 +3,7 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import {
   getDgxSparkOem,
   getRtxNotebookOem,
+  getRtxSparkMiniOem,
   getStrixHaloOem,
 } from '../../../lib/data';
 
@@ -11,12 +12,14 @@ export function getStaticPaths() {
     dgx: { id: 'dgx-spark', nazev: 'DGX Spark' },
     strix: { id: 'strix-halo', nazev: 'Strix Halo' },
     rtxnb: { id: 'rtx-spark-notebook', nazev: 'RTX Spark notebook' },
+    rtxmini: { id: 'rtx-spark-mini', nazev: 'RTX Spark mini' },
   } as const;
 
   const polozky: Array<{ id: string; sku: any; rodina: (typeof rodiny)[keyof typeof rodiny] }> = [];
   for (const sku of getDgxSparkOem()) polozky.push({ id: sku.id, sku, rodina: rodiny.dgx });
   for (const sku of getStrixHaloOem()) polozky.push({ id: sku.id, sku, rodina: rodiny.strix });
   for (const sku of getRtxNotebookOem()) polozky.push({ id: sku.id, sku, rodina: rodiny.rtxnb });
+  for (const sku of getRtxSparkMiniOem()) polozky.push({ id: sku.id, sku, rodina: rodiny.rtxmini });
   return polozky.map((p) => ({ params: { id: p.id }, props: p }));
 }
 
@@ -24,6 +27,7 @@ const rodiny = {
   dgx: { id: 'dgx-spark', nazev: 'DGX Spark' },
   strix: { id: 'strix-halo', nazev: 'Strix Halo' },
   rtxnb: { id: 'rtx-spark-notebook', nazev: 'RTX Spark notebook' },
+  rtxmini: { id: 'rtx-spark-mini', nazev: 'RTX Spark mini' },
 } as const;
 
 const { sku, rodina } = Astro.props as {
@@ -77,9 +81,7 @@ const datum = new Intl.DateTimeFormat('en-US', {
   <h2>What runs on it</h2>
 
   <p>
-    Qwen3.8 Flash Next fits on {sku.pamet_gb} GB of unified memory with a
-    recommended 128K context. Speed and limits are the same as the rest of
-    the {rodina.nazev} family. See the <a href={`/devices/${rodina.id}/`}>family page</a> and the <a href="/models/qwen3-8-flash-next/">model page</a>.
+    With {sku.pamet_gb} GB of unified memory, {sku.pamet_gb >= 128 ? 'all seven catalogue models fit' : 'the five smaller catalogue models fit'}: on 64 GB Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B and Inkling 2 Mini; on 128 GB also Qwen3.8 Flash Next (legacy) and Mistral 5 Nano. Speed and limits are the same as the rest of the {rodina.nazev} family. See the <a href={`/devices/${rodina.id}/`}>family page</a> and the <a href="/models/">model overview</a>.
   </p>
 
   <h2>More</h2>

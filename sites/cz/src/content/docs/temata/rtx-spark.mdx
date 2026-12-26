@@ -39,12 +39,14 @@ RTX Spark začínají na 4 399 USD a notebooky na 5 899,99 USD.
 | Příkon | 45–80 W | 140 W |
 | Česká cena | 144 989–170 990 Kč | 194 990 Kč |
 
-Na 128 GB poběží [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/)
-s [Basaltem](/enginy/basalt/) v balíku `NVFP4-DQ6_K` s int8 KV cache,
-stejně jako na DGX Spark. Ověřený referenční návod je v
-[návodu pro RTX Spark](/navody/rtx-spark/). Katalogové modely první vlny
-(vedle Qwen3.8 Flash Next i [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/)
-a [Qwen3.8-27B](/modely/qwen3-8-27b/)) Basalt na NVIDII podporuje.
+Na 128 GB poběží všech sedm modelů katalogu s [Basaltem](/enginy/basalt/) —
+pět menších (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer
+1.5 30B, Inkling 2 Mini) i Qwen3.8 Flash Next (legacy) v balíku
+`NVFP4-DQ6_K` a Mistral 5 Nano, stejně jako na DGX Spark. Ověřený
+referenční návod je v [návodu pro RTX Spark](/navody/rtx-spark/). Katalog
+vede i 64 GB varianty pro pět menších modelů; Qwen3.8 Flash Next a
+Mistral 5 Nano potřebují 128 GB. Přehled všech sedmi modelů je v
+[katalogu modelů](/modely/).
 
 ## Notebook vs. mini
 
@@ -61,12 +63,14 @@ Notebook je zajímavý tím, že ho vezmete k datům. Mini je na stůl
 a drží výkon i po hodině zátěže, ale v ČR je dnes dražší než notebook
 i než DGX Spark. Rozhoduje tedy software a forma, ne cena.
 
-## Jak rychle běží Qwen3.8 Flash Next
+## Jak rychle běží modely na RTX Spark
 
-**Upstream Basalt zatím nemá pro RTX Spark (N1X) veřejný komunitní běh**
-Qwen3.8 Flash Next — a správci sami uvádějí, že kvalita na Windows není
-změřená. Katalog proto u RTX Sparku neuvádí referenční čísla výkonu;
-uvádí jen doloženou podporu a mezeru v datech. Podrobnosti jsou ve
+**Upstream Basalt zatím nemá pro RTX Spark (N1X) veřejný komunitní běh
+v aktuální verzi 0.11.0 v referenčním balíku** — a správci sami uvádějí,
+že kvalita na Windows není změřená. Katalog proto u RTX Sparku neuvádí
+referenční čísla výkonu; uvádí jen doloženou podporu a mezeru v datech.
+Jediný starší upstream běh je Mistral 5 Nano 0.9.0 na Surface Laptop Ultra
+(historická verze, archiv). Podrobnosti jsou ve
 [všech měřeních](/zdroje/mereni/) a na stránkách zařízení
 [RTX Spark mini](/zarizeni/rtx-spark-mini/) a
 [RTX Spark notebook](/zarizeni/rtx-spark-notebook/).
@@ -79,8 +83,9 @@ Co to znamená v praxi:
   nepřenášejí.
 - **Rozdíl mezi notebookem a miniem** je v trvalém výkonu: mini má
   stálé chlazení, notebook při dlouhé zátěži [throttluje](/slovnik/provoz/throttling/).
-- **Dokud čísla nebudou**, plánujte podle spodní hranice DGX Sparku
-  (stejný čip) se slevou na ARM64/Windows a ověřte si vlastní běh.
+- **Dokud čísla v 0.11.0 nebudou**, plánujte konzervativně a ověřte si
+  vlastní běh; starší čísla z jiných verzí nebo forků nejsou aktuální
+  doporučení.
 
 ## Windows ARM64 a CUDA
 
@@ -200,7 +205,7 @@ Když některý krok nefunguje, počítejte s časem na práci.
 ## Kde je limit
 
 - **Windows ARM64** — méně zralé než Linux/x86.
-- **Chybějící měření** — upstream Basalt nemá pro N1X veřejný běh Qwen3.8 FN.
+- **Chybějící měření** — upstream Basalt nemá pro N1X veřejný běh v aktuální 0.11.0 (existuje jen starší Mistral 5 Nano 0.9.0 v archivu).
 - **Throttling** — notebook není server.
 - **Souběžnost** — jeden box pro 1–4 lidi.
 - **CUDA** — na Arm64 je potřeba CUDA 13.4+ / R616 a část ekosystému chybí.
@@ -230,7 +235,7 @@ Když některý krok nefunguje, počítejte s časem na práci.
 - **Notebook od 144 989 Kč**, stolní mini od 194 990 Kč.
 - **Windows a CUDA** jsou hlavní argument.
 - **Referenční engine je Basalt** (Windows ARM64, CUDA 13.4+ / R616).
-- **Čísla Qwen3.8 FN z upstream Basaltu pro N1X chybí** — je to veřejná mezera.
+- **Čísla v aktuálním Basaltu 0.11.0 pro N1X chybí** — je to veřejná mezera; starší Mistral 5 Nano 0.9.0 je v archivu.
 - **ARM64 a throttling** jsou limity.
 
 ## Kudy dál
@@ -239,7 +244,7 @@ Když některý krok nefunguje, počítejte s časem na práci.
 - [RTX Spark mini](/zarizeni/rtx-spark-mini/) — co víme a co chybí.
 - [Návod pro RTX Spark](/navody/rtx-spark/) — první spuštění.
 - [Basalt](/enginy/basalt/) — referenční engine pro NVIDIA.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — co na něm poběží.
+- [Modely katalogu](/modely/) — všech sedm modelů, co na nich poběží.
 - [CUDA](/slovnik/software/cuda/) — proč na ní záleží.
 - [Throttling](/slovnik/provoz/throttling/) — proč notebook ztrácí výkon.
 

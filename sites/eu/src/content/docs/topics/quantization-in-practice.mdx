@@ -50,11 +50,12 @@ An illustrative **calculation**: a 180B model at 4 bits is about
 90 GB, at 8 bits about 180 GB. The real size is higher because of
 scales, embeddings and KV cache.
 
-## Example: Qwen3.8 Flash Next on 128 GB
+## Example: legacy Qwen3.8 Flash Next on 128 GB
 
-Qwen3.8 Flash Next has 180 billion parameters in total and 6 billion
-active per token (MoE). The reference packs for the catalogue size it
-as follows:
+Qwen3.8 Flash Next (legacy) has 180 billion parameters in total and
+6 billion active per token (MoE). The reference packs for the catalogue
+size it as follows; the five smaller models fit on 64 GB and their
+packs are on [models](/models/):
 
 | Engine and pack | Weight size | Fits in 128 GB? |
 |---|---:|---|
@@ -76,8 +77,8 @@ Weight quantization is only half of the equation. The KV cache grows
 with context length and the number of concurrent requests. Shrinking
 it (for example Basalt `--kv int8` instead of a wider cache, or the KV
 options in Halogen and oMLX) saves memory but may cost accuracy on long
-context. 128K is the recommended operating context for the first-wave
-models; the model maximum is a ceiling, not a working setting.
+context. 128K is the recommended operating context for all seven
+catalogue models; each model maximum is a ceiling, not a working setting.
 
 So the order is gradual:
 
@@ -150,7 +151,7 @@ reference route in this catalogue.
 - [Quantization](/dictionary/software/quantization/) — the term.
 - [NVFP4](/dictionary/software/nvfp4/) — NVIDIA's format.
 - [Engines](/engines/) — Basalt, Halogen and oMLX.
-- [Model](/models/qwen3-8-flash-next/) — what runs on 128 GB.
+- [Models](/models/) — what runs on 128 GB.
 - [Roofline](/speed/roofline/) — the speed ceiling.
 
 ## Sources

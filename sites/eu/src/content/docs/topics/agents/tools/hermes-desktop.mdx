@@ -11,7 +11,7 @@ agent; it is **not a reference engine** on this site.
 
 > **Not the reference route.** Hermes Desktop's one-click local
 > runtime is built on llama.cpp, with a catalogue of smaller models. On
-> the 128GB devices in this catalogue the reference engines are
+> the 64 GB and 128 GB devices in this catalogue the reference engines are
 > [Basalt](/engines/basalt/), [Halogen](/engines/halogen/) and
 > [oMLX](/engines/omlx/). Connect Hermes to their OpenAI-compatible
 > endpoint instead of letting the desktop app manage its own runtime.
@@ -92,9 +92,10 @@ If you want truly offline, turn those tools off.
 
 ## Limits
 
-- **Only models that fit the bundled runtime.** On 128 GB the catalogue
-  targets smaller models than Qwen3.8 Flash Next, unless you count on
-  offload.
+- **Only models that fit the bundled runtime.** It has its own catalogue
+  and does not cover every reference-engine pack; on 128 GB, models that
+  do not fit need offload. For the reference packs see
+  [models](/models/).
 - **Not the reference engine.** Its numbers are not comparable with
   the catalogue and do not appear on device or model pages.
 - **64k minimum** — Hermes refuses a smaller context.
@@ -120,7 +121,7 @@ If you want truly offline, turn those tools off.
 - [OpenCode and OpenChamber](/topics/agents/tools/opencode-and-openchamber/) —
   a harness and a workspace.
 - [Agents](/topics/agents/) — the hub for everything an agent needs.
-- [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) — the baseline model.
+- [Models](/models/) — all seven models in the catalogue.
 
 ## Sources
 

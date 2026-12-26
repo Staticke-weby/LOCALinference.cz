@@ -1,7 +1,7 @@
 ---
 title: "Embeddingy: co to je a jak hledat v dokumentech"
-description: "Embedding je číselný vektor významu textu. Vysvětlíme, jak funguje hledání, jak zapadá do RAG a co znamená pro 128GB box."
-last_verified: 2026-11-10
+description: "Embedding je číselný vektor významu textu. Vysvětlíme, jak funguje hledání, jak zapadá do RAG a co znamená pro 64/128GB box."
+last_verified: 2026-12-26
 sidebar:
   label: Embeddingy
   order: 25
@@ -19,7 +19,8 @@ o „zhotoviteli a objednateli“, aniž by obsahoval přesnou frázi.
 - **Používá se pro sémantické hledání** a [RAG](/slovnik/software/rag/):
   najdi relevantní části dokumentu, které se mají dostat do kontextu.
 - **Není to chat model.** Embedding model je menší a běží i na CPU;
-  na 128GB boxu ho lze provozovat vedle Qwen3.8.
+  na 64 nebo 128GB boxu ho lze provozovat vedle chat modelu (např.
+  Qwen4-35B-A3B na 64 GB, legacy Qwen3.8 Flash Next na 128 GB).
 
 ## Jak to funguje
 
@@ -42,18 +43,18 @@ jazyce a kvalitě chunků.
 Bez embeddingů byste museli posílat celý dokument nebo hledat jen
 podle klíčových slov. S nimi posíláte jen relevantní části.
 
-## Na 128GB boxu
+## Na 64 a 128 GB boxu
 
 - **Embedding model je malý** — často stovky MB až jednotky GB.
 - **Může běžet na CPU** — pro menší objemy nemusí konkurovat
-  Qwen3.8 o GPU.
+  chat modelu o GPU.
 - **Dávkové zpracování** je efektivnější než jeden dokument po druhém.
 - **Paměť** — vektory a index zabírají místo; u velkých archivů
   sledujte RAM i disk.
 
-Qwen3.8 Flash Next není embedding model. Pro hledání se používá
-samostatný model; někteří provideři nabízejí obojí, ale nejsou to
-stejné váhy.
+Chat modely katalogu (včetně legacy Qwen3.8 Flash Next) nejsou
+embedding modely. Pro hledání se používá samostatný model; někteří
+poskytovatelé nabízejí obojí, ale nejsou to stejné váhy.
 
 ## Embeddingy vs. plnotextové hledání
 

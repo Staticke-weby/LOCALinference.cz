@@ -1,6 +1,6 @@
 ---
 title: "DGX Spark: jak spustit lokální AI s Basaltem (návod)"
-description: "Od vybalení po první chat s Qwen3.8 Flash Next na DGX Spark: DGX OS, Basalt 0.11.0 na Linuxu Arm64, balík NVFP4-DQ6_K, konfigurace a připojení klienta."
+description: "Od vybalení po první chat na DGX Spark: DGX OS, Basalt 0.11.0 na Linuxu Arm64, ukázkový balík NVFP4-DQ6_K, konfigurace a připojení klienta. Katalog má sedm modelů."
 last_verified: 2026-12-26
 sidebar:
   label: DGX Spark
@@ -72,10 +72,11 @@ než budete pokračovat.
 
 ## Krok 4: Stažení modelu a spuštění serveru
 
-Referenční balík pro DGX Spark je **`Qwen3.8-Flash-Next`** ve variantě
-**NVFP4-DQ6_K** z repozitáře `jesdga/Qwen3.8-Flash-Next-Basalt` na
-Hugging Face. Je to desítky GB; s NVFP4 a KV cache v `int8` se vejde na
-128 GB.
+**Ukázkový balík v tomto návodu je `Qwen3.8-Flash-Next` (legacy)** ve
+variantě **NVFP4-DQ6_K** z repozitáře `jesdga/Qwen3.8-Flash-Next-Basalt` na
+Hugging Face. Katalog má sedm modelů a Basalt na DGX Sparku podporuje
+všechny — přehled a referenční balíky jsou v [katalogu modelů](/modely/).
+Je to desítky GB; s NVFP4 a KV cache v `int8` se vejde na 128 GB.
 
 ```bash
 export HF_TOKEN="váš_token"
@@ -143,20 +144,15 @@ Pak v klientovi (Open WebUI, OpenCode, `curl`) použijte základ URL
 důvěryhodné sítě; autentizaci a přístupové klíče nastavte podle
 dokumentace Basaltu.
 
-## Jak rychle to poběží (orientačně)
+## Jak rychle to poběží (stav měření)
 
-Upstream Basalt eviduje komunitní běhy Qwen3.8 Flash Next na DGX Sparku
-s balíkem NVFP4 a KV cache `int8` z prosince 2026 (verze enginu v rozsahu
-v0.7–v0.10, fixtura community-1):
-
-- vážený decode **90–102 tok/s**, próza **59–63 tok/s**, strukturovaný
-  výstup (JSON) **108–124 tok/s**,
-- prefill **2,4–2,9 tis. tok/s** (16k a 64k prompt).
-
-Vážený decode je průměr několika úloh, ne próza; pro denní práci se dívejte
-na prózu a kód zvlášť. Čísla platí pro danou verzi enginu, balík a
-nastavení. **Aktuální v0.11.0 je třeba přeměřit** — Basalt mezi verzemi
-měnil výkon i o desítky procent. Nová měření doplníme do
+**Aktuální Basalt 0.11.0 v referenčním balíku zatím bez čísel.** První
+upstream běh 0.11.0 (23. 12. 2026) je jen v ne-referenčním IQ2_XS; běh
+v `NVFP4-DQ6_K` s int8 KV a MTP na 0.11.0 zatím chybí. Starší komunitní
+běhy (verze 0.6.1–0.10.0) jsou historické, najdete je v archivu
+[měření](/zdroje/mereni/) a nepoužívejte je jako aktuální doporučení.
+Čísla jsou vázaná na verzi enginu, balík a nastavení; Basalt mezi verzemi
+mění výkon i o desítky procent. Nová měření pro 0.11.0 doplníme do
 [měření](/zdroje/mereni/), až budou k dispozici.
 
 *Zdroj: [Basalt — komunitní běhy](https://github.com/jesdga95/basalt/tree/main/docs/community)
@@ -180,10 +176,8 @@ všechny platformy.
 
 ## Co dál
 
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — co model zvládne a
-  kolik potřebuje paměti.
-- [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) a
-  [Qwen3.8-27B](/modely/qwen3-8-27b/) — další modely první vlny.
+- [Modely katalogu](/modely/) — všech sedm modelů a co který zvládne
+  (ukázka v návodu je Qwen3.8 Flash Next legacy).
 - [Basalt](/enginy/basalt/) — engine, licence, balíky a verze.
 - [Měření](/zdroje/mereni/) — všechny doložené běhy s podmínkami.
 

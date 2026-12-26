@@ -87,7 +87,9 @@ a logy.
 ## Jak vypadá požadavek
 
 Klient posílá OpenAI-kompatibilní JSON (Basalt, Halogen i oMLX mají
-OpenAI-kompatibilní API):
+OpenAI-kompatibilní API). `"model"` níže je ukázkové ID Qwen3.8 Flash
+Next (legacy); katalog má sedm modelů, použijte ID z `/v1/models`
+([přehled](/modely/)):
 
 ```bash
 curl https://ai.firma.local/v1/chat/completions \
@@ -108,8 +110,9 @@ a jednodušší logování.
 ## Kolik požadavků zvládne
 
 Kapacita se počítá z agregátu, ne z počtu lidí. Ilustrativní
-**výpočet** při ~113 tok/s agregátu (4 streamy kódu, Halogen 0.20.6 na
-Strix Halo) a průměrné odpovědi 400 tokenů:
+**výpočet** při ~113 tok/s agregátu (historické měření 4 streamů kódu,
+Halogen 0.20.6 na Strix Halo; aktuální 0.24.2 zatím bez měření) a
+průměrné odpovědi 400 tokenů:
 
 ```
 požadavků za sekundu ≈ 113 / 400 = 0,28
@@ -167,7 +170,7 @@ kapitola (autentizace, TLS, proxy).
 - [Bezpečnost provozu](/temata/provoz/bezpecnost-provozu/) — obrana.
 - [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
 - [Lokální AI pro firmy](/temata/lokalni-ai-pro-firmy/) — provoz.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — model.
+- [Modely katalogu](/modely/) — všech sedm modelů a co který zvládne.
 
 ## Zdroje
 

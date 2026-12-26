@@ -1,6 +1,6 @@
 ---
 title: "Data a měření: co tvrdí zdroje a co z toho plyne"
-description: "Přehled měření lokální AI na 128GB zařízeních: tři referenční enginy (Basalt, Halogen, oMLX), více modelů, decode, prefill, kontext, konfigurace a vázání na verze."
+description: "Přehled měření lokální AI na 64GB, 128GB a 192GB zařízeních: tři referenční enginy (Basalt, Halogen, oMLX), sedm modelů katalogu, decode, prefill, kontext, konfigurace a vázání na verze."
 last_verified: 2026-12-26
 sidebar:
   label: Přehled měření
@@ -19,13 +19,17 @@ použití.
 
 ## Všechna měření na jednom místě
 
-Tabulka obsahuje každé měření z `data/mereni.yaml` s konfigurací,
-zdrojem a datem. Měření se dělí podle **tří referenčních enginů** —
+Tabulka obsahuje měření z `data/mereni.yaml` s konfigurací, zdrojem a
+datem. Ve výchozím stavu ukazuje jen **aktuální verze referenčních enginů**
+(Basalt 0.11.0, Halogen 0.24.2, oMLX 0.8.9) v **referenčním balíku modelu**;
+starší verze a ne-referenční balíky jsou sbalené v sekci „Starší měření“
+a najdete je i na stránce [všechna měření](/zdroje/mereni/). Enginy jsou
 [Basalt](/enginy/basalt/) pro NVIDIA, [Halogen](/enginy/halogen/) pro AMD
-gfx1151 a [oMLX](/enginy/omlx/) pro Apple Silicon — a podle **modelů
-první vlny**: [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/),
-[Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) a
-[Qwen3.8-27B](/modely/qwen3-8-27b/). Filtr podle zařízení funguje i bez
+gfx1151 a [oMLX](/enginy/omlx/) pro Apple Silicon. Katalog je
+**multi-modelový (sedm modelů)**: na 64 GB běží pět menších (Qwen4-35B-A3B,
+Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B, Inkling 2 Mini),
+Qwen3.8 Flash Next (legacy) a Mistral 5 Nano potřebují 128 GB; přehled je
+v [katalogu modelů](/modely/). Filtr podle zařízení funguje i bez
 JavaScriptu — bez něj se zobrazí všechna měření.
 
 <PrehledMereni />
@@ -68,22 +72,25 @@ nepoužívají jako doporučení ani jako čísla.
 ## Podrobná datová karta
 
 - [Qwen3.8 Flash Next na Strix Halo 128 GB](/data/qwen3-8-flash-next-strix-halo/) —
-  Halogen, výchozí v2, kód 100 / próza 70 tok/s a podmínky měření.
+  historická měření Halogenu 0.20.7/0.23.4 a podmínky; aktuální 0.24.2
+  zatím bez měření.
 
 ## Co u lokální AI ještě chybí
 
-- **Basalt 0.11.0:** přeměřit DGX Spark na aktuální verzi; většina
-  komunitních běhů je ze starších verzí 0.6.x–0.10.0.
+- **Basalt 0.11.0:** referenční balík `NVFP4-DQ6_K` zatím bez měření
+  (první běh 0.11.0 je jen IQ2_XS), chybí i běhy 0.11 pro ostatní modely;
+  většina komunitních běhů je ze starších verzí 0.6.x–0.10.0.
 - **Halogen 0.24.2:** potvrdit čísla na Strix Halu a nezávislé měření
-  na Gorgon Halu (dnes jen starší 0.20.7 od Petronelly).
-- **RTX Spark mini i notebook:** v upstream Basaltu chybí první veřejné
-  měření Qwen3.8 Flash Next, Qwen4-35B-A3B i Qwen3.8-27B.
-- **oMLX:** sjednotit měření referenčního balíku `oQ4e-mtp` na M5 Max
-  128 GB (decode, prefill, TTFT, souběžnost) a ověřit na 0.8.9.
+  na Gorgon Halu (dnes jen starší 0.20.7–0.23.4 v archivu).
+- **RTX Spark mini i notebook:** v upstream Basaltu chybí veřejný běh
+  v aktuální 0.11.0 (jen starší Mistral 5 Nano 0.9.0 v archivu).
+- **oMLX:** doplnit aktuální 0.8.9 pro Gemmu 4 26B A4B (dnes jen starší
+  0.8.6rc2) a širší TTFT/souběžnostní matici na M5 Max 128 GB; u ostatních
+  modelů jsou 0.8.9 session doplněné.
 - **Všechna zařízení:** TTFT na jednotném promptu, souběžnost 4+,
   kvalita a rychlost na 128k–1M kontextu.
-- **Qwen3.8-27B:** Basalt a Halogen mají jen starší verze (0.6.2,
-  0.21.0); aktuální čísla chybí.
+- **Qwen3.8-27B a další modely:** Basalt a Halogen mají pro některé jen
+  starší verze (např. Qwen3.8-27B 0.6.2 a 0.21.0); aktuální čísla chybí.
 
 Celý seznam je v [Co nevíme](/zdroje/co-nevime/) a v
 [registru mezer](https://github.com/Staticke-weby/LOCALinference.cz/blob/main/data/chybi.yaml).

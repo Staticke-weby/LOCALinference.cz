@@ -23,8 +23,9 @@ Flash Next se 180B celkových parametrů.
 - **K čemu je:** rychlý chat, kód, agentní smyčky, dlouhé vstupy do 1M
   kontextu a úlohy, kde rozhoduje čas do prvního tokenu a propustnost.
 - **Kolik lidí obslouží:** díky malým aktivním parametrům zvládne víc
-  souběžných streamů než Qwen3.8 Flash Next; u Halogenu 8 streamů
-  ~238–243 tok/s celkem a 64 streamů 436–449 tok/s (0.22.0).
+  souběžných streamů než Qwen3.8 Flash Next; starší měření Halogenu 0.22.0
+  uvádí 8 streamů ~238–243 tok/s celkem a 64 streamů 436–449 tok/s
+  (aktuální 0.24.2 zatím bez veřejného měření).
 - **Co od něj čekat:** velmi rychlé odpovědi a rezervu paměti na KV cache;
   kvalitu na úrovni menšího modelu, ne 180B modelu.
 - **Kde nestačí:** nejsložitější reasoning a úlohy, kde je potřeba
@@ -128,30 +129,30 @@ a cen je na [64 GB zařízeních](/zarizeni/64gb/).
 
 **Co z čísel plyne pro denní použití:**
 
-- **Basalt / DGX Spark (GB10), komunitní NVFP4 běhy** z v0.7.3–0.10.0:
-  vážený decode 158,8–216,8 tok/s, próza 77,6–105,6, JSON 178,8–290,1;
-  prefill 16k 4 355–7 363 a 64k 4 444–7 182 tok/s. Vážený decode není
+- **Basalt / DGX Spark (GB10):** veřejné komunitní NVFP4 běhy jsou ze
+  starších verzí 0.7.3–0.10.0 (vážený decode 158,8–216,8 tok/s, próza
+  77,6–105,6, JSON 178,8–290,1; prefill 16k 4 355–7 363 a 64k 4 444–7 182
+  tok/s). Pro aktuální 0.11.0 veřejné měření chybí. Vážený decode není
   próza; pro plánování berte spodní hranici prózy.
-- **Halogen / Strix Halo (0.22.0):** greedy jednoho streamu
-  161–163 tok/s, 8 streamů 238–243 tok/s celkem, 64 streamů 436–449
-  tok/s; prefill 3 417–3 856 tok/s na 8k a 3 353–3 601 na 32k.
-  Drafting je zapnutý, čísla jsou bez HTTP fronty.
+- **Halogen / Strix Halo:** měření jsou ze starších verzí 0.22.0 a 0.23.4;
+  aktuální 0.24.2 zatím bez veřejného měření. Výrobce pro 0.22.0 uvádí
+  greedy jednoho streamu 161–163 tok/s, 8 streamů 238–243 tok/s celkem,
+  64 streamů 436–449 tok/s; prefill 3 417–3 856 tok/s na 8k a 3 353–3 601
+  na 32k. Drafting je zapnutý, čísla jsou bez HTTP fronty.
 - **Halogen / Strix Halo, nezávislý test (0.23.4):** Pondhouse Data
   22. 12. 2026 naměřili 4 uživatelům 190,2 tok/s celkem (52,4 na stream),
   16 streamům 465,6 tok/s, 32 streamům 511,0 tok/s; 126 tisíc tokenů
   přečteno za 40,17 s (~3 138 tok/s). Bez `strict` prošel 5/6 úloh.
-- **oMLX / M5 Max 40c, 128 GB, `oQ4e-mtp` (0.8.5):** decode 144,6 tok/s
-  na 4k, 178,9 na 32k a 107,7 na 128k; prefill 3 860 / 5 126 / 4 252
-  tok/s na 4k / 32k / 128k; peak paměti 36,3 GB na 32k; batch 8×
-  333,5 tok/s celkem. Novější session 0.8.9 s DFlash + INT8 Activation
-  Prefill dává na 16k 223,1 tok/s (prefill 6 575, TTFT 2,49 s, peak
-  34,9 GB), na 1k 154,0 a 4k 122,6. Jiná session 0.8.9 s TurboQuant
-  KV 8-bit + Lightning MTP dává na 64k 139,9 tok/s, na 128k 124,7 a na
-  195k 115,2 (peak 37,0 GB). Komunitní single-run, s 0.8.5 nesčítat.
-- **oMLX / M5 Max 40c, 128 GB, novější komunitní test Jacar (0.8.6rc2,
-  768tokené kódové odpovědi):** 212,8 tok/s s Lightning MTP a 232,3
-  s DFlash2; metoda je jiná než benchmark 0.8.5 i 0.8.9 session, čísla se
-  nesčítají.
+- **oMLX / M5 Max 40c, 128 GB, `oQ4e-mtp`:** aktuální 0.8.9 dává na 16k
+  223,1 tok/s (DFlash + INT8 Activation Prefill; prefill 6 575, TTFT
+  2,49 s, peak 34,9 GB), na 1k 154,0 a 4k 122,6. Jiná session 0.8.9
+  s TurboQuant KV 8-bit + Lightning MTP dává na 64k 139,9 tok/s, na 128k
+  124,7 a na 195k 115,2 (peak 37,0 GB). Starší 0.8.5 dávala 144,6 tok/s
+  na 4k, 178,9 na 32k a 107,7 na 128k; s 0.8.9 ji nesčítat.
+- **oMLX / M5 Max 40c, 128 GB, nezávislý test Jacar (0.8.6rc2, 768tokené
+  kódové odpovědi):** 212,8 tok/s s Lightning MTP a 232,3 s DFlash2; je
+  to starší verze než 0.8.9 a jiná metoda měření než benchmarky výše,
+  čísla se nesčítají.
 - **RTX Spark:** v upstream Basaltu není žádný komunitní běh tohoto
   modelu na N1X. Podpora je dokumentovaná, čísla chybí — je to otevřená
   mezera.
@@ -182,7 +183,9 @@ a cen je na [64 GB zařízeních](/zarizeni/64gb/).
 
 ## Kudy dál
 
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — základní model katalogu.
+- [Modely katalogu](/modely/) — sedm modelů a jejich balíky.
+- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — starší MoE model
+  (legacy) se 180B celkem.
 - [Qwen3.8-27B](/modely/qwen3-8-27b/) — dense kompromis.
 - [Enginy: Basalt, Halogen, oMLX](/enginy/) — referenční enginy.
 - [Proč MoE](/modely/proc-moe/) — proč rozhodují aktivní parametry.

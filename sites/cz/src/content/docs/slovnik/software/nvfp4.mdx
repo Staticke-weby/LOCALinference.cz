@@ -1,6 +1,6 @@
 ---
 title: "NVFP4: co to je a proč se používá na DGX Spark"
-description: "NVFP4 je 4bitový formát NVIDIA pro běh modelů na Blackwellu. Vysvětlíme, co znamená pro Qwen3.8 Flash Next, jak se liší od balíků Halogenu a oMLX a kdy kvalita bolí."
+description: "NVFP4 je 4bitový formát NVIDIA pro běh modelů na Blackwellu. Vysvětlíme, co znamená pro modely katalogu, jak se liší od balíků Halogenu a oMLX a kdy kvalita bolí."
 last_verified: 2026-12-26
 sidebar:
   label: NVFP4
@@ -16,8 +16,9 @@ nefunguje.
 
 - **NVFP4 = 4 bity na váhu** plus sdílené škálování po blocích, které
   drží rozsah hodnot.
-- **Qwen3.8 Flash Next v NVFP4 má ~101 GB**, takže na 128GB boxu
-  zbyde zhruba 27 GB na KV cache a režii.
+- **Na 64 GB stačí menším modelům**: Qwen4-35B-A3B má v NVFP4
+  kolem 20 GB. Qwen3.8 Flash Next (legacy) v NVFP4 zabírá ~101 GB,
+  takže potřebuje 128GB box a zbude zhruba 27 GB na KV cache a režii.
 - **Je vázaný na NVIDIA Blackwell** a referenční engine
   [Basalt](/enginy/basalt/). Na Strix Halo nebo Macu ho nespustíte.
 
@@ -35,7 +36,7 @@ výsledná velikost není přesně čtvrtina BF16, ale o něco víc.
 
 ## Srovnání referenčních balíků
 
-| Platforma / engine | Balík | Qwen3.8 FN | Hardware | Přenositelnost |
+| Platforma / engine | Balík | Qwen3.8 FN (legacy) | Hardware | Přenositelnost |
 |---|---|---:|---|---|
 | **Basalt** | `NVFP4-DQ6_K` + int8 KV | ~101 GB | NVIDIA Blackwell | jen NVIDIA |
 | **Halogen** | výchozí `v2` `.hgn` (+ ngram, drafter) | ~62,1 GiB váhy + 47,7 GiB ngram (paged) | AMD gfx1151 | jen AMD gfx1151, Linux |
@@ -48,7 +49,7 @@ ne z našeho měření.
 ## Proč ~101 GB
 
 Kdyby šlo jen o 180 miliard parametrů × 0,5 bajtu, vyšlo by ~90 GB.
-Jenže Qwen3.8 Flash Next má 125B hlavní model, 51B N-gram embedding
+Jenže legacy Qwen3.8 Flash Next má 125B hlavní model, 51B N-gram embedding
 a 4B MTP. NVFP4 navíc potřebuje škály, metadata a další režii. Proto
 je výsledek kolem 101 GB. Po načtení na 128GB boxu zbývá zhruba
 **27 GB** na [KV cache](/slovnik/pamet/kv-cache/), aktivace a systém.
@@ -60,7 +61,8 @@ KV cache.
 ## Kde se potká
 
 - **[Basalt](/enginy/basalt/) 0.11.0** na DGX Spark — referenční balík
-  `NVFP4-DQ6_K`.
+  `NVFP4-DQ6_K`. Veřejné měření na 0.11.0 je zatím publikované jen pro
+  `IQ2_XS`; měření referenčního NVFP4-DQ6_K na 0.11.0 čeká na přeměření.
 - **Blackwell GPU** — formát je vázaný na hardware NVIDIA.
 - **RTX Spark** — Basalt pro Windows Arm64 (CUDA 13.4+ / R616);
   čísla z N1X zatím chybí.
@@ -100,11 +102,12 @@ formátem. Na Macu oMLX s MLX kvantizací.
 - [Co je GGUF](/slovnik/software/gguf/) — formát starých enginů.
 - [Basalt](/enginy/basalt/) — referenční engine, který NVFP4 používá.
 - [Co je KV cache](/slovnik/pamet/kv-cache/) — co zbývá po načtení.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — kolik zabere.
+- [Modely](/modely/) — přehled modelů a jejich balíků.
+- [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) — NVFP4 balík ~20 GB na 64 GB.
 
 ## Zdroje
 
 - [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt)
 - [NVIDIA — Qwen3.8 Flash Next FP4 Local](https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local)
-- [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
+- [Qwen3.8 Flash Next — model card (legacy)](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
 - [NVIDIA — DGX Spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/)

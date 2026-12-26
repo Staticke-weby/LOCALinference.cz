@@ -1,6 +1,6 @@
 ---
 title: "Kolik stojí lokální AI v roce 2026: ceny, provoz a TCO"
-description: "Ceny 128GB a 192GB AI strojů v Kč a USD, co se platí zvlášť a jak spočítat, kdy se lokální AI vyplatí proti cloudu."
+description: "Ceny 64GB, 128GB a 192GB AI strojů v Kč a USD, co se platí zvlášť a jak spočítat, kdy se lokální AI vyplatí proti cloudu. Katalog má sedm modelů."
 last_verified: 2026-12-26
 sidebar:
   label: Cena lokální AI
@@ -10,13 +10,17 @@ sidebar:
 import AlzaCena from '../../../components/AlzaCena.astro';
 
 Ceny hotových 128GB strojů se v ČR pohybují od **119 990 Kč** do
-**300 490 Kč** včetně DPH. Za tuto cenu dostanete stroj, na kterém
-poběží [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/). Není to cena
-za model ani za uživatele — a není to konečná cena provozu.
+**300 490 Kč** včetně DPH. Katalog je **multi-modelový (sedm modelů)**:
+na **64 GB** se vejdou menší modely (Mac Studio 64 GB od 108 990 Kč),
+[Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) (legacy) a
+[Mistral 5 Nano](/modely/mistral-5-nano/) potřebují **128 GB**. Není to
+cena za model ani za uživatele — a není to konečná cena provozu.
 
 ## Rychlá odpověď
 
-- **Nejlevnější 128GB box** je dnes Strix Halo za 119 990 Kč vč. DPH.
+- **Nejlevnější 128GB box** je dnes Strix Halo za 119 990 Kč vč. DPH;
+  64 GB konfigurace (na pět menších modelů) začínají na Mac Studiu 64 GB
+  za 108 990 Kč, GMKtec EVO-X2 64 GB je kolem 50 tis. Kč jako odhad z USD.
 - **CUDA a DGX OS** začínají na 179 990 Kč; notebook s Windows od
   144 989 Kč.
 - **Provoz není jen elektřina.** Počítejte správu, zálohy, záruku a
@@ -43,6 +47,15 @@ jsou uvedené v závorce jako list price bez DPH a dopravy.
 u některých modelů se navíc liší konfigurace. Stolní RTX Spark je
 v Česku výjimka: stojí 194 990 Kč, tedy **víc než DGX Spark**, i když
 v USA je pořadí opačné (desktop od 4 399 USD, notebook od 5 899,99 USD).
+
+**64 GB konfigurace** pro pět menších modelů katalogu (Qwen4-35B-A3B,
+Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B, Inkling 2 Mini):
+Mac Studio 64 GB **108 990 Kč**, RTX Spark mini 64 GB **129 990 Kč**,
+Surface Laptop Ultra (RTX Spark notebook) 64 GB **133 990 Kč**,
+MacBook Pro 64 GB **247 990 Kč**; GMKtec EVO-X2 64 GB (Strix Halo) je
+2 199,99 USD bez DPH, česká cena není doložená (odhad ≈ 50 193 Kč).
+Qwen3.8 Flash Next a Mistral 5 Nano vyžadují 128 GB a jejich referenční
+balíky se na 64 GB nevejdou. Detaily na [64 GB zařízeních](/zarizeni/64gb/).
 
 ## Co je v ceně a co ne
 
@@ -213,6 +226,7 @@ zapomíná na **správu a školení**, protože nejsou na faktuře.
 
 ## Jak ušetřit bez ztráty použitelnosti
 
+- **64 GB místo 128 GB**, pokud stačí pět menších modelů.
 - **128 GB místo 192 GB**, pokud nepotřebujete delší kontext.
 - **Jeden stroj pro tým** místo jednoho na osobu.
 - **1 TB SSD** místo 4 TB, pokud modely stahujete postupně.
@@ -255,7 +269,7 @@ už dnes ztrácíte čas ruční prací.
 - [Výběr podle rozpočtu](/vyber/rozpocet/) — co za kterou cenu.
 - [Srovnání zařízení](/zarizeni/srovnani/) — parametry vedle sebe.
 - [Kalkulačka](/rychlost/kalkulacka/) — jak dlouho se čeká.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — co na stroji poběží.
+- [Modely katalogu](/modely/) — všech sedm modelů a co na stroji poběží.
 - [Power limit](/slovnik/provoz/power-limit/) — jak příkon mění hluk a teplotu.
 - [Elektřina, hluk a teplo](/temata/elektrina-hluk-teplo/) — roční spotřeba.
 - [Kvantizace](/slovnik/software/kvantizace/) — jak ušetřit paměť.

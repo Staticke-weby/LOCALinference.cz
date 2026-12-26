@@ -8,16 +8,18 @@ last_verified: 2026-12-26
 platform**: **Basalt** for NVIDIA (DGX Spark, RTX Spark), **Halogen** for AMD
 gfx1151 (Strix Halo, Gorgon Halo) and **oMLX** for Apple Silicon (Mac Studio,
 MacBook Pro). Every number in the catalogue comes from that engine and is tied
-to its version, the model version and the pack. Other engines (Ollama, LM
-Studio, vLLM, llama.cpp, TensorFold, forks) are not recommended and are not a
-source of catalogue numbers.
+to its version, the model version and the pack. The catalogue has seven
+models: five smaller models fit 64 GB, while Qwen3.8 Flash Next (legacy)
+and Mistral 5 Nano need 128 GB. Other engines (Ollama, LM Studio, vLLM,
+llama.cpp, TensorFold, forks) are not recommended and are not a source of
+catalogue numbers.
 
 > **This is third-party data, not our own measurement.** Engine data is
 > cited with version and date; details in the [methodology](/about/methodology/).
 
 ## Which engine belongs where
 
-| Platform | Catalogue devices | Reference engine | Licence | Default Qwen3.8 Flash Next pack |
+| Platform | Catalogue devices | Reference engine | Licence | Reference pack for Qwen3.8 Flash Next (legacy) |
 |---|---|---|---|---|
 | NVIDIA | DGX Spark, RTX Spark mini, RTX Spark laptop | [Basalt](/engines/basalt/) | MIT | `NVFP4-DQ6_K` + `--kv int8` |
 | AMD gfx1151 | Strix Halo, Gorgon Halo | [Halogen](/engines/halogen/) | proprietary EULA (free) | v2 `.hgn` checkpoint (4.16 bpw) |
@@ -36,7 +38,7 @@ source of catalogue numbers.
 ## Read next
 
 - [Basalt](/engines/basalt/) · [Halogen](/engines/halogen/) · [oMLX](/engines/omlx/)
-- [Models](/models/) — Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B
+- [Models](/models/) — all seven, from 64 GB models to legacy Qwen3.8 Flash Next and Mistral 5 Nano on 128 GB
 - [Devices](/devices/compare/) · [Guides](/guides/) · [Data](/data/)
 
 ## Sources

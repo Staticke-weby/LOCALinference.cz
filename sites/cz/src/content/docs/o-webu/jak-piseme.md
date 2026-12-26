@@ -48,8 +48,9 @@ jestli se mu to vyplatí.
 
 ## Co je na webu a co ne
 
-- **Ano:** hotová zařízení, současné MoE modely (Qwen3.8 Flash Next,
-  Qwen4-35B-A3B, Qwen3.8-27B a další podle matice podpory), rychlost,
+- **Ano:** hotová zařízení, současné modely katalogu (sedm modelů: Qwen4-35B-A3B,
+  Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B, Inkling 2 Mini,
+  Mistral 5 Nano a Qwen3.8 Flash Next legacy; přehled na /modely/), rychlost,
   TTFT, prefill, kontext, ceny, zdroje.
 - **Ne:** stavba PC, trénink modelů, historické modely jako doporučení,
   obecné AI novinky, návody na stavbu z komponent.

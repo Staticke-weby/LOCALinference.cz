@@ -51,9 +51,10 @@ u opakovaných dotazů.
 
 ## Co z toho plyne pro 128 GB
 
-Qwen3.8 Flash Next v NVFP4 má podle model cardu zhruba **101 GB**.
-Na 128GB boxu zbývá kolem **27 GB** na KV cache, aktivace a režii.
-Stejná fyzika paměti platí pro všechny enginy:
+Legacy Qwen3.8 Flash Next v NVFP4 má podle model cardu zhruba **101 GB**.
+Na 128GB boxu zbývá kolem **27 GB** na KV cache, aktivace a režii;
+menší modely na 64 GB (např. Qwen4-35B-A3B v NVFP4 ~20 GB) mají rezervu
+větší. Stejná fyzika paměti platí pro všechny enginy:
 
 - **Jeden uživatel, 128k kontext** — pohodlně.
 - **Víc uživatelů, kratší kontext** — ano, ale každý požadavek bere
@@ -98,7 +99,7 @@ enginy — viz [API server](/temata/provoz/api-server/).
 - [oMLX](/enginy/omlx/) — referenční engine pro Apple Silicon.
 - [Co je llama.cpp](/slovnik/software/llamacpp/) — jiný starší engine, také
   není referenční.
-- [Co je NVFP4](/slovnik/software/nvfp4/) — formát pro 128 GB.
+- [Co je NVFP4](/slovnik/software/nvfp4/) — formát pro NVIDIA Blackwell.
 - [Metodika](/o-webu/metodika/) — proč čísla vážeme na verzi a balík.
 
 ## Zdroje

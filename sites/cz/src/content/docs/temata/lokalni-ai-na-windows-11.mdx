@@ -31,11 +31,12 @@ referenční a u Strix Halo je referenční cesta nativní Linux.
 - **Strix Halo na Windows** — provozovatelné (komunitní llama.cpp/ROCm
   nebo Lemonade), ale není to referenční cesta. Kdo chce referenční
   Halogen, potřebuje nativní Linux (ne WSL2).
-- **Qwen3.8 Flash Next** na RTX Sparku v balíku Basaltu
-  `NVFP4-DQ6_K` + int8 KV cache. Na Strix Halo ve Windows mimo
-  referenční balíky.
-- **Modely katalogu** — [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/),
-  [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/), [Qwen3.8-27B](/modely/qwen3-8-27b/).
+- **Modely katalogu** — všech sedm: na 128 GB s Basaltem Qwen3.8 Flash Next
+  (legacy) v balíku `NVFP4-DQ6_K` + int8 KV, Qwen4-35B-A3B, Qwen3.8-27B,
+  Gemma 4 26B A4B, Mistral 5 Nano, Muse Glimmer 1.5 30B a Inkling 2 Mini
+  ([přehled](/modely/)); na 64 GB pět menších. Na Strix Halo s Windows
+  mimo referenční balíky. Na Strix Halo s nativním Linuxem a Halogenem
+  podporuje Halogen jen Qwen3.8 Flash Next, Qwen4-35B-A3B a Qwen3.8-27B.
 
 Staré enginy (Ollama, LM Studio, vLLM port pro Windows, llama.cpp) jsou
 jiná cesta a nejsou referenční. Vysvětlení, co to je, je ve
@@ -77,7 +78,7 @@ jiná cesta a nejsou referenční. Vysvětlení, co to je, je ve
 - [Strix Halo](/zarizeni/strix-halo/) — referenční cesta je nativní Linux.
 - [Návod pro RTX Spark](/navody/rtx-spark/) — první spuštění na Windows.
 - [Návod pro Strix Halo](/navody/strix-halo/) — nativní Linux + Halogen.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — model katalogu.
+- [Modely katalogu](/modely/) — všech sedm modelů a jejich podpora enginy.
 - [WSL2](/slovnik/software/wsl2/) — proč Halogen ve WSL2 neběží.
 
 ## Zdroje

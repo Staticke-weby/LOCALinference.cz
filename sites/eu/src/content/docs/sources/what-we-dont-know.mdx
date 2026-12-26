@@ -17,31 +17,33 @@ everything. These are the main ones as of 26 December 2026.
   Halo 64 GB** (GMKtec EVO-X2), and **no separate MacBook Pro 64 GB
   measurement** (it has the same M5 Max 40c chip as the Mac Studio
   64 GB). The 64 GB tier is only for those five smaller models;
-  Qwen3.8 Flash Next and Mistral 5 Nano remain 128 GB. See the
+  Qwen3.8 Flash Next (legacy) and Mistral 5 Nano remain 128 GB. See the
   [64 GB devices page](/devices/64gb/).
 - **RTX Spark (mini and notebook)** — Basalt officially supports
   Windows 11 Arm64, but there is no upstream community run of Qwen3.8
-  Flash Next on N1X. The first upstream run on the notebook is Mistral 5
-  Nano on Basalt 0.9.0 (prose 55.7 tok/s, prefill 2,348/2,712 tok/s at
-  16K/64K); Qwen3.8 Flash Next numbers are still missing.
+  Flash Next (legacy) on N1X. The first upstream run on the notebook is
+  Mistral 5 Nano on older Basalt 0.9.0 (prose 55.7 tok/s, prefill
+  2,348/2,712 tok/s at 16K/64K); current 0.11 numbers are still missing.
 - **Basalt on DGX Spark (0.11.0)** — the first public 0.11.0 run is
-  Qwen3.8 Flash Next in the IQ2_XS quantization (not the reference
-  `NVFP4-DQ6_K` pack); the reference pack and 0.11.0 runs for
-  Qwen4-35B-A3B and Qwen3.8-27B are still missing.
-- **Halogen on Strix Halo (0.24.2)** — the published vendor figures are
-  from 0.20.7 (with 0.22.0 confirming the same quality and speed); an
-  independent Pondhouse test exists for 0.23.4, but 0.24.2 still needs
-  re-measuring.
-- **Halogen on Gorgon Halo** — only an independent Petronella test on
-  Halogen 0.20.7; no independent test on 0.24.2, and the vendor does
-  not name Gorgon Halo specifically.
-- **oMLX 0.8.9 on M5 Max 128 GB** — basic 0.8.9 sessions are now in the
-  data for Qwen3.8 Flash Next, Qwen4-35B-A3B and Qwen3.8-27B, plus
-  Mistral 5 Nano, Muse Glimmer 1.5 and Inkling 2 Mini; Gemma 4 26B A4B
-  on 0.8.9 and a broader TTFT/concurrency matrix are still missing.
-- **Second-wave models and candidates** — four models have pages and data
-  now; Gemma 4 26B A4B still lacks a Basalt DGX Spark run and newer oMLX
-  0.8.9 128GB session. New candidates (Hy4-flash, Hy4.1-flash,
+  Qwen3.8 Flash Next (legacy) in the IQ2_XS quantization (not the reference
+  `NVFP4-DQ6_K` pack); the reference-pack run and 0.11.0 runs for
+  Qwen4-35B-A3B, Qwen3.8-27B and the other catalogue models are still
+  missing.
+- **Halogen on Strix Halo (0.24.2)** - the published vendor figures are
+  from older 0.20.7 (with older 0.22.0 confirming the same quality and
+  speed); an independent Pondhouse test exists for older 0.23.4, but the
+  current 0.24.2 still needs re-measuring.
+- **Halogen on Gorgon Halo** - only an independent Petronella test on
+  older Halogen 0.20.7; no independent test on current 0.24.2, and the
+  vendor does not name Gorgon Halo specifically.
+- **oMLX 0.8.9 on M5 Max 128 GB** - basic 0.8.9 sessions are now in the
+  data for Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B and Qwen3.8-27B,
+  plus Mistral 5 Nano, Muse Glimmer 1.5 and Inkling 2 Mini; Gemma 4 26B
+  A4B on 0.8.9 and a broader TTFT/concurrency matrix are still missing.
+- **Other catalogue models and candidates** - the four additional models
+  (Gemma 4 26B A4B, Mistral 5 Nano, Muse Glimmer 1.5 30B, Inkling 2 Mini)
+  have pages; Gemma 4 26B A4B still lacks a Basalt DGX Spark run and a
+  current oMLX 0.8.9 session. New candidates (Hy4-flash, Hy4.1-flash,
   ERNIE-5.5-Flash, GLM-5.3-Flash, DeepSeek-V4.1-Flash, MiniMax M3) are
   tracked in the discovery registry until model card, licence, engine
   support and target-device speed are verified; desktop RTX runs are not
@@ -81,7 +83,7 @@ we add it with a source and a date and close the gap entry.
 - [Sources](/sources/sources/) — what we track and how often.
 - [Engines](/engines/) — Basalt, Halogen and oMLX.
 - [Methodology](/about/methodology/) — how we work.
-- [Model](/models/qwen3-8-flash-next/) — known limits.
+- [Models](/models/) — known limits.
 
 ## Sources
 

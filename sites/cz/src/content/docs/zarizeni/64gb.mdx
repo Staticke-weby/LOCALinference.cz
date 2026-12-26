@@ -1,6 +1,6 @@
 ---
 title: "64 GB unified memory: která zařízení a co na nich poběží"
-description: "64GB konfigurace Mac Studio, MacBook Pro, RTX Spark mini/notebook a GMKtec EVO-X2: české ceny, odkazy, měření oMLX 0.8.9 a seznam modelů, které se na 64 GB vejdou. Qwen3.8 Flash Next a Mistral 5 Nano potřebují 128 GB."
+description: "64GB konfigurace Mac Studio, MacBook Pro, RTX Spark mini/notebook a GMKtec EVO-X2: české ceny, odkazy, měření oMLX 0.8.9 (u Gemmy 4 jen starší 0.8.6rc2) a seznam modelů, které se na 64 GB vejdou. Qwen3.8 Flash Next a Mistral 5 Nano potřebují 128 GB."
 last_verified: 2026-12-26
 sidebar:
   label: 64 GB zařízení
@@ -44,7 +44,7 @@ orientační odhad bez DPH a dopravy. Odkazy na prodejce jsou jen na
 |---|---|---|---|---|---|
 | [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) | Basalt NVFP4 ~20 GB; Halogen ht4 18,4 GB (+ 20,5 GB paged ngram tabulka); oMLX oQ4e-mtp peak 22,3 GB | podle balíku ano; měření chybí | podle balíku ano (ht4, nižší KV pool); měření chybí | **ano, měřeno** | 4K 124,7 tok/s, peak 22,3 GB (0.8.9) |
 | [Qwen3.8-27B](/modely/qwen3-8-27b/) | Basalt QUASAR-NVFP4; Halogen ht4 12,8 GiB; oMLX oQ4e-mtp peak 19,6 GB | podle balíku ano; měření chybí | podle balíku ano; měření chybí | **ano, měřeno** | 4K 58,6 tok/s, peak 19,6 GB (0.8.9) |
-| [Gemma 4 26B A4B](/modely/gemma-4-26b-a4b/) | Basalt NVFP4-F8 17,2 GiB; oMLX oQ4e-mtp peak 17,6 GB | podle balíku ano; měření chybí | ne (nepodporuje) | **ano, měřeno** | 4K 133,4 tok/s, peak 17,6 GB (0.8.6rc2) |
+| [Gemma 4 26B A4B](/modely/gemma-4-26b-a4b/) | Basalt NVFP4-F8 17,2 GiB; oMLX oQ4e-mtp peak 17,6 GB | podle balíku ano; měření chybí | ne (nepodporuje) | **jen starší 0.8.6rc2** | 4K 133,4 tok/s, peak 17,6 GB (0.8.6rc2; aktuální 0.8.9 zatím bez měření) |
 | [Muse Glimmer 1.5 30B](/modely/muse-glimmer-1-5-30b/) | Basalt NVFP4 17,98 GiB; oMLX oQ4e peak 23,9 GB | podle balíku ano; měření chybí | ne (nepodporuje) | **ano, měřeno** | 4K 91,6 tok/s, peak 23,9 GB (0.8.9) |
 | [Inkling 2 Mini](/modely/inkling-2-mini/) | Basalt NVFP4-MX8 19,6 GB; oMLX oQ4e-mtp peak 19,5 GB | podle balíku ano; měření chybí | ne (jen starý preview, non-referenční) | **ano, měřeno** | 4K 107,4 tok/s, peak 19,5 GB (0.8.9) |
 | [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) | Basalt 101 GB; Halogen v2 62,1 GiB váhy + 47,7 GiB tabulka; oMLX 100,275 GiB | ne | ne (62,1 GiB váhy) | ne (100,275 GiB balík) | — |
@@ -54,7 +54,9 @@ orientační odhad bez DPH a dopravy. Odkazy na prodejce jsou jen na
 (peak oMLX 17–24 GB) a dají se na nich provozovat jeden až dva lidé.
 **Qwen3.8 Flash Next a Mistral 5 Nano zůstávají jen na 128 GB** — jejich
 referenční balíky jsou na 64 GB příliš velké. Měření na 64 GB existují
-zatím jen pro oMLX (M5 Max 40c); Basalt na RTX Sparku 64 GB a Halogen na
+zatím jen pro oMLX (M5 Max 40c): čtyři session na 0.8.9 (Qwen4, Qwen3.8-27B,
+Muse Glimmer, Inkling 2 Mini) a u Gemmy 4 jen starší 0.8.6rc2; aktuální
+0.8.9 číslo pro Gemmu chybí. Basalt na RTX Sparku 64 GB a Halogen na
 Strix Halu 64 GB jsou otevřené mezery. Pro delší kontext počítejte s
 tím, že KV cache ubírá z menší rezervy: měřené session jsou při 4K,
 32K–64K je praktický strop pro vyzkoušení, ne slib 128K.
@@ -69,11 +71,11 @@ tím, že KV cache ubírá z menší rezervy: měřené session jsou při 4K,
   skladem > 5 ks, kód `TL020a7g`); Alza uvádí M5 Max 18jádrové CPU a
   40jádrovou GPU.
 - **Engine:** [oMLX](/enginy/omlx/) 0.8.9, balík `oQ4e-mtp` / `oQ4e`.
-- **Měření:** pět oMLX session na M5 Max 40c / 64 GB níže; peak MLX
-  17,6–23,9 GB. Vejde se Qwen4, Qwen3.8-27B, Gemma 4, Muse Glimmer i
-  Inkling 2 Mini.
+- **Měření:** čtyři oMLX session 0.8.9 na M5 Max 40c / 64 GB a starší
+  0.8.6rc2 u Gemmy 4 níže; peak MLX 17,6–23,9 GB. Vejde se Qwen4,
+  Qwen3.8-27B, Muse Glimmer i Inkling 2 Mini; u Gemmy 4 chybí aktuální 0.8.9.
 - **Rodina:** [Mac Studio 128 GB](/zarizeni/mac-studio/) je o 39 000 Kč
-  dražší (147 990 Kč) a jako jediná nese i Qwen3.8 Flash Next.
+  dražší (147 990 Kč) a vejde se na ni i Qwen3.8 Flash Next a Mistral 5 Nano.
 
 <a id="macbook-pro-64"></a>
 
@@ -159,10 +161,11 @@ v [registru mezer](/zdroje/co-nevime/) jako otevřená položka.
 <TabulkaMereni zarizeni="mac-studio-64" />
 
 **Poznámka:** výše jsou všechny veřejné 64GB záznamy v katalogu —
-komunitní oMLX session na M5 Max 40c / 64 GB (24.–26. 12. 2026).
-Měření Basaltu na RTX Sparku mini/notebooku 64 GB ani Halogenu na
-Strix Halu 64 GB zatím nejsou veřejná; jsou zapsaná jako otevřená
-mezera v [registru mezer](/zdroje/co-nevime/).
+čtyři komunitní oMLX session na M5 Max 40c / 64 GB ve verzi 0.8.9
+(24.–26. 12. 2026) a starší session Gemmy 4 na 0.8.6rc2 (21. 12. 2026,
+v archivu Starší měření). Měření Basaltu na RTX Sparku mini/notebooku
+64 GB ani Halogenu na Strix Halu 64 GB zatím nejsou veřejná; jsou zapsaná
+jako otevřená mezera v [registru mezer](/zdroje/co-nevime/).
 
 ## Na co si dát pozor
 

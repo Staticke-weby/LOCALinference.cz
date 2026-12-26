@@ -1,58 +1,53 @@
 # English editorial overlays for device pages. Numbers stay in data/zarizeni.yaml.
 - id: dgx-spark
-  verdict: "The most integrated 128GB box with CUDA. Not the cheapest, but the simplest route to the NVIDIA stack."
+  verdict: "The most integrated 128 GB box with CUDA and the Basalt reference engine. Not the cheapest, but the simplest route to the NVIDIA stack."
   for_who: "Small teams that want CUDA, clustering and enterprise management."
   not_for: "Buyers optimising for price per GB or maximum prefill."
-  strengths: ["CUDA and the full NVIDIA stack", "Official vLLM and DGX OS support", "Clustering and fleet management"]
-  weaknesses: ["Highest price in the catalogue", "Closed stack", "ARM64 limits some community tools"]
+  strengths: ["CUDA and the full NVIDIA stack", "Basalt reference engine on Linux Arm64", "Clustering and fleet management"]
+  weaknesses: ["High price in the catalogue", "Closed stack", "ARM64 limits some community tools"]
 
 - id: strix-halo
-  verdict: "The cheapest route to 128GB of unified memory. Qwen3.8 Flash Next runs, but prefill is weaker than on CUDA."
+  verdict: "The cheapest route to 128 GB of unified memory. Halogen runs Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B and Qwen3.8-27B on native Linux, but prefill is weaker than on CUDA."
   for_who: "Small teams that want data on their desk and do not need CUDA."
   not_for: "Long-document workloads where prefill latency matters, or 20+ users."
-  strengths: ["Lowest price for 128GB", "Windows and Linux", "Good decode for the price"]
-  weaknesses: ["Weaker prefill", "ROCm is less mature than CUDA", "Memory is soldered"]
+  strengths: ["Lowest price for 128 GB", "Halogen reference engine on native Linux", "Good decode for the price"]
+  weaknesses: ["Native Linux only; no Windows or WSL2", "Weaker prefill", "Memory is soldered"]
 
 - id: rtx-spark-mini
-  verdict: "A Windows-on-Arm desktop with CUDA and 128GB unified memory. Public measurements are still missing."
+  verdict: "A Windows-on-Arm desktop with CUDA and 128 GB unified memory, running the Basalt reference engine. Public measurements on current Basalt are still missing."
   for_who: "Buyers who want one Windows machine for AI and everyday work."
   not_for: "Anyone who needs verified numbers before buying."
-  strengths: ["Windows 11 on Arm", "CUDA and RTX stack", "Compact desktop"]
-  weaknesses: ["No public Qwen3.8 measurements", "Some Python packages lack Arm64 wheels", "Not sold in every market"]
+  strengths: ["Windows 11 on Arm", "Basalt reference engine with CUDA", "Compact desktop"]
+  weaknesses: ["No public measurements on current Basalt", "Some Python packages lack Arm64 wheels", "Not sold in every market"]
 
 - id: rtx-spark-notebook
-  verdict: "128GB and CUDA in a laptop. The fastest portable option we know, with Windows-on-Arm caveats."
+  verdict: "128 GB and CUDA in a laptop with Basalt on Windows 11 Arm64. Thermal limits and Windows-on-Arm caveats apply."
   for_who: "People who need a model on the road and want CUDA."
   not_for: "Long sustained runs where a desktop cools better."
-  strengths: ["Portable 128GB", "CUDA", "Measured FLUX and LTX times"]
-  weaknesses: ["Windows on Arm is still a beta path for ComfyUI", "Thermal limits under load", "Higher price than a box"]
+  strengths: ["Portable 128 GB", "Basalt reference engine on Windows 11 Arm64", "CUDA"]
+  weaknesses: ["Windows on Arm software gaps", "Thermal limits under load", "Higher price than a desktop"]
 
 - id: mac-studio
-  verdict: "Quiet, efficient and strong for image generation. Metal instead of CUDA, so some tools are unavailable."
+  verdict: "Quiet, efficient and strong for image generation. The reference engine is oMLX on Apple Silicon; there is no CUDA, so some tools are unavailable."
   for_who: "Studios that value silence, power efficiency and macOS."
   not_for: "Workloads that depend on CUDA-only nodes or TensorRT."
-  strengths: ["Very quiet", "High memory bandwidth", "Good image performance"]
+  strengths: ["Very quiet", "High memory bandwidth", "oMLX reference engine on Apple Silicon"]
   weaknesses: ["No CUDA", "Video generation is slow", "Some custom nodes do not run"]
 
 - id: macbook-pro
-  verdict: "128GB of unified memory in a laptop. Good for images and audio, slow for video."
+  verdict: "128 GB of unified memory in a laptop with the oMLX reference engine. Good for images and audio, slow for video."
   for_who: "People who travel and need a capable local machine."
   not_for: "Video-heavy work or sustained multi-user serving."
-  strengths: ["Portable 128GB", "Silent under light load", "Good image and audio performance"]
+  strengths: ["Portable 128 GB", "Quiet under light load", "oMLX reference engine on Apple Silicon"]
   weaknesses: ["No CUDA", "Video takes minutes per clip", "Thermal throttling under sustained load"]
 
 - id: gorgon-halo
-  verdict: 192GB is headroom for Qwen3.8 Flash Next - longer context and more
-    concurrent requests. Higher precision is not automatically better - FP8
-    roughly doubles the weights and slows decoding. Huge models belong in a
-    server room.
-  for_who: Teams that want Qwen3.8 Flash Next with a long context or for more
-    people at once.
-  not_for: Anyone looking for a large model at low quantization, where 15-20
-    tok/s and weaker answers are not usable.
+  verdict: "192 GB is headroom for Qwen3.8 Flash Next (legacy) and the smaller Qwen models on Halogen - longer context and more concurrent requests. Higher precision is not automatically better - FP8 roughly doubles the weights and slows decoding. Huge models belong in a server room."
+  for_who: "Teams that want Qwen3.8 Flash Next (legacy) or the smaller Qwen models with a long context, or for more people at once, on native Linux with Halogen."
+  not_for: "Anyone looking for a large model at low quantization, where 15-20 tok/s and weaker answers are not usable."
   strengths:
-    - 192GB for longer context
-    - Up to 160GB for the GPU
+    - 192 GB for longer context
+    - Up to 160 GB for the GPU
     - More concurrent requests
   weaknesses:
     - Only 6.7 percent more bandwidth than Strix Halo
@@ -60,36 +55,36 @@
     - 6,199-7,499 USD
 
 - id: mac-studio-64
-  verdict: "64 GB of unified memory on an M5 Max with MLX. Smaller models fit comfortably; Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB."
-  for_who: "One or two people who want a quiet desktop for Qwen4, Qwen3.8-27B, Gemma 4, Muse Glimmer or Inkling 2 Mini."
-  not_for: "Anyone who needs Qwen3.8 Flash Next or Mistral 5 Nano on the machine, or CUDA."
-  strengths: ["64 GB unified memory at a much lower price than 128 GB", "Qwen4, Qwen3.8-27B, Gemma 4, Muse Glimmer and Inkling 2 Mini fit", "Quiet and power-efficient"]
-  weaknesses: ["Qwen3.8 Flash Next and Mistral 5 Nano do not fit", "No CUDA", "macOS only"]
+  verdict: "64 GB of unified memory on an M5 Max with oMLX. Five smaller models fit comfortably; Qwen3.8 Flash Next (legacy) and Mistral 5 Nano need 128 GB."
+  for_who: "One or two people who want a quiet desktop for Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B or Inkling 2 Mini."
+  not_for: "Anyone who needs Qwen3.8 Flash Next (legacy) or Mistral 5 Nano on the machine, or CUDA."
+  strengths: ["64 GB unified memory at a much lower price than 128 GB", "Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B and Inkling 2 Mini fit", "Quiet and power-efficient"]
+  weaknesses: ["Qwen3.8 Flash Next (legacy) and Mistral 5 Nano do not fit", "No CUDA", "macOS only"]
 
 - id: macbook-pro-64
-  verdict: "64 GB of unified memory in a MacBook Pro 16. Same M5 Max 40-core chip as the Mac Studio 64 GB; smaller models fit, the two largest models do not."
+  verdict: "64 GB of unified memory in a MacBook Pro 16. Same M5 Max 40-core chip as the Mac Studio 64 GB; five smaller models fit, while Qwen3.8 Flash Next (legacy) and Mistral 5 Nano need 128 GB."
   for_who: "People who travel and want the smaller catalogue models locally on macOS."
-  not_for: "Runs that need Qwen3.8 Flash Next or Mistral 5 Nano; sustained server duty."
-  strengths: ["64 GB unified memory in a laptop", "Same M5 Max 40-core chip as the Mac Studio 64 GB", "oMLX and MLX on the road"]
-  weaknesses: ["Qwen3.8 Flash Next and Mistral 5 Nano do not fit", "Thermal throttling under sustained load", "The only 64 GB Alza.cz listing has 8 TB SSD and is expensive"]
+  not_for: "Runs that need Qwen3.8 Flash Next (legacy) or Mistral 5 Nano; sustained server duty."
+  strengths: ["64 GB unified memory in a laptop", "Same M5 Max 40-core chip as the Mac Studio 64 GB", "oMLX on the road"]
+  weaknesses: ["Qwen3.8 Flash Next (legacy) and Mistral 5 Nano do not fit", "Thermal throttling under sustained load", "No published 64 GB measurement on this notebook; Mac Studio numbers are indicative"]
 
 - id: rtx-spark-mini-64
-  verdict: "A 64 GB Windows 11 Arm64 RTX Spark desktop with Basalt. Smaller models fit; Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB."
-  for_who: "Buyers who want one Windows desktop for Qwen4, Qwen3.8-27B, Gemma 4, Muse Glimmer or Inkling 2 Mini."
-  not_for: "Anyone who needs Qwen3.8 Flash Next or Mistral 5 Nano locally, or verified 64 GB Basalt runs."
-  strengths: ["64 GB unified memory with Windows 11 and CUDA", "Same N1X chip as the 128 GB RTX Spark mini", "Qwen4, Qwen3.8-27B, Gemma 4, Muse Glimmer and Inkling 2 Mini fit"]
-  weaknesses: ["Qwen3.8 Flash Next and Mistral 5 Nano do not fit", "Windows on Arm; little public 64 GB measurement data", "No NVLink-C2C clustering"]
+  verdict: "A 64 GB Windows 11 Arm64 RTX Spark desktop with Basalt. Five smaller models fit; Qwen3.8 Flash Next (legacy) and Mistral 5 Nano need 128 GB."
+  for_who: "Buyers who want one Windows desktop for Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B or Inkling 2 Mini."
+  not_for: "Anyone who needs Qwen3.8 Flash Next (legacy) or Mistral 5 Nano locally, or verified 64 GB Basalt runs."
+  strengths: ["64 GB unified memory with Windows 11 and CUDA", "Same N1X chip as the 128 GB RTX Spark mini", "Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4, Muse Glimmer and Inkling 2 Mini fit"]
+  weaknesses: ["Qwen3.8 Flash Next (legacy) and Mistral 5 Nano do not fit", "Windows on Arm; little public 64 GB measurement data", "No NVLink-C2C clustering"]
 
 - id: rtx-spark-notebook-64
-  verdict: "64 GB of unified memory and CUDA in an RTX Spark notebook. Smaller models fit; the two largest models need 128 GB."
-  for_who: "People who want Qwen4, Qwen3.8-27B, Gemma 4, Muse Glimmer or Inkling 2 Mini on the road with CUDA."
-  not_for: "Runs that need Qwen3.8 Flash Next or Mistral 5 Nano; long sustained load."
+  verdict: "64 GB of unified memory and CUDA in an RTX Spark notebook. Five smaller models fit; Qwen3.8 Flash Next (legacy) and Mistral 5 Nano need 128 GB."
+  for_who: "People who want Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B or Inkling 2 Mini on the road with CUDA."
+  not_for: "Runs that need Qwen3.8 Flash Next (legacy) or Mistral 5 Nano; long sustained load."
   strengths: ["64 GB unified memory in a laptop", "Same N1X chip as the 128 GB RTX Spark notebook", "Basalt and CUDA"]
-  weaknesses: ["Qwen3.8 Flash Next and Mistral 5 Nano do not fit", "Windows on Arm; little public 64 GB measurement data", "Thermal limits and price"]
+  weaknesses: ["Qwen3.8 Flash Next (legacy) and Mistral 5 Nano do not fit", "Windows on Arm; little public 64 GB measurement data", "Thermal limits and price"]
 
 - id: strix-halo-64
-  verdict: "The cheapest 64 GB unified-memory route for Qwen4 and Qwen3.8-27B with Halogen on native Linux. Qwen3.8 Flash Next and Mistral 5 Nano do not fit."
+  verdict: "The cheapest 64 GB unified-memory route with Halogen on native Linux. Halogen runs Qwen4-35B-A3B and Qwen3.8-27B here; the five smaller catalogue models fit on 64 GB, while Qwen3.8 Flash Next (legacy) and Mistral 5 Nano need 128 GB."
   for_who: "A single user or small team comfortable with native Linux and Halogen who wants the smaller models on a budget."
-  not_for: "Anyone who needs Qwen3.8 Flash Next, Mistral 5 Nano, Windows or verified 64 GB Halogen measurements."
+  not_for: "Anyone who needs Qwen3.8 Flash Next (legacy), Mistral 5 Nano, Gemma 4, Muse Glimmer, Inkling 2 Mini, Windows or verified 64 GB Halogen measurements."
   strengths: ["Lowest 64 GB unified-memory price", "Qwen4-35B-A3B and Qwen3.8-27B fit with reference packs", "Halogen on native Linux (gfx1151)"]
-  weaknesses: ["Qwen3.8 Flash Next (62.1 GiB weights) and Mistral 5 Nano do not fit", "Halogen is native Linux only and has no published 64 GB measurements", "No verified Czech price; USD conversion is an estimate"]
+  weaknesses: ["Qwen3.8 Flash Next (legacy, 62.1 GiB weights) and Mistral 5 Nano do not fit", "Halogen is native Linux only and has no published 64 GB measurements", "No reference support for Gemma 4, Muse Glimmer or Inkling 2 Mini"]

@@ -1,6 +1,6 @@
 ---
 title: "Function calling: co to je a jak model volá nástroje"
-description: "Function calling umožní modelu požádat o zavolání funkce. Vysvětlíme schéma, průběh, rozdíl od MCP a rizika na lokálním 128GB boxu."
+description: "Function calling umožní modelu požádat o zavolání funkce. Vysvětlíme schéma, průběh, rozdíl od MCP a rizika na lokálním 64/128GB boxu."
 last_verified: 2026-12-26
 sidebar:
   label: Function calling
@@ -71,10 +71,12 @@ Teprve pak model vytvoří odpověď pro uživatele.
 Function calling a MCP se doplňují: MCP řeší přenos a katalog
 nástrojů, function calling řeší, jak o volání požádat.
 
-## Na 128GB boxu
+## Na 64 a 128 GB boxu
 
-Qwen3.8 Flash Next tool calling podporuje. Použijte **referenční
-engine platformy** ([Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/),
+Tool calling podporují modely katalogu (např. Qwen4-35B-A3B,
+Qwen3.8-27B i legacy Qwen3.8 Flash Next); ověřte konkrétní model
+v model cardu. Použijte **referenční engine platformy**
+([Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/),
 nebo [oMLX](/enginy/omlx/)) a jeho OpenAI-kompatibilní endpoint.
 Přesné přepínače parseru jsou v dokumentaci konkrétní verze enginu.
 Ověřte, že engine vrací strukturované volání, ne jen text, který
@@ -129,6 +131,7 @@ Co ovlivňuje použití:
 
 ## Zdroje
 
-- [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
+- [Qwen4-35B-A3B — model card](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+- [Qwen3.8 Flash Next — model card (legacy)](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
 - [OWASP — LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 - [Metodika](/o-webu/metodika/)

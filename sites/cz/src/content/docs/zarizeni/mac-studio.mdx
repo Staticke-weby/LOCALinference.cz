@@ -1,6 +1,6 @@
 ---
-title: "Mac Studio 128 GB: cena, výkon a Qwen3.8 Flash Next"
-description: "Mac Studio M5 Max se 128 GB unified paměti: cena 147 990 Kč, 614 GB/s, oMLX a naměřené tok/s."
+title: "Mac Studio 128 GB: cena, výkon s oMLX a modely katalogu"
+description: "Mac Studio M5 Max se 128 GB unified paměti: cena 147 990 Kč, 614 GB/s, oMLX 0.8.9 a naměřené tok/s pro modely katalogu."
 last_verified: 2026-12-26
 sidebar:
   label: Mac Studio
@@ -14,8 +14,8 @@ import AlzaCena from '../../../components/AlzaCena.astro';
 import GenerovaniNaZarizeni from '../../../components/GenerovaniNaZarizeni.astro';
 
 **Verdikt:** Tichý stolní stroj s 128 GB unified paměti a propustností
-614 GB/s. Referenční engine je [oMLX](/enginy/omlx/) 0.8.9, takže
-Qwen3.8 Flash Next na něm poběží přes MLX — ale přes Apple ekosystém,
+614 GB/s. Referenční engine je [oMLX](/enginy/omlx/) 0.8.9; na Mac Studiu
+běží všech sedm modelů katalogu přes MLX — ale přes Apple ekosystém,
 žádná CUDA. Kdo chce macOS a ticho, dostane dobrý stroj; kdo chce
 NVIDIA stack, musí jinam.
 
@@ -32,9 +32,10 @@ vyžadují 128 GB. Podrobnosti na
 
 - **Cena:** 147 990 Kč vč. DPH za 128 GB / 512 GB, 171 990 Kč za
   128 GB / 2 TB (Alza, 21. 12. 2026).
-- **Rychlost:** na 32k 87,2 tok/s decode / 2 576 prefill, na 64k 79,2 /
-  2 482, na 128k 67,4 / 2 397 (oMLX 0.7.x, oQ4e + MTP, M5 Max 40c);
-  novější komunitní běhy 0.8.x na 128k dávají ~66–77 tok/s.
+- **Rychlost:** na M5 Max 40c a oMLX 0.8.9 (balíky `oQ4e-mtp`): Qwen3.8 Flash Next
+  na 16k 97,5 tok/s decode / 3 128 prefill, 8k 102,8 a 32k 94,6 (peak 72,4 GB);
+  Qwen4-35B-A3B na 16k 223,1 / 6 575 a na 64k 139,9 / 6 164; Qwen3.8-27B
+  na 4k 68,3 / 1 024. Vlastní měření Gemmy 4 na 0.8.9 chybí (jen starší 0.8.6rc2).
 - **Pro koho:** ticho, macOS, nízká spotřeba, jeden až čtyři lidé.
 - **Kde je limit:** žádná CUDA, žádný NVFP4, paměť je připájená;
   referenční balík oQ4e-mtp je velký 100,3 GiB.
@@ -60,35 +61,37 @@ vyžadují 128 GB. Podrobnosti na
 ## Co na něm poběží
 
 - **Referenční engine:** [oMLX](/enginy/omlx/) 0.8.9 (Apache-2.0,
-  macOS 15+).
-- **Referenční balík pro Qwen3.8 Flash Next:**
-  `Qwen3.8-Flash-Next-oQ4e-mtp` — 4bit oQe + MTP, 4,785 bpw, 100,3 GiB.
-- **Alternativy:** `oQ4h` (novější oQh trellis, jen oMLX, stejná
-  velikost, nižší KL, decode o několik % pomalejší) a `oQ5e` (vyšší
-  kvalita, ~5,5–5,7 bpw, větší) — oba jen jako alternativy, ne
-  referenční.
-- **Další modely první vlny:** Qwen4-35B-A3B a Qwen3.8-27B, oba v
-  balíku `oQ4e-mtp`.
+  macOS 15+), podporuje všech sedm modelů katalogu.
+- **Referenční balíky se liší podle modelu:** pro Qwen3.8 Flash Next (legacy)
+  `Qwen3.8-Flash-Next-oQ4e-mtp` (4bit oQe + MTP, 4,785 bpw, 100,3 GiB);
+  Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Mistral 5 Nano a Inkling
+  2 Mini `oQ4e-mtp`; Muse Glimmer 1.5 30B `oQ4e`.
+- **Alternativy pro Qwen3.8 Flash Next:** `oQ4h` (oQh trellis, jen oMLX,
+  stejná velikost, nižší KL, decode o několik % pomalejší) a `oQ5e` (vyšší
+  kvalita, ~5,5–5,7 bpw, větší) — oba jen jako alternativy, ne referenční.
+- **Všech sedm modelů katalogu:** [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/),
+  [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/), [Qwen3.8-27B](/modely/qwen3-8-27b/),
+  [Gemma 4 26B A4B](/modely/gemma-4-26b-a4b/), [Mistral 5 Nano](/modely/mistral-5-nano/),
+  [Muse Glimmer 1.5 30B](/modely/muse-glimmer-1-5-30b/) a [Inkling 2 Mini](/modely/inkling-2-mini/).
 
-**Přehled modelů (M5 Max 40c, 128 GB, omlx.ai benchmarky):**
+**Přehled měření na M5 Max 40c, 128 GB (oMLX 0.8.9, komunitní omlx.ai
+session z 24.–26. 12. 2026):** TG je decode (generování tokenů), PP je
+prefill (zpracování promptu). Tabulka zobrazuje jen aktuální 0.8.9 v
+referenčním balíku; starší 0.7.x / 0.8.5 běhy jsou v archivu Starší
+měření v [měřeních](/zdroje/mereni/).
 
-TG je decode (generování tokenů), PP je prefill (zpracování promptu).
-Prázdné pole znamená, že veřejné měření pro tuto kombinaci zatím není.
+| Model | Referenční balík | Verze oMLX | Hlavní TG / PP (kontext) | Peak MLX |
+|---|---|---|---|---:|
+| [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) | `oQ4e-mtp` | 0.8.9 | 16k 97,5 / 3 128; 8k 102,8; 32k 94,6 | 72,4 GB |
+| [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) | `oQ4e-mtp` | 0.8.9 | 16k 223,1 / 6 575; 64k 139,9 / 6 164 (128k 124,7; 195k 115,2) | 34,9 GB (64k 37,0) |
+| [Qwen3.8-27B](/modely/qwen3-8-27b/) | `oQ4e-mtp` | 0.8.9 | 4k 68,3 / 1 024; 1k 41,4; batch 4× 122,6 | 19,6 GB |
+| [Mistral 5 Nano](/modely/mistral-5-nano/) | `oQ4e-mtp` | 0.8.9 | 16k 90,5 / 2 497; 128k 127,5 / 2 529 | 58,2 GB |
+| [Muse Glimmer 1.5 30B](/modely/muse-glimmer-1-5-30b/) | `oQ4e` | 0.8.9 | 32k 67,0 / 791,3; 8k 164,0; 16k 161,3 | 24,1 GB |
+| [Inkling 2 Mini](/modely/inkling-2-mini/) | `oQ4e-mtp` | 0.8.9 | 4k 97,4 / 3 312 | 19,6 GB |
+| [Gemma 4 26B A4B](/modely/gemma-4-26b-a4b/) | `oQ4e-mtp` | aktuální 0.8.9 bez měření | jen starší 0.8.6rc2 v archivu | — |
 
-| Model | Referenční balík | Verze oMLX (měřeno) | 32k TG / PP | 64k TG / PP | 128k TG / PP | Peak paměti |
-|---|---|---|---:|---:|---:|---:|
-| [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) | `oQ4e-mtp` | 0.7.x | 87,2 / 2 576 tok/s | 79,2 / 2 482 tok/s | 67,4 / 2 397 tok/s | ~71–80 GB |
-| [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) | `oQ4e-mtp` | 0.8.5 | 178,9 / 5 126 tok/s | — | 107,7 / 4 252 tok/s | ~36–41 GB |
-| [Qwen3.8-27B](/modely/qwen3-8-27b/) | `oQ4e-mtp` | 0.7.0 | 72,7 / 651 tok/s | 50,6 / 558 tok/s | 31,4 / 808 tok/s | ~28–42 GB |
-
-**Novější 0.8.9 (24.–26. 12. 2026, komunitní session):** Qwen3.8 Flash
-Next na 16k 97,5 tok/s, prefill 3 128 tok/s, TTFT 5,24 s, peak MLX 72,4 GB
-(DFlash2 + INT8 Activation Prefill; 8k 102,8 a 32k 94,6). Qwen4-35B-A3B
-na 16k 223,1 tok/s, prefill 6 575 tok/s, TTFT 2,49 s, peak 34,9 GB (DFlash;
-1k 154,0 a 4k 122,6), na 64k 139,9 / 6 164 (TurboQuant KV 8-bit + Lightning
-MTP; 128k 124,7, 195k 115,2). Qwen3.8-27B na 4k 68,3 tok/s, prefill
-1 024 tok/s, TTFT 4,00 s, peak 19,6 GB (Lightning MTP; 1k 41,4 a batch 4×
-122,6). Jsou to jiné metody než starší řádky, nesčítat 1:1.
+Čísla jsou převzatá, ne naše; konfigurace a zdroje jsou v
+[měřeních](/zdroje/mereni/).
 
 **Jiné možnosti mimo referenční cestu:** llama.cpp, Ollama a LM Studio
 na Macu fungují, ale nejsou referenční engine; jejich čísla se do
@@ -98,33 +101,33 @@ katalogu nebereme. Na Macu nedává smysl řešit vLLM (vyžaduje CUDA).
 
 <GenerovaniNaZarizeni zarizeni="mac-studio" />
 
-## Jak rychle běží Qwen3.8 Flash Next
+## Jak rychle běží modely na Mac Studiu
 
-Veřejné benchmarky omlx.ai na **M5 Max, 40jádrová GPU, 128 GB,
-balík oQ4e + MTP** (starší běhy 0.7.x):
+Na **M5 Max 40c, 128 GB** s referenčními balíky a oMLX 0.8.9:
+Qwen3.8 Flash Next na 16k **97,5 tok/s** decode / 3 128 prefill (TTFT
+5,24 s), 8k 102,8 a 32k 94,6, peak MLX 72,4 GB; Qwen4-35B-A3B na 16k
+**223,1 / 6 575** (TTFT 2,49 s) a na 64k 139,9 / 6 164, peak 34,9–37,0 GB;
+Qwen3.8-27B na 4k **68,3 / 1 024**, peak 19,6 GB; Mistral 5 Nano na 16k
+90,5 / 2 497 a na 128k 127,5 / 2 529; Muse Glimmer na 32k 67,0 / 791,3;
+Inkling 2 Mini na 4k 97,4 / 3 312; Gemma 4 26B A4B na 0.8.9 měření nemá
+(jen starší 0.8.6rc2 v archivu).
 
-| Kontext | Prefill (PP) | Decode (TG) |
-|---|---:|---:|
-| 32k | 2 576 tok/s | 87,2 tok/s |
-| 64k | 2 482 tok/s | 79,2 tok/s |
-| 128k | 2 397 tok/s | 67,4 tok/s |
+**Starší 0.7.x/0.8.5 čísla nejsou aktuální:** Qwen3.8 Flash Next 32k 87,2 /
+2 576, 64k 79,2 / 2 482, 128k 67,4 / 2 397 tok/s a starší Qwen4/Qwen3.8-27B
+běhy jsou v archivu Starší měření. Pro 64k a 128k kontext na 0.8.9 nemáme
+u Qwen3.8 FN veřejná data; pro dlouhý kontext je lepší kratší dotaz nebo
+[RAG](/temata/rag/), ne maximum. Čísla jsou převzatá, ne naše; podrobnosti
+jsou v [měřeních](/zdroje/mereni/).
 
-Novější komunitní běhy na oMLX 0.8.x dávají na 128k **~66–77 tok/s**
-decode; session 0.8.9 s DFlash2 + INT8 Activation Prefill dává na 16k
-**97,5 tok/s** (8k 102,8, 32k 94,6; prefill 3 128 tok/s, TTFT 5,24 s,
-peak 72,4 GB). Čísla jsou převzatá, ne naše; podrobnosti jsou v
-[měřeních](/zdroje/mereni/) a v odkazech na benchmarky níže.
+**Paměťový peak:** u Qwen3.8 Flash Next v 0.8.9 zabere MLX **72,4 GB**;
+se systémem a dalšími aplikacemi počítejte s rezervou na 128 GB (starší
+0.7.x běhy uváděly ~71–80 GB, v archivu).
 
-**Paměťový peak:** MLX během generování zabere **~71–80 GB**; se
-systémem se celkový odběr dostane až na **~110–115 GB** ze 128 GB.
-Zbývá tedy jen malá rezerva na delší kontext a další aplikace.
-
-**Co z toho plyne:** na chat a dokumenty do 32k je 87 tok/s pohodlné.
-Na 128k je decode 67,4 tok/s (0.8.x ~66–77) stále dobrý na čtení, ale
-rozhoduje prefill: čistý výpočet z prefillu (bez režie) dává první token
-řádově za **~13 s na 32k, ~26 s na 64k a ~55 s na 128k**. Pro dlouhý
-kontext je lepší kratší dotaz nebo [RAG](/temata/rag/), ne maximum
-kontextu.
+**Co z toho plyne:** na chat a dokumenty je 0.8.9 rychlá; Qwen4 zvládne
+i 64k kontext s peakem 37,0 GB. U Qwen3.8 Flash Next rozhoduje u
+dlouhých vstupů prefill a paměť — na 128k nemáme aktuální 0.8.9 čísla;
+starší 0.7.x výpočet TTFT (~55 s na 128k) je historický, ne aktuální
+doporučení.
 
 ## Cena
 
@@ -172,10 +175,10 @@ dělá pořizovací cena.
   alternativy); kvalita se liší podle balíku.
 - **Opravitelnost.** Paměť je připájená; co koupíte, to máte.
 - **Cena za 128 GB** je vyšší než u Strix Halo.
-- **Dlouhý kontext** zdržuje prefill — na 128k je čistý výpočet TTFT
-  kolem 55 s.
-- **Paměť je těsná.** Peak MLX ~71–80 GB, se systémem až ~110–115 GB
-  ze 128 GB.
+- **Dlouhý kontext** zdržuje prefill — na 128k nemáme aktuální 0.8.9 data;
+  starší 0.7.x výpočet (~55 s) je historický.
+- **Paměť je těsná.** Peak MLX u Qwen3.8 FN 72,4 GB (0.8.9); se systémem
+  a aplikacemi počítejte s rezervou na 128 GB (starší 0.7.x uváděl ~71–80 GB).
 
 ## Kde koupit
 
@@ -189,7 +192,7 @@ opravdu o 128GB variantu — řada se prodává i se 64 GB.
 
 - [Návod pro Mac](/navody/mac/) — oMLX krok za krokem.
 - [Enginy: oMLX](/enginy/omlx/) — referenční engine pro Apple Silicon.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/), [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) a [Qwen3.8-27B](/modely/qwen3-8-27b/) — modely první vlny.
+- [Modely katalogu](/modely/) — všech sedm modelů; [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) je legacy jeden z nich.
 - [MacBook Pro 128 GB](/zarizeni/macbook-pro/) — stejný čip na cesty.
 - [Srovnání zařízení](/zarizeni/srovnani/) — všechny 128GB stroje.
 - [Co je unified memory](/slovnik/pamet/unified-memory/) — proč to funguje.
@@ -201,9 +204,10 @@ opravdu o 128GB variantu — řada se prodává i se 64 GB.
 - [Apple — Mac Studio specifikace](https://www.apple.com/mac-studio/specs/)
 - [MLX — dokumentace](https://ml-explore.github.io/mlx/)
 - [oMLX — repozitář a dokumentace](https://github.com/jundot/omlx) — licence Apache-2.0, aktuální v0.8.9.
-- [oMLX — benchmark Qwen3.8 Flash Next (oQ4e, 64k)](https://omlx.ai/benchmarks/performance/u1bkaytr)
 - [oMLX — benchmark Qwen3.8 Flash Next (0.8.9, 16k)](https://omlx.ai/benchmarks/performance/2xm0l5a9)
-- [oMLX — benchmark Qwen4-35B-A3B (oQ4e, 32k)](https://omlx.ai/benchmarks/performance/egdoz225)
 - [oMLX — benchmark Qwen4-35B-A3B (0.8.9, 16k)](https://omlx.ai/benchmarks/performance/zwh0fi7s) a [64k](https://omlx.ai/benchmarks/performance/jqcipxfb)
-- [oMLX — benchmark Qwen3.8-27B (oQ4e, 64k)](https://omlx.ai/benchmarks/performance/h40nw2do)
 - [oMLX — benchmark Qwen3.8-27B (0.8.9, 4k)](https://omlx.ai/benchmarks/performance/em0kvkmv)
+- [oMLX — benchmark Mistral 5 Nano (0.8.9, 16k)](https://omlx.ai/benchmarks/performance/33m098e2) a [128k](https://omlx.ai/benchmarks/performance/uplrgfma)
+- [oMLX — benchmark Muse Glimmer 1.5 30B (0.8.9, 32k)](https://omlx.ai/benchmarks/performance/5c6p14et)
+- [oMLX — benchmark Inkling 2 Mini (0.8.9, 4k)](https://omlx.ai/benchmarks/performance/qa7azddj)
+- [oMLX — starší benchmark Qwen3.8 Flash Next (oQ4e, 64k, 0.7.x)](https://omlx.ai/benchmarks/performance/u1bkaytr) a [Qwen3.8-27B (oQ4e, 64k)](https://omlx.ai/benchmarks/performance/h40nw2do) — archiv

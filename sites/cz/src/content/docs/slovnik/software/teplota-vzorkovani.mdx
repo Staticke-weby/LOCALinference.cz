@@ -1,7 +1,7 @@
 ---
 title: "Teplota a vzorkování: jak ovlivnit, co model odpoví"
 description: "Teplota, top_p a top_k řídí, jak model vybírá další token. Vysvětlíme, kdy nastavit nulu, kdy vyšší teplotu a co ovlivní kvalitu."
-last_verified: 2026-11-10
+last_verified: 2026-12-26
 sidebar:
   label: Teplota a vzorkování
   order: 34
@@ -42,8 +42,9 @@ nezachrání model, který na úlohu nestačí.
 | Kreativní psaní | 0,8–1,2 | podle modelu a vkusu |
 
 Čísla jsou orientační rozsahy, ne doporučení výrobce. **Konkrétní
-hodnoty pro Qwen3.8 Flash Next** jsou v model cardu; držte se jich,
-dokud nemáte vlastní vyhodnocení.
+hodnoty jsou v model cardu zvoleného modelu** (např. Qwen4-35B-A3B,
+Qwen3.8-27B nebo legacy Qwen3.8 Flash Next); držte se jich, dokud
+nemáte vlastní vyhodnocení.
 
 ## Co je seed
 
@@ -91,11 +92,12 @@ Když se to děje, snižte teplotu a ověřte [chat template](/slovnik/software/
 - [Chat template](/slovnik/software/chat-template/) — formát dotazu.
 - [Reasoning](/slovnik/software/reasoning/) — myšlenky před odpovědí.
 - [Structured output](/slovnik/software/structured-output/) — JSON.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — model.
+- [Modely](/modely/) — přehled modelů.
 - [Řešení problémů](/temata/provoz/reseni-problemu/) — když odpovídá špatně.
 
 ## Zdroje
 
-- [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
+- [Qwen4-35B-A3B — model card](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+- [Qwen3.8 Flash Next — model card (legacy)](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
 - [Hugging Face — generation strategies](https://huggingface.co/docs/transformers/main/en/generation_strategies)
-- [vLLM — sampling params](https://docs.vllm.ai/en/latest/dev/sampling_params.html)
+- [vLLM — sampling params (výklad, není referenční engine)](https://docs.vllm.ai/en/latest/dev/sampling_params.html)

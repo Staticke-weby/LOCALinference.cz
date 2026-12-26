@@ -4,10 +4,11 @@ description: "Qwen3.8-27B: a 27B dense model with vision and 262K context. Suppo
 last_verified: 2026-12-26
 ---
 
-**Qwen3.8-27B** is the dense compromise in the first wave of the
-catalogue. Every token uses all **27 billion parameters**, so it is
-simpler to run and much smaller in memory than the 180B MoE baseline,
-but it serves fewer concurrent users at speed.
+**Qwen3.8-27B** is the dense compromise in the seven-model catalogue.
+Every token uses all **27 billion parameters**, so it is simpler to run
+and much smaller in memory than the 180B MoE Qwen3.8 Flash Next (legacy),
+but it serves fewer concurrent users at speed. It is one of five models
+that fit on 64 GB; see [models](/models/).
 
 > **These are borrowed data, not our measurements.** Specifications
 > come from the model card and engine documentation; speeds come from
@@ -65,26 +66,32 @@ benchmarks and licence terms.
 
 ## How fast it runs
 
-- **Basalt / DGX Spark (QUASAR-NVFP4, int8 KV, MTP, v0.6.2):**
+**Older engine versions only** (the current reference versions are Basalt
+0.11.0, Halogen 0.24.2 and oMLX 0.8.9; older-version figures are kept for
+context and are not current):
+
+- **Basalt / DGX Spark (QUASAR-NVFP4, int8 KV, MTP, older v0.6.2):**
   **27.1 tok/s prose** at 16k, prefill **3,170 tok/s** at 16k and
   **2,388 tok/s** at 64k. The dense model is much slower in prose than
   the MoE models, but fits with a large memory reserve; suitable for a
-  single user.
-- **Halogen on gfx1151 (ht4, v0.21.0):** drafting on by default gives
-  **37.9 tok/s** versus **15.1 tok/s** without drafting.
-- **oMLX on M5 Max 40c, 128 GB (oQ4e-mtp, v0.7.0):** **72.7 tok/s** at
-  32k and **50.6 tok/s** at 64k; roughly **50–73 tok/s** one stream
-  across the sessions. Prefill is much slower than for MoE models —
+  single user. A current 0.11.0 reference-pack run is missing.
+- **Halogen on gfx1151 (ht4, older v0.21.0):** drafting on by default
+  gives **37.9 tok/s** versus **15.1 tok/s** without drafting. Current
+  0.24.2 is awaiting re-measurement.
+- **oMLX on M5 Max 40c, 128 GB (oQ4e-mtp, older v0.7.0):** **72.7 tok/s**
+  at 32k and **50.6 tok/s** at 64k; roughly **50–73 tok/s** one stream
+  across the older sessions. Prefill is much slower than for MoE models -
   about **651 tok/s** at 32k and **558 tok/s** at 64k, with TTFT around
-  two minutes at 64k. A newer 0.8.6rc2 session (Jacar, 768-token
-  answers) reached 91.2 tok/s, a different method from the 0.8.9
-  session below; do not add the figures together.
-- **oMLX 0.8.9 on M5 Max 40c, 128 GB (`oQ4e-mtp`, Lightning MTP,
-  community single run, 24 December 2026):** **68.3 tok/s decode** at
-  4K with **1,024 tok/s prefill**, TTFT 4.00 s and peak MLX **19.6 GB**;
-  in the same session 1K was 41.4 tok/s and batch 4× reached **122.6
-  tok/s** aggregate. It is a different method from the Jacar 0.8.6rc2
-  figure (91.2 tok/s in 768-token answers), so do not add them together.
+  two minutes at 64k. An older 0.8.6rc2 session (Jacar, 768-token
+  answers) reached 91.2 tok/s, a different method from the 0.8.9 session
+  below.
+
+**Current oMLX 0.8.9** on M5 Max 40c, 128 GB (`oQ4e-mtp`, Lightning MTP,
+community single run, 24 December 2026): **68.3 tok/s decode** at 4K
+with **1,024 tok/s prefill**, TTFT 4.00 s and peak MLX **19.6 GB**; in
+the same session 1K was 41.4 tok/s and batch 4× reached **122.6 tok/s**
+aggregate. It is a different method from the older Jacar 0.8.6rc2 figure
+(91.2 tok/s in 768-token answers), so do not add them together.
 
 These are public engine or community numbers, not our tests. Speeds
 are tied to the engine version and pack.
@@ -95,14 +102,14 @@ Qwen3.8-27B fits on the [64 GB devices](/devices/64gb/): Halogen `ht4`
 is 12.8 GiB and the oMLX pack peaks at 19.6 GB. On **oMLX, M5 Max 40c /
 64 GB, 0.8.9**, the 4K session measured **58.6 tok/s decode** and peak
 MLX **19.6 GB**. Basalt on RTX Spark 64 GB and Halogen on Strix Halo
-64 GB have no public measurements yet. Qwen3.8 Flash Next and Mistral 5
-Nano do not fit on 64 GB.
+64 GB have no public measurements yet. Qwen3.8 Flash Next (legacy) and
+Mistral 5 Nano need 128 GB and do not fit on 64 GB.
 
 ## Where it pays off, and where it does not
 
 - **Best for:** one person doing interactive work with a modest memory
   footprint (peak MLX about 28 GB on Mac), and users who want a small
-  dense model rather than the 180B MoE.
+  dense model rather than the 180B MoE Qwen3.8 Flash Next (legacy).
 - **Not for:** a team of many concurrent users; a dense model uses all
   parameters for every token, so aggregate throughput is lower than a
   MoE. On Mac it is also much weaker on prefill — long documents are
@@ -111,7 +118,7 @@ Nano do not fit on 64 GB.
 
 ## Where next
 
-- [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) — the baseline
+- [Models](/models/) — all seven models in the catalogue.
   model.
 - [Qwen4-35B-A3B](/models/qwen4-35b-a3b/) — the fast MoE.
 - [Engines: Basalt, Halogen, oMLX](/engines/) — reference engines.

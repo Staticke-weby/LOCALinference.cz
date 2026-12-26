@@ -1,6 +1,6 @@
 ---
 title: "CUDA: co to je a proč na ní u lokální AI záleží"
-description: "CUDA je NVIDIA platforma pro výpočty na GPU. Vysvětlíme, co znamená pro Qwen3.8 Flash Next, kde ji potkáte a proč je na ní postavený referenční Basalt."
+description: "CUDA je NVIDIA platforma pro výpočty na GPU. Vysvětlíme, co znamená pro modely katalogu, kde ji potkáte a proč je na ní postavený referenční Basalt."
 last_verified: 2026-12-26
 sidebar:
   label: CUDA
@@ -32,15 +32,16 @@ Pro lokální AI to znamená tři věci:
 
 - **Basalt** má CUDA backend, takže model běží na GPU, ne na procesoru.
 - **Kvantizace NVFP4** (`NVFP4-DQ6_K`) je na CUDA strojích nativní —
-  Qwen3.8 Flash Next se na DGX Spark vejde do 128 GB i s rezervou
-  na kontext.
+  Qwen4-35B-A3B v NVFP4 zabírá kolem 20 GB a vejde se i na 64 GB zařízení;
+  legacy Qwen3.8 Flash Next se se ~101 GB vejde na DGX Spark (128 GB)
+  a zbyde místo na kontext.
 - **Nové nástroje** vycházejí nejdřív pro CUDA. Podpora AMD nebo Applu
   přichází později a bývá méně úplná (na AMD je referenční Halogen,
   na Macu oMLX).
 
 ## CUDA, ROCm, Metal a Vulkan
 
-| Platforma | Pro koho | Zralost pro Qwen3.8 | Typické problémy |
+| Platforma | Pro koho | Zralost pro modely katalogu | Typické problémy |
 |---|---|---|---|
 | **CUDA** | NVIDIA | nejvyšší | Windows ARM64 je novinka |
 | **ROCm** | AMD | střední | prefill, knihovny, verze |
@@ -75,8 +76,8 @@ DGX Spark s Linuxem.
 
 - **CUDA není záruka rychlosti.** O tok/s rozhoduje propustnost paměti
   a počet aktivních parametrů, ne logo na krabici.
-- **CUDA není podmínka pro lokální AI.** Qwen3.8 Flash Next běží
-  i na Strix Halo s Halogenem nebo na Macu s oMLX.
+- **CUDA není podmínka pro lokální AI.** Modely katalogu běží i bez ní:
+  na Strix Halo s Halogenem a na Macu s oMLX.
 - **CUDA neznamená uzamčení navždy.** Model i váhy jsou přenositelné;
   mění se jen engine a balík, kterým je spustíte.
 - **CUDA není totéž co Tensor Cores.** Tensor Cores jsou hardware;
@@ -92,7 +93,7 @@ DGX Spark s Linuxem.
 
 ## Kdy se bez ní obejdete
 
-- **Strix Halo s Halogenem** — nejnižší cena za 128 GB.
+- **Strix Halo s Halogenem** — velká unified paměť za rozumnou cenu.
 - **Mac s oMLX** — pokud vám stačí Apple ekosystém.
 - **Jednoduché generování obrázků** — ComfyUI funguje i na ROCm
   a Vulkanu, i když s většími kompromisy.

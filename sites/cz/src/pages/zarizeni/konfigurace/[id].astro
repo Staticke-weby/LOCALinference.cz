@@ -205,11 +205,13 @@ const historie = getHistorieCen(sku.id);
   <h2>Co na stroji poběží</h2>
 
   <p>
-    Na {sku.pamet_gb} GB unified paměti běží <a href="/modely/qwen3-8-flash-next/"><strong>Qwen3.8 Flash Next</strong></a> -
-    jediný model katalogu. Rychlost a limity jsou stejné jako u ostatních
-    variant rodiny, protože čip a paměť jsou shodné. Podrobnosti najdete
-    na stránce <a href={rodina.stranka}>{rodina.nazev}</a> a v tématu
-    <a href="/temata/qwen3-8-flash-next/">co od modelu čekat</a>.
+    Na {sku.pamet_gb} GB unified paměti poběží {sku.pamet_gb >= 128 ? 'všech sedm modelů katalogu' : 'pět menších modelů katalogu'} —
+    na 64 GB Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B
+    a Inkling 2 Mini, na 128 GB navíc Qwen3.8 Flash Next (legacy) a Mistral 5
+    Nano. Rychlost a limity jsou u stejného čipu a paměti stejné jako u ostatních
+    variant rodiny. Podrobnosti najdete na stránce
+    <a href={rodina.stranka}>{rodina.nazev}</a> a v
+    <a href="/modely/">přehledu modelů</a>.
   </p>
 
   <h2>Další kroky</h2>

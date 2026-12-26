@@ -7,7 +7,7 @@ last_verified: 2026-12-26
 Local AI is not just "start a model". When more people or a company use
 it, you need a **server, access control, monitoring, updates and
 security**. This cluster sums up the minimum that any deployment on a
-128 GB box should have.
+64 GB or 128 GB box should have.
 
 ## Short answer
 
@@ -23,7 +23,7 @@ security**. This cluster sums up the minimum that any deployment on a
 
 | Layer | Minimum |
 |---|---|
-| **Model** | Qwen3.8 Flash Next, Qwen4-35B-A3B or Qwen3.8-27B |
+| **Model** | Any of the seven catalogue models: five smaller models fit 64 GB; legacy Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB (see [models](/models/)) |
 | **Engine** | [Basalt](/engines/basalt/), [Halogen](/engines/halogen/) or [oMLX](/engines/omlx/) — the reference engine for your platform |
 | **Access** | reverse proxy, TLS, sign-in |
 | **Monitoring** | metrics and logs |

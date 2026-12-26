@@ -25,7 +25,7 @@ tools of the large providers.
 
 | Layer | What it does | Example |
 |---|---|---|
-| **Model** | generates tokens | Qwen3.8 Flash Next |
+| **Model** | generates tokens | a catalogue model, e.g. Qwen4-35B-A3B |
 | **Engine** | serves the model and the API | Basalt, Halogen, oMLX |
 | **Harness** | drives the loop and calls tools | pi, omp, OpenCode |
 | **Workspace** | shows sessions and diffs | OpenChamber |
@@ -109,7 +109,7 @@ Silicon — and use its endpoint:
 
 ```text
 base URL: http://127.0.0.1:<port>/v1
-model: qwen3.8-flash-next       # or qwen4-35b-a3b / qwen3.8-27b
+model: qwen4-35b-a3b            # or another model ID from /models/
 key: <engine API key if required>
 ```
 
@@ -343,8 +343,10 @@ can compete for CPU and disk.
 A company wants an agent for invoice extraction. The sequence:
 
 1. **Harness:** OpenCode or pi in a container without a network.
-2. **Model:** Qwen3.8 Flash Next through the platform's reference
-   engine (Basalt, Halogen or oMLX) on a 128 GB box.
+2. **Model:** a catalogue model from [models](/models/) - for example
+   Qwen4-35B-A3B on 64 GB, or Mistral 5 Nano or legacy Qwen3.8 Flash
+   Next on 128 GB - through the platform's reference engine (Basalt,
+   Halogen or oMLX).
 3. **Tools:** read PDF, OCR, write JSON.
 4. **Permissions:** read-only input, output into a single directory.
 5. **Approval:** posting into the accounting system needs a card.
@@ -461,7 +463,7 @@ them.
 - [Herdr](/topics/agents/tools/herdr/) — orchestration.
 - [Agent security](/topics/agents/agent-security/) — defence.
 - [Model routing](/topics/model-routing/) — local first, cloud by rule.
-- [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) — the model.
+- [Models](/models/) — all seven models in the catalogue.
 
 ## Sources
 

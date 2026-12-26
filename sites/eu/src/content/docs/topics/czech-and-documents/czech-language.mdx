@@ -1,7 +1,7 @@
 ---
 title: "How a local model handles Czech: what to test and where it fails"
 description: "Czech has morphology, diacritics and formal registers. What to test on a local model, and why a benchmark is not enough."
-last_verified: 2026-11-11
+last_verified: 2026-12-26
 ---
 
 **Czech** is not just “English with hooks on the letters”. It has rich
@@ -47,10 +47,11 @@ the engine, not by guesswork.
 
 ## What we know about it
 
-Qwen3.8 Flash Next is a multilingual, multimodal model. The model card
-lists benchmarks for English and code, but **there is no public Czech
-benchmark we could point to**. That does not mean the model is bad — it
-means you have to verify quality on your own data.
+Qwen3.8 Flash Next (legacy) is a multilingual, multimodal model. The
+model card lists benchmarks for English and code, but **there is no
+public Czech benchmark we could point to** - and the same holds for the
+other six catalogue models. That does not mean a model is bad; it means
+you have to verify quality on your own data. See [models](/models/).
 
 For Czech quality, the following holds:
 
@@ -156,7 +157,7 @@ is always required.
 - [Data extraction](/topics/czech-and-documents/data-extraction/) — invoices and forms.
 - [Translation and proofreading](/topics/czech-and-documents/translation-and-proofreading/) — style.
 - [Quality evaluation](/topics/czech-and-documents/quality-evaluation/) — how to measure.
-- [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) — the model.
+- [Models](/models/) — all seven models in the catalogue.
 - [Context](/dictionary/memory/context/) — why long text hurts.
 
 ## Sources

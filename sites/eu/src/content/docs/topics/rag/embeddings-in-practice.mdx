@@ -1,11 +1,11 @@
 ---
 title: "Embeddings in practice: choosing and testing a search model"
 description: "How to choose an embedding model for RAG, how to measure retrieval quality, and when to combine vectors with full-text search."
-last_verified: 2026-11-11
+last_verified: 2026-12-26
 ---
 
 The embedding model decides whether RAG **finds the right chunk**. It is
-not a chat model and it does not need 128 GB. It is a small model that
+not a chat model and it does not need a 64 GB or 128 GB box. It is a small model that
 turns text into a vector. A bad choice shows up as "RAG ignores my
 questions", even when the pipeline is technically fine.
 

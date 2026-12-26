@@ -13,7 +13,7 @@ version 0.24.2 as of 26 December 2026).
 > Windows, and WSL2 is not supported. The reference path is a native
 > Linux install. On Windows there is no reference-quality path:
 > community llama.cpp/ROCm or Lemonade reach roughly **38 tok/s**
-> decode for Qwen3.8 Flash Next, against about **100 tok/s code / 70
+> decode for Qwen3.8 Flash Next (legacy), against about **100 tok/s code / 70
 > tok/s prose** on Halogen, and they need patches. Those Windows
 > numbers are community results and are not used in this catalogue. If
 > you need Windows, consider a different machine.
@@ -47,7 +47,7 @@ present for your user.
 Halogen ships as a container image. Pull version **0.24.2** and start
 it according to the Halogen getting-started guide. The first start
 downloads the weights (~113 GiB) and prepares the reference `v2`
-checkpoint for Qwen3.8 Flash Next:
+checkpoint for Qwen3.8 Flash Next (legacy):
 `qwen38-flash-next-v2.hgn` plus the n-gram table and drafter r2
 (about 62.1 GiB weights, 47.7 GiB paged n-gram table and 1.39 GiB
 drafter; average 4.16 bpw). The `ht43` variant is an opt-in memory
@@ -71,26 +71,30 @@ session.
 
 ## What to expect
 
-Published Halogen figures for the default configuration (v2 checkpoint,
-prompt cache on, greedy, thinking off, about 85 W sustained) are from
-version 0.20.7, with 0.22.0 confirming unchanged quality and speed:
+**Older engine versions only:** published Halogen figures for the default
+configuration (v2 checkpoint, prompt cache on, greedy, thinking off, about
+85 W sustained) are from older version 0.20.7, with older 0.22.0
+confirming unchanged quality and speed. The current 0.24.2 still awaits
+re-measurement:
 
-| Metric | Value |
+| Metric | Value (older 0.20.7 / 0.22.0) |
 |---|---:|
 | Decode, code / prose | 100 / 70 tok/s |
 | Prefill 8k / 32k / 131k | 1,983 / 1,876 / 1,796 tok/s |
 | Agentic turn (30–96k context) | median 2.1 s, first token 1.2 s |
-| 4 concurrent streams, code | ~113 tok/s total (0.20.6) |
+| 4 concurrent streams, code | ~113 tok/s total (older 0.20.6) |
 
-Independent testing on **Gorgon Halo 192 GB** (Petronella, Halogen
+Independent testing on **Gorgon Halo 192 GB** (Petronella, older Halogen
 0.20.7, 21 November 2026, one stream) measured **89.9 tok/s code /
 69.4 tok/s prose**, 4 streams at 115 tok/s total, 16 streams at
-163 tok/s and prefill 2,314 tok/s at 9k / 2,257 tok/s at 37k.
-Independent testing on **Strix Halo 128 GB** (Pondhouse Data, Halogen
-0.23.4, 22 December 2026) measured **125.5 tok/s editing code**, 66.3
-German prose, 4 users **107.1 tok/s total** (29.1 per stream) and 131k
-tokens of prefill at 1,658 tok/s (TTFT 79.1 s). The current 0.24.2 still
-needs re-measuring; the vendor does not name Gorgon Halo specifically.
+163 tok/s and prefill 2,314 tok/s at 9k / 2,257 tok/s at 37k. Independent
+testing on **Strix Halo 128 GB** (Pondhouse Data, older Halogen 0.23.4,
+22 December 2026) measured **125.5 tok/s editing code**, 66.3 German
+prose, 4 users **107.1 tok/s total** (29.1 per stream) and 131k tokens of
+prefill at 1,658 tok/s (TTFT 79.1 s). The current 0.24.2 still needs
+re-measuring; the vendor does not name Gorgon Halo specifically. Note
+that Halogen supports only Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B and
+Qwen3.8-27B in the catalogue; see [models](/models/).
 
 ## When it does not work
 
@@ -107,7 +111,7 @@ needs re-measuring; the vendor does not name Gorgon Halo specifically.
 - [Strix Halo](/devices/strix-halo/) — specs and price.
 - [Gorgon Halo 192 GB](/devices/gorgon-halo/) — the 192 GB variant.
 - [Halogen](/engines/halogen/) — engine, licence and supported models.
-- [Model](/models/qwen3-8-flash-next/) — context and limits.
+- [Models](/models/) — context and limits.
 
 ## Sources
 

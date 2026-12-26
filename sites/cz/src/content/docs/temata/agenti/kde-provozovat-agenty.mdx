@@ -28,7 +28,7 @@ kód, a neporovnává nástroje velkých poskytovatelů.
 
 | Vrstva | Co dělá | Příklad |
 |---|---|---|
-| **Model** | generuje tokeny | Qwen3.8 Flash Next |
+| **Model** | generuje tokeny | některý ze sedmi modelů katalogu ([přehled](/modely/)) |
 | **Engine** | obsluhuje model a API | [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) |
 | **Harness** | vede smyčku a volá nástroje | pi, omp, OpenCode |
 | **Workspace** | ukazuje session a diff | OpenChamber |
@@ -100,7 +100,10 @@ Když neumí připojit lokální endpoint, do tohoto článku nepatří.
 ## Lokální endpoint v praxi
 
 Většina harnessů mluví OpenAI protokolem. Stačí jim base URL,
-klíč a model ID. Použijte **referenční engine platformy**:
+klíč a model ID. Použijte **referenční engine platformy**. Ukázky níže
+používají Qwen3.8 Flash Next (legacy); katalog má sedm modelů a na každém
+enginu můžete použít kterýkoli podporovaný model — ID zjistíte z
+`/v1/models` a přehled je v [katalogu modelů](/modely/).
 
 **Basalt (NVIDIA — DGX Spark, RTX Spark):**
 
@@ -331,7 +334,8 @@ harness nekonkuruje modelu o GPU, ale může konkurovat o CPU a disk.
 Firma chce agenta na extrakci faktur. Postup:
 
 1. **Harness:** OpenCode nebo pi v kontejneru bez sítě.
-2. **Model:** Qwen3.8 Flash Next přes referenční engine ([Basalt](/enginy/basalt/)
+2. **Model:** jeden ze sedmi modelů katalogu ([přehled](/modely/)), v ukázce
+   Qwen3.8 Flash Next (legacy) přes referenční engine ([Basalt](/enginy/basalt/)
    na NVIDIA boxu, [Halogen](/enginy/halogen/) na Strix Halo s Linuxem,
    [oMLX](/enginy/omlx/) na Macu).
 3. **Nástroje:** čtení PDF, OCR, zápis JSON.
@@ -446,7 +450,7 @@ text vám je nevyvrátí; jen říká, že lokální cesta jde i bez nich.
 - [Herdr](/temata/agenti/nastroje/herdr/) — orchestrace.
 - [Sandbox agentů](/temata/provoz/sandbox-agentu/) — izolace.
 - [MCP](/slovnik/software/mcp/) — nástroje.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — model.
+- [Modely katalogu](/modely/) — všech sedm modelů a co který zvládne.
 
 ## Zdroje
 

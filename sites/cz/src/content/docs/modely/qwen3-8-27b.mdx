@@ -115,22 +115,22 @@ Přehled 64GB zařízení a cen je na
 
 **Co z čísel plyne pro denní použití:**
 
-- **Basalt / DGX Spark (GB10), 0.6.2** (komunitní běh `andreazauli`):
+- **Basalt / DGX Spark (GB10), starší 0.6.2** (komunitní běh `andreazauli`):
   vážený decode 69,4 tok/s, próza 27,1, konverzace 34,6, JSON
   116,7 tok/s; prefill 3 169,9 tok/s na 16k a 2 388 na 64k. Je to
   starší verze enginu; pro aktuální 0.11.0 čísla chybí a jsou otevřenou
   mezerou.
-- **Halogen / Strix Halo, 0.21.0:** decode 37,9 tok/s s draftingem,
-  bez draftingu jen 15,1 tok/s; prefill 578 / 605 / 530 tok/s na
-  2k / 8k / 32k. Dense model je citlivý na zapnutý drafter.
-- **oMLX / M5 Max, 128 GB, `oQ4e-mtp`, 0.7.0:** na 32k prefill 651 tok/s
-  a decode 72,7; na 64k 557,8 / 50,6; na 128k 390,8 / 31,4; peak
-  paměti 28–42 GB. Starší 0.6.x dával ~54–57 tok/s. V novějším
-  0.8.6rc2 s MTP ~91,2 tok/s v kódu (Jacar); DFlash2 139,8 tok/s.
-  Nová komunitní session 0.8.9 (24. 12. 2026, Lightning MTP) dává na 4k
-  decode 68,3 tok/s, prefill 1 024 tok/s, TTFT 4,00 s a peak MLX 19,6 GB;
-  na 1k 41,4 tok/s a batch 4× 122,6 tok/s. Jsou to různé konfigurace
-  a verze, ne hlavní číslo jedné tabulky.
+- **Halogen / Strix Halo (starší 0.21.0; aktuální 0.24.2 zatím bez
+  veřejného měření):** decode 37,9 tok/s s draftingem, bez draftingu jen
+  15,1 tok/s; prefill 578 / 605 / 530 tok/s na 2k / 8k / 32k. Dense
+  model je citlivý na zapnutý drafter.
+- **oMLX / M5 Max, 128 GB, `oQ4e-mtp`:** aktuální 0.8.9 (24. 12. 2026,
+  Lightning MTP) dává na 4k decode 68,3 tok/s, prefill 1 024 tok/s,
+  TTFT 4,00 s a peak MLX 19,6 GB; na 1k 41,4 tok/s a batch 4× 122,6
+  tok/s. Starší měření: 0.7.0 na 32k prefill 651 / decode 72,7; na 64k
+  557,8 / 50,6; na 128k 390,8 / 31,4; peak 28–42 GB. 0.6.x ~54–57 tok/s;
+  0.8.6rc2 ~91,2 tok/s v kódu (Jacar), DFlash2 139,8 tok/s. Jsou to
+  různé konfigurace a verze, ne hlavní číslo jedné tabulky.
 - **RTX Spark:** upstream Basalt nemá pro tento model komunitní běh na
   N1X; podpora je dokumentovaná, čísla chybí.
 
@@ -139,8 +139,8 @@ Přehled 64GB zařízení a cen je na
 - **Jeden uživatel, menší model:** ano, malý paměťový otisk a na Macu
   s MTP použitelná rychlost.
 - **Kód na Macu:** ano, s `oQ4e-mtp` a novějším oMLX je decode
-  ~91 tok/s (0.8.6rc2, kód).
-- **Dlouhý kontext 128k:** na Macu ano s poklesem na ~31 tok/s; na
+  ~68 tok/s na 4k (0.8.9); starší 0.8.6rc2 dávala ~91 tok/s (kód, Jacar).
+- **Dlouhý kontext 128k:** na Macu (starší 0.7.0) ano s poklesem na ~31 tok/s; na
   Strix Halu s Halogenem omezeno prefillem.
 - **Víc uživatelů nebo agentů:** ne, dense model nemá rezervu
   propustnosti; tam patří Qwen4-35B-A3B.
@@ -148,7 +148,9 @@ Přehled 64GB zařízení a cen je na
 
 ## Kudy dál
 
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — základní model katalogu.
+- [Modely katalogu](/modely/) — sedm modelů a jejich balíky.
+- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — starší MoE model
+  (legacy) se 180B celkem.
 - [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) — rychlý MoE s 1M kontextem.
 - [Enginy: Basalt, Halogen, oMLX](/enginy/) — referenční enginy.
 - [Proč MoE](/modely/proc-moe/) — proč rozhodují aktivní parametry.

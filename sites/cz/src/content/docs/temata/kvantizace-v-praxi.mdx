@@ -51,8 +51,11 @@ embeddingům a KV cache.
 
 ## Příklad: Qwen3.8 Flash Next na 128 GB
 
-Qwen3.8 Flash Next má 180 miliard parametrů celkem a 6 miliard
-aktivních na token (MoE). Katalog uvádí tři referenční balíky:
+Katalog je **multi-modelový (sedm modelů)**: Qwen3.8 Flash Next (legacy)
+je příklad velkého modelu na 128 GB; pět menších modelů se vejde i na
+64 GB ([přehled](/modely/)). Qwen3.8 Flash Next má 180 miliard parametrů
+celkem a 6 miliard aktivních na token (MoE). Katalog uvádí tři referenční
+balíky:
 
 | Platforma / engine | Referenční balík | Velikost | Vejde se na 128 GB? |
 |---|---|---:|---|
@@ -147,7 +150,7 @@ pomalu. Referenční balík je výchozí bod, ne univerzální pravda.
 - [GGUF](/slovnik/software/gguf/) — přenosný formát starých enginů.
 - [Abliterace a NVFP4](/temata/abliterace/provoz-na-128-gb/) —
   praktický příklad (oblast s nejistou podporou referenčních enginů).
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — model.
+- [Modely katalogu](/modely/) — všech sedm modelů včetně Qwen3.8 Flash Next (legacy).
 - [Roofline](/rychlost/roofline/) — strop rychlosti.
 
 ## Zdroje

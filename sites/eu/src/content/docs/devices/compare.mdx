@@ -7,8 +7,8 @@ last_verified: 2026-12-26
 import TabulkaZarizeniEn from '../../../components/TabulkaZarizeniEn.astro';
 
 The catalogue begins at **64 GB of unified memory** for the five smaller
-models and continues at 128 GB or more. **Qwen3.8 Flash Next** and
-**Mistral 5 Nano** need 128 GB; the differences between machines are
+models and continues at 128 GB or more. **Qwen3.8 Flash Next (legacy)**
+and **Mistral 5 Nano** need 128 GB; the differences between machines are
 bandwidth, software stack, cooling and price. See the
 [64 GB tier](/devices/64gb/) for the five 64 GB configurations.
 
@@ -39,7 +39,7 @@ each engine uses its own weight format and quantization.
 | Device | Reference engine | Platform note |
 |---|---|---|
 | DGX Spark | [Basalt](/engines/basalt/) 0.11.0 | Linux Arm64, DGX OS |
-| RTX Spark mini / notebook | [Basalt](/engines/basalt/) 0.11.0 | Windows 11 Arm64, CUDA 13.4+, driver R616+; upstream Qwen3.8 FN data not available yet |
+| RTX Spark mini / notebook | [Basalt](/engines/basalt/) 0.11.0 | Windows 11 Arm64, CUDA 13.4+, driver R616+; upstream Basalt community runs not available yet |
 | Strix Halo / Gorgon Halo | [Halogen](/engines/halogen/) 0.24.2 | Native Linux only; no Windows, no WSL2 |
 | Mac Studio / MacBook Pro | [oMLX](/engines/omlx/) 0.8.9 | macOS 15+ |
 
@@ -57,15 +57,17 @@ each engine uses its own weight format and quantization.
 
 ## What runs on all of them
 
-On 128 GB or more, three models form the first wave: **Qwen3.8 Flash
-Next** (baseline, 180B MoE, 6B active), **Qwen4-35B-A3B** (fast MoE, 35B
-total, ~3B active, 1M context ceiling) and **Qwen3.8-27B** (dense, 27B,
-lower concurrency). All three are supported by Basalt, Halogen and oMLX.
-Use 128K tokens as the recommended operating context. On 64 GB only
-Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B and
-Inkling 2 Mini fit; Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB.
-The [Qwen3.8 Flash Next page](/models/qwen3-8-flash-next/) explains the
-trade-offs.
+The catalogue has **seven models**. On **64 GB**, five smaller models
+fit: **Qwen4-35B-A3B** (fast MoE, 35B total, ~3B active, 1M context
+ceiling), **Qwen3.8-27B** (dense, 27B, lower concurrency), **Gemma 4
+26B A4B** (compact MoE, 262K), **Muse Glimmer 1.5 30B** (dense
+multimodal, 1M) and **Inkling 2 Mini** (looped MoE, 1M). **Qwen3.8
+Flash Next (legacy, 180B MoE, 6B active)** and **Mistral 5 Nano** (95B
+MoE, 1M) need **128 GB**; all seven fit on 128 GB or more. Qwen3.8
+Flash Next, Qwen4-35B-A3B and Qwen3.8-27B are supported by Basalt,
+Halogen and oMLX; the other four by Basalt and oMLX only. Use 128K
+tokens as the recommended operating context. See [models](/models/)
+for every model and its support matrix.
 
 ## Sources
 

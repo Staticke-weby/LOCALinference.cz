@@ -36,10 +36,13 @@ a co od nich čtenář může čekat.
   llama.cpp, SGLang, TensorFold, forky…) se nedoporučují — lze je zmínit jen
   ve slovníku nebo jako vysvětlení „proč ne / co je jinak“, nikdy jako
   referenční cestu ani jako čísla v katalogu.
-- **Multi-modelový katalog.** Základní model je Qwen3.8 Flash Next; zařazují
-  se i další modely snadno dostupné s referenčními enginy, které se vejdou na
-  64 GB (menší modely) nebo 128 GB zařízení (první vlna: Qwen3.8 Flash Next,
-  Qwen4-35B-A3B, Qwen3.8-27B).
+- **Multi-modelový katalog bez jediného výchozího modelu.** Katalog tvoří
+  sedm modelů dostupných s referenčními enginy, které se celé vejdou na jedno
+  zařízení: na 64 GB tieru běží pět menších modelů (Qwen4-35B-A3B,
+  Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B, Inkling 2 Mini) a na
+  128 GB se k nim přidají Qwen3.8 Flash Next a Mistral 5 Nano. Qwen3.8 Flash
+  Next je starší model (legacy) a jeden ze sedmi — není výchozí benchmark
+  použitelnosti ani důvod, proč by web měl vyžadovat 128 GB.
   Model musí podporovat alespoň jeden referenční engine; u každého modelu je
   matice podpory Basalt / Halogen / oMLX (ano/ne + balík + minimální verze
   enginu) a „ne“ se nezamlčuje.
@@ -359,8 +362,9 @@ vlastní cestu: `data/objevy.yaml` a postup v `postup-objevovani.md`.
   enginem (Basalt / Halogen / oMLX), který se vejde na 64 GB (nebo 128 GB)
   zařízení včetně KV cache. U kandidáta ověřit
   podporu ve všech třech enginech (matice `podpora`), balíky, licenci a
-  minimální verzi enginu. Základní model je Qwen3.8 Flash Next; další
-  první vlna Qwen4-35B-A3B a Qwen3.8-27B.
+  minimální verzi enginu. Katalog je multi-modelový (sedm modelů); Qwen3.8
+  Flash Next je legacy jeden ze sedmi, výchozí doporučení se řídí úlohou,
+  pamětí (64/128 GB) a podporou enginů.
 - **Triage:** patří to na web? je to nové? dá se to doložit? má to
   hodnotu pro čtenáře?
 - **Po schválení** vznikne stránka nebo záznam v `data/*.yaml`; chybějící
@@ -511,9 +515,14 @@ výslovně označený výklad mimo katalog.
   MacBook Pro 16" M5 Max 64 GB, RTX Spark mini 64 GB, RTX Spark notebook
   64 GB a GMKtec EVO-X2 64 GB (Strix Halo).
 - **Modely:** Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer
-  1.5 30B a Inkling 2 Mini (podle matice podpory enginu).
-- **Nepatří sem:** Qwen3.8 Flash Next a Mistral 5 Nano — jejich referenční
-  balíky se na 64 GB s rozumnou KV cache nevejdou (128 GB).
+  1.5 30B a Inkling 2 Mini (podle matice podpory enginu). To je pět ze sedmi
+  modelů katalogu.
+- **Potřebují 128 GB:** Qwen3.8 Flash Next (legacy) a Mistral 5 Nano — jejich
+  referenční balíky se na 64 GB s rozumnou KV cache nevejdou.
+- **Zobrazení měření:** výchozí tabulky a přehledy ukazují jen měření na
+  aktuální verzi referenčního enginu (Basalt 0.11.0, Halogen 0.24.2, oMLX
+  0.8.9) a v referenčním balíku daného modelu. Starší verze enginů a
+  ne-referenční balíky patří jen do sbaleného archivu s výslovným označením.
 - **Měření:** veřejné jsou zatím jen oMLX session na M5 Max 40c / 64 GB
   (Qwen4 4K 124,7; Qwen3.8-27B 4K 58,6; Gemma 4 4K 133,4; Muse Glimmer
   4K 91,6; Inkling 2 Mini 4K 107,4 tok/s). Basalt na RTX Sparku 64 GB a
@@ -604,7 +613,9 @@ výslovně označený výklad mimo katalog.
   jeden H1, klíčová slova v podnadpisech.
 - Hledané termíny: „lokální AI“, „lokální modely“, „AI na vlastním počítači“,
   „DGX Spark“, „Strix Halo“, „RTX Spark“, „kolik stojí lokální AI“,
-  „Qwen3.8 Flash Next“, „Qwen4-35B-A3B“, „Qwen3.8-27B“, „128 GB unified paměť“,
+  „Qwen4-35B-A3B“, „Qwen3.8-27B“, „Gemma 4 26B A4B“, „Mistral 5 Nano“,
+  „Muse Glimmer 1.5 30B“, „Inkling 2 Mini“, „Qwen3.8 Flash Next“,
+  „64 GB unified paměť“, „128 GB unified paměť“,
   „Basalt“, „Halogen“, „oMLX“, „jak rychle běží lokální model“.
 - Interní prolinkování mezi zařízením, modelem a vysvětlením rychlosti.
 - Žádné přeplňování klíčovými slovy na úkor čitelnosti.

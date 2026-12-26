@@ -8,8 +8,9 @@ Token generation reads model weights. The theoretical ceiling is:
 
 **tokens/s ≈ memory bandwidth ÷ bytes read per token**
 
-For a 6B-active model at 4-bit, one token reads roughly **3 GB** of
-active weights. On a 273 GB/s device the ceiling is about **90 tok/s**;
+For a 6B-active model such as legacy Qwen3.8 Flash Next at 4-bit, one
+token reads roughly **3 GB** of active weights; other catalogue models
+have different active sizes, see [models](/models/). On a 273 GB/s device the ceiling is about **90 tok/s**;
 real measurements land lower because of overhead, KV cache and
 inefficiency. This is a simplified calculation, not a prediction for a
 specific engine and pack.
@@ -40,7 +41,7 @@ specific engine and pack.
 
 - [Calculator](/speed/calculator/) — estimate your device.
 - [Tokens per second](/dictionary/performance/tokens-per-second/)
-- [Model](/models/qwen3-8-flash-next/)
+- [Models](/models/)
 - [Engines](/engines/) — Basalt, Halogen and oMLX.
 
 ## Sources

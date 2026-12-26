@@ -37,8 +37,9 @@ kde oficiální data chybí, a vždy u nich uvádíme konfiguraci.
 
 ## Co u zdrojů sledujeme
 
-- nové modely a model cards (Qwen3.8 Flash Next, Qwen4-35B-A3B,
-  Qwen3.8-27B a další podle matice podpory),
+- nové modely a model cards (sedm modelů katalogu: Qwen4-35B-A3B,
+  Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B, Inkling 2 Mini,
+  Mistral 5 Nano, Qwen3.8 Flash Next legacy; a další podle matice podpory),
 - ceny a dostupnost zařízení,
 - vydání referenčních enginů: **Basalt** (GitHub releases, v0.11.0),
   **Halogen** (tagy / `CHANGELOG.md`, v0.24.2) a **oMLX** (GitHub
@@ -63,14 +64,17 @@ mohou zůstat jen u výkladu nebo historie.
 
 ## Které zdroje o lokální AI chybí
 
-- **RTX Spark (mini i notebook)** — upstream Basalt komunitní běh Qwen3.8
-  Flash Next (P0 mezera; Mistral 5 Nano 0.9.0 na notebooku už změřen je).
+- **RTX Spark (mini i notebook)** — upstream Basalt komunitní běh
+  v aktuální 0.11.0 v referenčním balíku (P0 mezera; existuje jen starší
+  Mistral 5 Nano 0.9.0 na notebooku, archiv).
 - **Basalt 0.11.0 na DGX Spark** — referenční NVFP4-DQ6_K běh; první
-  běh 0.11.0 je jen v IQ2_XS, chybí i 0.11 pro Qwen4-35B-A3B a Qwen3.8-27B.
+  běh 0.11.0 je jen v IQ2_XS, chybí i 0.11 pro Qwen4-35B-A3B, Qwen3.8-27B
+  a další modely.
 - **Halogen 0.24.2** — potvrzení čísel na Strix Halo (nezávislý test je
   z 0.23.4), nezávislé měření na Gorgon Halo.
-- **Gemma 4 26B A4B** — Basalt na DGX Sparku a novější oMLX 0.8.9 na
-  128 GB; u ostatních modelů druhé vlny jsou oMLX 0.8.9 session doplněné.
+- **Gemma 4 26B A4B** — Basalt na DGX Sparku a aktuální oMLX 0.8.9 na
+  128 GB (existuje jen starší 0.8.6rc2); u ostatních modelů jsou oMLX
+  0.8.9 session doplněné.
 - **64 GB tier** — Basalt na RTX Sparku 64 GB, Halogen na Strix Halu
   64 GB a vlastní měření MacBook Pro 64 GB; 64 GB je jen pro pět menších
   modelů, Qwen3.8 Flash Next a Mistral 5 Nano zůstávají na 128 GB
@@ -88,7 +92,8 @@ a jeho veřejný výběr v [Co nevíme](/zdroje/co-nevime/).
 
 ## Zdroje
 
-- [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
+- [Modely katalogu](/modely/) — všech sedm modelů a jejich referenční balíky
+- [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) (legacy)
 - [Qwen blog](https://qwen.ai/blog)
 - [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt)
 - [Basalt — web](https://basaltllm.com/)

@@ -10,10 +10,10 @@ sidebar:
 import TabulkaMereni from '../../../components/TabulkaMereni.astro';
 
 **Verdikt:** Velký MoE s malou aktivní částí (~7B) a 1M kontextem. Na DGX
-Spark dává v JSON 70 tok/s při prefillu ~3 tis. tok/s, na Macu přes 127
-tok/s na 128k, ale váhy zaberou ~55–60 GB. Hodí se na dlouhý kontext
-a vision, ne na největší komunitní základnu — katalog ho vede jako
-Preview.
+Spark starší Basalt 0.10.0 dává v JSON 70 tok/s při prefillu ~3 tis. tok/s,
+na Macu s oMLX 0.8.9 přes 127 tok/s na 128k, ale váhy zaberou ~55–60 GB.
+Hodí se na dlouhý kontext a vision, ne na největší komunitní základnu —
+katalog ho vede jako Preview.
 
 > **Toto jsou převzatá data, ne naše měření.** Specifikace pocházejí
 > z model cardu a dokumentace enginů, rychlosti z veřejných měření výrobců
@@ -26,8 +26,9 @@ Preview.
 - **Kolik lidí obslouží:** ~7B aktivních parametrů drží propustnost
   jednoho streamu vysoko, ale 55–60 GB vah nechává na 128 GB méně místa
   pro KV cache a souběžnost.
-- **Co od něj čekat:** na DGX Spark ~46 tok/s v próze, 70 tok/s v JSON;
-  na Macu ~128 tok/s na 128k za cenu TTFT ~52 s.
+- **Co od něj čekat:** na DGX Spark ~46 tok/s v próze, 70 tok/s v JSON
+  (starší Basalt 0.10.0; aktuální 0.11.0 zatím bez veřejného měření);
+  na Macu ~128 tok/s na 128k za cenu TTFT ~52 s (oMLX 0.8.9).
 - **Kde nestačí:** nasazení na Strix Halo — Halogen model nepodporuje;
   komerční použití vyžaduje kontrolu vlastní licence.
 
@@ -100,22 +101,23 @@ než u menších modelů.
 
 **Co z čísel plyne pro denní použití:**
 
-- **Basalt / DGX Spark (GB10), 0.10.0 (komunitní běh):** vážený decode
-  62,2 tok/s, próza 46,1, konverzace 45,3, JSON 70,2 tok/s; prefill
-  2 976,6 tok/s na 16k a 2 939,1 na 64k. Starší v0.9.0 dával v próze
-  45,2 tok/s — verze enginu čísla mění jen mírně.
-- **RTX Spark notebook (Basalt 0.9.0, komunitní běh):** Surface Laptop
-  Ultra, Windows 11 Arm64, 128 GiB UMA, MXFP4: próza 55,7 tok/s, vážený
-  decode 77,6, konverzace 59,1, JSON 87,6; prefill 16k 2 348 a 64k
-  2 712,5 tok/s. Je to první upstream Basalt běh na RTX Spark notebooku;
-  verze 0.9.0, ne aktuální 0.11.
+- **Basalt / DGX Spark (GB10), starší 0.10.0 (komunitní běh; aktuální
+  0.11.0 zatím bez veřejného měření):** vážený decode 62,2 tok/s, próza
+  46,1, konverzace 45,3, JSON 70,2 tok/s; prefill 2 976,6 tok/s na 16k
+  a 2 939,1 na 64k. Ještě starší v0.9.0 dával v próze 45,2 tok/s — verze
+  enginu čísla mění jen mírně.
+- **RTX Spark notebook (starší Basalt 0.9.0, komunitní běh):** Surface
+  Laptop Ultra, Windows 11 Arm64, 128 GiB UMA, MXFP4: próza 55,7 tok/s,
+  vážený decode 77,6, konverzace 59,1, JSON 87,6; prefill 16k 2 348
+  a 64k 2 712,5 tok/s. Je to první upstream Basalt běh na RTX Spark
+  notebooku; verze 0.9.0, ne aktuální 0.11.
 - **oMLX / M5 Max 40c, 128 GB, `oQ4e-mtp` (0.8.9):** na 128k decode
   127,5 tok/s, prefill 2 529 tok/s, TTFT 51,8 s, peak paměti 59,5 GB.
   V novější session na 16k decode 90,5 tok/s, prefill 2 497 tok/s,
   TTFT 6,56 s, peak 58,2 GB; na 4k 85,4, na 1k 97,4 tok/s a batch 4×
   160,0 tok/s. Vejde se s rezervou ~58–60 GB.
 - **Starší oMLX 0.8.6rc2:** 64k 73,8, 32k 86,3, 4k 132,4 tok/s. Jsou to
-  jednosměrová čísla z jiné session a jiné verze, nesčítají se s 0.8.9.
+  jednosměrová čísla z jiné session a starší verze, nesčítají se s 0.8.9.
 
 ## Kontext: maximum není doporučení
 
@@ -129,8 +131,9 @@ než u menších modelů.
 
 ## Kde Mistral 5 Nano dává smysl
 
-- **Dlouhý kontext a vision na DGX Spark:** ano, Basalt dává stabilní
-  prefill ~3 tis. tok/s a použitelný decode v JSON i próze.
+- **Dlouhý kontext a vision na DGX Spark:** ano, Basalt (starší 0.10.0)
+  dává stabilní prefill ~3 tis. tok/s a použitelný decode v JSON i próze;
+  pro aktuální 0.11.0 veřejné měření chybí.
 - **Dlouhý kontext na Macu:** ano s rezervou ~60 GB paměti, ale počítejte
   s TTFT ~52 s na 128k.
 - **AMD gfx1151 (Strix Halo):** ne, Halogen model nepodporuje.

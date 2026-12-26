@@ -19,17 +19,20 @@ Na Strix Halo (Ryzen AI Max+ 395) je referenční engine
 nad ROCm a gfx1151. ROCm zprostředkuje výpočet na integrovaném
 Radeonu 8060S, který sdílí paměť s procesorem.
 
-V praxi to funguje: Qwen3.8 Flash Next na Strix Halo s Halogenem
-(výchozí v2 checkpoint) dává podle výrobce ~100 tok/s kód / ~70 tok/s
-próza a prefill 1 983 / 1 876 / 1 796 tok/s @8k/32k/131k. Rozdíl proti
-CUDA je jinde než v decode — **prefill je slabší**, takže dlouhý
+V praxi to funguje: Halogen 0.24.2 obsluhuje balíky podle modelu —
+Qwen3.8 Flash Next (legacy) výchozí checkpoint v2, Qwen4-35B-A3B
+`ht4`/`ht5` a Qwen3.8-27B `ht4`. Čísla výkonu jsou vázaná na verzi
+enginu: výrobcem publikované hodnoty ~100 tok/s kód / ~70 tok/s próza
+a prefill 1 983 / 1 876 / 1 796 tok/s @8k/32k/131k platí pro starší
+**0.20.7**, ne pro 0.24.2 — aktuální verze čeká na přeměření. Rozdíl
+proti CUDA je jinde než v decode — **prefill je slabší**, takže dlouhý
 dokument se načítá déle.
 
 ## Kde ROCm narazí
 
 - **Linux první.** Halogen je jen nativní Linux — ne Windows, ne WSL2.
   Na Windows existují jen komunitní cesty (llama.cpp/ROCm, Lemonade),
-  které nejsou referenční a dávají výrazně nižší výkon (~38 tok/s).
+  které nejsou referenční a jejich čísla se do katalogu nepřenášejí.
 - **Méně hotových receptů.** Kde pro CUDA existuje oficiální návod,
   pro ROCm se často skládá z diskusí a komunitních měření.
 - **Kvantizace.** NVFP4 je záležitost NVIDIA; Halogen používá vlastní
@@ -39,7 +42,7 @@ dokument se načítá déle.
 
 ## Kdy ROCm dává smysl
 
-- Chcete **nejnižší cenu za 128 GB** a CUDA nepotřebujete.
+- Chcete **velkou unified paměť za rozumnou cenu** a CUDA nepotřebujete.
 - Umíte provozovat **nativní Linux** s Halogenem.
 - Provozujete jeden model pro 1–4 lidi, ne produkční cluster.
 

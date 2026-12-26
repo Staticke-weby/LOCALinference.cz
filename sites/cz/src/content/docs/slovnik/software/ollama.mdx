@@ -33,7 +33,7 @@ Ollama je vrstva nad llama.cpp a formátem [GGUF](/slovnik/software/gguf/).
 Když spustíte:
 
 ```bash
-ollama run qwen3.8-flash-next
+ollama run nazev-modelu
 ```
 
 stane se přibližně toto:
@@ -84,7 +84,7 @@ Basalt / Halogen / oMLX.
 ## Tagy a kvantizace
 
 Ollama nabízí model pod krátkým názvem a tagem, například
-`qwen3.8-flash-next:latest` nebo varianta s jinou kvantizací. Tag není
+`nazev-modelu:latest` nebo varianta s jinou kvantizací. Tag není
 kosmetika: určuje velikost souboru, nároky na paměť i kvalitu. Když
 výsledek neodpovídá návodu, první kontrola je `ollama list` a pohled
 na přesný tag.
@@ -98,7 +98,7 @@ vycházejí.
 1. **Zjistěte, jaký model a kvantizaci Ollama použila.**
 2. **Vyberte referenční engine platformy** — Basalt (NVIDIA), Halogen
    (AMD gfx1151, nativní Linux), oMLX (Apple Silicon).
-3. **Použijte referenční balík** podle [modelu](/modely/qwen3-8-flash-next/)
+3. **Použijte referenční balík** podle [modelu](/modely/)
    a postup v [návodu](/navody/) pro své zařízení.
 4. **Změřte stejný prompt** jako dřív. Bez stejné konfigurace čísla
    nesrovnávejte.

@@ -11,14 +11,14 @@ is heat, battery life and a smaller thermal envelope than a desktop.
 
 | Device | Reference engine | Bandwidth | Best for |
 |---|---|---|---|
-| [RTX Spark notebook](/devices/rtx-spark-notebook/) | [Basalt](/engines/basalt/) (Windows 11 Arm64) | 300 GB/s | CUDA on the road; upstream Qwen3.8 FN data not available yet |
+| [RTX Spark notebook](/devices/rtx-spark-notebook/) | [Basalt](/engines/basalt/) (Windows 11 Arm64) | 300 GB/s | CUDA on the road; upstream Basalt community runs not available yet |
 | [MacBook Pro](/devices/macbook-pro/) | [oMLX](/engines/omlx/) (macOS 15+) | 614 GB/s | Silent images and audio |
 
 Both families also come in [64 GB configurations](/devices/64gb/): the
 **MacBook Pro 16" M5 Max 64 GB** (only the 64 GB / 8 TB build) and the
 **RTX Spark notebook 64 GB** (Surface Laptop Ultra 64 GB / 2 TB). They
-fit the five smaller models; Qwen3.8 Flash Next and Mistral 5 Nano need
-128 GB.
+fit the five smaller models; Qwen3.8 Flash Next (legacy) and Mistral 5
+Nano need 128 GB.
 
 ## What to expect
 
@@ -28,18 +28,20 @@ fit the five smaller models; Qwen3.8 Flash Next and Mistral 5 Nano need
   desktop.
 - **Windows on Arm is still a beta path** for some ComfyUI nodes; as of
   26 December 2026 Basalt has no upstream community run of Qwen3.8
-  Flash Next on RTX Spark, so performance data is not yet available.
+  Flash Next on RTX Spark, so performance data for that combination is
+  not yet available.
 - **Battery life suffers** under load; plan on mains power for serious
   work.
 
 ## What runs
 
-On 128 GB the first-wave models fit on both: Qwen3.8 Flash Next,
-Qwen4-35B-A3B and Qwen3.8-27B, with 128K tokens as the recommended
-operating context. On 64 GB only Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4
-26B A4B, Muse Glimmer 1.5 30B and Inkling 2 Mini fit; Qwen3.8 Flash Next
-and Mistral 5 Nano need 128 GB. See the
-[Qwen3.8 Flash Next page](/models/qwen3-8-flash-next/) and the
+The catalogue has **seven models**, with 128K tokens as the recommended
+operating context. On 64 GB five smaller models fit: Qwen4-35B-A3B,
+Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B and Inkling 2 Mini.
+On 128 GB all seven fit, including **Qwen3.8 Flash Next (legacy)** and
+**Mistral 5 Nano**, which need 128 GB. Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B
+and Qwen3.8-27B are supported by Basalt, Halogen and oMLX; the other
+four by Basalt and oMLX only. See [models](/models/) and the
 [64 GB tier](/devices/64gb/).
 
 ## Where next

@@ -1,6 +1,6 @@
 ---
 title: "First run guides: DGX Spark, RTX Spark, Strix Halo and Mac"
-description: "Step-by-step first run for each 128GB platform on its reference engine: Basalt for NVIDIA, Halogen for AMD gfx1151 and oMLX for Apple Silicon."
+description: "Step-by-step first run for each 64 GB or 128 GB platform on its reference engine: Basalt for NVIDIA, Halogen for AMD gfx1151 and oMLX for Apple Silicon."
 last_verified: 2026-12-26
 ---
 
@@ -26,10 +26,12 @@ this site and their numbers are not used in the catalogue.
 
 ## What you need for all of them
 
-- The machine with 128 GB of unified memory (or more).
+- A turnkey machine with 64 GB or 128 GB of unified memory (or more).
+  64 GB fits the five smaller catalogue models; Qwen3.8 Flash Next
+  (legacy) and Mistral 5 Nano need 128 GB. See [models](/models/).
 - A stable internet connection for drivers and model weights.
-- Disk space for the reference pack (around 100 GB for Qwen3.8 Flash
-  Next, depending on the engine and pack).
+- Disk space for the reference pack (around 100 GB for the Qwen3.8
+  Flash Next legacy pack on 128 GB; the smaller 64 GB models need less).
 - A Hugging Face account where a model or pack is gated.
 - Patience: the first model load takes minutes.
 
@@ -37,13 +39,16 @@ this site and their numbers are not used in the catalogue.
 
 - **Basalt** — upstream engine for NVIDIA DGX Spark and RTX Spark,
   MIT, version 0.11.0 (23 December 2026). The reference pack for
-  Qwen3.8 Flash Next is `NVFP4-DQ6_K` with int8 KV cache and MTP.
+  Qwen3.8 Flash Next (legacy) is `NVFP4-DQ6_K` with int8 KV cache and
+  MTP; each model has its own pack on [models](/models/).
 - **Halogen** — engine for AMD gfx1151 (Strix Halo, Gorgon Halo),
   proprietary EULA, free to use, version 0.24.2. Native Linux only.
-  The reference pack is the default `v2` checkpoint.
+  The reference pack for Qwen3.8 Flash Next (legacy) is the default `v2`
+  checkpoint; Halogen supports only Qwen3.8 Flash Next, Qwen4-35B-A3B and
+  Qwen3.8-27B in the catalogue.
 - **oMLX** — engine for Apple Silicon, Apache-2.0, version 0.8.9
   (23 December 2026), macOS 15+. The reference pack is
-  `Qwen3.8-Flash-Next-oQ4e-mtp`.
+  `Qwen3.8-Flash-Next-oQ4e-mtp` for Qwen3.8 Flash Next (legacy).
 
 ## A note on numbers
 

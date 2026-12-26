@@ -1,7 +1,7 @@
 ---
 title: "MCP in practice: connecting a local model to tools"
 description: "MCP connects a model to files, git or a database. The architecture, your first server, permissions, testing and day-to-day operation."
-last_verified: 2026-11-11
+last_verified: 2026-12-26
 ---
 
 **MCP** is a practical way to offer tools to a model without writing a
@@ -23,7 +23,7 @@ rest is permissions and discipline.
 |---|---|---|
 | **Client** | runs the model, receives calls | chat, IDE, agent |
 | **Server** | offers tools and data | files, git, a database |
-| **Model** | decides what to call | Qwen3.8 Flash Next |
+| **Model** | decides what to call | a catalogue model, e.g. Qwen4-35B-A3B or Mistral 5 Nano |
 | **Application** | performs the call and returns the result | your code |
 
 A server can run locally (`stdio`) or as a network service. For
@@ -137,7 +137,7 @@ logs and a rate limit.
 - [Tool design](/topics/tool-design/) — schemas and permissions.
 - [Agent security](/topics/agents/agent-security/) — defence.
 - [Coding agents](/topics/agents/coding-agents/) — working with code.
-- [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) — the model.
+- [Models](/models/) — all seven models in the catalogue.
 
 ## Sources
 

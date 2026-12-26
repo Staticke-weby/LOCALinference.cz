@@ -17,11 +17,13 @@ engines and its community runs are the basis of the catalogue numbers.
 
 - NVIDIA Blackwell: x64 cards, DGX Spark (GB10) and RTX Spark (N1X, Windows on
   Arm). OpenAI and Anthropic compatible API.
-- Default model packs are `.basalt` files; the reference Qwen3.8 Flash Next
-  pack is **`NVFP4-DQ6_K`** with `--kv int8`; MTP drafter is on by default.
+- Default model packs are `.basalt` files; the reference Qwen3.8 Flash
+  Next (legacy) pack is **`NVFP4-DQ6_K`** with `--kv int8`; MTP drafter is
+  on by default. Other catalogue models have their own packs on the
+  [models page](/models/).
 - Vision (dynamic), tools/structured output, up to 64 parallel requests
   depending on memory, multiple models in one server.
-- Widest curated list: Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B, Gemma
+- Widest curated list: Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B, Gemma
   4, Mistral 5 Nano, GLM-5.3-Flash, Muse Glimmer 1.5, Inkling 2 Mini, Hy4/Hy4.1,
   ERNIE-5.5, DeepSeek V4.1 and more.
 
@@ -32,13 +34,17 @@ engines and its community runs are the basis of the catalogue numbers.
 - **RTX Spark / N1X:** Windows 11 Arm64, CUDA 13.4+, driver R616+, cuBLAS 13
   DLLs next to `basalt.exe`; archive `windows-arm64`.
 - **Caveat:** RTX Spark is officially supported, but the maintainers have no
-  measured Windows quality and there is no upstream community Qwen3.8 Flash
-  Next run on N1X (as of 26 Dec 2026). We do not use fork numbers. The first
-  upstream RTX Spark notebook run is Mistral 5 Nano on v0.9.0 (see below).
+  measured Windows quality and there is no upstream community run for
+  Qwen3.8 Flash Next (legacy) on N1X (as of 26 Dec 2026). We do not use fork
+  numbers. The first upstream RTX Spark notebook run is Mistral 5 Nano on
+  the older v0.9.0 (see below); an 0.11.0 reference-pack run is missing.
 
 ## Speed (Qwen3.8 Flash Next on DGX Spark, GB10)
 
-Community runs, `NVFP4-DQ6_K`, int8 KV, 140 W SoC, 122 GiB unified:
+**Older engine versions only (current 0.11.0 reference-pack run missing).**
+These community runs use `NVFP4-DQ6_K`, int8 KV, 140 W SoC, 122 GiB
+unified and span older Basalt versions; the current 0.11.0 has only the
+IQ2_XS run below, which is not the reference pack:
 
 | Fixture / metric | Value | Engine version |
 |---|---:|---|
@@ -47,17 +53,18 @@ Community runs, `NVFP4-DQ6_K`, int8 KV, 140 W SoC, 122 GiB unified:
 | JSON / structured output | 107.6–123.9 tok/s | v0.7.3–0.10.0 |
 | Prefill 16K / 64K | 2,433–2,663 / 2,552–2,900 tok/s | v0.6.1–0.10.0 |
 
-**First 0.11.0 run:** the first public 0.11.0 run on DGX Spark is Qwen3.8
-Flash Next in **IQ2_XS** (community, 23 December 2026), not the reference
-`NVFP4-DQ6_K` pack. It measured **61.4 tok/s prose** at 16K with prefill
-**2,783.5 tok/s** at 16K and **2,953.7 tok/s** at 64K. A reference
-`NVFP4-DQ6_K` run on 0.11.0 still awaits measurement — releases change model
-performance by tens of percent.
+**First 0.11.0 run (non-reference pack):** the first public 0.11.0 run on
+DGX Spark is Qwen3.8 Flash Next in **IQ2_XS** (community, 23 December
+2026), not the reference `NVFP4-DQ6_K` pack. It measured **61.4 tok/s
+prose** at 16K with prefill **2,783.5 tok/s** at 16K and **2,953.7 tok/s**
+at 64K. A reference `NVFP4-DQ6_K` run on 0.11.0 still awaits measurement
+— releases change model performance by tens of percent.
 
-**First upstream RTX Spark notebook run:** Mistral 5 Nano on **v0.9.0**
-(Surface Laptop Ultra, Windows 11 Arm64, 128 GiB UMA, MXFP4, preset
-community-1, soka) measured **55.7 tok/s prose** and prefill **2,348 tok/s**
-at 16K and **2,712.5 tok/s** at 64K. This is v0.9.0, not the current 0.11.
+**First upstream RTX Spark notebook run (older version):** Mistral 5 Nano
+on **v0.9.0** (Surface Laptop Ultra, Windows 11 Arm64, 128 GiB UMA, MXFP4,
+preset community-1, soka) measured **55.7 tok/s prose** and prefill
+**2,348 tok/s** at 16K and **2,712.5 tok/s** at 64K. This is older v0.9.0,
+not the current 0.11; a current 0.11 reference-pack run is missing.
 
 ## Read next
 

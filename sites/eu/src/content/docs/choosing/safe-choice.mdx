@@ -7,20 +7,19 @@ last_verified: 2026-12-26
 If you want the least risk, choose **128 GB, the reference engine for
 your platform and the reference pack for the model**. Everything else
 is a trade-off. For the five smaller models, a [64 GB device](/devices/64gb/)
-is enough; **Qwen3.8 Flash Next** and **Mistral 5 Nano** still need
-128 GB.
+is enough; **Qwen3.8 Flash Next (legacy)** and **Mistral 5 Nano** still
+need 128 GB.
 
-## The safe baseline
+## The safe starting point
 
-- **128 GB unified memory** — the first-wave models fit with 128K
+- **128 GB unified memory** — all seven catalogue models fit with 128K
   context. **64 GB** fits Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B,
-  Muse Glimmer 1.5 30B and Inkling 2 Mini, but not Qwen3.8 Flash Next
-  or Mistral 5 Nano.
+  Muse Glimmer 1.5 30B and Inkling 2 Mini, but not legacy Qwen3.8 Flash
+  Next or Mistral 5 Nano. See [models](/models/).
 - **At least 50 tok/s at usable quality** — below that, work stops feeling
   fluid. See the [methodology](/about/methodology/).
 - **Basalt if you want NVIDIA/CUDA** — DGX Spark (Linux) or RTX Spark
-  (Windows 11 Arm64; upstream Qwen3.8 Flash Next data not available
-  yet).
+  (Windows 11 Arm64; upstream Basalt community runs not available yet).
 - **Halogen if price matters and you run Linux** — Strix Halo is much
   cheaper, but Halogen is native Linux only.
 - **oMLX if silence matters** — no CUDA, excellent image performance,
@@ -33,17 +32,17 @@ the reference engine you can run.
 
 | You want | Choose | Reference engine | Why |
 |---|---|---|---|
-| Windows and one machine for work and AI | **RTX Spark 128 GB** | Basalt | full Windows, CUDA and drivers; Qwen3.8 FN performance data not available yet |
+| Windows and one machine for work and AI | **RTX Spark 128 GB** | Basalt | full Windows, CUDA and drivers; upstream Basalt performance data on RTX Spark not available yet |
 | Linux and the fewest surprises | **DGX Spark** | Basalt | DGX OS and official engine; but you maintain a second system |
 | The lowest price for 128 GB | **Strix Halo** | Halogen | chat, RAG and code; native Linux only, weaker prefill and no NPU path |
-| The lowest price overall, five smaller models only | **GMKtec EVO-X2 64 GB** | Halogen | from $2,199.99; Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB; native Linux only |
+| The lowest price overall, five smaller models only | **GMKtec EVO-X2 64 GB** | Halogen | from $2,199.99; legacy Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB; native Linux only |
 | Silence and efficiency | **Mac Studio / MacBook Pro** | oMLX | quiet, 614 GB/s, but 128 GB is tight for the reference pack |
 
 Two caveats so this is not naive advice:
 
 - **RTX Spark** is the youngest platform. Basalt supports Windows 11
   Arm64 from 0.7.2 (CUDA 13.4+, driver R616+), but there is no upstream
-  community run of Qwen3.8 Flash Next as of 26 December 2026, so
+  community run of legacy Qwen3.8 Flash Next as of 26 December 2026, so
   performance data is not yet available.
 - **Strix Halo** requires native Linux for Halogen (no Windows, no
   WSL2). On Windows there is no reference-quality path; community
@@ -52,7 +51,7 @@ Two caveats so this is not naive advice:
 
 ## What to avoid
 
-- **64 GB for Qwen3.8 Flash Next or Mistral 5 Nano** — those two need
+- **64 GB for legacy Qwen3.8 Flash Next or Mistral 5 Nano** — those two need
   128 GB. A 64 GB device is a valid budget tier for the five smaller
   models; see the [64 GB devices](/devices/64gb/).
 - **24GB graphics cards** — a different class; not covered here.
@@ -66,11 +65,11 @@ Two caveats so this is not naive advice:
 - [Devices](/devices/compare/)
 - [Engines](/engines/)
 - [Budget](/choosing/budget/)
-- [Model](/models/qwen3-8-flash-next/)
+- [Models](/models/)
 
 ## Sources
 
 - [Methodology](/about/methodology/) — how we read the numbers
 - [Measurements](/sources/measurements/) — third-party data with conditions
 - [What we do not know](/sources/what-we-dont-know/) — open gaps
-- [Model page](/models/qwen3-8-flash-next/) — specification and limits
+- [Models](/models/) — specification and limits

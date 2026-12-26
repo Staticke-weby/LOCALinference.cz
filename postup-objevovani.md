@@ -109,8 +109,9 @@ Tvrdá pravidla z `AGENTS.md`:
   (menší modely) nebo 128 GB zařízení včetně KV cache. U kandidáta ověřit
   matici podpory ve všech třech enginech (ano/ne + balík + minimální verze
   enginu) a veřejné rychlosti na cílových zařízeních; kde nejsou, zapsat
-  mezeru. Základní model je Qwen3.8 Flash Next; další první vlna
-  Qwen4-35B-A3B a Qwen3.8-27B.
+  mezeru. Katalog je multi-modelový (sedm modelů): na 64 GB pět menších
+  modelů, na 128 GB všechny včetně Qwen3.8 Flash Next (legacy) a Mistral 5
+  Nano. Žádný model není výchozí benchmark použitelnosti.
 - **Ostatní enginy (Ollama, LM Studio, vLLM, llama.cpp, TensorFold, forky…)
   nejsou referenční.** Web je může vysvětlit ve slovníku, ale nedoporučuje je
   a nedává z nich čísla do katalogu.

@@ -9,13 +9,14 @@ sidebar:
 
 import AlzaCena from '../../../components/AlzaCena.astro';
 
-Qwen3.8 Flash Next je **základní model katalogu**. Má 180B parametrů
-celkem a 6B aktivních, takže se vejde do 128 GB a běží rychlostí,
-kterou člověk pohodlně čte. Není to nejlepší model světa — je to
-model, u kterého dává smysl provozovat lokální AI na jednom boxu.
-Katalog je od prosince 2026 multi-modelový: vedle něj jsou
-[Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) (rychlý MoE) a
-[Qwen3.8-27B](/modely/qwen3-8-27b/) (dense kompromis).
+Qwen3.8 Flash Next je **jeden ze sedmi modelů katalogu** — starší model
+řady Qwen3.8 (legacy) s 180B parametry celkem a 6B aktivními, takže se
+vejde do 128 GB. Katalog je od prosince 2026 multi-modelový: na 64 GB
+běží [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/), [Qwen3.8-27B](/modely/qwen3-8-27b/),
+Gemma 4 26B A4B, Muse Glimmer 1.5 30B a Inkling 2 Mini; na 128 GB se
+k nim přidají Qwen3.8 Flash Next a [Mistral 5 Nano](/modely/mistral-5-nano/).
+Qwen3.8 Flash Next není výchozí ani jediný model katalogu — je to
+použitelný kompromis pro 128GB box, pokud sáhnete po této starší řadě.
 
 ## Rychlá odpověď
 
@@ -112,13 +113,13 @@ Srovnávat je lze v rámci platformy (stejný engine a nastavení) nebo
 jako „doporučenou sestavu platformy“ s vysvětlením rozdílu — ne mezi
 enginy v jedné tabulce.
 
-| Platforma | Referenční engine | Co je doložené (orientačně) |
+| Platforma | Referenční engine (aktuální) | Co je doložené (orientačně) |
 |---|---|---|
-| [DGX Spark](/zarizeni/dgx-spark/) | Basalt | próza 58,9–62,7 tok/s; vážený decode 90,3–101,6 tok/s (není próza); komunitní běhy z 2.–23. 12. 2026, část z v0.6.1/0.6.2 |
-| [Strix Halo](/zarizeni/strix-halo/) | Halogen 0.24.2 | výrobce (0.20.7): kód 100 / próza 70 tok/s, prefill 1 983/1 876/1 796 tok/s @8k/32k/131k |
-| [Gorgon Halo](/zarizeni/gorgon-halo/) | Halogen 0.24.2 | Petronella (0.20.7): 89,9 kód / 69,4 próza tok/s |
-| [Mac Studio](/zarizeni/mac-studio/) / [MacBook Pro](/zarizeni/macbook-pro/) | oMLX 0.8.9 | M5 Max 40c, 128 GB, 4bit + MTP: ~60–113 tok/s decode, prefill ~2 000–2 700 tok/s |
-| [RTX Spark](/zarizeni/rtx-spark-mini/) | Basalt | podpora ano, upstream komunitní běh Qwen3.8 FN chybí |
+| [DGX Spark](/zarizeni/dgx-spark/) | Basalt 0.11.0 | aktuální 0.11.0 má veřejný jen komunitní běh v ne-referenční kvantizaci IQ2_XS: próza 61,4 tok/s; starší 0.6.1–0.10.0 v `NVFP4-DQ6_K` dávaly prózu 58,9–62,7 a vážený decode 90,3–101,6 tok/s (není próza) |
+| [Strix Halo](/zarizeni/strix-halo/) | Halogen 0.24.2 | starší měření 0.20.7–0.23.4 (aktuální 0.24.2 zatím bez veřejného měření): kód 100–125,5 / próza 66,3–70 tok/s, prefill 1 796–1 983 tok/s @8k–131k |
+| [Gorgon Halo](/zarizeni/gorgon-halo/) | Halogen 0.24.2 | starší nezávislý test Petronella (0.20.7): 89,9 kód / 69,4 próza tok/s; aktuální 0.24.2 bez veřejného měření |
+| [Mac Studio](/zarizeni/mac-studio/) / [MacBook Pro](/zarizeni/macbook-pro/) | oMLX 0.8.9 | M5 Max 40c, 128 GB, `oQ4e-mtp`, DFlash2 + INT8 Activation Prefill: 97,5 tok/s na 16k (8k 102,8, 32k 94,6), prefill 3 128 tok/s, TTFT 5,24 s; starší 0.7.0 dávala 67–87 tok/s podle kontextu |
+| [RTX Spark](/zarizeni/rtx-spark-mini/) | Basalt 0.11.0 | podpora ano, upstream komunitní běh Qwen3.8 FN chybí |
 
 Pro plánování berte **spodní hranici** doloženého rozsahu, ne maximum.
 Přehled všech měření s konfigurací je v [měřeních](/zdroje/mereni/).
@@ -175,22 +176,26 @@ dražší a pomalejší je každý dotaz. RAG je levnější a lépe se cituje.
 
 Bez tohoto testu je „umí česky“ marketing. S testem máte rozhodnutí.
 
-## Srovnání s jinými modely
+## Srovnání s dalšími modely katalogu
 
-Qwen3.8 Flash Next je kompromis. Jiné modely mohou být lepší v jedné
-ose, ale na 128 GB to často znamená horší druhou:
+Qwen3.8 Flash Next je jeden ze sedmi modelů. Ostatní modely mohou být
+vhodnější podle úlohy, paměti (64/128 GB) a podpory referenčních enginů:
 
-| Model | Výhoda | Proč ho nedoporučujeme na 128 GB |
+| Model | Co nabízí | Kdy dává smysl |
 |---|---|---|
-| **[Qwen4-35B-A3B](/modely/qwen4-35b-a3b/)** | rychlý MoE, vejde se s rezervou | menší kapacita než Qwen3.8 Flash Next |
-| **[Qwen3.8-27B](/modely/qwen3-8-27b/)** | dense, menší nároky | nižší souběžnost, na složité agentní úlohy nestačí |
-| **Dense 70B** | vyšší kvalita na některých úlohách | nevejde se v použitelné kvantizaci a rychlosti |
-| **300B+ MoE v Q2** | větší kapacita | pomalé a kvalita Q2 je horší; patří do serverovny |
-| **Menší 7–14B** | rychlé, levné | nezvládne složité dokumenty a tool calling |
+| **[Qwen4-35B-A3B](/modely/qwen4-35b-a3b/)** | rychlý MoE, ~3B aktivní, 1M kontext, vejde se i na 64 GB | chat, kód, agentní smyčky, víc souběžných streamů |
+| **[Qwen3.8-27B](/modely/qwen3-8-27b/)** | dense 27B, malý otisk (~12–16 GB), vejde se i na 64 GB | jeden uživatel, kratší kontext, menší model |
+| **[Gemma 4 26B A4B](/modely/gemma-4-26b-a4b/)** | MoE 25,2B / 3,8B aktivní, Apache-2.0, 262k kontext, vision, 64 GB | rychlý chat, kód a obrázky na Macu (Basalt balík bez veřejného měření) |
+| **[Muse Glimmer 1.5 30B](/modely/muse-glimmer-1-5-30b/)** | dense 30B, Apache-2.0, vision i video, 1M kontext, 64 GB | multimodální úlohy a JSON (na GB10 slabší próza) |
+| **[Inkling 2 Mini](/modely/inkling-2-mini/)** | loopovaný MoE 26,4B / 5,4B aktivní, vision, 1M kontext, 64 GB | dlouhý kontext s malým otiskem (~20 GB) |
+| **[Mistral 5 Nano](/modely/mistral-5-nano/)** | MoE 95B / ~7B aktivní, vision, 1M kontext, jen 128 GB | dlouhý kontext a vision, kde se vejde ~55–60 GB vah |
+| **Qwen3.8 Flash Next (legacy)** | MoE 180B / 6B aktivní, 262k nativní kontext, vision, jen 128 GB | větší kapacita řady Qwen3.8, kód, RAG a složitější úlohy, pokud sáhnete po tomto starším modelu |
+| **Dense 70B / 300B+ MoE** | vyšší kapacita nebo kvalita | nepatří na 64/128 GB box — nevejde se použitelný, nebo je příliš pomalý |
 
-Nejde o to, že by jiné modely byly špatné. Na tomto hardware a pro
-tyto úlohy je Qwen3.8 Flash Next rozumný výchozí bod; Qwen4-35B-A3B
-a Qwen3.8-27B jsou doplněk podle úlohy.
+Nejde o to, že by jiné modely byly špatné. Výchozí volba závisí na úloze,
+paměti (64/128 GB) a matici podpory enginů. Qwen4-35B-A3B a Qwen3.8-27B
+jsou plnohodnotné modely katalogu, ne jen doplněk; Qwen3.8 Flash Next je
+mezi nimi jeden ze sedmi (legacy).
 
 ## Jak číst benchmarky
 
@@ -263,11 +268,12 @@ zlepšilo.
 
 ## Kudy dál
 
+- [Modely katalogu](/modely/) — všech sedm modelů, balíky a matice podpory.
 - [Model page](/modely/qwen3-8-flash-next/) — specifikace a měření.
 - [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) — rychlý MoE.
 - [Qwen3.8-27B](/modely/qwen3-8-27b/) — dense kompromis.
 - [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
-- [128 GB unified memory](/temata/128gb-unified-memory/) — proč je to minimum.
+- [128 GB unified memory](/temata/128gb-unified-memory/) — proč je 128 GB potřeba pro větší modely katalogu.
 - [KV cache](/slovnik/pamet/kv-cache/) — co bere kontext.
 - [NVFP4](/slovnik/software/nvfp4/) — formát pro DGX Spark.
 - [Všechna měření](/zdroje/mereni/) — tabulka s konfigurací.

@@ -1,26 +1,29 @@
 ---
-title: "Models: the first wave on 128 GB"
-description: "Local AI models on 128 GB: the Qwen first wave plus Gemma 4 26B A4B, Mistral 5 Nano, Muse Glimmer 1.5 30B and Inkling 2 Mini, with Basalt, Halogen and oMLX support."
+title: "Models: seven models on 64 GB and 128 GB"
+description: "Local AI models: five smaller models for 64 GB plus Qwen3.8 Flash Next (legacy) and Mistral 5 Nano for 128 GB, with Basalt, Halogen and oMLX reference packs and support."
 last_verified: 2026-12-26
 ---
 
-The catalogue started with a **multi-model first wave** of Qwen models,
-all supported by the three reference engines — [Basalt](/engines/basalt/)
-on NVIDIA, [Halogen](/engines/halogen/) on AMD gfx1151 (native Linux
-only) and [oMLX](/engines/omlx/) on Apple Silicon. Four more models
-followed: Gemma 4 26B A4B, Mistral 5 Nano, Muse Glimmer 1.5 30B and
-Inkling 2 Mini. These are supported by Basalt and oMLX; Halogen has no
-support for them.
+The catalogue has **seven models** for the three reference engines —
+[Basalt](/engines/basalt/) on NVIDIA, [Halogen](/engines/halogen/) on
+AMD gfx1151 (native Linux only) and [oMLX](/engines/omlx/) on Apple
+Silicon. **Five smaller models fit on 64 GB**: Qwen4-35B-A3B,
+Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B and Inkling 2 Mini.
+**Qwen3.8 Flash Next (legacy)** and **Mistral 5 Nano** need **128 GB**.
+Qwen3.8 Flash Next, Qwen4-35B-A3B and Qwen3.8-27B are supported by all
+three engines; Gemma 4 26B A4B, Mistral 5 Nano, Muse Glimmer 1.5 30B and
+Inkling 2 Mini by Basalt and oMLX only. Halogen has no reference support
+for those four.
 
-| Model | Role | Architecture | Active per token | Native context | Vision |
-|---|---|---|---|---|---|
-| [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) | baseline | 180B MoE | 6B | 262K (1M YaRN opt-in) | yes |
-| [Qwen4-35B-A3B](/models/qwen4-35b-a3b/) | fast MoE | 35B MoE | ~3B | 1M | yes |
-| [Qwen3.8-27B](/models/qwen3-8-27b/) | dense compromise | 27B dense | 27B | 262K | yes |
-| [Gemma 4 26B A4B](/models/gemma-4-26b-a4b/) | compact MoE | 25.2B MoE | 3.8B | 262K | yes |
-| [Mistral 5 Nano](/models/mistral-5-nano/) | 95B MoE, long context | 95B MoE | ~7B | 1M | yes |
-| [Muse Glimmer 1.5 30B](/models/muse-glimmer-1-5-30b/) | dense multimodal | 30B dense | 30B | 1M | yes (video too) |
-| [Inkling 2 Mini](/models/inkling-2-mini/) | looped MoE | 26.4B MoE | 5.4B | 1M | yes (no video) |
+| Model | Role | Device tier | Architecture | Active per token | Native context | Vision |
+|---|---|---|---|---|---|---|
+| [Qwen4-35B-A3B](/models/qwen4-35b-a3b/) | fast MoE | 64 GB / 128 GB | 35B MoE | ~3B | 1M | yes |
+| [Qwen3.8-27B](/models/qwen3-8-27b/) | dense compromise | 64 GB / 128 GB | 27B dense | 27B | 262K | yes |
+| [Gemma 4 26B A4B](/models/gemma-4-26b-a4b/) | compact MoE | 64 GB / 128 GB | 25.2B MoE | 3.8B | 262K | yes |
+| [Muse Glimmer 1.5 30B](/models/muse-glimmer-1-5-30b/) | dense multimodal | 64 GB / 128 GB | 30B dense | 30B | 1M | yes (video too) |
+| [Inkling 2 Mini](/models/inkling-2-mini/) | looped MoE | 64 GB / 128 GB | 26.4B MoE | 5.4B | 1M | yes (no video) |
+| [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) | legacy 180B MoE | 128 GB | 180B MoE | 6B | 262K (1M YaRN opt-in) | yes |
+| [Mistral 5 Nano](/models/mistral-5-nano/) | 95B MoE, long context | 128 GB | 95B MoE | ~7B | 1M | yes |
 
 **Recommended operating context:** 128K for all of them. The native
 maximum is a ceiling, not a working setting. Every model page carries a
@@ -31,8 +34,8 @@ measured numbers with their engine version and source.
 
 - [Why MoE](/models/why-moe/) — why sparse models fit on one box.
 - [Abliterated Qwen3.8 Flash Next](/models/qwen3-8-flash-next-abliterated/) —
-  status of third-party abliterated builds (no reference-engine pack as
-  of December 2026).
+  status of third-party abliterated builds of the legacy model (no
+  reference-engine pack as of December 2026).
 - [Engines](/engines/) — Basalt, Halogen and oMLX.
 - [Devices](/devices/) — what runs them and what it costs.
 

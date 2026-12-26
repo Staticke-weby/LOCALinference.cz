@@ -1,11 +1,11 @@
 ---
 title: "Lokální AI na 64–128 GB: co poběží a co to stojí"
-description: "AI-ready notebooky a 64/128GB boxy pro Qwen3.8 Flash Next i menší modely katalogu: co na nich poběží, jak rychle, co to stojí a kde jsou limity. Data se zdrojem a datem."
+description: "AI-ready notebooky a 64/128GB boxy pro sedm modelů katalogu: pět menších poběží na 64 GB, Qwen3.8 Flash Next (legacy) a Mistral 5 Nano potřebují 128 GB. Co na nich poběží, jak rychle, co to stojí a kde jsou limity. Data se zdrojem a datem."
 template: splash
 last_verified: 2026-12-26
 hero:
   title: Lokální AI, na kterou se můžete spolehnout
-  tagline: AI-ready notebooky se 128 GB paměti pro Qwen3.8 Flash Next. Přenosné, na baterii, vše v jednom — model běží na localhostu, bez serveru a bez nastavování sítě.
+  tagline: AI-ready notebooky a boxy se 64–128 GB paměti pro sedm modelů katalogu — od menších MoE modelů na 64 GB po Qwen3.8 Flash Next (legacy) a Mistral 5 Nano na 128 GB. Model běží na localhostu, bez serveru a bez nastavování sítě.
   actions:
     - text: Kdy se to vyplatí
       link: /zaciname/co-je-lokalni-ai/
@@ -31,14 +31,14 @@ import { Card, CardGrid, LinkCard, Aside } from '@astrojs/starlight/components';
     description="Hotové 64GB a 128GB stroje, ceny v Kč a co na nich poběží. Včetně Mac Studio, MacBook Pro a Gorgon Halo."
   />
   <LinkCard
-    title="Qwen3.8 Flash Next"
-    href="/modely/qwen3-8-flash-next/"
-    description="Základní model katalogu: paměť, kontext, rychlost a licence."
+    title="Modely katalogu"
+    href="/modely/"
+    description="Sedm modelů s maticí podpory Basalt / Halogen / oMLX: pět menších na 64 GB, Qwen3.8 Flash Next (legacy) a Mistral 5 Nano na 128 GB."
   />
   <LinkCard
     title="Windows 11 a lokální AI"
     href="/temata/lokalni-ai-na-windows-11/"
-    description="Jak provozovat Qwen3.8 na Windows 11 a Windows on Arm: RTX Spark, Strix Halo a co funguje."
+    description="Jak provozovat lokální modely na Windows 11 a Windows on Arm: RTX Spark, Strix Halo a co funguje."
   />
   <LinkCard
     title="Agenti a nástroje"
@@ -104,12 +104,13 @@ import { Card, CardGrid, LinkCard, Aside } from '@astrojs/starlight/components';
 
 ## Kde začít s lokální AI
 
-<Aside type="tip" title="Minimum pro denní práci">
-  **128 GB unified paměti** pro **Qwen3.8 Flash Next** a Mistral 5 Nano.
-  Na **64 GB** vejdou menší modely katalogu (Qwen4-35B-A3B, Qwen3.8-27B,
-  Gemma 4, Muse Glimmer 1.5, Inkling 2 Mini) — viz
-  [64 GB zařízení](/zarizeni/64gb/). Co na které zařízení poběží, najdete v
-  [přehledu zařízení](/zarizeni/srovnani/).
+<Aside type="tip" title="64 GB nebo 128 GB?">
+  Katalog je **multi-modelový** — sedm modelů s referenčními enginy Basalt,
+  Halogen a oMLX. Na **64 GB** se vejde pět menších modelů (Qwen4-35B-A3B,
+  Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B a Inkling 2 Mini) —
+  viz [64 GB zařízení](/zarizeni/64gb/). **128 GB** potřebují Qwen3.8 Flash
+  Next (legacy) a Mistral 5 Nano. Co na které zařízení poběží, najdete v
+  [přehledu zařízení](/zarizeni/srovnani/) a v [katalogu modelů](/modely/).
 </Aside>
 
 <Aside type="note" title="Web se vyvíjí">

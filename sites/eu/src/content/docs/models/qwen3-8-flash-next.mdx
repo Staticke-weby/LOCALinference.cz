@@ -1,18 +1,21 @@
 ---
-title: "Qwen3.8 Flash Next on 128 GB: specs, engines and limits"
-description: "Qwen3.8 Flash Next: 180B MoE with 6B active parameters, 262K context, vision and the reference packs for Basalt, Halogen and oMLX on 128GB devices."
+title: "Qwen3.8 Flash Next (legacy) on 128 GB: specs, engines and limits"
+description: "Legacy model Qwen3.8 Flash Next: 180B MoE with 6B active parameters, 262K context, vision and reference packs for Basalt, Halogen and oMLX on 128GB devices. One of seven catalogue models."
 last_verified: 2026-12-26
 ---
 
 import TabulkaModeluEn from '../../../components/TabulkaModeluEn.astro';
 
-**Qwen3.8 Flash Next** is the baseline model of this catalogue: the
-first model with a useful balance of quality, speed and memory on a
-single 128GB machine. It is a sparse mixture-of-experts model:
-**180 billion parameters** in total (125B main, 51B N-gram, 4B MTP),
-only **6 billion active per token**. Two more first-wave models sit
-beside it: [Qwen4-35B-A3B](/models/qwen4-35b-a3b/) (faster MoE) and
-[Qwen3.8-27B](/models/qwen3-8-27b/) (dense compromise).
+**Qwen3.8 Flash Next** is the **legacy** model in the seven-model
+catalogue: a 180B sparse mixture-of-experts model with a useful balance
+of quality, speed and memory on a single **128GB** machine, kept for
+continuity and older packs. It has **180 billion parameters** in total
+(125B main, 51B N-gram, 4B MTP), only **6 billion active per token** and
+needs 128 GB with its reference packs. Five smaller models fit on 64 GB,
+and [Mistral 5 Nano](/models/mistral-5-nano/) also needs 128 GB; see
+[models](/models/) for all seven. [Qwen4-35B-A3B](/models/qwen4-35b-a3b/)
+(faster MoE) and [Qwen3.8-27B](/models/qwen3-8-27b/) (dense compromise)
+are the other Qwen models and fit on both tiers.
 
 > **These are borrowed data, not our measurements.** Specifications
 > come from the model card and the Qwen blog; speeds come from public
@@ -96,44 +99,22 @@ and quality on retrieval tasks can degrade.
 
 ## How fast it runs
 
-- **Basalt / DGX Spark:** five upstream community runs
-  (`basalt-bench --community`, NVFP4, int8 KV) from 2–23 December 2026
-  give weighted decode **90.3–101.6 tok/s**, prose **58.9–62.7**,
-  conversation **62.3–69.5** and JSON **107.6–123.9 tok/s**; prefill is
-  **2,433–2,663 tok/s** at 16k and **2,552–2,900 tok/s** at 64k.
-  Weighted decode is not prose. The runs span Basalt v0.6.1–0.10.0.
-  The first public 0.11.0 run on GB10 (23 December 2026, community,
-  jayrodge) measured **61.4 tok/s prose** at 16K, weighted decode
-  **103.5**, JSON **126.4**, conversation **69.3**; prefill **2,783.5
-  tok/s** at 16K and **2,953.7 tok/s** at 64K. That run used the
-  **IQ2_XS** quantization, not the reference `NVFP4-DQ6_K` pack, so do
-  not compare the figures one-to-one; a reference NVFP4 run on 0.11.0
-  still awaits measurement.
+- **Basalt / DGX Spark — older versions only (current 0.11.0 reference-pack run missing):** five upstream community runs (`basalt-bench --community`, NVFP4, int8 KV) from 2–23 December 2026 use older Basalt versions and give weighted decode **90.3–101.6 tok/s**, prose **58.9–62.7**, conversation **62.3–69.5** and JSON **107.6–123.9 tok/s**; prefill is **2,433–2,663 tok/s** at 16k and **2,552–2,900 tok/s** at 64k. Weighted decode is not prose. The runs span older Basalt v0.6.1–0.10.0. The first public 0.11.0 run on GB10 (23 December 2026, community, jayrodge) measured **61.4 tok/s prose** at 16K, weighted decode **103.5**, JSON **126.4**, conversation **69.3**; prefill **2,783.5 tok/s** at 16K and **2,953.7 tok/s** at 64K. That run used the **IQ2_XS** quantization, not the reference `NVFP4-DQ6_K` pack, so do not compare the figures one-to-one; a reference NVFP4 run on 0.11.0 still awaits measurement.
 - **Basalt / RTX Spark:** upstream Basalt has no community run of
   Qwen3.8 Flash Next on N1X as of 26 December 2026. Performance data
   is not yet available; numbers from forks are not used.
-- **Halogen / Strix Halo:** vendor-published 0.20.7 figures (default
+- **Halogen / Strix Halo — older versions only (current 0.24.2 awaits
+  re-measurement):** vendor-published older 0.20.7 figures (default
   `v2`, greedy, thinking off) are **100 tok/s code / 70 tok/s prose**,
-  prefill **1,983 / 1,876 / 1,796 tok/s** at 8k / 32k / 131k; 0.22.0
-  confirms the same quality and speed. Independent Petronella testing
-  on Gorgon Halo 192 GB (0.20.7) measured **89.9 code / 69.4 prose
+  prefill **1,983 / 1,876 / 1,796 tok/s** at 8k / 32k / 131k; older 0.22.0
+  confirmed the same quality and speed. Independent Petronella testing
+  on Gorgon Halo 192 GB (older 0.20.7) measured **89.9 code / 69.4 prose
   tok/s**. Independent Pondhouse Data testing on Strix Halo 128 GB
-  (0.23.4, 22 December 2026) measured **125.5 tok/s editing code**,
+  (older 0.23.4, 22 December 2026) measured **125.5 tok/s editing code**,
   **66.3 German prose**, 4 users **107.1 tok/s total** (29.1 per stream)
   and 131k tokens of prefill at **1,658 tok/s** (TTFT 79.1 s). Current
   0.24.2 still needs verification.
-- **oMLX / M5 Max 40c, 128 GB:** community benchmarks with the 4-bit
-  MTP setup put Qwen3.8 Flash Next at roughly **67–87 tok/s** decode
-  at 32k–128k on an older 0.7.0 benchmark; across packs and versions
-  one stream ranges about **60–113 tok/s**, with MLX peak memory around
-  73–91 GB and system peaks up to ~115 GB of 128 GB. A new community
-  session on oMLX 0.8.9 with `oQ4e-mtp` (26 December 2026, DFlash2 +
-  INT8 Activation Prefill, `enable_thinking` true) measured **97.5
-  tok/s** at 16K with **3,128 tok/s** prefill, TTFT 5.24 s and peak MLX
-  **72.4 GB**; the same session reached **102.8 tok/s** at 8K and
-  **94.6 tok/s** at 32K. It uses a different method from the older
-  0.7.0 benchmark (there 87.2 tok/s at 32K), so do not add the figures
-  together.
+- **oMLX / M5 Max 40c, 128 GB — older versions and current 0.8.9:** community benchmarks with the 4-bit MTP setup put Qwen3.8 Flash Next at roughly **67–87 tok/s** decode at 32k–128k on an **older 0.7.0 benchmark** (not current); across older packs and versions one stream ranges about **60–113 tok/s**, with MLX peak memory around 73–91 GB and system peaks up to ~115 GB of 128 GB. A new community session on **oMLX 0.8.9** with `oQ4e-mtp` (26 December 2026, DFlash2 + INT8 Activation Prefill, `enable_thinking` true) measured **97.5 tok/s** at 16K with **3,128 tok/s** prefill, TTFT 5.24 s and peak MLX **72.4 GB**; the same session reached **102.8 tok/s** at 8K and **94.6 tok/s** at 32K. This is the current 0.8.9 session. It uses a different method from the older 0.7.0 benchmark (there 87.2 tok/s at 32K), so do not add the figures together.
 
 **What this means in daily use:** use the lower end of the measured
 prose or code range for planning, not the weighted headline. Older
@@ -179,6 +160,7 @@ Internal use in a small company is unaffected.
 
 ## Where next
 
+- [Models](/models/) — all seven models, their packs and support.
 - [Engines: Basalt, Halogen, oMLX](/engines/) — reference engines by
   platform.
 - [Qwen4-35B-A3B](/models/qwen4-35b-a3b/) — fast MoE with 1M context.

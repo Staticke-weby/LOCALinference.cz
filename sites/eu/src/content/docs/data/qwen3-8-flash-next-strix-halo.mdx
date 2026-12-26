@@ -1,6 +1,6 @@
 ---
-title: "Qwen3.8 Flash Next on Strix Halo: Halogen data"
-description: "Qwen3.8 Flash Next on Strix Halo 128 GB with Halogen: code 100 / prose 70 tok/s, prefill 1,983–1,796 tok/s and the conditions behind the numbers."
+title: "Qwen3.8 Flash Next (legacy) on Strix Halo: Halogen data"
+description: "Legacy Qwen3.8 Flash Next on Strix Halo 128 GB with Halogen: older-version code 100 / prose 70 tok/s, prefill 1,983-1,796 tok/s, current 0.24.2 gap and the conditions behind the numbers."
 last_verified: 2026-12-26
 ---
 
@@ -9,30 +9,37 @@ Strix Halo is the cheapest 128GB box. Its reference engine is
 2026 (proprietary EULA, free to use). Halogen is native Linux only on
 AMD gfx1151.
 
-These are borrowed vendor and public measurements, not our tests.
+These are borrowed vendor and public measurements, not our tests. The
+model is one of seven in the catalogue and is **legacy**; see
+[models](/models/) for current models and their packs.
 
 ## What the published reports show
 
+**Older engine versions only:** the figures below are from older Halogen
+versions (0.20.7, 0.22.0 and 0.23.4). The current Halogen 0.24.2 still
+awaits re-measurement, so these numbers are not current reference
+figures.
+
 Halogen's published figures for the default configuration (default
 image, `v2` checkpoint, prompt cache on, greedy, thinking off, about
-85 W sustained) are from version 0.20.7; version 0.22.0 confirmed the
-same quality and speed:
+85 W sustained) are from older version 0.20.7; older version 0.22.0
+confirmed the same quality and speed:
 
-| Metric | Value |
+| Metric | Value (older 0.20.7 / 0.22.0) |
 |---|---:|
 | Decode, code / prose | 100 / 70 tok/s |
 | Prefill 8k / 32k / 131k | 1,983 / 1,876 / 1,796 tok/s |
 | Agentic turn (30–96k context) | median 2.1 s, first token 1.2 s |
-| 4 concurrent streams, code | ~113 tok/s total (0.20.6) |
+| 4 concurrent streams, code | ~113 tok/s total (older 0.20.6) |
 | Context | 262,144 native, 1M opt-in (YaRN) |
 
-Independent testing on **Gorgon Halo 192 GB** (Petronella, Halogen
+Independent testing on **Gorgon Halo 192 GB** (Petronella, older Halogen
 0.20.7, 21 November 2026, one stream) measured **89.9 tok/s code /
 69.4 tok/s prose**, 4 streams at 115 tok/s total, 16 streams at
 163 tok/s and prefill 2,314 tok/s at 9k / 2,257 tok/s at 37k.
 
-Independent testing on **Strix Halo 128 GB** (Pondhouse Data, Halogen
-0.23.4, 22 December 2026) measured **125.5 tok/s editing code**, 94.7 new
+Independent testing on **Strix Halo 128 GB** (Pondhouse Data, older
+Halogen 0.23.4, 22 December 2026) measured **125.5 tok/s editing code**, 94.7 new
 code and 66.3 German prose; 4 users **107.1 tok/s total** (29.1 per
 stream, TTFT 0.51 s) and 8 users 130.9 total (17.7 per stream); prefill
 1,839 tok/s on 20k tokens (TTFT 11.0 s) and 1,658 tok/s on 131k tokens
@@ -62,7 +69,7 @@ Windows, consider a different machine.
 - [Strix Halo](/devices/strix-halo/) — specs and price.
 - [Halogen](/engines/halogen/) — engine, licence and sources.
 - [Measurements](/sources/measurements/) — the data table.
-- [Model](/models/qwen3-8-flash-next/) — context and limits.
+- [Models](/models/) — context and limits.
 
 ## Sources
 

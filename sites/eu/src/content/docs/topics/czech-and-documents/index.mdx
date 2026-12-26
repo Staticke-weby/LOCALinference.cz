@@ -1,7 +1,7 @@
 ---
 title: "Czech and local AI: what the models actually handle"
-description: "How local models cope with Czech, Czech documents, summaries, extraction and translation. What to test and where Qwen3.8 Flash Next stops."
-last_verified: 2026-11-11
+description: "How local models cope with Czech, Czech documents, summaries, extraction and translation. What to test and where the seven catalogue models stop."
+last_verified: 2026-12-26
 ---
 
 **Czech** is a different problem for local AI than English is. It has
@@ -16,8 +16,9 @@ the one this site is written from.
 
 ## Short answer
 
-- **Czech is not automatically good.** Qwen3.8 Flash Next is
-  multilingual, but there is no public Czech benchmark we could cite.
+- **Czech is not automatically good.** The catalogue mixes multilingual
+  and multimodal models (for example legacy Qwen3.8 Flash Next), but there
+  is no public Czech benchmark we could cite for any of the seven.
 - **The task decides, not the language.** Summaries, extraction and
   translation have different criteria and different risks.
 - **Test on your own data.** 20–50 tasks from real work say more than
@@ -84,8 +85,9 @@ pays for itself in the first month.
 
 ## What you need
 
-- **Qwen3.8 Flash Next** on a 128GB box — a model that handles both
-  documents and tool calling.
+- **A catalogue model that fits your device** — five smaller models on
+  64 GB, or legacy Qwen3.8 Flash Next / Mistral 5 Nano on 128 GB; see
+  [models](/models/). Pick one that handles documents and tool calling.
 - **Enough context** — 32k for ordinary documents, 128k for longer ones.
 - **RAG** — when documents accumulate and you do not want to send
   everything at once.
@@ -97,8 +99,9 @@ pays for itself in the first month.
 
 **We know:**
 
-- Qwen3.8 Flash Next is multimodal and multilingual.
-- The model has 180B parameters in total and 6B active.
+- Qwen3.8 Flash Next (legacy) is multimodal and multilingual.
+- That model has 180B parameters in total and 6B active; the other six
+  models differ in size and architecture (see [models](/models/)).
 - Vision handles documents and screenshots.
 - Tool calling and structured output are supported.
 
@@ -145,7 +148,7 @@ own tasks. The method is in
 - [Data extraction](/topics/czech-and-documents/data-extraction/) — invoices and forms.
 - [Translation and proofreading](/topics/czech-and-documents/translation-and-proofreading/) — style.
 - [Quality evaluation](/topics/czech-and-documents/quality-evaluation/) — how to measure.
-- [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) — what the model can do.
+- [Models](/models/) — all seven models in the catalogue.
 - [RAG](/dictionary/software/rag/) — documents in context.
 
 ## Sources

@@ -63,21 +63,27 @@ benchmarks and licence terms.
 
 ## How fast it runs
 
+**Older engine versions only:** there is no current-version run for this
+model yet. The oMLX sessions below are from older 0.7.0 and 0.8.6rc2;
+the current oMLX 0.8.9 session is still missing. Basalt has no public
+community run yet (current 0.11.0 or older).
+
 | Engine / device | Pack | Context | Decode | Prefill | Source |
 |---|---|---|---|---|---|
-| oMLX 0.8.6rc2 / M5 Max 40c, 64 GB | `oQ4e-mtp` | 4K | 133.4 tok/s | — | [oMLX](https://omlx.ai/benchmarks/performance/ahvgrhke) |
+| oMLX 0.8.6rc2 / M5 Max 40c, 64 GB | `oQ4e-mtp` | 4K | 133.4 tok/s | - | [oMLX](https://omlx.ai/benchmarks/performance/ahvgrhke) |
 | oMLX 0.7.0 / M5 Max 40c, 128 GB | `oQ4e-mtp` | 16K | 107.3 tok/s | 3,315 tok/s (TTFT 4.94 s) | [oMLX](https://omlx.ai/benchmarks/performance/2by9aqnc) |
-| oMLX 0.7.0 / M5 Max 40c, 128 GB | `oQ4e-mtp` | 8K / 32K / 64K / 128K | 117.7 / 86.2 / 68.5 / 35.7 tok/s | — | [oMLX](https://omlx.ai/benchmarks/performance/2by9aqnc) |
-| oMLX 0.8.6rc2 / Apple Silicon | `oQ4e-mtp` | — | 141.0 tok/s | — | [Jacar](https://jacar.es/en/local-llm-benchmarks-apple-silicon/) |
-| Basalt / DGX Spark | `Gemma-4-26B-A4B-it-NVFP4-F8` | — | no public community run yet | — | [Basalt](https://github.com/jesdga95/basalt/blob/main/docs/models/gemma4.md) |
+| oMLX 0.7.0 / M5 Max 40c, 128 GB | `oQ4e-mtp` | 8K / 32K / 64K / 128K | 117.7 / 86.2 / 68.5 / 35.7 tok/s | - | [oMLX](https://omlx.ai/benchmarks/performance/2by9aqnc) |
+| oMLX 0.8.6rc2 / Apple Silicon | `oQ4e-mtp` | - | 141.0 tok/s | - | [Jacar](https://jacar.es/en/local-llm-benchmarks-apple-silicon/) |
+| Basalt / DGX Spark | `Gemma-4-26B-A4B-it-NVFP4-F8` | - | no public community run yet | - | [Basalt](https://github.com/jesdga95/basalt/blob/main/docs/models/gemma4.md) |
 
 - **Basalt / DGX Spark:** there is no public community run for this model
-  yet. Support is documented; measured numbers are a gap.
-- **oMLX on M5 Max 40c, 128 GB (`oQ4e-mtp`, v0.7.0):** **107.3 tok/s
-  code decode** at 16K with **3,315 tok/s prefill**, TTFT 4.94 s and
+  yet, including on the current 0.11.0. Support is documented; measured
+  numbers are a gap.
+- **oMLX on M5 Max 40c, 128 GB (`oQ4e-mtp`, older v0.7.0):** **107.3
+  tok/s code decode** at 16K with **3,315 tok/s prefill**, TTFT 4.94 s and
   peak MLX memory 17.3 GB. Decode falls from **117.7 tok/s** at 8K to
   86.2 at 32K, 68.5 at 64K and 35.7 at 128K.
-- **Newer oMLX session (0.8.6rc2, Jacar, 768-token code answers):**
+- **Older oMLX session (0.8.6rc2, Jacar, 768-token code answers):**
   **141.0 tok/s**; the method differs from the benchmark page, so the
   numbers are not directly additive.
 
@@ -88,11 +94,12 @@ are tied to the engine version and pack.
 
 Gemma 4 26B A4B fits on the [64 GB devices](/devices/64gb/): the Basalt
 NVFP4-F8 pack is 17.2 GiB with vision and the oMLX pack peaks at 17.6 GB
-at 4K. On **oMLX 0.8.6rc2, M5 Max 40c / 64 GB**, the 4K session measured
-**133.4 tok/s decode** and peak MLX **17.6 GB**. Basalt on RTX Spark
-64 GB has no public measurement yet, Halogen does not support the model,
-and an oMLX 0.8.9 session is still missing. Qwen3.8 Flash Next and
-Mistral 5 Nano do not fit on 64 GB.
+at 4K. The only 64 GB measurement is **older oMLX 0.8.6rc2, M5 Max 40c /
+64 GB**: **133.4 tok/s decode** and peak MLX **17.6 GB**; the current
+oMLX 0.8.9 session is still missing. Basalt on RTX Spark 64 GB has no
+public measurement yet, and Halogen does not support the model.
+Qwen3.8 Flash Next (legacy) and Mistral 5 Nano need 128 GB and do not
+fit on 64 GB.
 
 ## Where it pays off, and where it does not
 
@@ -106,7 +113,7 @@ Mistral 5 Nano do not fit on 64 GB.
 
 ## Where next
 
-- [Qwen4-35B-A3B](/models/qwen4-35b-a3b/) — the fast MoE baseline.
+- [Qwen4-35B-A3B](/models/qwen4-35b-a3b/) — the fast MoE choice.
 - [Muse Glimmer 1.5 30B](/models/muse-glimmer-1-5-30b/) — dense
   alternative with vision and video.
 - [Basalt](/engines/basalt/) and [oMLX](/engines/omlx/) — reference

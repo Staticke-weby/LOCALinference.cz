@@ -1,6 +1,6 @@
 ---
 title: "N-gramová tabulka (PLE): proč bere 48 GB a jak ji dostat na SSD"
-description: "Qwen3.8 Flash Next má 51B n-gramovou tabulku. Vysvětlíme, co dělá, proč se nevejde do 128 GB a jak funguje načítání z NVMe."
+description: "Qwen3.8 Flash Next (legacy) má 51B n-gramovou tabulku. Vysvětlíme, co dělá, proč se nevejde do 128 GB a jak funguje načítání z NVMe."
 last_verified: 2026-12-26
 sidebar:
   label: N-gramová tabulka
@@ -9,9 +9,10 @@ sidebar:
 
 **N-gramová tabulka** (PLE, per-layer embeddings) je velká lookup
 tabulka, ze které model bere vektory pro krátké posloupnosti tokenů.
-U Qwen3.8 Flash Next má 51B parametrů a v FP8 zabírá přibližně
+U Qwen3.8 Flash Next (legacy) má 51B parametrů a v FP8 zabírá přibližně
 **47,7 GiB**. Není to výpočet jako váhy expertů; je to hlavně
-paměť a čtení.
+paměť a čtení. Tato stránka popisuje legacy Qwen3.8 Flash Next;
+u ostatních modelů katalogu se řiďte jejich balíky a [stránkou modelu](/modely/).
 
 ## Rychlá odpověď
 
@@ -30,7 +31,7 @@ Není to „paměť konverzace“ a není to
 
 ## Proč je to problém na 128 GB
 
-Qwen3.8 v NVFP4 má kolem 96 GiB vah. Když se k tomu přidá 48 GiB
+Legacy Qwen3.8 v NVFP4 má kolem 96 GiB vah. Když se k tomu přidá 48 GiB
 tabulky v paměti, na kontext nezbyde. Proto se používá:
 
 - **FP8 tabulka** místo BF16 — polovina místa,
@@ -77,13 +78,14 @@ a o ~17 % při 32; TTFT zůstalo stejné. Cold cache spadla na polovinu.
 
 ## Kudy dál
 
-- [Provoz abliterovaného Qwen3.8](/temata/abliterace/provoz-na-128-gb/) —
+- [Provoz abliterovaného Qwen3.8 (legacy)](/temata/abliterace/provoz-na-128-gb/) —
   buildy a PLE z SSD.
 - [KV cache](/slovnik/pamet/kv-cache/) — jiný druh paměti.
 - [Kontext](/slovnik/pamet/kontext/) — co se vejde.
 - [NVFP4](/slovnik/software/nvfp4/) — formát vah.
 - [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy a jejich balíky (Halogen ngram tabulku drží paged, oMLX ji má v balíku `oQ4e-mtp`).
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — model.
+- [Qwen3.8 Flash Next (legacy)](/modely/qwen3-8-flash-next/) — model.
+- [Modely](/modely/) — modely bez této tabulky pro 64 a 128 GB.
 
 ## Zdroje
 

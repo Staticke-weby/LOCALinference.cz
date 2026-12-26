@@ -1,6 +1,6 @@
 ---
 title: "64 GB unified memory devices: what fits and what it costs"
-description: "64 GB unified-memory configurations of Mac Studio, MacBook Pro, RTX Spark mini/notebook and GMKtec EVO-X2: prices, engine, supported models and oMLX 0.8.9 measurements. Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB."
+description: "64 GB unified-memory configurations of Mac Studio, MacBook Pro, RTX Spark mini/notebook and GMKtec EVO-X2: prices, engine, supported models and oMLX 0.8.9 measurements. Legacy Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB."
 last_verified: 2026-12-26
 ---
 
@@ -10,12 +10,13 @@ in the catalogue** — [Qwen4-35B-A3B](/models/qwen4-35b-a3b/),
 [Gemma 4 26B A4B](/models/gemma-4-26b-a4b/),
 [Muse Glimmer 1.5 30B](/models/muse-glimmer-1-5-30b/) and
 [Inkling 2 Mini](/models/inkling-2-mini/).
-[Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) and
+[Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) (legacy) and
 [Mistral 5 Nano](/models/mistral-5-nano/) need **128 GB**.
 
 > **Third-party data, not our own measurements.** Prices are checked
 > 26 December 2026; 64 GB measurements are community oMLX sessions on an
-> M5 Max 40c. See the [methodology](/about/methodology/).
+> M5 Max 40c, with the Gemma 4 session from older oMLX 0.8.6rc2. See the
+> [methodology](/about/methodology/).
 
 ## 64 GB devices in the catalogue
 
@@ -37,16 +38,16 @@ shipping.
 |---|---|---|---|---|---|
 | [Qwen4-35B-A3B](/models/qwen4-35b-a3b/) | Basalt NVFP4 ~20 GB; Halogen ht4 18.4 GB (+ paged 20.5 GB n-gram table); oMLX peak 22.3 GB | fits by pack size; no 64 GB run | fits by pack size (ht4, smaller pool); no run | **yes, measured** | 4K 124.7 tok/s, peak 22.3 GB (0.8.9) |
 | [Qwen3.8-27B](/models/qwen3-8-27b/) | Basalt QUASAR-NVFP4; Halogen ht4 12.8 GiB; oMLX peak 19.6 GB | fits by pack size; no 64 GB run | fits by pack size; no run | **yes, measured** | 4K 58.6 tok/s, peak 19.6 GB (0.8.9) |
-| [Gemma 4 26B A4B](/models/gemma-4-26b-a4b/) | Basalt NVFP4-F8 17.2 GiB; oMLX peak 17.6 GB | fits by pack size; no 64 GB run | not supported | **yes, measured** | 4K 133.4 tok/s, peak 17.6 GB (0.8.6rc2) |
+| [Gemma 4 26B A4B](/models/gemma-4-26b-a4b/) | Basalt NVFP4-F8 17.2 GiB; oMLX peak 17.6 GB | fits by pack size; no 64 GB run | not supported | **yes, measured** | 4K 133.4 tok/s, peak 17.6 GB (older 0.8.6rc2; current 0.8.9 missing) |
 | [Muse Glimmer 1.5 30B](/models/muse-glimmer-1-5-30b/) | Basalt NVFP4 17.98 GiB; oMLX peak 23.9 GB | fits by pack size; no 64 GB run | not supported | **yes, measured** | 4K 91.6 tok/s, peak 23.9 GB (0.8.9) |
 | [Inkling 2 Mini](/models/inkling-2-mini/) | Basalt NVFP4-MX8 19.6 GB; oMLX peak 19.5 GB | fits by pack size; no 64 GB run | preview only, not reference | **yes, measured** | 4K 107.4 tok/s, peak 19.5 GB (0.8.9) |
-| [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) | Basalt 101 GB; Halogen 62.1 GiB weights + 47.7 GiB table; oMLX 100.275 GiB | no | no (62.1 GiB weights) | no (100.275 GiB pack) | — |
+| [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) (legacy) | Basalt 101 GB; Halogen 62.1 GiB weights + 47.7 GiB table; oMLX 100.275 GiB | no | no (62.1 GiB weights) | no (100.275 GiB pack) | — |
 | [Mistral 5 Nano](/models/mistral-5-nano/) | Basalt 55.15 GiB; oMLX 58.4 GB, peak ~58–60 GB | no (no room for KV cache) | not supported | no (no room for KV cache and system) | — |
 
 **What this means:** 64 GB fits five smaller models with headroom
 (measured MLX peak 17–24 GB) for one or two users. Qwen3.8 Flash Next
-and Mistral 5 Nano remain 128 GB models. 64 GB measurements currently
-exist only for oMLX; Basalt on RTX Spark 64 GB and Halogen on Strix
+(legacy) and Mistral 5 Nano remain 128 GB models. 64 GB measurements
+currently exist only for oMLX; Basalt on RTX Spark 64 GB and Halogen on Strix
 Halo 64 GB are open gaps. Measured sessions run at 4K context; treat
 32K–64K as the practical range to test, not a promise of 128K.
 
@@ -73,15 +74,17 @@ configurations stay listed in [what we do not know](/sources/what-we-dont-know/)
 
 ## Measured 64 GB sessions
 
-The [measurement table](/sources/measurements/) lists all five oMLX
-sessions on M5 Max 40c / 64 GB: Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B
-A4B, Muse Glimmer 1.5 30B and Inkling 2 Mini. Basalt and Halogen runs on
-64 GB are listed in [what we do not know](/sources/what-we-dont-know/).
+The [measurement table](/sources/measurements/) lists oMLX sessions on
+M5 Max 40c / 64 GB for Qwen4-35B-A3B, Qwen3.8-27B, Muse Glimmer 1.5 30B
+and Inkling 2 Mini on current oMLX 0.8.9; Gemma 4 26B A4B has only an
+older 0.8.6rc2 session, so the current-version table does not show it
+as current. Basalt and Halogen runs on 64 GB are listed in
+[what we do not know](/sources/what-we-dont-know/).
 
 ## Watch out for
 
-- **Do not buy 64 GB for Qwen3.8 Flash Next or Mistral 5 Nano.** Their
-  reference packs do not fit with usable KV cache.
+- **Do not buy 64 GB for Qwen3.8 Flash Next (legacy) or Mistral 5 Nano.**
+  Their reference packs do not fit with usable KV cache.
 - **64 GB suits smaller models and one or two users.** Longer context
   and more concurrent sessions eat into the smaller reserve.
 - **64 GB measurements are oMLX only.** Basalt and Halogen on 64 GB have

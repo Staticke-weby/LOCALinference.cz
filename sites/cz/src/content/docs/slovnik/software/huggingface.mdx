@@ -44,16 +44,21 @@ Před stažením zkontrolujte pět věcí:
 | Co | Proč |
 |---|---|
 | **Název a verze** | jiná verze může mít jiné chování i licenci |
-| **Balík** | NVFP4-DQ6_K (Basalt), Halogen v2/ht43, oQ4e-mtp (oMLX) — liší se pamětí i kvalitou |
-| **Velikost** | musí se vejít do 128 GB včetně KV cache |
+| **Balík** | NVFP4-DQ6_K (Basalt), Halogen v2 / ht4 / ht5, oQ4e-mtp (oMLX) — liší se pamětí i kvalitou |
+| **Velikost** | musí se vejít do 64 nebo 128 GB včetně KV cache |
 | **Licence** | komerční použití, teritoriální omezení, povinnosti |
 | **Engine** | Basalt, Halogen, oMLX — ne každý model jede na každé platformě |
 
-U Qwen3.8 Flash Next je kanonický zdroj
-[model card Qwen/Qwen3.8-Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next).
-Referenční balíky vydávají Basalt, Halogen a oMLX (viz
-[model](/modely/qwen3-8-flash-next/)); ostatní kvantizace jsou
-odvozené repozitáře.
+Kanonický zdroj je model card daného modelu — například
+[Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) (64 GB tier),
+[Qwen/Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B), nebo
+[Qwen/Qwen3.8-Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
+(legacy, 128 GB). Na 64 GB tier se vejde pětice menších modelů
+(Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B,
+Inkling 2 Mini); 128 GB je potřeba navíc pro Qwen3.8 Flash Next (legacy)
+a Mistral 5 Nano. Referenční balíky vydávají Basalt, Halogen a oMLX
+(viz [přehled modelů](/modely/)); ostatní kvantizace jsou odvozené
+repozitáře.
 
 ## K čemu je token
 
@@ -99,9 +104,9 @@ V Dockeru se předává jako proměnná:
 docker run -e HF_TOKEN=$HF_TOKEN ...
 ```
 
-Nástroje pro referenční enginy (Basalt, Halogen, oMLX) i starší
-runtime (`llama.cpp`, `vLLM`) token čtou z `HF_TOKEN`, takže ho
-nemusíte vkládat do příkazů ručně.
+Nástroje pro referenční enginy (Basalt, Halogen, oMLX) i starší,
+nereferenční runtime (`llama.cpp`, `vLLM`) token čtou z `HF_TOKEN`,
+takže ho nemusíte vkládat do příkazů ručně.
 
 ## Bezpečnost
 
@@ -124,8 +129,8 @@ nemusíte vkládat do příkazů ručně.
 ## Kudy dál
 
 - [Návod pro DGX Spark](/navody/dgx-spark/) — kde se token používá.
-- [Co je GGUF](/slovnik/software/gguf/) — formát pro llama.cpp.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — model card a licence.
+- [Co je GGUF](/slovnik/software/gguf/) — formát pro llama.cpp (starší, nereferenční).
+- [Modely](/modely/) — přehled modelů, model card a licence.
 - [Co je kvantizace](/slovnik/software/kvantizace/) — jak číst názvy souborů.
 
 ## Zdroje
