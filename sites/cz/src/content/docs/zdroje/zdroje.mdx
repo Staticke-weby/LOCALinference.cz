@@ -9,8 +9,13 @@ sidebar:
 import TabulkaZdroju from '../../../components/TabulkaZdroju.astro';
 
 Web stojí na veřejných datech. Tato stránka ukazuje, odkud je bereme, jakou
-mají váhu a co z nich na web teče. Úplný registr je v `data/zdroje.yaml`
-a v interním hlídači.
+mají váhu a co z nich na web teče. Úplný registr zdrojů je v
+[`data/zdroje.yaml`](https://github.com/Staticke-weby/LOCALinference.cz/blob/main/data/zdroje.yaml)
+(165 zdrojů; u každého `co_sledujeme`, `frekvence`, `priorita`,
+`posledni_kontrola` a `stav`). Automatické zdroje týdně kontroluje interní
+hlídač (GitHub releases/tagy, Hugging Face model cards, RSS a změny HTML
+stránek); Alza.cz je označená `kontrola: manual` a ověřuje se ručně v
+prohlížeči. Hlídač jen reportuje, obsah nemění.
 
 ## Klíčové zdroje o lokální AI
 
@@ -51,20 +56,21 @@ mohou zůstat jen u výkladu nebo historie.
 
 ## Které zdroje o lokální AI chybí
 
-- **RTX Spark (mini i notebook)** — upstream komunitní běh Qwen3.8 FN
-  v Basaltu (P0 mezera).
-- **Basalt 0.11.0 na DGX Spark** — aktuální přeměření; stávající běhy
-  jsou z v0.6.1/0.6.2.
-- **Halogen 0.24.2** — potvrzení čísel na Strix Halo, nezávislé měření
-  na Gorgon Halo.
-- **oMLX 0.8.9** — změřená matice metrik pro vybraný referenční balík
-  `oQ4e-mtp` na M5 Max 128 GB.
-- **Další modely** (Qwen4-35B-A3B, Qwen3.8-27B) — měření na všech
-  platformách.
+- **RTX Spark (mini i notebook)** — upstream Basalt komunitní běh Qwen3.8
+  Flash Next (P0 mezera; Mistral 5 Nano 0.9.0 na notebooku už změřen je).
+- **Basalt 0.11.0 na DGX Spark** — referenční NVFP4-DQ6_K běh; první
+  běh 0.11.0 je jen v IQ2_XS, chybí i 0.11 pro Qwen4-35B-A3B a Qwen3.8-27B.
+- **Halogen 0.24.2** — potvrzení čísel na Strix Halo (nezávislý test je
+  z 0.23.4), nezávislé měření na Gorgon Halo.
+- **Gemma 4 26B A4B** — Basalt na DGX Sparku a novější oMLX 0.8.9 na
+  128 GB; u ostatních modelů druhé vlny jsou oMLX 0.8.9 session doplněné.
+- **Další modely** — GLM-5.3-Flash, DeepSeek V4.1 Flash, MiniMax M3.
 - Pravidelná kontrola cen v ČR a EU.
 - Vlastní české testy — zatím je nemáme.
 
-Celý seznam je v [Co nevíme](/zdroje/co-nevime/).
+Celý interní seznam mezer je v
+[`data/chybi.yaml`](https://github.com/Staticke-weby/LOCALinference.cz/blob/main/data/chybi.yaml)
+a jeho veřejný výběr v [Co nevíme](/zdroje/co-nevime/).
 
 ## Zdroje
 
@@ -75,4 +81,5 @@ Celý seznam je v [Co nevíme](/zdroje/co-nevime/).
 - [Halogen — GitHub (peonist-ai/halogen-flash-server)](https://github.com/peonist-ai/halogen-flash-server)
 - [oMLX — GitHub (jundot/omlx)](https://github.com/jundot/omlx)
 - [oMLX — benchmarky](https://omlx.ai/benchmarks/performance)
+- [Registr mezer a objevů](https://github.com/Staticke-weby/LOCALinference.cz/blob/main/data/chybi.yaml)
 - [NVIDIA RTX Spark porting guide](https://docs.nvidia.com/rtx-spark/rtx-spark-porting-guide/latest/overview.html)

@@ -11,22 +11,30 @@ everything. These are the main ones as of 26 December 2026.
 
 - **RTX Spark (mini and notebook)** — Basalt officially supports
   Windows 11 Arm64, but there is no upstream community run of Qwen3.8
-  Flash Next on N1X. Performance data is not available yet.
-- **Halogen on Strix Halo (0.24.2)** — the published figures are from
-  0.20.7 (with 0.22.0 confirming the same quality and speed); current
-  0.24.2 needs re-measuring.
+  Flash Next on N1X. The first upstream run on the notebook is Mistral 5
+  Nano on Basalt 0.9.0 (prose 55.7 tok/s, prefill 2,348/2,712 tok/s at
+  16K/64K); Qwen3.8 Flash Next numbers are still missing.
+- **Basalt on DGX Spark (0.11.0)** — the first public 0.11.0 run is
+  Qwen3.8 Flash Next in the IQ2_XS quantization (not the reference
+  `NVFP4-DQ6_K` pack); the reference pack and 0.11.0 runs for
+  Qwen4-35B-A3B and Qwen3.8-27B are still missing.
+- **Halogen on Strix Halo (0.24.2)** — the published vendor figures are
+  from 0.20.7 (with 0.22.0 confirming the same quality and speed); an
+  independent Pondhouse test exists for 0.23.4, but 0.24.2 still needs
+  re-measuring.
 - **Halogen on Gorgon Halo** — only an independent Petronella test on
   Halogen 0.20.7; no independent test on 0.24.2, and the vendor does
   not name Gorgon Halo specifically.
-- **Basalt on DGX Spark (0.11.0)** — the community runs span
-  v0.6.1–0.10.0; the current release needs a new run.
-- **oMLX** — the reference pack is chosen (`oQ4e-mtp`), but the full
-  metric matrix (TTFT, concurrency, 128K) on an M5 Max 128 GB still
-  needs to be filled in.
-- **First-wave extra models** — Qwen4-35B-A3B and Qwen3.8-27B need
-  complete matrices across all three platforms.
+- **oMLX 0.8.9 on M5 Max 128 GB** — basic 0.8.9 sessions are now in the
+  data for Qwen3.8 Flash Next, Qwen4-35B-A3B and Qwen3.8-27B, plus
+  Mistral 5 Nano, Muse Glimmer 1.5 and Inkling 2 Mini; Gemma 4 26B A4B
+  on 0.8.9 and a broader TTFT/concurrency matrix are still missing.
+- **Second-wave models** — four models have pages and data now; GLM-5.3-Flash,
+  DeepSeek V4.1 Flash and MiniMax M3 remain candidates, and Gemma 4 26B
+  A4B still lacks a Basalt DGX Spark run and newer oMLX 0.8.9 128GB session.
 - **TTFT and prefill** — measured differently across reports.
-- **Concurrency 4+** — most reports are single-stream.
+- **Concurrency 4+** — most reports are single-stream; Pondhouse added
+  4- and 8-user Halogen runs on Strix Halo, but a unified matrix is missing.
 - **128K and 262K** — speed and quality together are rare.
 - **Noise and power** — few sustained-load measurements.
 
@@ -40,12 +48,22 @@ everything. These are the main ones as of 26 December 2026.
 
 ## How we handle it
 
-We mark missing data instead of guessing. When a figure appears later,
-we add it with a source and a date.
+We mark missing data instead of guessing. Every open gap is tracked in
+the internal [`data/chybi.yaml`](https://github.com/Staticke-weby/LOCALinference.cz/blob/main/data/chybi.yaml)
+registry; this page is its public selection. When a figure appears later,
+we add it with a source and a date and close the gap entry.
 
 ## Where next
 
 - [Measurements](/sources/measurements/) — what we do have.
+- [Sources](/sources/sources/) — what we track and how often.
 - [Engines](/engines/) — Basalt, Halogen and oMLX.
 - [Methodology](/about/methodology/) — how we work.
 - [Model](/models/qwen3-8-flash-next/) — known limits.
+
+## Sources
+
+- [Measurements](/sources/measurements/) — what we do have
+- [Sources](/sources/sources/) — what we track and how often
+- [Open gaps registry (`data/chybi.yaml`)](https://github.com/Staticke-weby/LOCALinference.cz/blob/main/data/chybi.yaml)
+- [Methodology](/about/methodology/) — how we read the data

@@ -5,7 +5,13 @@ last_verified: 2026-12-26
 ---
 
 Every figure on this site has a source and a date. This page explains
-what we track and how often.
+what we track and how often. The full registry is in
+[`data/zdroje.yaml`](https://github.com/Staticke-weby/LOCALinference.cz/blob/main/data/zdroje.yaml)
+(165 sources; each has `co_sledujeme`, `frekvence`, `priorita`,
+`posledni_kontrola` and `stav`). A weekly internal watcher checks GitHub
+releases/tags, Hugging Face model cards, RSS feeds and HTML page
+changes; Alza.cz sources are marked `kontrola: manual` and checked by
+hand in a browser. The watcher only reports, never edits content.
 
 ## Source types
 
@@ -33,5 +39,13 @@ no source, it is marked as missing, not guessed.
 
 - [Measurements](/sources/measurements/) — the data table.
 - [What we do not know](/sources/what-we-dont-know/) — open gaps.
+- [Open gaps registry (`data/chybi.yaml`)](https://github.com/Staticke-weby/LOCALinference.cz/blob/main/data/chybi.yaml) — every open and closed gap.
 - [Engines](/engines/) — Basalt, Halogen and oMLX.
 - [Methodology](/about/methodology/) — how we read data.
+
+## Sources
+
+- [Measurements](/sources/measurements/) — third-party data with conditions
+- [Sources registry (`data/zdroje.yaml`)](https://github.com/Staticke-weby/LOCALinference.cz/blob/main/data/zdroje.yaml)
+- [Open gaps registry (`data/chybi.yaml`)](https://github.com/Staticke-weby/LOCALinference.cz/blob/main/data/chybi.yaml)
+- [Basalt — repository](https://github.com/jesdga95/basalt), [Halogen — performance](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md), [oMLX — benchmarks](https://omlx.ai/benchmarks/performance)
