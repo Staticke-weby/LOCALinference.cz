@@ -43,10 +43,21 @@ KV cache (RAM + SSD), model management and benchmarks in a menu-bar app.
 | Qwen4-35B-A3B | 32K | 178.9 tok/s | 5,126 tok/s | 0.8.5 |
 | Qwen3.8-27B | 32K | 72.7 tok/s | 651 tok/s | 0.7.0 |
 | Qwen3.8-27B | 64K | 50.6 tok/s | 558 tok/s | 0.7.0 |
+| Qwen3.8 Flash Next | 16K | 97.5 tok/s | 3,128 tok/s | 0.8.9 |
+| Qwen4-35B-A3B | 16K | 223.1 tok/s | 6,575 tok/s | 0.8.9 |
+| Qwen4-35B-A3B | 64K | 139.9 tok/s | 6,164 tok/s | 0.8.9 |
+| Qwen3.8-27B | 4K | 68.3 tok/s | 1,024 tok/s | 0.8.9 |
 
-Public sessions are older than 0.8.9; newer community runs (0.8.x) report
-~66–77 tok/s at 128K for Flash Next and ~91 tok/s for Qwen3.8-27B on 0.8.6rc2
-(Jacar, MTP). Current 0.8.9 numbers need a fresh measurement.
+Newer 0.8.9 community sessions add: Qwen3.8 Flash Next at 16K **97.5 / 3,128
+tok/s** (DFlash2 + INT8 Activation Prefill, peak MLX **72.4 GB**);
+Qwen4-35B-A3B at 16K **223.1 / 6,575 tok/s** (DFlash, peak MLX **34.9 GB**)
+and at 64K **139.9 / 6,164 tok/s** (TurboQuant KV 8-bit + Lightning MTP);
+Qwen3.8-27B at 4K **68.3 / 1,024 tok/s** (Lightning MTP, peak MLX **19.6
+GB**).
+
+Older public sessions predate 0.8.9; a 0.8.6rc2 session (Jacar, MTP) reports
+~91 tok/s for Qwen3.8-27B in 768-token answers, a different method from the
+0.8.9 figures above, so do not add them together.
 
 ## Read next
 
@@ -58,4 +69,5 @@ Public sessions are older than 0.8.9; newer community runs (0.8.x) report
 - [GitHub jundot/omlx](https://github.com/jundot/omlx) and [releases](https://github.com/jundot/omlx/releases)
 - [oQ quantization (docs)](https://github.com/jundot/omlx/blob/main/docs/oQ_Quantization.md)
 - [oMLX benchmarks](https://omlx.ai/benchmarks/performance)
+- [oMLX 0.8.9 sessions: Qwen3.8 Flash Next](https://omlx.ai/benchmarks/performance/2xm0l5a9), [Qwen4-35B-A3B 16K](https://omlx.ai/benchmarks/performance/zwh0fi7s), [Qwen4-35B-A3B 64K](https://omlx.ai/benchmarks/performance/jqcipxfb), [Qwen3.8-27B](https://omlx.ai/benchmarks/performance/em0kvkmv)
 - [oQ4e-mtp model card](https://huggingface.co/Jundot/Qwen3.8-Flash-Next-oQ4e-mtp)

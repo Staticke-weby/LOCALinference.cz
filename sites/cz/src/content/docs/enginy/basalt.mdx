@@ -35,7 +35,11 @@ komunitní běhy jsou základem čísel v katalogu.
   archiv `windows-arm64`.
 - **Pozor:** na RTX Sparku je oficiálně podporovaný běh, ale správci nemají
   změřenou kvalitu na Windows a v upstream repu není komunitní běh Qwen3.8
-  Flash Next na N1X (stav 26. 12. 2026). Čísla z forků do katalogu nedáváme.
+  Flash Next na N1X (stav 26. 12. 2026). První upstream běh na RTX Spark
+  notebooku ale už existuje: Mistral 5 Nano na Basaltu 0.9.0 (19. 12. 2026,
+  Surface Laptop Ultra, 128 GiB UMA, Windows 11 Arm64, MXFP4) — próza
+  55,7 tok/s, vážený 77,6, JSON 87,6, prefill 16k 2 348 a 64k 2 712,5 tok/s.
+  Čísla z forků do katalogu nedáváme.
 
 ## Jak rychle (Qwen3.8 Flash Next na DGX Spark, GB10)
 
@@ -49,8 +53,12 @@ Komunitní běhy, balík `NVFP4-DQ6_K`, int8 KV, 140 W SoC TDP, 122 GiB unified:
 | Prefill 16K / 64K | 2 433–2 663 / 2 552–2 900 tok/s | v0.6.1–0.10.0 |
 
 Čísla jsou z běhů publikovaných v [`docs/community/runs/`](https://github.com/jesdga95/basalt/tree/main/docs/community/runs/qwen3.8-flash-next)
-(preset `community-1`). **Aktuální 0.11.0 čeká na přeměření** — vydání mění
-výkon modelů i o desítky procent.
+(preset `community-1`). **První běh 0.11.0** (23. 12. 2026, jayrodge) je
+v kvantizaci IQ2_XS, ne v referenčním balíku: próza 61,4, vážený 103,5,
+JSON 126,4, prefill 16k 2 783,5 a 64k 2 953,7 tok/s. Referenční
+`NVFP4-DQ6_K` na 0.11.0 čeká na přeměření — vydání mění výkon modelů i o
+desítky procent. Na RTX Spark notebooku je první upstream běh Mistral
+5 Nano (0.9.0, MXFP4): próza 55,7 tok/s, prefill 16k 2 348 / 64k 2 712,5.
 
 ## Kudy dál
 
@@ -64,4 +72,6 @@ výkon modelů i o desítky procent.
 - [GitHub jesdga95/basalt](https://github.com/jesdga95/basalt) (README, `docs/platforms.md`, `docs/arm64.md`)
 - [Seznam modelů](https://github.com/jesdga95/basalt/blob/main/docs/models/index.md)
 - [Komunitní běhy](https://basaltllm.com/community/) a [PR #1139](https://github.com/jesdga95/basalt/pull/1139), [PR #1650](https://github.com/jesdga95/basalt/pull/1650)
+- [Běh 0.11.0 na GB10 (Qwen3.8 Flash Next, IQ2_XS)](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/qwen3.8-flash-next/adb8289a1099.json)
+- [Běh na RTX Spark notebooku (Mistral 5 Nano, 0.9.0)](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/mistral-5-nano/a4a01f293677.json)
 - [Qwen3.8-Flash-Next-Basalt na HF](https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt)

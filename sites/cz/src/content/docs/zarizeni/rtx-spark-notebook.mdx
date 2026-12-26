@@ -93,10 +93,14 @@ Basalt oficiálně podporuje Windows 11 Arm64 na N1X (`sm_121`) a vyžaduje
 CUDA 13.4+ a ovladač R616+. Referenční balík pro Qwen3.8 Flash Next je
 `NVFP4-DQ6_K` s `--kv int8`, výchozím drafterem (MTP) a thinking off.
 
-**Čísla zatím nejsou.** V upstream repozitáři Basaltu není k 26. 12. 2026
-žádný komunitní běh Qwen3.8 Flash Next na N1X (mini ani notebook).
-Čísla z forků ani jiných, nereferenčních enginů do katalogu nebereme.
-Výkon doplníme po upstream datech.
+**Čísla pro Qwen3.8 Flash Next zatím nejsou.** V upstream repozitáři Basaltu
+není k 26. 12. 2026 žádný komunitní běh Qwen3.8 Flash Next na N1X (mini ani
+notebook). Čísla z forků ani jiných, nereferenčních enginů do katalogu
+nebereme. První upstream běh na RTX Spark notebooku je ale už doložený:
+Mistral 5 Nano na Basaltu 0.9.0 (Surface Laptop Ultra, Windows 11 Arm64,
+128 GiB UMA, MXFP4) dává prózu 55,7 tok/s, vážený 77,6, JSON 87,6 a prefill
+16k 2 348 / 64k 2 712,5 tok/s. Tabulka měření na této stránce ho už
+zachycuje; výkon Qwen3.8 Flash Next doplníme po upstream datech.
 
 **Co víme:** 128 GB se vejde na Qwen3.8 Flash Next v referenčním balíku
 (kolem sta GB na váhy); zbytek paměti je na kontext a systém. Je to
@@ -109,11 +113,12 @@ ne z měření.
 
 ## Jak rychle běží Qwen3.8 Flash Next na RTX Spark notebook
 
-**Zatím bez čísel.** Ke 26. 12. 2026 nemá upstream Basalt komunitní běh
-Qwen3.8 Flash Next na N1X. Stejný čip a paměť jako mini znamenají, že až
-upstream běh bude, budou čísla platit pro oba — v notebooku je ale omezí
-teplo a baterie. Čísla forků a jiných, nereferenčních enginů do katalogu
-nepatří.
+**Qwen3.8 Flash Next zatím bez čísel.** Ke 26. 12. 2026 nemá upstream Basalt
+komunitní běh Qwen3.8 Flash Next na N1X. Stejný čip a paměť jako mini
+znamenají, že až upstream běh bude, budou čísla platit pro oba — v notebooku
+je ale omezí teplo a baterie. Čísla forků a jiných, nereferenčních enginů do
+katalogu nepatří. První upstream běh na notebooku (Mistral 5 Nano, 0.9.0)
+už existuje a je v tabulce výše i v [měřeních](/zdroje/mereni/).
 
 **Co by mezeru uzavřelo:** komunitní běh `basalt-bench --community`
 (preset `community-1`) na N1X s referenčním balíkem `NVFP4-DQ6_K`,
@@ -245,5 +250,6 @@ Na Alza.cz k 21. 12. 2026: Lenovo Yoga Pro 9 128GB/2TB skladem více než 5 ks u
   proč zatím nejsou veřejná měření.
 - [Basalt — repozitář a dokumentace](https://github.com/jesdga95/basalt) — licence MIT, aktuální v0.11.0, podpora Windows 11 Arm64 / sm_121, CUDA 13.4+, R616+.
 - [Basalt — releases](https://github.com/jesdga95/basalt/releases)
-- [Basalt — komunitní běhy Qwen3.8 Flash Next](https://github.com/jesdga95/basalt/tree/main/docs/community/runs/qwen3.8-flash-next) — k 26. 12. 2026 bez běhu na N1X.
+- [Basalt — komunitní běhy Qwen3.8 Flash Next](https://github.com/jesdga95/basalt/tree/main/docs/community/runs/qwen3.8-flash-next) — k 26. 12. 2026 bez běhu Qwen3.8 na N1X.
+- [Basalt — běh na RTX Spark notebooku (Mistral 5 Nano, 0.9.0)](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/mistral-5-nano/a4a01f293677.json)
 - [Basalt — komunitní měření](https://basaltllm.com/community/)

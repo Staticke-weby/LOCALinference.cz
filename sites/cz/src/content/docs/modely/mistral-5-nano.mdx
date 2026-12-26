@@ -104,13 +104,18 @@ než u menších modelů.
   62,2 tok/s, próza 46,1, konverzace 45,3, JSON 70,2 tok/s; prefill
   2 976,6 tok/s na 16k a 2 939,1 na 64k. Starší v0.9.0 dával v próze
   45,2 tok/s — verze enginu čísla mění jen mírně.
+- **RTX Spark notebook (Basalt 0.9.0, komunitní běh):** Surface Laptop
+  Ultra, Windows 11 Arm64, 128 GiB UMA, MXFP4: próza 55,7 tok/s, vážený
+  decode 77,6, konverzace 59,1, JSON 87,6; prefill 16k 2 348 a 64k
+  2 712,5 tok/s. Je to první upstream Basalt běh na RTX Spark notebooku;
+  verze 0.9.0, ne aktuální 0.11.
 - **oMLX / M5 Max 40c, 128 GB, `oQ4e-mtp` (0.8.9):** na 128k decode
   127,5 tok/s, prefill 2 529 tok/s, TTFT 51,8 s, peak paměti 59,5 GB.
-  Vejde se s rezervou ~60 GB.
+  V novější session na 16k decode 90,5 tok/s, prefill 2 497 tok/s,
+  TTFT 6,56 s, peak 58,2 GB; na 4k 85,4, na 1k 97,4 tok/s a batch 4×
+  160,0 tok/s. Vejde se s rezervou ~58–60 GB.
 - **Starší oMLX 0.8.6rc2:** 64k 73,8, 32k 86,3, 4k 132,4 tok/s. Jsou to
   jednosměrová čísla z jiné session a jiné verze, nesčítají se s 0.8.9.
-- **RTX Spark:** v upstream Basaltu není veřejný komunitní běh tohoto
-  modelu na N1X; podpora je dokumentovaná, čísla chybí.
 
 ## Kontext: maximum není doporučení
 
@@ -146,6 +151,8 @@ než u menších modelů.
 ## Zdroje
 
 - [Mistral 5 Nano Preview — model card](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview)
-- [Basalt — Mistral 5 (dokumentace)](https://github.com/jesdga95/basalt/blob/main/docs/models/mistral5.md)
-- [oMLX — benchmarky Mistral 5 Nano (uplrgfma)](https://omlx.ai/benchmarks/performance/uplrgfma)
-- [oMLX — benchmarky Mistral 5 Nano (ag64o9vu)](https://omlx.ai/benchmarks/performance/ag64o9vu)
+- [Basalt - Mistral 5 (dokumentace)](https://github.com/jesdga95/basalt/blob/main/docs/models/mistral5.md)
+- [Basalt - komunitní běh na RTX Spark notebooku](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/mistral-5-nano/a4a01f293677.json)
+- [oMLX - benchmarky Mistral 5 Nano (uplrgfma)](https://omlx.ai/benchmarks/performance/uplrgfma)
+- [oMLX - benchmarky Mistral 5 Nano (33m098e2)](https://omlx.ai/benchmarks/performance/33m098e2)
+- [oMLX - benchmarky Mistral 5 Nano (ag64o9vu)](https://omlx.ai/benchmarks/performance/ag64o9vu)

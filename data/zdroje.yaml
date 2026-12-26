@@ -1674,3 +1674,94 @@
   priorita: stredni
   posledni_kontrola: 2026-12-26
   stav: ok
+
+- id: basalt-run-qwen38-adb8
+  nazev: "Basalt community run - Qwen3.8 Flash Next GB10 0.11.0"
+  url: https://github.com/jesdga95/basalt/blob/main/docs/community/runs/qwen3.8-flash-next/adb8289a1099.json
+  typ: html
+  co_sledujeme: [mereni, zdroje]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: basalt-run-mistral5nano-a4a0
+  nazev: "Basalt community run - Mistral 5 Nano RTX Spark notebook"
+  url: https://github.com/jesdga95/basalt/blob/main/docs/community/runs/mistral-5-nano/a4a01f293677.json
+  typ: html
+  co_sledujeme: [mereni, zdroje]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: omlx-bench-qwen38-2xm0l5a9
+  nazev: "oMLX benchmark - Qwen3.8 Flash Next oQ4e-mtp 16k (0.8.9)"
+  url: https://omlx.ai/benchmarks/performance/2xm0l5a9
+  typ: html
+  co_sledujeme: [mereni, zdroje]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: omlx-bench-qwen4-zwh0fi7s
+  nazev: "oMLX benchmark - Qwen4-35B-A3B oQ4e-mtp 16k (0.8.9)"
+  url: https://omlx.ai/benchmarks/performance/zwh0fi7s
+  typ: html
+  co_sledujeme: [mereni, zdroje]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: omlx-bench-qwen4-jqcipxfb
+  nazev: "oMLX benchmark - Qwen4-35B-A3B oQ4e-mtp 64k (0.8.9)"
+  url: https://omlx.ai/benchmarks/performance/jqcipxfb
+  typ: html
+  co_sledujeme: [mereni, zdroje]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: omlx-bench-qwen38-27b-em0kvkmv
+  nazev: "oMLX benchmark - Qwen3.8-27B oQ4e-mtp 4k (0.8.9)"
+  url: https://omlx.ai/benchmarks/performance/em0kvkmv
+  typ: html
+  co_sledujeme: [mereni, zdroje]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: omlx-bench-mistral5nano-33m098e2
+  nazev: "oMLX benchmark - Mistral 5 Nano oQ4e-mtp 16k (0.8.9)"
+  url: https://omlx.ai/benchmarks/performance/33m098e2
+  typ: html
+  co_sledujeme: [mereni, zdroje]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: omlx-bench-museglimmer-5c6p14et
+  nazev: "oMLX benchmark - Muse Glimmer 1.5 oQ4e 32k (0.8.9)"
+  url: https://omlx.ai/benchmarks/performance/5c6p14et
+  typ: html
+  co_sledujeme: [mereni, zdroje]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: omlx-bench-inkling2mini-qa7azddj
+  nazev: "oMLX benchmark - Inkling 2 Mini oQ4e-mtp 4k (0.8.9)"
+  url: https://omlx.ai/benchmarks/performance/qa7azddj
+  typ: html
+  co_sledujeme: [mereni, zdroje]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+

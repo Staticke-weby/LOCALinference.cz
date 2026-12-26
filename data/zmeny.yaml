@@ -842,3 +842,20 @@
     - modely/qwen4-35b-a3b
     - modely/qwen3-8-27b
   zdroj: https://www.pondhouse-data.com/blog/qwen38-flash-next-benchmark-strix-halo
+
+- datum: 2026-12-26
+  typ: mereni
+  titulek: "Basalt 0.11 na DGX Sparku, RTX Spark notebook a oMLX 0.8.9"
+  co_se_zmenilo: "Přidán komunitní běh Basaltu 0.11.0 na DGX Sparku (Qwen3.8 Flash Next, kvantizace IQ2_XS), první upstream běh Basaltu na RTX Spark notebooku (Mistral 5 Nano, v0.9.0) a komunitní oMLX 0.8.9 session na M5 Max 128 GB pro Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B, Mistral 5 Nano, Muse Glimmer 1.5 a Inkling 2 Mini. Mezera B10-05 (oMLX 0.8.9) uzavřena."
+  dotcene_stranky:
+    - data
+    - zdroje/mereni
+    - zarizeni/dgx-spark
+    - zarizeni/rtx-spark-notebook
+    - modely/qwen3-8-flash-next
+    - modely/qwen4-35b-a3b
+    - modely/qwen3-8-27b
+    - modely/mistral-5-nano
+    - modely/muse-glimmer-1-5-30b
+    - modely/inkling-2-mini
+  zdroj: https://omlx.ai/benchmarks/performance

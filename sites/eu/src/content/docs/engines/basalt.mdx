@@ -33,7 +33,8 @@ engines and its community runs are the basis of the catalogue numbers.
   DLLs next to `basalt.exe`; archive `windows-arm64`.
 - **Caveat:** RTX Spark is officially supported, but the maintainers have no
   measured Windows quality and there is no upstream community Qwen3.8 Flash
-  Next run on N1X (as of 26 Dec 2026). We do not use fork numbers.
+  Next run on N1X (as of 26 Dec 2026). We do not use fork numbers. The first
+  upstream RTX Spark notebook run is Mistral 5 Nano on v0.9.0 (see below).
 
 ## Speed (Qwen3.8 Flash Next on DGX Spark, GB10)
 
@@ -46,8 +47,17 @@ Community runs, `NVFP4-DQ6_K`, int8 KV, 140 W SoC, 122 GiB unified:
 | JSON / structured output | 107.6–123.9 tok/s | v0.7.3–0.10.0 |
 | Prefill 16K / 64K | 2,433–2,663 / 2,552–2,900 tok/s | v0.6.1–0.10.0 |
 
-**Current 0.11.0 awaits re-measurement** — releases change model performance
-by tens of percent.
+**First 0.11.0 run:** the first public 0.11.0 run on DGX Spark is Qwen3.8
+Flash Next in **IQ2_XS** (community, 23 December 2026), not the reference
+`NVFP4-DQ6_K` pack. It measured **61.4 tok/s prose** at 16K with prefill
+**2,783.5 tok/s** at 16K and **2,953.7 tok/s** at 64K. A reference
+`NVFP4-DQ6_K` run on 0.11.0 still awaits measurement — releases change model
+performance by tens of percent.
+
+**First upstream RTX Spark notebook run:** Mistral 5 Nano on **v0.9.0**
+(Surface Laptop Ultra, Windows 11 Arm64, 128 GiB UMA, MXFP4, preset
+community-1, soka) measured **55.7 tok/s prose** and prefill **2,348 tok/s**
+at 16K and **2,712.5 tok/s** at 64K. This is v0.9.0, not the current 0.11.
 
 ## Read next
 
@@ -61,3 +71,5 @@ by tens of percent.
 - [GitHub jesdga95/basalt](https://github.com/jesdga95/basalt)
 - [Model list](https://github.com/jesdga95/basalt/blob/main/docs/models/index.md)
 - [Community runs](https://basaltllm.com/community/) and [PR #1139](https://github.com/jesdga95/basalt/pull/1139)
+- [Qwen3.8 Flash Next 0.11.0 run (IQ2_XS, 23 Dec 2026)](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/qwen3.8-flash-next/adb8289a1099.json)
+- [Mistral 5 Nano RTX Spark notebook run (0.9.0)](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/mistral-5-nano/a4a01f293677.json)

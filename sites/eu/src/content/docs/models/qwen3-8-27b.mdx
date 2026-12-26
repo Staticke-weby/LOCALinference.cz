@@ -75,8 +75,15 @@ benchmarks and licence terms.
   32k and **50.6 tok/s** at 64k; roughly **50–73 tok/s** one stream
   across the sessions. Prefill is much slower than for MoE models —
   about **651 tok/s** at 32k and **558 tok/s** at 64k, with TTFT around
-  two minutes at 64k. A newer 0.8.6rc2 session reached 91.2 tok/s; the
-  reference engine is now 0.8.9, so the numbers need re-measuring.
+  two minutes at 64k. A newer 0.8.6rc2 session (Jacar, 768-token
+  answers) reached 91.2 tok/s, a different method from the 0.8.9
+  session below; do not add the figures together.
+- **oMLX 0.8.9 on M5 Max 40c, 128 GB (`oQ4e-mtp`, Lightning MTP,
+  community single run, 24 December 2026):** **68.3 tok/s decode** at
+  4K with **1,024 tok/s prefill**, TTFT 4.00 s and peak MLX **19.6 GB**;
+  in the same session 1K was 41.4 tok/s and batch 4× reached **122.6
+  tok/s** aggregate. It is a different method from the Jacar 0.8.6rc2
+  figure (91.2 tok/s in 768-token answers), so do not add them together.
 
 These are public engine or community numbers, not our tests. Speeds
 are tied to the engine version and pack.
@@ -108,5 +115,6 @@ are tied to the engine version and pack.
 - [Basalt — Qwen3.8-27B pack](https://huggingface.co/jesdga/Qwen3.8-27B-Basalt)
 - [Halogen — repository and performance](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
 - [oMLX - Qwen3.8-27B benchmark](https://omlx.ai/benchmarks/performance/h40nw2do)
+- [oMLX - Qwen3.8-27B 4K session (0.8.9, 24 Dec 2026)](https://omlx.ai/benchmarks/performance/em0kvkmv)
 - [oMLX - repository](https://github.com/jundot/omlx)
 - [Jacar - Apple Silicon local LLM benchmarks (16 December 2026)](https://jacar.es/en/local-llm-benchmarks-apple-silicon/)

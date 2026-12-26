@@ -132,9 +132,15 @@ balík a `ht5` kvalitnější 5bitová varianta; oba se vejdou na 128 GB,
 - **oMLX / M5 Max 40c, 128 GB, `oQ4e-mtp` (0.8.5):** decode 144,6 tok/s
   na 4k, 178,9 na 32k a 107,7 na 128k; prefill 3 860 / 5 126 / 4 252
   tok/s na 4k / 32k / 128k; peak paměti 36,3 GB na 32k; batch 8×
-  333,5 tok/s celkem. Novější komunitní test Jacar (0.8.6rc2, 768tokené
-  kódové odpovědi) dává 212,8 tok/s s Lightning MTP a 232,3 s DFlash2;
-  metoda je jiná než benchmark 0.8.5, čísla se nesčítají.
+  333,5 tok/s celkem. Novější session 0.8.9 s DFlash + INT8 Activation
+  Prefill dává na 16k 223,1 tok/s (prefill 6 575, TTFT 2,49 s, peak
+  34,9 GB), na 1k 154,0 a 4k 122,6. Jiná session 0.8.9 s TurboQuant
+  KV 8-bit + Lightning MTP dává na 64k 139,9 tok/s, na 128k 124,7 a na
+  195k 115,2 (peak 37,0 GB). Komunitní single-run, s 0.8.5 nesčítat.
+- **oMLX / M5 Max 40c, 128 GB, novější komunitní test Jacar (0.8.6rc2,
+  768tokené kódové odpovědi):** 212,8 tok/s s Lightning MTP a 232,3
+  s DFlash2; metoda je jiná než benchmark 0.8.5 i 0.8.9 session, čísla se
+  nesčítají.
 - **RTX Spark:** v upstream Basaltu není žádný komunitní běh tohoto
   modelu na N1X. Podpora je dokumentovaná, čísla chybí — je to otevřená
   mezera.
@@ -183,6 +189,8 @@ balík a `ht5` kvalitnější 5bitová varianta; oba se vejdou na 128 GB,
 - [Halogen — CHANGELOG](https://github.com/peonist-ai/halogen-flash-server/blob/main/CHANGELOG.md)
 - [oMLX — benchmarky Qwen4-35B-A3B (egdoz225)](https://omlx.ai/benchmarks/performance/egdoz225)
 - [oMLX — benchmarky Qwen4-35B-A3B (vy02hnmq)](https://omlx.ai/benchmarks/performance/vy02hnmq)
+- [oMLX — benchmark Qwen4-35B-A3B (0.8.9, 16k DFlash)](https://omlx.ai/benchmarks/performance/zwh0fi7s)
+- [oMLX — benchmark Qwen4-35B-A3B (0.8.9, 64k TurboQuant KV8)](https://omlx.ai/benchmarks/performance/jqcipxfb)
 - [Jacar — Local LLM benchmarks on Apple Silicon (16. 12. 2026)](https://jacar.es/en/local-llm-benchmarks-apple-silicon/)
 - [Pondhouse Data — Qwen3.8 Flash Next na Strix Halo (Qwen4, 0.23.4)](https://www.pondhouse-data.com/blog/qwen38-flash-next-benchmark-strix-halo)
 - [Pondhouse Data — Halogen 0.23.4 update review (Qwen4)](https://www.pondhouse-data.com/blog/halogen-flash-server-0234-strix-halo-benchmark)

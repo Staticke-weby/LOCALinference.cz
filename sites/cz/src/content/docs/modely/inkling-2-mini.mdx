@@ -110,6 +110,9 @@ model nepodporuje.
 - **oMLX / M5 Max 40c, 128 GB, 0.8.3:** na 32k prefill 1 721 tok/s,
   decode 68,6 tok/s, TTFT 19,04 s, peak paměti 21,8 GB; na 16k 80,6,
   na 128k 34,6 tok/s; batch 4× 100,8 tok/s celkem.
+- **oMLX 0.8.9 s TurboQuant KV 4-bit + Lightning MTP (25. 12. 2026):**
+  na 4k decode 97,4 tok/s, prefill 3 312 tok/s, TTFT 1,24 s, peak
+  19,6 GB; na 1k 84,6 tok/s; batch 2× 102,6 / 4× 94,7 tok/s.
 - **RTX Spark:** v upstream Basaltu není veřejný komunitní běh tohoto
   modelu na N1X; podpora je dokumentovaná, čísla chybí.
 
@@ -149,4 +152,5 @@ model nepodporuje.
 
 - [Inkling 2 Mini — model card](https://huggingface.co/thinkingmachines/Inkling-2-Mini)
 - [Basalt — Inkling 2 (dokumentace)](https://github.com/jesdga95/basalt/blob/main/docs/models/inkling2.md)
-- [oMLX — benchmarky Inkling 2 Mini (6esjo6oc)](https://omlx.ai/benchmarks/performance/6esjo6oc)
+- [oMLX - benchmarky Inkling 2 Mini (6esjo6oc)](https://omlx.ai/benchmarks/performance/6esjo6oc)
+- [oMLX - benchmarky Inkling 2 Mini (qa7azddj, 0.8.9)](https://omlx.ai/benchmarks/performance/qa7azddj)

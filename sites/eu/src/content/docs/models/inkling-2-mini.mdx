@@ -71,6 +71,8 @@ benchmarks and licence terms.
 | oMLX 0.8.3 / M5 Max 40c, 128 GB | `oQ4e-mtp` | 32K | 68.6 tok/s | 1,721 tok/s (TTFT 19.04 s) | [oMLX](https://omlx.ai/benchmarks/performance/6esjo6oc) |
 | oMLX 0.8.3 / M5 Max 40c, 128 GB | `oQ4e-mtp` | 16K / 128K | 80.6 / 34.6 tok/s | — | [oMLX](https://omlx.ai/benchmarks/performance/6esjo6oc) |
 | oMLX 0.8.3 / M5 Max 40c, 128 GB | `oQ4e-mtp` | batch 4× | 100.8 tok/s aggregate | — | [oMLX](https://omlx.ai/benchmarks/performance/6esjo6oc) |
+| oMLX 0.8.9 / M5 Max 40c, 128 GB | `Inkling-2-Mini-oQ4e-mtp` | 4K | 97.4 tok/s | 3,312 tok/s (TTFT 1.24 s) | [oMLX](https://omlx.ai/benchmarks/performance/qa7azddj) |
+| oMLX 0.8.9 / M5 Max 40c, 128 GB | `Inkling-2-Mini-oQ4e-mtp` | 1K / batch 2× / 4× | 84.6 / 102.6 / 94.7 tok/s | — | [oMLX](https://omlx.ai/benchmarks/performance/qa7azddj) |
 
 - **Basalt / DGX Spark (NVFP4-MX8, int8 KV, v0.6.2):** **51.5 tok/s
   prose**, **63.4** conversation, **121.6** JSON and **99.2 weighted**
@@ -80,6 +82,12 @@ benchmarks and licence terms.
   decode** at 32K with **1,721 tok/s prefill**, TTFT 19.04 s and peak
   MLX memory 21.8 GB. Decode is 80.6 at 16K and 34.6 at 128K; batch 4×
   reaches 100.8 tok/s.
+- **oMLX 0.8.9 on M5 Max 40c, 128 GB (`Inkling-2-Mini-oQ4e-mtp`,
+  TurboQuant KV 4-bit + Lightning MTP, community session, 25 December
+  2026):** **97.4 tok/s decode** at 4K with **3,312 tok/s prefill**, TTFT
+  1.24 s and peak MLX **19.6 GB**; 1K measured 84.6 tok/s and batch 2×
+  102.6 / 4× 94.7 tok/s. The older 0.8.3 data above are kept; context and
+  setup differ.
 
 These are public engine or community numbers, not our tests. Speeds
 are tied to the engine version and pack.
@@ -107,4 +115,5 @@ are tied to the engine version and pack.
 - [Inkling 2 Mini — model card](https://huggingface.co/thinkingmachines/Inkling-2-Mini)
 - [Basalt — Inkling 2 Mini docs](https://github.com/jesdga95/basalt/blob/main/docs/models/inkling2.md)
 - [oMLX — Inkling 2 Mini benchmark](https://omlx.ai/benchmarks/performance/6esjo6oc)
+- [oMLX — Inkling 2 Mini 0.8.9 session (25 Dec 2026)](https://omlx.ai/benchmarks/performance/qa7azddj)
 - [oMLX — repository](https://github.com/jundot/omlx)

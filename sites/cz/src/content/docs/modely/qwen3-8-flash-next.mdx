@@ -141,12 +141,15 @@ podle jednoho čísla „vejde se“.
 
 **Co z čísel plyne pro denní použití:**
 
-- **Basalt / DGX Spark:** pět komunitních upstream běhů
-  (`basalt-bench --community`, NVFP4, int8 KV) z 2.–23. 12. 2026 dává
-  vážený decode 90,3–101,6 tok/s, prózu 58,9–62,7, konverzaci 62,3–69,5
-  a JSON 107,6–123,9 tok/s; prefill 16k je 2 433–2 663 a 64k
-  2 552–2 900 tok/s. Vážený decode není próza. Běhy jsou z v0.6.1/0.6.2,
-  aktuální 0.11.0 je třeba přeměřit.
+- **Basalt / DGX Spark:** komunitní upstream běhy
+  (`basalt-bench --community`, NVFP4-DQ6_K, int8 KV) z v0.6.1–0.10.0
+  (2.–23. 12. 2026) dávají vážený decode 90,3–101,6 tok/s, prózu
+  58,9–62,7, konverzaci 62,3–69,5 a JSON 107,6–123,9 tok/s; prefill 16k
+  je 2 433–2 663 a 64k 2 552–2 900 tok/s. Vážený decode není próza.
+  První běh 0.11.0 (23. 12. 2026) je v kvantizaci IQ2_XS: próza 61,4,
+  vážený 103,5, JSON 126,4, prefill 16k 2 783,5 a 64k 2 953,7 tok/s;
+  není to referenční balík, proto ho nesrovnávat 1:1. Referenční
+  NVFP4-DQ6_K na 0.11.0 stále čeká na přeměření.
 - **Halogen / Strix Halo:** výrobcem publikované hodnoty 0.20.7
   (výchozí `v2`, greedy, thinking off) jsou kód 100 a próza 70 tok/s,
   prefill 1 983 / 1 876 / 1 796 tok/s na 8k / 32k / 131k; v 0.22.0
@@ -159,7 +162,10 @@ podle jednoho čísla „vejde se“.
 - **oMLX / M5 Max 40c, 128 GB:** komunitní benchmarky s 4bitem a MTP
   se podle balíku a nastavení pohybují zhruba mezi 60 a 113 tok/s
   na jednom streamu; peak paměti systému dosahuje 73–91 GB a u
-  systémového stropu až ~115 GB z 128 GB.
+  systémového stropu až ~115 GB z 128 GB. Novější session 0.8.9
+  (`oQ4e-mtp`, DFlash2 + INT8 Activation Prefill) dává na 16k 97,5 tok/s,
+  prefill 3 128 tok/s, TTFT 5,24 s a peak MLX 72,4 GB; v téže session
+  8k 102,8 a 32k 94,6 tok/s. Je to jiná metoda než starší 0.7.0 data.
 - **RTX Spark:** upstream Basalt zatím nemá žádný komunitní běh
   Qwen3.8 Flash Next na N1X; čísla z forků do katalogu nedáváme. Tato
   mezera je otevřená.
@@ -218,10 +224,12 @@ naměřeného rozsahu. Pro plánování berte spodní hranici naměřeného rozs
 - [Qwen blog](https://qwen.ai/blog?id=qwen3.8-flash-next)
 - [Basalt — Qwen3.8-Flash-Next (dokumentace balíku a paměti)](https://github.com/jesdga95/basalt/blob/main/docs/models/qwen38-flash-next.md)
 - [Basalt — komunitní běhy](https://github.com/jesdga95/basalt/tree/main/docs/community/runs)
+- [Basalt — běh 0.11.0 na GB10 (IQ2_XS)](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/qwen3.8-flash-next/adb8289a1099.json)
 - [Halogen — měření a podmínky](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
 - [Halogen — repozitář a dokumentace](https://github.com/peonist-ai/halogen-flash-server)
 - [Petronella — benchmarky Ryzen AI Max+ 395 (Gorgon Halo)](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/)
 - [Pondhouse Data — Qwen3.8 Flash Next na Strix Halo (Halogen 0.23.4)](https://www.pondhouse-data.com/blog/qwen38-flash-next-benchmark-strix-halo)
 - [oMLX — benchmarky](https://omlx.ai/benchmarks/performance)
+- [oMLX — benchmark Qwen3.8 Flash Next (0.8.9, 16k)](https://omlx.ai/benchmarks/performance/2xm0l5a9)
 - [oMLX — repozitář](https://github.com/jundot/omlx)
 - [Unsloth — Qwen3.8 Flash Next (doporučený provozní kontext)](https://unsloth.ai/docs/models/qwen3.8-next)

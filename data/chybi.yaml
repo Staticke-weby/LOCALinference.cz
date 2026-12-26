@@ -900,7 +900,7 @@ polozky:
   - id: B10-02
     oblast: mereni
     titulek: "Basalt 0.11 na DGX Spark"
-    co_chybi: "Chybí přeměření aktuální verze Basaltu 0.11.0 na DGX Spark pro všechny tři modely; k dispozici jsou běhy v0.6.1–0.10.0."
+    co_chybi: "Qwen3.8 Flash Next má veřejný běh Basaltu 0.11.0 na DGX Sparku, ale v kvantizaci IQ2_XS (není referenční NVFP4-DQ6_K). Chybí běh 0.11.0 v referenčním balíku a běhy 0.11.0 pro Qwen4-35B-A3B a Qwen3.8-27B."
     kde:
       - zarizeni/dgx-spark
       - enginy/basalt
@@ -950,7 +950,7 @@ polozky:
   - id: B10-05
     oblast: mereni
     titulek: "oMLX 0.8.9 na M5 Max 128 GB"
-    co_chybi: "Chybí čísla přímo oMLX 0.8.9 pro referenční balík oQ4e-mtp na M5 Max 128 GB u Qwen3.8 Flash Next, Qwen4-35B-A3B a Qwen3.8-27B; v datech jsou starší session 0.7.0–0.8.6rc2. Mistral 5 Nano má 0.8.9 session."
+    co_chybi: "Hotovo: komunitní oMLX 0.8.9 session na M5 Max 40c / 128 GB přidány pro Qwen3.8 Flash Next (16K 97,5 tok/s, peak 72,4 GB), Qwen4-35B-A3B (16K 223,1, 64K 139,9) a Qwen3.8-27B (4K 68,3)."
     kde:
       - zarizeni/mac-studio
       - zarizeni/macbook-pro
@@ -959,7 +959,7 @@ polozky:
       - modely/qwen4-35b-a3b
       - modely/qwen3-8-27b
     priorita: P1
-    stav: otevreno
+    stav: hotovo
     davka: 10
     hledat: "omlx.ai/benchmarks/performance 0.8.9 oQ4e-mtp M5 Max 128 GB"
     zdroj: null
@@ -981,7 +981,7 @@ polozky:
   - id: B10-07
     oblast: mereni
     titulek: "Druhá vlna modelů: chybějící měření"
-    co_chybi: "Chybí Basalt GB10 komunitní běh pro Gemma 4 26B A4B na DGX Sparku (na oMLX existuje), novější měření Gemma 4 na oMLX 0.8.9 a Basalt běhy na RTX Sparku pro všechny nové modely."
+    co_chybi: "Chybí Basalt GB10 komunitní běh pro Gemma 4 26B A4B na DGX Sparku a novější měření Gemma 4 na oMLX 0.8.9 (na 128 GB je jen starší 12-08 session). Mistral 5 Nano už má RTX Spark notebook běh Basaltu 0.9.0; Muse Glimmer a Inkling 2 Mini mají nové oMLX 0.8.9 session. Chybí 0.11 běhy na RTX Sparku pro ostatní nové modely."
     kde:
       - modely/gemma-4-26b-a4b
       - modely/mistral-5-nano

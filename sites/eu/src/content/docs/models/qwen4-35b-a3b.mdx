@@ -87,6 +87,17 @@ benchmarks and licence terms.
   measured **212.8 tok/s** with Lightning MTP and **232.3 tok/s** with
   DFlash2; the method differs from the 0.8.5 benchmark, so do not add
   the figures together.
+- **oMLX 0.8.9 on M5 Max 40c, 128 GB (community single-run sessions,
+  `oQ4e-mtp`):** a 26 December 2026 session with DFlash + INT8
+  Activation Prefill measured **223.1 tok/s decode** at 16K with **6,575
+  tok/s prefill**, TTFT 2.49 s and peak MLX **34.9 GB**; in the same
+  session 1K was 154.0 and 4K 122.6 tok/s. A 25 December 2026 session
+  with TurboQuant KV 8-bit + Lightning MTP + INT8 Activation Prefill
+  measured **139.9 tok/s** at 64K with **6,164 tok/s prefill**, TTFT
+  10.63 s and peak MLX **37.0 GB**; the same session reached **124.7
+  tok/s** at 128K and **115.2 tok/s** at 195K. These are community
+  single-run benchmarks with a different method from the older 0.8.5
+  MTP numbers (178.9 tok/s at 32K); do not add the figures together.
 
 These are public engine or community numbers, not our tests. Speeds
 are tied to the engine version and pack.
@@ -119,6 +130,8 @@ are tied to the engine version and pack.
 - [Halogen — Qwen4-35B-A3B docs](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/qwen4-35b-a3b.md)
 - [Halogen — performance](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
 - [oMLX - Qwen4-35B-A3B benchmark](https://omlx.ai/benchmarks/performance/egdoz225)
+- [oMLX - Qwen4-35B-A3B 16K DFlash session (0.8.9, 26 Dec 2026)](https://omlx.ai/benchmarks/performance/zwh0fi7s)
+- [oMLX - Qwen4-35B-A3B 64K session (0.8.9, 25 Dec 2026)](https://omlx.ai/benchmarks/performance/jqcipxfb)
 - [oMLX - repository](https://github.com/jundot/omlx)
 - [Jacar - Apple Silicon local LLM benchmarks (16 December 2026)](https://jacar.es/en/local-llm-benchmarks-apple-silicon/)
 - [Pondhouse Data - Qwen3.8 Flash Next on Strix Halo (Qwen4, 0.23.4)](https://www.pondhouse-data.com/blog/qwen38-flash-next-benchmark-strix-halo)

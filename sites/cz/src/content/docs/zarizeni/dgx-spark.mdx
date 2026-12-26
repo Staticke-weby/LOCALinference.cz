@@ -102,10 +102,12 @@ v0.6.2 (2 433 / 2 551 tok/s prefill):
 - **Decode JSON:** 107,6–123,9 tok/s.
 - **Prefill:** 16k 2 433–2 663 tok/s; 64k 2 552–2 900 tok/s.
 
-Čísla platí pro uvedené verze Basaltu a balík `NVFP4-DQ6_K`; aktuální
-0.11.0 čeká na přeměření. Pro plánování berte spodní hranici měřeného
-rozsahu (próza 58,9 tok/s, prefill 2 433 tok/s na 16k) — horní hodnoty
-jsou špička, ne provozní cíl.
+Čísla platí pro uvedené verze Basaltu a balík `NVFP4-DQ6_K`; první běh
+0.11.0 (23. 12. 2026, jayrodge) je v kvantizaci IQ2_XS, ne v referenčním
+balíku: próza 61,4, vážený 103,5, JSON 126,4, prefill 16k 2 783,5 a 64k
+2 953,7 tok/s. Referenční NVFP4-DQ6_K na 0.11.0 stále čeká na přeměření.
+Pro plánování berte spodní hranici měřeného rozsahu (próza 58,9 tok/s,
+prefill 2 433 tok/s na 16k) — horní hodnoty jsou špička, ne provozní cíl.
 
 **Další modely první vlny (Basalt, DGX Spark GB10):**
 
@@ -138,9 +140,9 @@ tok/s na 16k a 2 552–2 900 tok/s na 64k, takže dlouhý vstup není jen
 otázka decode.
 
 Čísla jsou vázaná na verzi enginu a balík: uvedené běhy vznikly na
-Basaltu 0.6.2–0.10.0 s `NVFP4-DQ6_K` a int8 KV; u aktuální 0.11.0 je třeba
-čísla potvrdit novým během. Pro plánování počítejte se spodní hranicí
-rozsahu, ne s maximem.
+Basaltu 0.6.2–0.10.0 s `NVFP4-DQ6_K` a int8 KV; běh 0.11.0 z 23. 12. 2026
+je v IQ2_XS, takže referenční balík na 0.11.0 je třeba potvrdit novým během.
+Pro plánování počítejte se spodní hranicí rozsahu, ne s maximem.
 
 ## Kontext a souběžnost na DGX Spark
 
@@ -220,5 +222,6 @@ Skladem na Alza.cz k 21. 12. 2026 (ASUS GX10 1TB a 2TB, GIGABYTE ATOM, Lenovo PG
 - [NVIDIA DGX Spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/)
 - [Basalt — repozitář a dokumentace](https://github.com/jesdga95/basalt) — licence MIT, aktuální v0.11.0.
 - [Basalt — komunitní běhy Qwen3.8 Flash Next](https://github.com/jesdga95/basalt/tree/main/docs/community/runs/qwen3.8-flash-next) — NVFP4-DQ6_K, int8 KV, běhy 2.–23. 12. 2026.
+- [Basalt — běh 0.11.0 na GB10 (IQ2_XS)](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/qwen3.8-flash-next/adb8289a1099.json)
 - [Basalt — komunitní měření](https://basaltllm.com/community/)
 - [BetterClaw — RTX Spark vs DGX Spark](https://www.betterclaw.io/blog/rtx-spark-vs-dgx-spark)
