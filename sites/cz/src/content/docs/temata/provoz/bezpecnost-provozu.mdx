@@ -1,7 +1,7 @@
 ---
 title: "Bezpečnost provozu lokální AI: přístup, data a incidenty"
 description: "Jak zabezpečit lokální AI v provozu: síť, autentizace, oprávnění, prompt injection, logy, zálohy a reakce na incident."
-last_verified: 2026-11-10
+last_verified: 2026-12-26
 sidebar:
   label: Bezpečnost provozu
   order: 4
@@ -115,6 +115,15 @@ autentizace.
 - **Šifrované** zálohy, klíč odděleně.
 - **Test obnovy** aspoň dvakrát ročně.
 - **Zálohovat i konfiguraci** a index, ne jen dokumenty.
+
+## Vzdálený přístup bez otevírání portů
+
+Pro sdílení modelu s kolegy a vlastními zařízeními mimo místní síť
+existuje náš nástroj [Dropcord](https://dropcord.localinference.eu/):
+spojí jen pozvaná zařízení přes šifrovaný relay (ten vidí kdo a kolik,
+ne obsah), nevyžaduje účet ani port forwarding a umí limity pro každé
+zařízení. Pro firemní provoz lze provozovat vlastní relay. I tak platí:
+chraňte přístup k modelu, relay a tokeny a nastavte limity.
 
 ## Checklist
 

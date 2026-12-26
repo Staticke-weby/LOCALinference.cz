@@ -1,0 +1,119 @@
+---
+// Náhrada za úvodní fotku na homepage: náš nástroj Dropcord.
+const url = 'https://dropcord.localinference.eu/';
+const github = 'https://github.com/LOCALinference-eu/Dropcord';
+---
+
+<section class="li-dropcord" aria-labelledby="dropcord-title">
+  <div class="li-dropcord__mark" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 12h6"/>
+      <path d="M7 8.5H5.5a3.5 3.5 0 0 0 0 7H7"/>
+      <path d="M17 8.5h1.5a3.5 3.5 0 0 1 0 7H17"/>
+      <path d="M8.5 4.5v2.2M15.5 4.5v2.2M8.5 17.3v2.2M15.5 17.3v2.2"/>
+    </svg>
+  </div>
+  <div class="li-dropcord__body">
+    <p class="li-dropcord__eyebrow">NÁŠ NÁSTROJ · OPEN SOURCE (MIT)</p>
+    <h2 id="dropcord-title">Dropcord: sdílejte lokální model šifrovaně</h2>
+    <p class="li-dropcord__lead">
+      Váš počítač nebo server počítá model, kolegové, přátelé i vaše další
+      zařízení ho používají přes internet. <strong>Bez účtu, bez otevírání
+      portů</strong> a obsah zůstává šifrovaný.
+    </p>
+    <ul class="li-dropcord__list">
+      <li>Jeden odkaz pozvanému zařízení — bez port forwardingu a VPN</li>
+      <li>Relay vidí jen kdo a kolik, ne obsah; bez telemetrie</li>
+      <li>Limity pro každé zařízení (tokeny za den, požadavky, délka odpovědi)</li>
+      <li>Windows, macOS a Linux · zdarma i pro firmy, MIT</li>
+    </ul>
+    <p class="li-dropcord__note">
+      Cílem jsou referenční enginy Basalt, Halogen a oMLX; zatím byl otestován
+      Basalt. Ostatní enginy (llama.cpp, vLLM, LM Studio, Ollama) aplikace
+      rozpozná, ale otestované nejsou — nejsou referenční cestou tohoto webu.
+    </p>
+    <div class="li-dropcord__actions">
+      <a class="li-dropcord__btn li-dropcord__btn--primary" href={url} target="_blank" rel="noopener noreferrer">Otevřít Dropcord</a>
+      <a class="li-dropcord__btn" href={github} target="_blank" rel="noopener noreferrer">GitHub (MIT)</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .li-dropcord {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.25rem 1.5rem;
+    align-items: start;
+    margin: 1.5rem 0 1.25rem;
+    padding: 1.5rem 1.6rem;
+    border: 1px solid var(--sl-color-accent);
+    border-radius: 1rem;
+    background: linear-gradient(135deg, var(--sl-color-accent-low), var(--sl-color-bg) 70%);
+    color: var(--sl-color-text);
+  }
+  .li-dropcord__mark {
+    display: grid;
+    place-items: center;
+    width: 3.6rem;
+    height: 3.6rem;
+    border-radius: 0.9rem;
+    background: var(--sl-color-accent);
+    color: var(--sl-color-accent-high, #fff);
+  }
+  .li-dropcord__eyebrow {
+    margin: 0 0 0.35rem;
+    font-size: var(--sl-text-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--sl-color-accent-high, var(--sl-color-accent));
+  }
+  .li-dropcord h2 {
+    margin: 0 0 0.6rem;
+    font-size: var(--sl-text-2xl);
+    line-height: 1.2;
+  }
+  .li-dropcord__lead {
+    margin: 0 0 0.85rem;
+    font-size: var(--sl-text-lg);
+  }
+  .li-dropcord__list {
+    margin: 0 0 0.85rem;
+    padding-left: 1.1rem;
+  }
+  .li-dropcord__list li {
+    margin-bottom: 0.25rem;
+  }
+  .li-dropcord__note {
+    margin: 0 0 1rem;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+  }
+  .li-dropcord__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .li-dropcord__btn {
+    display: inline-block;
+    padding: 0.55rem 0.95rem;
+    border: 1px solid var(--sl-color-accent);
+    border-radius: 0.55rem;
+    color: var(--sl-color-accent-high, var(--sl-color-accent));
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .li-dropcord__btn:hover {
+    background: var(--sl-color-accent-low);
+  }
+  .li-dropcord__btn--primary {
+    background: var(--sl-color-accent);
+    color: var(--sl-color-accent-high, #fff);
+  }
+  @media (max-width: 40rem) {
+    .li-dropcord {
+      grid-template-columns: 1fr;
+      padding: 1.15rem;
+    }
+  }
+</style>

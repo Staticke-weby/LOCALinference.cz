@@ -1,7 +1,7 @@
 ---
 title: "Operational security for local AI: access, data and incidents"
 description: "How to secure local AI in production: network, authentication, permissions, prompt injection, logs, backups and incident response."
-last_verified: 2026-11-11
+last_verified: 2026-12-26
 ---
 
 Local AI lowers the risk of sending data to the cloud, but it raises
@@ -116,6 +116,17 @@ authentication.
 - A **restore test** at least twice a year.
 - **Back up the configuration** and the index too, not just the
   documents.
+
+## Remote access without opening ports
+
+To share the model with colleagues and your own devices outside the
+local network, use our tool
+[Dropcord](https://dropcord.localinference.eu/): it connects only invited
+devices through an encrypted relay (the relay sees who connects and how
+much, never the content), needs no account or port forwarding, and has
+per-device limits. Organisations can run their own relay. The basics
+still apply: protect access to the model, the relay and the tokens, and
+set limits.
 
 ## Checklist
 

@@ -17,22 +17,9 @@ hero:
 ---
 
 import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
-import { Image } from 'astro:assets';
-import rtxspark from '../../assets/rtx-spark.jpg';
+import DropcordHero from '../../components/DropcordHero.astro';
 
-<figure class="li-hero-foto">
-  <Image
-    src={rtxspark}
-    alt="Two AI-ready laptops opened back to back, with design and image generation on screen"
-    widths={[640, 960, 1024]}
-    sizes="(max-width: 50rem) 100vw, 48rem"
-    loading="eager"
-    fetchpriority="high"
-  />
-  <figcaption>
-    AI-ready laptops with NVIDIA RTX Spark. NVIDIA render.
-  </figcaption>
-</figure>
+<DropcordHero />
 
 ## What you will find
 
@@ -112,10 +99,10 @@ import rtxspark from '../../assets/rtx-spark.jpg';
 ## Where to start with local AI
 
 <Aside type="tip" title="The minimum for daily work">
-  **128 GB of unified memory** and the first-wave models: Qwen3.8 Flash
-  Next, Qwen4-35B-A3B or Qwen3.8-27B. Smaller machines are not in the
-  catalogue — the baseline model does not fit on them in usable quality
-  with a sensible context. What does run on 128 GB is in the
+  **128 GB of unified memory** for **Qwen3.8 Flash Next** and Mistral 5
+  Nano. On **64 GB** the smaller models fit: Qwen4-35B-A3B, Qwen3.8-27B,
+  Gemma 4, Muse Glimmer 1.5 and Inkling 2 Mini — see the
+  [64 GB devices](/devices/64gb/). What runs on which machine is in the
   [device comparison](/devices/compare/).
 </Aside>
 
@@ -134,14 +121,15 @@ import rtxspark from '../../assets/rtx-spark.jpg';
 Ran into a term you only half know? The [dictionary](/dictionary/)
 explains CUDA, TTFT, quantization and throttling — one term per page.
 
-## Why 128 GB is the minimum
+## Why 64 GB and 128 GB are the two tiers
 
 Qwen3.8 Flash Next has 180 billion parameters (125B main, 51B N-gram,
 4B MTP) and needs room for KV cache. On 128 GB of unified memory it
 fits with a useful context; on 64 GB it does not fit in usable quality.
-That is why this site does not cover smaller machines. The other
-first-wave models are smaller: Qwen4-35B-A3B is a 35B MoE and
-Qwen3.8-27B is a dense 27B model.
+Mistral 5 Nano (55–58 GB) also stays on 128 GB. The five smaller models
+— Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B
+and Inkling 2 Mini — fit on a 64 GB machine with reference packs. See
+the [64 GB tier](/devices/64gb/).
 
 The trade-off is real: a 128GB box is not as fast as a data-centre GPU,
 and not every model fits. What it buys is a machine on your desk, with

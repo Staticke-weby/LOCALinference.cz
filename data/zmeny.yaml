@@ -887,3 +887,16 @@
     - zdroje/zdroje
     - data
   zdroj: https://github.com/jesdga95/basalt/blob/main/docs/models/index.md
+
+- datum: 2026-12-26
+  typ: obsah
+  titulek: "Dropcord na homepage a odkazy z návazných stránek"
+  co_se_zmenilo: "Úvodní fotka na CZ i EN homepage byla nahrazena vlastním nástrojem Dropcord (sdílení lokálního modelu šifrovaně přes internet bez otevírání portů, open source MIT). Na CZ i EN byly doplněny kontextové odkazy z oblastí provozu, bezpečnosti, API serveru, souběžnosti a agentů; odkazy míří na oficiální stránky nástroje. Zároveň doplněna poznámka o 64GB tieru na homepage."
+  dotcene_stranky:
+    - index
+    - temata/provoz
+    - temata/provoz/api-server
+    - temata/provoz/bezpecnost-provozu
+    - vyber/kolik-uzivatelu
+    - temata/agenti
+  zdroj: https://dropcord.localinference.eu/

@@ -150,6 +150,17 @@ do čtyř lidí to stačí; pro víc boxů je potřeba fronta v proxy
 - Model neobsahuje citlivá data.
 - Nemáte tým ani aplikaci.
 
+## Sdílení mimo místní síť: Dropcord
+
+Když potřebujete model z domácího boxu použít na notebooku nebo ho půjčit
+kolegovi mimo kancelář, nemusíte otevírat porty ani stavět VPN. Náš
+open-source nástroj [Dropcord](https://dropcord.localinference.eu/) spojí
+pozvané zařízení s modelem přes šifrovaný relay (ten vidí jen kdo a kolik,
+ne obsah), umí limity na tokeny a požadavky pro každé zařízení a běží na
+Windows, macOS i Linuxu. Zatím je otestovaný s Basaltem; cílem jsou
+Basalt, Halogen a oMLX. Pro veřejné API týmu zůstává základem předchozí
+kapitola (autentizace, TLS, proxy).
+
 ## Kudy dál
 
 - [Monitoring](/temata/provoz/monitoring/) — metriky.

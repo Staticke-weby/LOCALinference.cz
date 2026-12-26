@@ -2,7 +2,7 @@
 title: "Lokální AI na 64–128 GB: co poběží a co to stojí"
 description: "AI-ready notebooky a 64/128GB boxy pro Qwen3.8 Flash Next i menší modely katalogu: co na nich poběží, jak rychle, co to stojí a kde jsou limity. Data se zdrojem a datem."
 template: splash
-last_verified: 2026-12-21
+last_verified: 2026-12-26
 hero:
   title: Lokální AI, na kterou se můžete spolehnout
   tagline: AI-ready notebooky se 128 GB paměti pro Qwen3.8 Flash Next. Přenosné, na baterii, vše v jednom — model běží na localhostu, bez serveru a bez nastavování sítě.
@@ -17,24 +17,11 @@ hero:
 ---
 
 import AlzaCena from '../../components/AlzaCena.astro';
+import DropcordHero from '../../components/DropcordHero.astro';
 
 import { Card, CardGrid, LinkCard, Aside } from '@astrojs/starlight/components';
-import { Image } from 'astro:assets';
-import rtxspark from '../../assets/rtx-spark.jpg';
 
-<figure class="li-hero-foto">
-  <Image
-    src={rtxspark}
-    alt="Dva AI-ready notebooky otevřené proti sobě, na displeji běží návrh a generování obrazu"
-    widths={[640, 960, 1024]}
-    sizes="(max-width: 50rem) 100vw, 48rem"
-    loading="eager"
-    fetchpriority="high"
-  />
-  <figcaption>
-    AI-ready notebooky s NVIDIA RTX Spark. Ilustrační foto NVIDIA.
-  </figcaption>
-</figure>
+<DropcordHero />
 
 <AlzaCena kategorie="notebooky" />
 
@@ -44,7 +31,7 @@ import rtxspark from '../../assets/rtx-spark.jpg';
   <LinkCard
     title="Zařízení a ceny"
     href="/zarizeni/srovnani/"
-    description="Hotové 128GB stroje, ceny v Kč a co na nich poběží. Včetně Mac Studio, MacBook Pro a Gorgon Halo."
+    description="Hotové 64GB a 128GB stroje, ceny v Kč a co na nich poběží. Včetně Mac Studio, MacBook Pro a Gorgon Halo."
   />
   <LinkCard
     title="Qwen3.8 Flash Next"
@@ -121,9 +108,10 @@ import rtxspark from '../../assets/rtx-spark.jpg';
 ## Kde začít s lokální AI
 
 <Aside type="tip" title="Minimum pro denní práci">
-  **128 GB unified paměti** a **Qwen3.8 Flash Next**. Menší zařízení
-  do katalogu nezařazujeme — nevejde se na ně model v použitelné
-  kvalitě i s rozumným kontextem. Co na 128 GB poběží, najdete v
+  **128 GB unified paměti** pro **Qwen3.8 Flash Next** a Mistral 5 Nano.
+  Na **64 GB** vejdou menší modely katalogu (Qwen4-35B-A3B, Qwen3.8-27B,
+  Gemma 4, Muse Glimmer 1.5, Inkling 2 Mini) — viz
+  [64 GB zařízení](/zarizeni/64gb/). Co na které zařízení poběží, najdete v
   [přehledu zařízení](/zarizeni/srovnani/).
 </Aside>
 
