@@ -1,7 +1,7 @@
 ---
 title: "WSL2: co to je a kdy ho na Windows potřebujete"
-description: "WSL2 pouští Linux uvnitř Windows. Vysvětlíme, kdy se hodí pro lokální AI, co umí s GPU, jakou má režii a kdy je lepší nativní Linux."
-last_verified: 2026-11-04
+description: "WSL2 pouští Linux uvnitř Windows. Vysvětlíme, kdy se hodí pro lokální AI, co umí s GPU a proč na něm neběží referenční Halogen ani Basalt pro Windows."
+last_verified: 2026-12-26
 sidebar:
   label: WSL2
   order: 12
@@ -13,18 +13,25 @@ terminál a máte Ubuntu.
 
 ## Kdy se hodí
 
-- **vLLM na Windows** — oficiálně počítá s Linuxem; WSL2 je cesta.
-- **ROCm nástroje** — některé fungují jen v Linuxu.
-- **Skripty a návody**, které předpokládají bash.
-- **Buildy** — kompilace llama.cpp pro Linux.
+- **Linuxové nástroje a skripty**, které předpokládají bash.
+- **Buildy** a vývoj mimo Windows.
+- **Komunitní cesty mimo referenční enginy** — např. starší servery,
+  které oficiálně počítají s Linuxem.
 
-Pro [llama.cpp](/slovnik/software/llamacpp/) na Windows WSL2
-nepotřebujete — existuje nativní build.
+**Pro referenční enginy katalogu to ale není cesta:**
+
+- **Halogen** (AMD gfx1151) je **jen nativní Linux**, ne WSL2 a ne
+  Windows.
+- **Basalt** má pro NVIDIA nativní build pro Windows Arm64 (RTX Spark)
+  a Linux Arm64 (DGX Spark); WSL2 není potřeba.
+- **oMLX** je macOS 15+.
 
 ## Co umí s GPU
 
 WSL2 umí předat GPU do Linuxu, takže CUDA i ROCm v něm fungují. Není
 to ale bez režie: část výkonu spolkne virtualizace a správa paměti.
+U Halogenu navíc chybí podpora gfx1151/UMA carve-out, kterou vyžaduje
+referenční cesta.
 
 ## Kde je limit
 
@@ -32,21 +39,26 @@ to ale bez režie: část výkonu spolkne virtualizace a správa paměti.
 - **Paměť** — WSL2 si bere část RAM; u 128GB stroje to řešte vědomě.
 - **Ovladače** — aktualizace ve Windows může rozbít běžící prostředí.
 - **Soubory** — práce napříč Windows a Linux filesystémem je pomalá.
+- **Referenční Halogen neběží** — potřebujete nativní Linux.
 
 ## Praktické pravidlo
 
-- **Chcete jednoduchost** → nativní Windows build.
-- **Chcete vLLM nebo Linux nástroje** → WSL2.
-- **Chcete produkci** → Linux na stroji, ne WSL2.
+- **Chcete Basalt na Windows (RTX Spark)** → nativní Windows Arm64,
+  CUDA 13.4+ / R616.
+- **Chcete Halogen (Strix/Gorgon Halo)** → nativní Linux, ne WSL2.
+- **Chcete oMLX** → macOS 15+.
+- **Jen vývoj a Linuxové nástroje** → WSL2 je v pohodě.
 
 ## Kudy dál
 
-- [Co je vLLM](/slovnik/software/vllm/) — server, který WSL2 často hostí.
 - [Lokální AI na Windows 11](/temata/lokalni-ai-na-windows-11/) — co funguje nativně.
-- [Návod pro RTX Spark](/navody/rtx-spark/) — první spuštění.
+- [Basalt](/enginy/basalt/) — referenční engine pro NVIDIA.
+- [Halogen](/enginy/halogen/) — referenční engine pro AMD gfx1151, jen Linux.
+- [Návod pro RTX Spark](/navody/rtx-spark/) — první spuštění na Windows.
 - [Slovník](/slovnik/) — všechny pojmy na jednom místě.
 
 ## Zdroje
 
 - [Microsoft — WSL dokumentace](https://learn.microsoft.com/en-us/windows/wsl/)
 - [NVIDIA — CUDA on WSL](https://docs.nvidia.com/cuda/wsl-user-guide/index.html)
+- [Halogen — GitHub (peonist-ai/halogen-flash-server)](https://github.com/peonist-ai/halogen-flash-server)

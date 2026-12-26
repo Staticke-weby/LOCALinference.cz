@@ -1,7 +1,7 @@
 ---
 title: "Všechna měření: tabulka s konfigurací"
-description: "Přehled všech převzatých měření Qwen3.8 Flash Next na jednotlivých zařízeních. Konfigurace, TTFT, prefill, decode a zdroj."
-last_verified: 2026-11-04
+description: "Přehled převzatých měření referenčních enginů Basalt, Halogen a oMLX na zařízeních katalogu. Konfigurace, engin, verze, balík a zdroj."
+last_verified: 2026-12-26
 sidebar:
   order: 0
 ---
@@ -9,28 +9,42 @@ sidebar:
 import TabulkaMereni from '../../../components/TabulkaMereni.astro';
 
 Tohle je jeden přehled všech měření, která na webu používáme. Každý řádek
-má zařízení, model, kvantizaci, engine, kontext, TTFT, prefill, decode,
-typ údaje, důvěryhodnost a zdroj.
+má zařízení, model, referenční engine a jeho verzi, balík, kontext, TTFT,
+prefill, decode, typ údaje, důvěryhodnost a zdroj.
 
 > **Toto nejsou naše měření.** Čísla přebíráme z veřejných zdrojů. Kde
-> chybí, je `[DOPLNIT]`; nic nedopočítáváme jako měření. Podrobnosti v
-> [metodice](/o-webu/metodika/).
+> chybí, je mezera v [Co nevíme](/zdroje/co-nevime/); nic nedopočítáváme
+> jako měření. Podrobnosti v [metodice](/o-webu/metodika/).
 
 <TabulkaMereni />
 
 ## Co je v tabulce měření
 
-- **DGX Spark** — Qwen3.8 Flash Next od 16 do 65 tok/s.
-- **Strix Halo** — Qwen3.8 Flash Next 36–79 tok/s.
-- **RTX Spark notebook** — nativní vLLM a llama.cpp.
+Měření jsou jen z **referenčních enginů** platformy a s uvedenou verzí
+enginu, modelem/revizí a balíkem:
+
+- **Basalt** (NVIDIA) — DGX Spark, komunitní běhy Qwen3.8 Flash Next
+  v `NVFP4-DQ6_K` + int8 KV; RTX Spark zatím bez upstream běhu.
+- **Halogen** (AMD gfx1151) — Strix Halo a Gorgon Halo, výchozí `v2`
+  checkpoint; výrobcem publikovaná měření a nezávislý test na Gorgon Halo.
+- **oMLX** (Apple Silicon) — Mac Studio / MacBook Pro, 4bit balík +
+  MTP podle zvoleného referenčního balíku.
+
+Měření starých enginů (vLLM, llama.cpp, TensorFold, Gufo, Strata,
+SparkLab, veloGB10, HIP EP a forky) byla z dat odstraněna a do katalogu
+nepatří. Zdůvodnění je ve [slovníku](/slovnik/software/vllm/) a v
+[metodice](/o-webu/metodika/).
 
 ## Co v tabulce měření není
 
 - **Dražší a větší stroje** — vyřazeny, web se drží malých 128GB boxů.
-- **Zařízení pod 128 GB** — vyřazena, nevejde se na ně Qwen3.8.
-- **RTX Spark mini** — zatím nemá veřejné měření Qwen3.8 FN.
-- **Dlouhý kontext u většiny zařízení** — chybí 128k+ měření; výjimkou
-  je několik reportů Qwen3.8.
+- **Zařízení pod 128 GB** — vyřazena, nevejde se na ně Qwen3.8 Flash Next.
+- **RTX Spark mini i notebook** — upstream Basalt nemá veřejný komunitní
+  běh Qwen3.8 FN (mezera P0).
+- **Dlouhý kontext u většiny zařízení** — chybí 128k+ měření v jednotné
+  matici metrik.
+- **Modelové kombinace, kde engine model nepodporuje** — „ne“ se
+  nezamlčuje, viz matice podpory na stránkách modelů.
 
 Celý seznam mezer je v [Co nevíme](/zdroje/co-nevime/).
 
@@ -43,7 +57,8 @@ Celý seznam mezer je v [Co nevíme](/zdroje/co-nevime/).
 
 ## Zdroje
 
-- [madeye — DGX Spark](https://madeye.github.io/qwen38-flash-next-on-dgx-spark/)
-- [llamaperf — Strix Halo](https://llamaperf.com/gpu/strix-halo-128gb)
-- [NVIDIA forum — vLLM na RTX Spark](https://forums.developer.nvidia.com/t/native-vllm-on-rtx-spark-windows-arm64-2x-faster-than-nvidias-llama-cpp-recipe/387530)
-
+- [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt)
+- [Basalt — komunitní běhy Qwen3.8 Flash Next](https://github.com/jesdga95/basalt/tree/main/docs/community/runs/qwen3.8-flash-next)
+- [Halogen — výkonové parametry](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
+- [Petronella — Gorgon Halo, Halogen 0.20.7](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/)
+- [oMLX — benchmarky](https://omlx.ai/benchmarks/performance)

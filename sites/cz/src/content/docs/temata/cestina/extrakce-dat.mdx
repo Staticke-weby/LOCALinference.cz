@@ -1,7 +1,7 @@
 ---
 title: "Extrakce dat z českých faktur a smluv lokálně"
 description: "Jak z českých faktur a smluv dostat strukturovaná data lokálním modelem. JSON schéma, validace, kontrola a rizika."
-last_verified: 2026-11-10
+last_verified: 2026-12-26
 sidebar:
   label: Extrakce dat
   order: 3
@@ -160,7 +160,9 @@ kontroluje. U archivů zůstaňte u OCR a vision použijte na výjimky.
 
 - **Model:** Qwen3.8 Flash Next s tool callingem nebo strukturovaným
   výstupem.
-- **Engine:** vLLM s guided decoding, nebo llama.cpp s grammar.
+- **Engine:** referenční engine platformy ([Basalt](/enginy/basalt/),
+  [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/)) se strukturovaným
+  výstupem / tool callingem.
 - **Validaci:** JSON schema a kontrolní skript.
 - **Člověka:** pro schválení a opravy.
 
@@ -179,6 +181,6 @@ kontroluje. U archivů zůstaňte u OCR a vision použijte na výjimky.
 ## Zdroje
 
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
-- [vLLM — structured outputs](https://docs.vllm.ai/en/latest/features/structured_outputs.html)
+- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy
 - [OWASP — LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 - [Metodika](/o-webu/metodika/)

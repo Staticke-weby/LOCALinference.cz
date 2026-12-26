@@ -1,7 +1,7 @@
 ---
 title: "Metodika: jak čteme data o lokální AI"
-description: "Vlastní měření neprovádíme. Pracujeme jen s veřejnými daty, ke kterým dohledáme zdroj, a vysvětlujeme, co z nich plyne."
-last_verified: 2026-11-06
+description: "Vlastní měření neprovádíme. Pracujeme s veřejnými daty tří referenčních enginů, ke kterým dohledáme zdroj a verzi, a vysvětlujeme, co z nich plyne."
+last_verified: 2026-12-26
 sidebar:
   label: Metodika
   order: 1
@@ -23,11 +23,39 @@ Tato stránka popisuje, jak to děláme. Je to zároveň slib: **žádné čísl
 v tabulkách není z našeho testu.** Buď je převzaté (`namereno`), nebo
 vypočtené z podložených vstupů (`vypocet`).
 
+## Tři referenční enginy: jedno zařízení, jeden engine
+
+Od 26. 12. 2026 stojí web na třech referenčních enginech:
+
+- **[Basalt](/enginy/basalt/)** pro NVIDIA (DGX Spark, RTX Spark) —
+  upstream v0.11.0, MIT, balík `NVFP4-DQ6_K` + int8 KV.
+- **[Halogen](/enginy/halogen/)** pro AMD gfx1151 (Strix Halo,
+  Gorgon Halo) — v0.24.2, proprietární EULA, jen nativní Linux;
+  výchozí `v2` checkpoint (`ht43` jen opt-in).
+- **[oMLX](/enginy/omlx/)** pro Apple Silicon (Mac Studio, MacBook Pro)
+  — v0.8.9, Apache-2.0, macOS 15+; referenční balík
+  `Qwen3.8-Flash-Next-oQ4e-mtp`.
+
+Každé zařízení má **jeden referenční engine** a k němu vázaná čísla.
+Ollama, LM Studio, vLLM, llama.cpp, SGLang, TensorFold a forky nejsou
+doporučovaná cesta ani zdroj čísel v katalogu — zůstávají nejvýš ve
+slovníku a ve vysvětlení „co je jinak / proč ne“.
+
+**Čísla jsou vázaná na verzi enginu, verzi/revizi modelu, balík a
+nastavení.** Verze enginu mění výkon i o desítky procent. Měření bez
+těchto údajů do katalogu nepatří.
+
+**Srovnáváme jen v rámci platformy** (stejný engine a nastavení), nebo
+výsledky „doporučené sestavy platformy“ s vysvětlením rozdílu (jiný
+formát vah, jiné benchmarky). Čísla různých enginů nemícháme v jedné
+tabulce bez označení. Srovnávací tabulky mezi platformami se dělají jen
+pro modely dostupné na všech třech enginech.
+
 ## Provozní práh: 50 tok/s v použitelné kvalitě
 
 Doporučujeme jen to, co splní dvě podmínky současně:
 
-1. **Použitelná kvalita.** Ne Q2 ani jiná agresivní kvantizace, kde model
+1. **Použitelná kvalita.** Ne agresivní kvantizace, kde model
    ztrácí přesnost a začne si vymýšlet. Nízká kvantizace není zdarma.
 2. **Alespoň 50 tok/s** v běžném provozu, ne v benchmarku na krátkém promptu.
 
@@ -44,10 +72,10 @@ ze srovnání — jen ho nedoporučujeme na denní práci.
 
 ## Jak ověřujeme data o lokální AI
 
-1. **Sbíráme primární data.** Model cards, dokumentace výrobců, nezávislé
-   benchmarky, komunitní měření. Každý zdroj má v registru svou váhu.
+1. **Sbíráme primární data.** Model cards, dokumentace výrobců a enginů,
+   nezávislé benchmarky, komunitní měření. Každý zdroj má v registru svou váhu.
 2. **Normalizujeme podmínky.** Porovnáváme jen to, co jde porovnat:
-   stejná kvantizace, engine, kontext, souběžnost, MTP a KV cache.
+   stejný engine, verze, balík, kontext, souběžnost, MTP a KV cache.
 3. **Kontrolujeme fyziku.** Převzaté číslo porovnáme s roofline. Pokud je
    vyšší než teoretický strop, je něco špatně — nebo to má vysvětlení.
 4. **Hledáme rozpory.** Když se zdroje rozcházejí, ukážeme rozpětí a důvod,
@@ -63,8 +91,9 @@ ze srovnání — jen ho nedoporučujeme na denní práci.
 | Typ zdroje | Co od něj bereme | Omezení |
 |---|---|---|
 | **Výrobce** (NVIDIA, AMD, Apple, Qwen) | specifikace, ceny, oficiální benchmarky | měří na nejlepší konfiguraci; výkonové tvrzení je marketing |
+| **Výrobce/komunita enginu** (Basalt, Halogen, oMLX) | oficiální měření enginu, komunitní běhy | různé fixtury a nastavení; nutné číst konfiguraci |
 | **Nezávislý test** (InferenceX, laboratoře) | výkon za známých podmínek | drahé, často datacentrové GPU, ne krabice |
-| **Komunita** (llamaperf, fóra) | reálné konfigurace na konkrétních krabicích | různá kvalita, chybí metodika, ochota sdílet setup |
+| **Komunita** (fóra, `basalt-bench --community`) | reálné konfigurace na konkrétních krabicích | různá kvalita, chybí metodika, ochota sdílet setup |
 | **Výpočet** (roofline) | výpočet tam, kde měření chybí | nepostihuje kvalitu jader, teplotu, režii |
 
 **Pravidlo pro důvěryhodnost:**
@@ -81,13 +110,15 @@ vědět, jak moc se na číslo může spolehnout.
 Stejný model dá na stejném zařízení různá čísla podle toho, co je zapnuté.
 Proto u každého měření evidujeme:
 
-- **kvantizaci** (NVFP4, FP8, GGUF Q4_K_M, MLX 4bit…),
-- **engine a verzi** (vLLM, SGLang, llama.cpp),
+- **model a jeho verzi/revizi**,
+- **engine a verzi** (basalt / halogen / omlx),
+- **balík** (např. NVFP4-DQ6_K, Halogen v2, oQ4e-mtp),
+- **fixturu** (kód, próza, JSON, konverzace, agregát),
 - **kontext** (délku promptu a strop),
 - **souběžnost** (kolik streamů),
-- **MTP** a počet draft tokenů,
-- **KV cache** (FP8, Q8_0, F16…),
-- **flash attention / chunked prefill**,
+- **MTP/drafter** a počet draft tokenů, thinking off,
+- **KV cache** (int8, FP8, BF16…),
+- **prompt cache / flash attention / chunked prefill**,
 - **teplotu a power limit**, pokud je známe.
 
 Když něco chybí, řekneme to. Bez těchto údajů není „70 tok/s“ číslo,
@@ -107,7 +138,9 @@ Příklad pro Qwen3.8 Flash Next na DGX Spark:
 - 6 miliard aktivních parametrů, NVFP4 ≈ 4,25 bitů na parametr,
 - 6 × 4,25 / 8 = 3,19 GB na token,
 - 273 GB/s / 3,19 GB = **85,6 tok/s teoreticky**,
-- naměřeno 70 tok/s = **82 % roofline**.
+- doložené komunitní běhy Basaltu: próza 58,9–62,7 tok/s (~69–73 %
+  stropu), vážený decode 90,3–101,6 tok/s (MTP pomáhá na JSON a
+  konverzaci; vážený průměr není próza).
 
 To je fyzikálně konzistentní. Pokud by někdo tvrdil 150 tok/s se stejnou
 kvantizací a stejným zařízením, je to podezřelé — ledaže vysvětlí, co
@@ -120,7 +153,7 @@ ne `namereno`, a vždy ukážeme vstupy.
 
 | Typ | Co to znamená | Příklad |
 |---|---|---|
-| `namereno` | převzato od zdroje, ne od nás | 70 tok/s na DGX Spark, NVFP4 |
+| `namereno` | převzato od zdroje, ne od nás | komunitní běhy Basaltu, Halogen vendor data, oMLX benchmarky |
 | `vypocet` | odvozeno z roofline nebo kapacity | očekávaných 60–80 tok/s |
 | `vlastni` | nepoužíváme a neplánujeme | — |
 
@@ -130,20 +163,21 @@ ne `namereno`, a vždy ukážeme vstupy.
 ## Rozpory v měření lokální AI
 
 Když dva zdroje tvrdí něco jiného, ukážeme oba. Typický případ:
-Qwen3.8 Flash Next na Strix Halo 128 GB.
+Qwen3.8 Flash Next na Strix Halo 128 GB s Halogenem — výrobcem
+publikovaná měření (0.20.7) vs. nezávislý test na Gorgon Halo
+(Petronella, 0.20.7).
 
 <TabulkaMereni zarizeni="strix-halo" model="qwen3-8-flash-next" />
 
-**Interpretace:** pro plánování použij **spodní hranici naměřeného rozsahu
-(41 tok/s)**, ne 79 a ne vlastní odhad. Rozptyl není chyba webu; je to
-realita různých konfigurací. Kdo tvrdí jedno číslo bez podmínek, ten něco
-zamlčuje.
+**Interpretace:** pro plánování použij **spodní hranici doloženého
+rozsahu** pro daný typ úlohy, ne maximum a ne vlastní odhad. Rozptyl
+není chyba webu; je to realita různých konfigurací, balíků a verzí.
+Kdo tvrdí jedno číslo bez podmínek, ten něco zamlčuje.
 
-U Strix Halo je důležitější než decode **prefill**: reporty se pohybují
-mezi 0,8 a 2,4 tis. tok/s a s délkou promptu klesají. 32k prompt tak
-znamená 16–40 s před prvním tokenem, 128k prompt 67–166 s (výpočet
-z prefillu, ne měření). Proto u této platformy vždy uvádíme TTFT, ne jen
-tok/s.
+U Halogenu je důležitější než decode **prefill** — u Strix Halo ho
+výrobce publikuje pro 8k / 32k / 131k (1 983 / 1 876 / 1 796 tok/s
+cold) a s délkou promptu klesá. Proto u této platformy vždy uvádíme
+TTFT, ne jen tok/s.
 
 ## Plánovací číslo vs. špička u lokální AI
 

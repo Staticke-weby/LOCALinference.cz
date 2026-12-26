@@ -1,7 +1,7 @@
 ---
 title: "Když lokální AI nefunguje: příznaky a řešení"
 description: "Model se nespustí, běží pomalu nebo odpovídá špatně? Tabulky příznaků, příčin a kontrol pro Windows, DGX OS, Strix Halo a macOS."
-last_verified: 2026-11-10
+last_verified: 2026-12-26
 sidebar:
   label: Řešení problémů
   order: 6
@@ -75,11 +75,12 @@ PyTorche nebo ovladači.
 | Příznak | Příčina | Co udělat |
 |---|---|---|
 | `out of memory` při načtení | model + KV cache se nevešly | zkratit kontext, nižší kvantizace, menší batch |
-| `unknown model architecture` | starý engine | aktualizovat [vLLM](/slovnik/software/vllm/) nebo [llama.cpp](/slovnik/software/llamacpp/) |
+| `unknown model architecture` | starý engine | aktualizovat [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/) nebo [oMLX](/enginy/omlx/) |
 | `no kernel image is available` | torch nesedí na architekturu | přeinstalovat torch pro správnou CUDA |
 | `permission denied` na soubory modelu | špatná práva | opravit vlastníka a práva |
 | start trvá mnoho minut | načítání z pomalého disku | model na NVMe, ne na síťovém disku |
-| `CUDA error: driver too old` | ovladač starší než runtime | aktualizovat ovladač |
+| `CUDA error: driver too old` | ovladač starší než runtime | aktualizovat ovladač (RTX Spark: CUDA 13.4+ / R616+) |
+| Halogen nejde spustit na Windows/WSL2 | není nativní Linux | nainstalovat nativní Linux (Halogen je jen gfx1151 Linux) |
 
 U [DGX Spark](/zarizeni/dgx-spark/) je oficiální cesta kontejner
 NVIDIA; mimo něj se mohou rozcházet verze CUDA a ovladače. Držte se
@@ -116,17 +117,17 @@ hluboko pod ním, brzdí něco jiného než paměť.
 | Windows x64 | CPU fallback, ovladač | `nvidia-smi`, log ComfyUI |
 | Windows on Arm | chybí ARM64 wheel | build ze zdroje, nebo node vynechat |
 | DGX OS | verze CUDA mimo kontejner | oficiální kontejner NVIDIA |
-| Strix Halo | ROCm a `gfx1151` | `rocminfo`, [ROCm](/slovnik/software/rocm/) |
-| macOS | MPS vs. CPU | `mlx-lm`, log enginu |
+| Strix Halo | Halogen vyžaduje nativní Linux, gfx1151, jádro se SVM a UMA carve-out | [Halogen](/enginy/halogen/), `rocminfo`, [ROCm](/slovnik/software/rocm/) |
+| macOS | MPS vs. CPU | oMLX / MLX log enginu, macOS 15+ |
 
 Na Windows on Arm se problémy projevují hlavně u vlastních nodes
 v ComfyUI: část balíčků nemá ARM64 wheel a instalace skončí chybou.
 [Recept pro Windows](/generovani/recepty/windows/) vypisuje konkrétní
 balíčky, které NVIDIA jmenuje.
 
-Na Strix Halo je nejčastější příčinou kombinace ovladače a verze
-ROCm. Když `rocminfo` kartu vidí, ale engine ne, je problém
-v runtime, ne v hardwaru.
+Na Strix Halo je nejčastější příčinou nativní Linux a jeho jádro/UMA:
+když `rocminfo` kartu vidí, ale Halogen ne, zkontrolujte jádro se SVM,
+UMA carve-out v BIOSu a že nejste ve WSL2 nebo na Windows.
 
 ## Co poslat podpoře
 
@@ -157,9 +158,9 @@ Bez těchto údajů nejde problém zopakovat a odpověď bude odhad.
 
 ## Zdroje
 
-- [vLLM — troubleshooting](https://docs.vllm.ai/en/latest/usage/troubleshooting.html)
-- [llama.cpp — GitHub issues](https://github.com/ggml-org/llama.cpp/issues)
+- [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt)
+- [Halogen — troubleshooting](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/troubleshooting.md)
+- [oMLX — GitHub (jundot/omlx)](https://github.com/jundot/omlx)
 - [ComfyUI — dokumentace](https://docs.comfy.org/)
 - [NVIDIA — DGX Spark dokumentace](https://docs.nvidia.com/dgx/dgx-spark/)
 - [ROCm — dokumentace](https://rocm.docs.amd.com/)
-- [Apple — MLX](https://ml-explore.github.io/mlx/)

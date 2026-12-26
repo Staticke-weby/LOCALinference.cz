@@ -1,7 +1,7 @@
 ---
 title: "Qwen3.8 Flash Next: výkon na 128 GB, kontext a provoz"
-description: "Referenční MoE model s 180B / 6B aktivních parametrů, 262k kontextem a vision. Co umí, kolik potřebuje paměti a jak rychle běží."
-last_verified: 2026-12-15
+description: "Referenční MoE model s 180B / 6B aktivních parametrů, 262k kontextem a vision. Co umí, kolik potřebuje paměti a jak rychle běží na Basaltu, Halogenu a oMLX."
+last_verified: 2026-12-26
 sidebar:
   label: Qwen3.8 Flash Next
   order: 1
@@ -12,13 +12,13 @@ import AlzaCena from '../../../components/AlzaCena.astro';
 import TabulkaMereni from '../../../components/TabulkaMereni.astro';
 
 **Verdikt:** Spodní hranice, která dnes stačí na denní práci — a referenční
-bod pro všechna ostatní srovnání. Není to nejlepší model na světě, ale je
-to první model, u kterého se na 128GB zařízení dá mluvit o použitelném
-kompromisu.
+bod pro srovnání s dalšími modely katalogu. Není to nejlepší model na světě,
+ale je to první model, u kterého se na 128GB zařízení dá mluvit o použitelném
+kompromisu mezi kvalitou, rychlostí a pamětí.
 
 > **Toto jsou převzatá data, ne naše měření.** Specifikace pocházejí
-> z model cardu a Qwen blogu, rychlosti z veřejných měření. Kde měření
-> chybí, je `[DOPLNIT]`. Podrobnosti v [metodice](/o-webu/metodika/).
+> z model cardu a Qwen blogu, rychlosti z veřejných měření výrobců enginů
+> a komunity. Podrobnosti v [metodice](/o-webu/metodika/).
 
 ## Co to znamená v praxi
 
@@ -40,8 +40,14 @@ kompromisu.
 | Nativní maximum kontextu | 262 144 | model card |
 | Rozšíření | 1 000 000 s YaRN | model card |
 | Doporučený provozní kontext | 131 072 (128K) | [Unsloth](https://unsloth.ai/docs/models/qwen3.8-next) |
-| Vision | ano (text + obrázky) | model card |
+| Vision | ano (text + obrázky + video) | model card |
 | Licence | Qwen Community License 1.0 | [model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next), [LICENSE](https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/main/LICENSE) |
+
+**Verze a revize modelu:** údaje na této stránce platí pro checkpoint
+`Qwen/Qwen3.8-Flash-Next` zkontrolovaný k 26. 12. 2026. Čísla rychlosti
+jsou vázaná na verzi modelu, verzi referenčního enginu a balík; nová verze
+enginu může výkon změnit i o desítky procent, proto je u každého měření
+uvedená.
 
 **Kontext:** maximum není doporučený provozní bod. Ve veřejných
 benchmarcích se používá **128K pro běžné úlohy** a 256K pro agentní
@@ -57,6 +63,9 @@ asistent, potřebuje od Qwen zvláštní licenci. Pro interní nasazení
 v malé firmě se tím nic nemění.
 
 ## Co umí Qwen3.8 Flash Next
+
+Benchmarky níže jsou **měření výrobce** z Qwen blogu a model cardu, není to
+nezávislý test; berte je proto jako orientaci (`duveryhodnost: nizka`).
 
 - **Obecné úkoly:** MMLU 90,36 na base modelu
   ([Qwen blog](https://qwen.ai/blog?id=qwen3.8-flash-next)).
@@ -75,56 +84,105 @@ v malé firmě se tím nic nemění.
   `preprocessor_config.json`: od ~256×256 do ~4096×4096 px, na stropě
   kolem 16 tisíc vizuálních tokenů — to je výpočet z konfigurace, ne
   tvrzení výrobce.
-- **Čeština:** `[DOPLNIT: vlastní nebo komunitní test]`. Model je
-  multilingvní, ale to není totéž jako dobrá čeština na vašich úkolech.
-  Veřejný český test k 15. 12. 2026 neexistuje: model card jazyky
-  vůbec neuvádí a čeští testeři píšou, že vlastní měření nemají.
+- **Čeština:** model je multilingvní, ale to není totéž jako dobrá čeština
+  na vašich úkolech. Veřejný český test k 26. 12. 2026 nemáme doložený:
+  model card jazyky vůbec neuvádí a nezávislé české měření chybí.
 
-## Software pro Qwen3.8 Flash Next: vLLM, llama.cpp, Ollama
+## Software pro Qwen3.8 Flash Next: tři referenční enginy
 
-| Engine | K čemu | Poznámka |
+Web stojí na třech referenčních enginech, každý pro jinou platformu. Ostatní
+enginy (vLLM, llama.cpp, Ollama, LM Studio, SGLang, TensorFold a forky)
+nejsou referenční cesta ani zdroj čísel v katalogu.
+
+| Platforma | Referenční engine | Referenční balík |
 |---|---|---|
-| **[vLLM](/slovnik/software/vllm/)** | produkční server, OpenAI API, MTP | oficiální recept NVIDIA pro DGX Spark, NVFP4 |
-| **[llama.cpp](/slovnik/software/llamacpp/)** | lokální server, GGUF, Vulkan/CUDA | MTP, vision přes mmproj, dobré pro Strix Halo a RTX Spark |
-| **Ollama** | nejjednodušší spuštění | experimentální tag, 6 variant; `125b-mlx` má 105 GB a 256K kontext |
+| NVIDIA (DGX Spark, RTX Spark) | [Basalt](/enginy/basalt/) | `Qwen3.8-Flash-Next` `NVFP4-DQ6_K` + `--kv int8` |
+| AMD gfx1151 (Strix Halo, Gorgon Halo) | [Halogen](/enginy/halogen/) | výchozí `v2` checkpoint (`qwen38-flash-next-v2.hgn` + ngram + drafter) |
+| Apple Silicon (Mac Studio, MacBook Pro) | [oMLX](/enginy/omlx/) | `Qwen3.8-Flash-Next-oQ4e-mtp` |
 
-**Co sledovat:** nové kvantizace (NVFP4, GGUF, QAT), podporu MTP a QSA,
-tool parsery (`qwen3_coder`, `qwen3_xml`), reasoning parser `qwen3`
-a opravy v vLLM, llama.cpp a Ollama. Změny se zapisují do
-[changelogu](/zdroje/novinky/).
+### Matice podpory
+
+| Engine | Platforma | Podpora | Balík | Minimální verze / ověřeno |
+|---|---|---|---|---|
+| [Basalt](/enginy/basalt/) | NVIDIA | ano | `NVFP4-DQ6_K`, `NVFP4-DQ8` | ověřeno 0.11.0 |
+| [Halogen](/enginy/halogen/) | AMD gfx1151, nativní Linux | ano | výchozí `v2`, `ht43` | ověřeno 0.24.2 |
+| [oMLX](/enginy/omlx/) | Apple Silicon, macOS 15+ | ano | `oQ4e-mtp` (`oQ4h`, `oQ5e`) | ověřeno 0.8.9 |
 
 ## Kolik paměti potřebuje Qwen3.8 Flash Next
 
-| Kvantizace | Váhy | Minimální zařízení | Poznámka |
-|---|---|---|---|
-| NVFP4 | ~101 GB | 128 GB | vLLM, DGX Spark |
-| Unsloth UD-IQ4_XS | 93,7 GB | 128 GB | llama.cpp, Dynamic v3.1 |
-| Unsloth UD-Q4_K_XL | 111 GB | 128 GB | llama.cpp, Dynamic v3.1 |
+| Engine | Balík | Váhy a paměť | Minimální zařízení | Poznámka |
+|---|---|---|---|---|
+| [Basalt](/enginy/basalt/) | `Qwen3.8-Flash-Next` `NVFP4-DQ6_K` | velikost podle karty balíku | 128 GB | referenční; výchozí `--kv int8` a drafter MTP |
+| [Halogen](/enginy/halogen/) | výchozí `v2` | 62,1 GiB váhy + 47,7 GiB ngram tabulka (paged) + 1,39 GiB drafter; průměrně 4,16 bpw | 128 GB | referenční; `ht43` je jen opt-in varianta |
+| [oMLX](/enginy/omlx/) | `oQ4e-mtp` | 100,275 GiB (107,67 GB), 4bit, 4,785 bpw včetně n-gram tabulky | 128 GB | referenční; standardní MLX formát |
 
-Unsloth Dynamic v3.1 (4. 11. 2026) uvádí u svých GGUF o 15 % vyšší přesnost,
-o 50 % menší spotřebu tokenů a o 5–8 % rychlejší inferenci než jiné kvantizace
-stejné velikosti ([model card](https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF)).
-Jsou to vlastní měření vydavatele, ne nezávislý test. Pro 128GB box je
-rozumný výchozí bod UD-IQ4_XS (93,7 GB); UD-Q4_K_XL (111 GB) nechává méně
-místa na KV cache.
+**Alternativy (nejsou referenční):**
 
-Na 128GB zařízení zbývá po načtení zhruba 27–34 GB na KV cache a aktivace.
-To stačí na krátký a střední kontext, ne na mnoho dlouhých streamů najednou.
+- **Basalt:** `NVFP4-DQ8` je pomalejší a má nižší KLD než výchozí
+  `NVFP4-DQ6_K`; balík vydává Basalt na
+  [Hugging Face](https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt).
+- **Halogen:** `ht43` je paměťově úspornější varianta (~53,7 GiB,
+  zhruba o 8 GiB méně) s prefillem o 6–10 % pomalejším. Výchozí `v2`
+  zůstává referenční.
+- **oMLX:** `oQ4h` je trellis balík jen pro oMLX (stejná velikost, nižší
+  KL, decode o několik procent pomalejší). `oQ5e` je kvalitnější a větší
+  (~5,5–5,7 bpw).
+
+Na 128GB zařízení zbývá po načtení vah místo na KV cache, aktivace a
+pracovní paměť enginu. U Halogenu se ngram tabulka čte z disku a drží
+se v page cache, ne v paměti celá; u oMLX z 128 GB zabírá samotný balík
+přes 107 GB, takže na dlouhý kontext a víc souběžných session zbývá
+výrazně méně. Plánujte podle konkrétního balíku a délky kontextu, ne
+podle jednoho čísla „vejde se“.
 
 ## Jak rychle běží Qwen3.8 Flash Next
 
 <TabulkaMereni model="qwen3-8-flash-next" />
 
-**Pozor na konflikt:** Qwen/NVIDIA uvádí kolem 70 tok/s na DGX Spark
-(NVFP4 + MTP), nezávislé měření hlásí 36,8–45,8 tok/s. Rozdíl je konfigurace,
-workload a délka běhu — ne fyzika. Pro plánování berte spodní hranici
-naměřeného rozsahu, ne marketingové maximum.
+**Co z čísel plyne pro denní použití:**
+
+- **Basalt / DGX Spark:** pět komunitních upstream běhů
+  (`basalt-bench --community`, NVFP4, int8 KV) z 2.–23. 12. 2026 dává
+  vážený decode 90,3–101,6 tok/s, prózu 58,9–62,7, konverzaci 62,3–69,5
+  a JSON 107,6–123,9 tok/s; prefill 16k je 2 433–2 663 a 64k
+  2 552–2 900 tok/s. Vážený decode není próza. Běhy jsou z v0.6.1/0.6.2,
+  aktuální 0.11.0 je třeba přeměřit.
+- **Halogen / Strix Halo:** výrobcem publikované hodnoty 0.20.7
+  (výchozí `v2`, greedy, thinking off) jsou kód 100 a próza 70 tok/s,
+  prefill 1 983 / 1 876 / 1 796 tok/s na 8k / 32k / 131k; v 0.22.0
+  výrobce potvrzuje stejnou kvalitu i rychlost. Nezávislý test Petronella
+  na Gorgon Halo 192 GB (0.20.7) naměřil 89,9 kód / 69,4 próza.
+- **oMLX / M5 Max 40c, 128 GB:** komunitní benchmarky s 4bitem a MTP
+  se podle balíku a nastavení pohybují zhruba mezi 60 a 113 tok/s
+  na jednom streamu; peak paměti systému dosahuje 73–91 GB a u
+  systémového stropu až ~115 GB z 128 GB.
+- **RTX Spark:** upstream Basalt zatím nemá žádný komunitní běh
+  Qwen3.8 Flash Next na N1X; čísla z forků do katalogu nedáváme. Tato
+  mezera je otevřená.
+
+**Pozor na konflikt:** starší veřejné zdroje uváděly na DGX Sparku
+kolem 70 tok/s (NVFP4 + MTP) proti 36,8–45,8 tok/s z jiných enginů.
+Rozdíl byl konfigurace, workload a délka běhu — ne fyzika. Dnes se v
+katalogu držíme jednoho referenčního enginu na platformu a jeho
+naměřeného rozsahu. Pro plánování berte spodní hranici naměřeného rozsahu.
+
+## Kontext: maximum není doporučení
+
+- **Doporučený provozní bod:** 128K (131 072 tokenů).
+- **Strop modelu:** 262 144 tokenů nativně, 1M s YaRN je jiná
+  konfigurace, ne výchozí stav.
+- **Kde to drží zařízení:** záleží na KV cache a balíku; u Halogenu
+  je kvantizovaná KV cache (KV8) volba, u Basaltu `--kv int8` šetří
+  paměť na úkor přesnosti a u oMLX rozhoduje nastavení KV a MTP.
+  Delší kontext znamená nižší rychlost a méně souběžných session.
 
 ## Kde se Qwen3.8 Flash Next vyplatí
 
 - **Denní práce jednoho až čtyř lidí:** ano, 128GB zařízení.
 - **Agentní úlohy:** ano, ale počítejte s nižší rychlostí na dlouhém kontextu.
 - **Dlouhé dokumenty:** ano, ale prefill a KV cache jsou limit.
+- **Rychlý přehled a kód:** ano; JSON a strukturovaný výstup jsou silná
+  stránka (viz tabulka měření).
 - **20+ uživatelů:** ne, potřebujete jinou třídu nebo pool.
 - **Nejlepší kvalita bez kompromisů:** ne, sáhněte po větším modelu nebo cloudu.
 
@@ -132,17 +190,19 @@ naměřeného rozsahu, ne marketingové maximum.
 
 - Menší zařízení než 128 GB nejsou v katalogu.
 - Na zařízeních bez dostatečného prefillu bude první token trvat dlouho.
+- Na RTX Sparku chybí upstream měření; podpora je doložená, čísla ne.
+- Na české úlohy nemáme veřejný test, kvalitu je potřeba ověřit vlastní sadou.
 
 ## Kudy dál
 
-- [RTX Spark notebook](/zarizeni/rtx-spark-notebook/) — první zařízení
-  s reálnými měřeními tohoto modelu.
+- [Enginy: Basalt, Halogen, oMLX](/enginy/) — referenční enginy podle platformy.
+- [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) — rychlý MoE s 1M kontextem.
+- [Qwen3.8-27B](/modely/qwen3-8-27b/) — dense kompromis s nižší souběžností.
 - [Abliterovaná varianta](/modely/qwen3-8-flash-next-abliterated/) —
   co je doložené a co ne.
-- [Kvantizace v praxi](/temata/kvantizace-v-praxi/) — jak vybrat formát.
-- [Abliterace a odmítání](/temata/abliterace/) — vysvětlení a rizika.
 - [Data: Qwen3.8 FN na Strix Halo](/data/qwen3-8-flash-next-strix-halo/) —
-  rozptyl 41–79 tok/s a proč.
+  rozptyl a podmínky Halogenu na Strix Halo.
+- [Kvantizace v praxi](/temata/kvantizace-v-praxi/) — jak vybrat formát.
 - [Jak čteme data](/zaciname/jak-cteme-data/) — TTFT, prefill a rozpětí.
 - [Metodika](/o-webu/metodika/) — proč neodhadujeme.
 
@@ -152,11 +212,11 @@ naměřeného rozsahu, ne marketingové maximum.
 
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
 - [Qwen blog](https://qwen.ai/blog?id=qwen3.8-flash-next)
-- [vLLM recipe](https://recipes.vllm.ai/Qwen/Qwen3.8-Flash-Next)
-- [madeye — DGX Spark measurement](https://madeye.github.io/qwen38-flash-next-on-dgx-spark/)
-- [CORSAIR — DGX Spark llama.cpp](https://www.corsair.com/us/en/explorer/corsair-pro/software/qwen38-flash-next-dgx-spark-tutorial/)
-- [llamaperf — Strix Halo 128GB](https://llamaperf.com/gpu/strix-halo-128gb)
-- [NVIDIA forum — native vLLM on RTX Spark](https://forums.developer.nvidia.com/t/native-vllm-on-rtx-spark-windows-arm64-2x-faster-than-nvidias-llama-cpp-recipe/387530)
-- [Unsloth — Qwen3.8 Flash Next GGUF (Dynamic v3.1)](https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF)
-- [AMD HIP EP — benchmarky Strix Halo](https://rocm.github.io/hip-ep/docs/benchmarks/)
-
+- [Basalt — Qwen3.8-Flash-Next (dokumentace balíku a paměti)](https://github.com/jesdga95/basalt/blob/main/docs/models/qwen38-flash-next.md)
+- [Basalt — komunitní běhy](https://github.com/jesdga95/basalt/tree/main/docs/community/runs)
+- [Halogen — měření a podmínky](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
+- [Halogen — repozitář a dokumentace](https://github.com/peonist-ai/halogen-flash-server)
+- [Petronella — benchmarky Ryzen AI Max+ 395 (Gorgon Halo)](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/)
+- [oMLX — benchmarky](https://omlx.ai/benchmarks/performance)
+- [oMLX — repozitář](https://github.com/jundot/omlx)
+- [Unsloth — Qwen3.8 Flash Next (doporučený provozní kontext)](https://unsloth.ai/docs/models/qwen3.8-next)

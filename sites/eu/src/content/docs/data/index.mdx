@@ -1,28 +1,31 @@
 ---
 title: "Data: measurements and configuration"
-description: "Local AI data: Qwen3.8 Flash Next measurements, configurations, sources and confidence for each 128GB and 192GB device."
-last_verified: 2026-11-05
+description: "Local AI data: reference-engine measurements for Qwen3.8 Flash Next and the first-wave models, with engine version, pack and source."
+last_verified: 2026-12-26
 ---
 
 Data is the basis of this site. Each record has a device, model,
-quantization, engine, context and source.
+reference engine and version, pack, context and source.
 
 ## Data cards
 
 - **[Qwen3.8 Flash Next on Strix Halo](/data/qwen3-8-flash-next-strix-halo/)** —
-  decode, prefill and context on the cheapest 128GB box.
+  Halogen conditions, decode and prefill on the cheapest 128GB box.
 - **Measurement table** —
   [all measurements](/sources/measurements/) with
   configuration and source.
 
 ## How to use it
 
-- Compare the same model and quantization.
+- Compare the same model, engine, engine version and pack.
 - Check context and concurrency before comparing tokens per second.
 - Treat a single community report as a hint, not a fact.
+- Numbers from different engines are not directly comparable: each
+  platform has its own reference engine and weight format.
 
 ## Where next
 
+- [Engines: Basalt, Halogen, oMLX](/engines/) — reference engines.
 - [Measurements](/sources/measurements/) — what we collect.
 - [Methodology](/about/methodology/) — how we read it.
 - [Devices](/devices/compare/) — hardware.

@@ -1,7 +1,7 @@
 ---
 title: "Časté dotazy k lokální AI: 128 GB, ceny a provoz"
 description: "Odpovědi na časté otázky o lokální AI na 128GB zařízeních: stačí 64 GB, které zařízení vybrat, jak rychle to běží, čeština, licence a provoz."
-last_verified: 2026-11-09
+last_verified: 2026-12-26
 sidebar:
   label: Časté dotazy
   order: 5
@@ -12,8 +12,8 @@ podrobnější stránky, kde je zdroj a datum.
 
 ## Stačí 64 GB paměti?
 
-Pro Qwen3.8 Flash Next ne. Model má 125 miliard parametrů a do
-128 GB se vejde včetně KV cache pro rozumný kontext. Na 64 GB se
+Pro Qwen3.8 Flash Next ne. Model má 180 miliard parametrů (6 miliard
+aktivních) a do 128 GB se vejde včetně KV cache pro rozumný kontext. Na 64 GB se
 nevejde v použitelné kvalitě, proto menší zařízení do katalogu
 nezařazujeme. Podrobnosti jsou u [modelu](/modely/qwen3-8-flash-next/).
 
@@ -33,7 +33,7 @@ ceny se mění. Srovnání všech strojů je v [přehledu](/zarizeni/srovnani/).
 ## Bude to rychlé jako ChatGPT?
 
 Lokální model běží na vašem stroji, takže rychlost závisí na
-zařízení, kvantizaci a délce kontextu. U Qwen3.8 Flash Next se
+zařízení, referenčním enginu, balíku a délce kontextu. U Qwen3.8 Flash Next se
 decode pohybuje v desítkách tok/s podle stroje. Čísla a konfigurace
 jsou u [měření](/zdroje/mereni/); nejsou to benchmarky z cloudu.
 
@@ -114,18 +114,20 @@ kontrolujeme průběžně, zdroje týdně.
 
 ## Proč tu nejsou levnější modely a menší zařízení?
 
-Protože se na ně Qwen3.8 Flash Next nevejde celý. Web není katalog
-všeho, co existuje — je to průvodce tím, co na 128 GB dává smysl.
-Menší modely zmiňujeme jen jako varování nebo srovnání.
+Protože se na ně Qwen3.8 Flash Next nevejde celý. Katalog je
+multi-modelový (Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B a další
+podle matice podpory referenčních enginů), ale web není katalog všeho,
+co existuje — je to průvodce tím, co na 128 GB dává smysl. Menší modely
+zmiňujeme jen jako varování nebo srovnání.
 
 ## Rozhodovací tabulka
 
 | Potřebujete | Vezměte | Proč |
 |---|---|---|
-| Chat, dokumenty a RAG pro 2–4 lidi | [Strix Halo](/zarizeni/strix-halo/) | nejnižší cena za 128 GB |
-| Windows, CUDA a práci na jednom stroji | [RTX Spark](/zarizeni/rtx-spark-mini/) | plný Windows a ovladače |
-| Linux, vLLM a oficiální recepty | [DGX Spark](/zarizeni/dgx-spark/) | testovaný software |
-| Ticho a nízkou spotřebu | [Mac Studio](/zarizeni/mac-studio/) | MLX, žádná CUDA |
+| Chat, dokumenty a RAG pro 2–4 lidi (nativní Linux) | [Strix Halo](/zarizeni/strix-halo/) | nejnižší cena za 128 GB; referenční Halogen jen na Linuxu |
+| Windows, CUDA a práci na jednom stroji | [RTX Spark](/zarizeni/rtx-spark-mini/) | Windows a Basalt pro Windows ARM64 |
+| Linux, Basalt a ověřené běhy | [DGX Spark](/zarizeni/dgx-spark/) | referenční engine a komunitní data |
+| Ticho a nízkou spotřebu | [Mac Studio](/zarizeni/mac-studio/) | oMLX, žádná CUDA |
 | Práci na cestách | [MacBook Pro](/zarizeni/macbook-pro/) nebo [RTX Spark notebook](/zarizeni/rtx-spark-notebook/) | baterie a mobilita |
 | Obrázky a 3D | jakýkoli 128GB stroj | rozhoduje čas, ne paměť |
 | Video | DGX Spark nebo RTX Spark | CUDA a NVFP4 |

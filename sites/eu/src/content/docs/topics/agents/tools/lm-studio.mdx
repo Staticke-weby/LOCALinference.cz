@@ -1,13 +1,19 @@
 ---
-title: "LM Studio: a local server and GUI for models"
-description: "LM Studio runs a local model and offers an OpenAI-compatible server on :1234. What it is for, how to connect it to an agent, and where the limits are."
-last_verified: 2026-11-11
+title: "LM Studio: a local server and GUI (not the reference engine)"
+description: "LM Studio runs local models and offers an OpenAI-compatible server on :1234. It is not the reference engine on this site; for catalogue devices use Basalt, Halogen or oMLX."
+last_verified: 2026-12-26
 ---
 
 **LM Studio** is a desktop application for downloading, running and
-testing local models. It is not an agent harness; it is a **model
-runner and chat** that can expose an OpenAI-compatible server for an
-agent to connect to.
+testing local models. It is **not a reference engine** on this site
+and its numbers are not in the catalogue.
+
+> **Not the reference route.** For the 128GB devices covered here, the
+> reference engines are [Basalt](/engines/basalt/) on NVIDIA,
+> [Halogen](/engines/halogen/) on AMD gfx1151 (native Linux only) and
+> [oMLX](/engines/omlx/) on Apple Silicon. LM Studio is a different
+> model runner, useful to know about, but not recommended for the
+> catalogue devices or used for their measurements.
 
 ## Short answer
 
@@ -16,6 +22,8 @@ agent to connect to.
 - **Tool use and MCP** — the model must be able to do tool calling.
 - **Not a harness** — it does not run the loop or approve actions
   itself.
+- **Not the reference engine** — its runtime is based on llama.cpp;
+  the catalogue uses Basalt, Halogen or oMLX.
 - **No authentication by default** — localhost only.
 
 ## What it is
@@ -29,27 +37,22 @@ you:
 - run a REST server for applications and agents,
 - watch memory use and speed.
 
-For an agent, the last part matters: a server that speaks the OpenAI
-protocol.
+## What it is not
 
-## Connecting it to an agent
+LM Studio is a runner and a chat GUI, not an agent harness and not one
+of the three reference engines. Its speed on a given device is not
+comparable with the catalogue numbers, which come only from Basalt,
+Halogen and oMLX with their reference packs.
 
-1. In LM Studio, open **Developer** and start the server.
-2. Check `http://localhost:1234/v1/models`.
-3. In the agent ([pi](/topics/agents/tools/pi/),
-   [omp](/topics/agents/tools/omp/),
-   [OpenCode](/topics/agents/tools/opencode-and-openchamber/),
-   [Hermes](/topics/agents/tools/hermes/)) enter the base URL
-   `http://localhost:1234/v1` and the model ID.
-4. Test tool calling on one tool.
+If you run a reference engine and need a chat front end, connect an
+OpenAI-compatible front end to the engine's API (Halogen on port 8731
+with an API key, oMLX on port 8000, Basalt on the port in its
+configuration) — or use the engine's own interface, such as the oMLX
+admin UI.
 
-```bash
-lms server start
-```
+## Endpoints (for reference)
 
-The server also starts from the CLI. The default port is 1234.
-
-## Endpoints
+If you encounter LM Studio in another setup, its API looks like this:
 
 | Endpoint | What for |
 |---|---|
@@ -59,52 +62,34 @@ The server also starts from the CLI. The default port is 1234.
 | `/v1/models` | the list of models |
 | `/api/v1/*` | native model management |
 
-LM Studio also offers an Anthropic-compatible endpoint, so a client
-that expects the Claude format can connect as well.
-
-## Tool use and MCP
-
-- **Native tool use** — the model has a hammer icon in the app and
-  its chat template supports tools.
-- **Default tool use** — LM Studio tries to convert the format, but
-  the quality is lower.
-- **MCP** — since version 0.4.0, remote MCP only with explicit
-  permission.
-
-When a model cannot do tool calling, the agent gets text instead of a
-call. That is the most common reason why "the agent does not work in
-LM Studio".
-
-## Security
-
-- **No authentication** by default; the server listens on localhost
-  only.
-- **Network exposure** only with a token and a firewall.
-- **Tools** can reach files; restrict MCP and tools.
-- **Logs** can contain sensitive prompts.
-
 ## Limits
 
+- **Not a reference engine.** No numbers from LM Studio are used on
+  device or model pages.
 - **Not a harness.** It has no loop, no approvals and no repo work.
 - **One machine.** It is not a server for a team.
 - **GUI overhead.** The application runs even when it only serves.
 - **The model must support tools.** Otherwise the agent only chats.
+- **Security:** no authentication by default; never expose it beyond
+  localhost without a proxy and a token.
 
 ## When not to use it
 
+- When you want the reference route for a catalogue device.
 - When you want an agent that edits a repo on its own.
 - When you need a team server and permissions.
-- When the model cannot do tool calling.
 - When you only want a command line.
 
 ## Where next
 
+- [Engines](/engines/) — Basalt, Halogen and oMLX.
 - [Agents](/topics/agents/) — the hub for everything an agent needs.
-- [pi](/topics/agents/tools/pi/) — an agent that connects.
+- [pi](/topics/agents/tools/pi/) — an agent that connects to a local
+  endpoint.
 - [OpenCode and OpenChamber](/topics/agents/tools/opencode-and-openchamber/) —
   a harness and a workspace.
-- [Hermes Desktop](/topics/agents/tools/hermes-desktop/) — another
-  runner with llama.cpp.
+- [Hermes Desktop](/topics/agents/tools/hermes-desktop/) — another tool
+  built around a non-reference runtime.
 - [MausBot](/topics/agents/tools/mausbot/) — a desktop with approval cards.
 - [Tool design](/topics/tool-design/) — how tool calling is shaped.
 

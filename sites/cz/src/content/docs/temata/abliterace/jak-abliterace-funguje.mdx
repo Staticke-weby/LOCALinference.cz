@@ -1,7 +1,7 @@
 ---
 title: "Jak abliterace funguje: směr odmítání a jeho cena"
 description: "Abliterace odstraní směr odmítání z aktivací modelu. Vysvětlíme diff-in-means, orthogonalizaci, LoRA i to, co se pokazí v kvalitě."
-last_verified: 2026-11-11
+last_verified: 2026-12-26
 sidebar:
   label: Jak to funguje
   order: 2
@@ -97,7 +97,7 @@ kvantizaci odmítání měřil — na BF16, nebo na finálním NVFP4.
 | **Obecná kvalita** | horší reasoning, delší odpovědi | benchmarky, české úlohy |
 | **Instrukce** | ignoruje formát nebo systémový prompt | testy formátu |
 | **Tool calling** | nevolá nástroje nebo posílá špatné argumenty | testovací nástroj |
-| **MTP** | nižší acceptance draftů | měření ve vLLM |
+| **MTP** | nižší acceptance draftů | měření stejného enginu před a po (u referenčních enginů zatím nedoloženo) |
 | **Vision** | horší popis obrázků | testovací sada |
 | **Jazyk** | horší čeština než angličtina | paralelní sada |
 | **Stabilita** | opakování, rozpad u dlouhého kontextu | 32k a 128k testy |

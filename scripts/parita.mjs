@@ -25,6 +25,7 @@ const SEKCE = {
   zdroje: 'sources',
   'o-webu': 'about',
   data: 'data',
+  enginy: 'engines',
 };
 
 const SLUGY = {

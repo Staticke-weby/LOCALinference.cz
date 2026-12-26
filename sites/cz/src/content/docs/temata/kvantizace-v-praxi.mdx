@@ -1,7 +1,7 @@
 ---
-title: "Kvantizace v praxi: Q4, FP8, NVFP4 a co si vybrat"
-description: "Kvantizace zmenší model, ale mění kvalitu i rychlost. Vysvětlíme formáty, výpočet paměti, jak vybrat a co měřit před nasazením."
-last_verified: 2026-11-11
+title: "Kvantizace v praxi: NVFP4, Halogen .hgn, MLX oQ a co si vybrat"
+description: "Kvantizace zmenší model, ale mění kvalitu i rychlost. Vysvětlíme formáty referenčních enginů, výpočet paměti, jak vybrat a co měřit před nasazením."
+last_verified: 2026-12-26
 sidebar:
   label: Kvantizace v praxi
   order: 2
@@ -16,19 +16,24 @@ citlivé vrstvy zůstanou ve vyšší přesnosti.
 
 - **Méně bitů = méně paměti**, ale větší ztráta.
 - **4 bity** jsou dnes praktické pro velké modely.
-- **NVFP4** je NVIDIA formát pro Blackwell; jinde neběží.
-- **GGUF** je přenosný, **FP8** je kompromis.
+- **NVFP4** je NVIDIA formát pro Blackwell v Basaltu; jinde neběží.
+- **Každý referenční engine má vlastní formát balíků**: Basalt
+  NVFP4-DQ6_K, Halogen `.hgn` v2, oMLX `oQ4e`.
 - **Vždy měřte** kvalitu proti základu.
 
-## Formáty
+## Formáty podle referenčních enginů
 
 | Formát | Kde běží | Výhoda | Nevýhoda |
 |---|---|---|---|
-| **NVFP4** | DGX, RTX Spark | rychlý na Blackwellu | jen NVIDIA |
-| **FP8** | CUDA, někdy ROCm | kvalita blízko BF16 | větší než 4bit |
-| **GGUF Q4/Q5/Q6** | llama.cpp, CPU, Mac | přenosné | pomalejší |
-| **EXL3** | CUDA | rychlé | užší podpora |
-| **MLX 4bit** | Apple Silicon | nativní | jen Mac |
+| **NVFP4-DQ6_K** (Basalt) | NVIDIA DGX Spark, RTX Spark | rychlý na Blackwellu, int8 KV cache | jen NVIDIA, jen Basalt |
+| **Halogen v2 `.hgn`** | AMD gfx1151 (Strix/Gorgon Halo) | vlastní jádra, ngram + drafter, průměrně 4,16 bpw | proprietární EULA, jen nativní Linux |
+| **Halogen `ht43`** | AMD gfx1151 | ~8 GiB méně paměti | opt-in, prefill o 6–10 % pomalejší |
+| **MLX oQ4e-mtp** (oMLX) | Apple Silicon | 4bit, 4,785 bpw včetně n-gram tabulky | macOS 15+ |
+| **MLX oQ4h / oQ5e** | Apple Silicon | alternativy (trellis / vyšší kvalita) | nejsou referenční balík |
+
+Staré formáty a enginy (GGUF a llama.cpp, FP8 ve vLLM, SGLang…) jsou
+jiná cesta, ne referenční engine webu. Vysvětlení pojmů je ve slovníku
+([GGUF](/slovnik/software/gguf/), [NVFP4](/slovnik/software/nvfp4/)).
 
 ## Výpočet paměti
 
@@ -47,25 +52,27 @@ embeddingům a KV cache.
 ## Příklad: Qwen3.8 Flash Next na 128 GB
 
 Qwen3.8 Flash Next má 180 miliard parametrů celkem a 6 miliard
-aktivních na token (MoE). Katalog uvádí u jednotlivých formátů
-tyto velikosti vah:
+aktivních na token (MoE). Katalog uvádí tři referenční balíky:
 
-| Formát | Váhy | Vejde se na 128 GB? |
-|---|---:|---|
-| NVFP4 | 101 GB | ano, zůstane ~27 GB |
-| GGUF Q4_K_M | 95 GB | ano, zůstane ~33 GB |
-| MLX 4bit | 88 GB | ano, zůstane ~40 GB |
-| FP8 | 176 GB | ne |
+| Platforma / engine | Referenční balík | Velikost | Vejde se na 128 GB? |
+|---|---|---:|---|
+| NVIDIA — [Basalt](/enginy/basalt/) | `NVFP4-DQ6_K` + int8 KV | ~101 GB | ano, zůstávají jednotky–desítky GB na KV cache |
+| AMD — [Halogen](/enginy/halogen/) | v2 checkpoint (`.hgn` + ngram + drafter) | ~62,1 GiB váhy + 47,7 GiB ngram (paged) + 1,39 GiB drafter | ano, ~4,16 bpw průměrně |
+| Apple — [oMLX](/enginy/omlx/) | `Qwen3.8-Flash-Next-oQ4e-mtp` | 100,3 GiB (107,67 GB) | ano, tight na 128 GB |
+
+Alternativy: Basalt `NVFP4-DQ8`, Halogen `ht43` (~8 GiB méně, prefill
+o 6–10 % pomalejší), oMLX `oQ4h` (nižší KL, decode o několik %
+pomalejší) a `oQ5e` (~5,5–5,7 bpw, větší). Referenční je vždy jen
+jeden balík na platformu.
 
 Zbylá paměť není volná: část zabere systém, zbytek KV cache pro
-kontext. Proto se u 128GB stroje počítá s NVFP4 nebo Q4, ne
-s FP8. Čísla jsou z katalogu modelu, ne naše měření.
+kontext. Čísla jsou z katalogu modelu a dat enginů, ne naše měření.
 
 ## KV cache a kontext
 
 Kvantizace vah je jen polovina rovnice. KV cache roste s délkou
 kontextu a počtem souběžných požadavků. Když ji zmenšíte (např.
-FP8 cache místo BF16), ušetříte paměť, ale můžete ztratit
+int8 u Basaltu místo BF16), ušetříte paměť, ale můžete ztratit
 přesnost na dlouhém kontextu.
 
 Postup je proto postupný:
@@ -77,10 +84,12 @@ Postup je proto postupný:
 
 ## Jak vybrat
 
-1. **Začněte na 4 bitech** — NVFP4 nebo Q4.
+1. **Začněte referenčním balíkem své platformy** — Basalt NVFP4-DQ6_K,
+   Halogen v2, oMLX oQ4e-mtp.
 2. **Změřte kvalitu** na svých úlohách.
-3. **Když nestačí**, zkuste 6–8 bitů.
-4. **Sledujte paměť** — vyšší přesnost znamená méně kontextu.
+3. **Když nestačí paměť**, zvažte opt-in variantu (`ht43`, oQ4h).
+4. **Když nestačí kvalita**, zvažte oQ5e nebo vyšší přesnost,
+   ale počítejte s menším kontextem.
 5. **Neměňte vše najednou** — jeden krok, jedno měření.
 
 ## Co měřit
@@ -107,21 +116,20 @@ které odpovídají vaší práci.
 
 ## Formát podle enginu
 
-| Engine | Rozumný formát | Poznámka |
+| Engine | Referenční formát | Poznámka |
 |---|---|---|
-| vLLM na NVIDIA | NVFP4, FP8 | podle generace GPU |
-| llama.cpp | GGUF Q4/Q5/Q6 | přenosné, CPU i GPU |
-| MLX | MLX 4bit | Apple Silicon |
-| SGLang | FP8, někdy NVFP4 | podle verze a receptu |
+| [Basalt](/enginy/basalt/) na NVIDIA | NVFP4-DQ6_K, int8 KV | balíky vydává Basalt |
+| [Halogen](/enginy/halogen/) na AMD | v2 `.hgn` (ht43 opt-in) | vlastní formát, jen Linux |
+| [oMLX](/enginy/omlx/) na Apple | MLX `oQ4e-mtp` | alternativy oQ4h/oQ5e |
 
 Když formát neodpovídá enginu, model nepoběží nebo poběží
-pomalu. Recept výrobce je výchozí bod, ne univerzální pravda.
+pomalu. Referenční balík je výchozí bod, ne univerzální pravda.
 
 ## Časté chyby
 
 - **Srovnávat různé kvantizace** bez stejného kontextu.
 - **Věřit jednomu benchmarku.**
-- **Kvantizovat i citlivé vrstvy** bez testu.
+- **Míchat balíky různých enginů** v jedné tabulce.
 - **Zapomenout na KV cache** — ta se nekvantizuje vždy.
 - **Měnit model i kvantizaci zároveň.**
 
@@ -130,21 +138,22 @@ pomalu. Recept výrobce je výchozí bod, ne univerzální pravda.
 - Malý model, který se vejde v BF16.
 - Když je kvalita kritická a paměť stačí.
 - Když nemáte testovací sadu.
-- Když výrobce dodává jen jeden formát.
+- Když výrobce dodává jen jeden referenční formát.
 
 ## Kudy dál
 
 - [Kvantizace](/slovnik/software/kvantizace/) — pojem.
 - [NVFP4](/slovnik/software/nvfp4/) — NVIDIA formát.
-- [GGUF](/slovnik/software/gguf/) — přenosný formát.
+- [GGUF](/slovnik/software/gguf/) — přenosný formát starých enginů.
 - [Abliterace a NVFP4](/temata/abliterace/provoz-na-128-gb/) —
-  praktický příklad.
+  praktický příklad (oblast s nejistou podporou referenčních enginů).
 - [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — model.
 - [Roofline](/rychlost/roofline/) — strop rychlosti.
 
 ## Zdroje
 
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
-- [vLLM — quantization](https://docs.vllm.ai/en/latest/features/quantization/index.html)
-- [llama.cpp — GGUF](https://github.com/ggml-org/llama.cpp)
+- [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt)
+- [Halogen — GitHub (peonist-ai/halogen-flash-server)](https://github.com/peonist-ai/halogen-flash-server)
+- [oMLX — oQ kvantizace](https://github.com/jundot/omlx/blob/main/docs/oQ_Quantization.md)
 - [Metodika](/o-webu/metodika/)

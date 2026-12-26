@@ -1,7 +1,7 @@
 ---
 title: "Kolik uživatelů zvládne jeden 128GB box"
-description: "Jeden malý AI box obslouží zhruba 1–4 souběžné uživatele. Pro víc lidí se škáluje počtem boxů, ne dražším strojem. Výpočty a tabulky."
-last_verified: 2026-11-10
+description: "Jeden malý AI box obslouží zhruba 1–4 souběžné uživatele. Pro víc lidí se škáluje počtem boxů, ne dražším strojem. Výpočty a tabulky podle referenčních enginů."
+last_verified: 2026-12-26
 sidebar:
   label: Kolik uživatelů
   order: 3
@@ -26,11 +26,12 @@ Co je [souběžnost](/slovnik/vykon/soubeznost/) a proč ji omezuje paměť, je 
 - **4+ uživatelů** = další box, ne větší model.
 - **Fronta a priority** patří do gatewaye, ne do jednotlivých boxů.
 
-Veřejné měření na DGX Spark ukazuje čtyři smíšené requesty s agregátem
-~100 tok/s
-([madeye](https://madeye.github.io/qwen38-flash-next-on-dgx-spark/)).
-To je single-stream měření, ne produkční záruka; v provozu počítejte
-s rezervou.
+Doložená čísla pro souběžnost jsou zatím hlavně u Halogenu na Strix Halo:
+**4 souběžné streamy kódu ~113 tok/s celkem** (0.20.6, výrobce) a na
+Gorgon Halo 192 GB **4 streamy 115 tok/s, 16 streamů 163 tok/s**
+(Petronella, Halogen 0.20.7, nezávislý test). U Basaltu na DGX Spark a
+u oMLX je to veřejná mezera ([Co nevíme](/zdroje/co-nevime/)); plánujte
+konzervativně a měřte vlastní provoz.
 
 ## Co znamená „souběžný uživatel“
 
@@ -50,19 +51,21 @@ tisíc dokumentů, znamená víc práce než celá kancelář.
 
 ## Výpočet: kolik tok/s zbude na uživatele
 
-Z naměřených ~100 tok/s agregátu při čtyřech požadavcích vychází
-**výpočet** průměru:
+Z doloženého agregátu při čtyřech streamech (~113 tok/s na Strix Halo
+s Halogenem, 0.20.6) vychází **výpočet** průměru:
 
 | Souběžné požadavky | Agregát | Na požadavek |
 |---:|---:|---:|
-| 1 | ~100 tok/s | ~100 tok/s |
-| 2 | ~100 tok/s | ~50 tok/s |
-| 4 | ~100 tok/s | ~25 tok/s |
+| 1 | ~113 tok/s (kód) | ~113 tok/s |
+| 2 | ~113 tok/s | ~56 tok/s |
+| 4 | ~113 tok/s | ~28 tok/s |
 
 Je to zjednodušení: agregát není konstantní a při vyšší souběžnosti
 roste i TTFT. Pro praxi ale platí, že **čtyři lidé najednou znamenají
-zhruba čtvrtinu rychlosti na hlavu**. Pokud je pro vás 25 tok/s málo,
-není řešením větší model, ale druhý box.
+zhruba čtvrtinu rychlosti na hlavu**. Pokud je pro vás 25–28 tok/s málo,
+není řešením větší model, ale druhý box. Pro jiné enginy (Basalt, oMLX)
+agregát při 4 streamech chybí — neberte čísla z jednoho enginu jako
+univerzální.
 
 Pro pohodlnou práci s agentem, který generuje dlouhé odpovědi, je
 25 tok/s na uživatele spíš minimum. Pro chat a hledání v dokumentech
@@ -81,10 +84,12 @@ Zjednodušeně: **dvojnásobný kontext znamená dvojnásobnou KV cache**
 a čtyři požadavky místo jednoho znamenají čtyřikrát víc cache.
 Do 128 GB se musí vejít váhy modelu, KV cache i rezerva pro systém.
 
-Proto se v [vLLM](/slovnik/software/vllm/) nastavuje `max-num-seqs`
-a `max-num-batched-tokens`. Když je nastavíte vysoko, box začne
+Každý referenční engine omezuje souběžnost jinak: Basalt přes KV pool
+a `--kv int8`, Halogen přes KV pool/slots a délku kontextu, oMLX přes
+nastavení paměti a KV cache. Když limity nastavíte vysoko, box začne
 odmítat nebo zpomalovat dřív, než čekáte. Podrobnosti jsou u
-[batch size](/slovnik/vykon/batch-size/).
+[batch size](/slovnik/vykon/batch-size/) a v návodech pro jednotlivá
+zařízení.
 
 ## Škálování počtem boxů
 
@@ -130,7 +135,8 @@ jsou v [monitoringu](/temata/provoz/monitoring/).
 
 ## Kdy to nepoužívat
 
-- **Jeden uživatel** — souběžnost neřešte, stačí llama.cpp.
+- **Jeden uživatel** — souběžnost neřešte, stačí referenční engine
+  s jednou KV cache.
 - **Nepravidelné použití** — box bude většinu dne prázdný.
 - **Citlivá data bez oprávnění** — kapacita není hlavní problém.
 - **Když neznáte vzorec použití** — nejdřív změřte měsíc provozu.
@@ -146,6 +152,6 @@ jsou v [monitoringu](/temata/provoz/monitoring/).
 
 ## Zdroje
 
-- [madeye — DGX Spark, 4 mixed requests](https://madeye.github.io/qwen38-flash-next-on-dgx-spark/)
-- [vLLM documentation](https://docs.vllm.ai/)
+- [Halogen — výkonové parametry](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
+- [Petronella — Gorgon Halo, Halogen 0.20.7](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/)
 - [NVIDIA DGX Spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/)

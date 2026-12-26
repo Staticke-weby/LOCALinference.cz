@@ -1,11 +1,14 @@
 ---
 title: "How many users can one 128GB box serve?"
 description: "One 128GB device is comfortable for one to four concurrent users. Why more users need another box, not a bigger one."
-last_verified: 2026-11-05
+last_verified: 2026-12-26
 ---
 
 One 128GB box is comfortable for **one to four concurrent users**.
-Above that, per-user speed falls and memory pressure rises.
+Above that, per-user speed falls and memory pressure rises. The
+reference engines expose concurrency controls (Halogen slots and KV
+pool, oMLX batch settings, Basalt server configuration) — sizing them
+is part of the setup.
 
 ## Why
 
@@ -13,6 +16,9 @@ Above that, per-user speed falls and memory pressure rises.
   GB/s.
 - **KV cache grows with users.** Four long contexts can fill the box.
 - **Prefill queues.** A long prompt blocks others while it is processed.
+- **Dense models are slower here:** Qwen3.8-27B uses all parameters for
+  every token, so it serves fewer concurrent streams than the MoE
+  models.
 
 ## What to do
 
@@ -25,4 +31,5 @@ Above that, per-user speed falls and memory pressure rises.
 
 - [Devices](/devices/compare/) — memory and bandwidth.
 - [Concurrency](/dictionary/performance/concurrency/) — the term.
+- [Engines](/engines/) — Basalt, Halogen and oMLX.
 - [Budget](/choosing/budget/) — cost per box.

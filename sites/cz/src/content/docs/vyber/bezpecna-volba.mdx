@@ -1,7 +1,7 @@
 ---
 title: "Bezpečná volba: jaký 128GB stroj nekoupit zbytečně drahý"
 description: "Kdy stačí nejlevnější 128GB box, co připlácíte u DGX Spark a proč se vyplatí koupit míň stroje. Rozhodovací tabulka a ceny k datu."
-last_verified: 2026-12-21
+last_verified: 2026-12-26
 sidebar:
   label: Bezpečná volba
   order: 4
@@ -22,7 +22,8 @@ a rozdíl je v ekosystému, ne ve výkonu.
 
 - **128 GB unified paměti** — bez toho se Qwen3.8 Flash Next nevejde.
 - **Propustnost aspoň 250 GB/s** — pod tím už je decode nepříjemný.
-- **Funkční runtime** — llama.cpp nebo vLLM, ne „nějak to půjde“.
+- **Funkční referenční engine platformy** — Basalt (NVIDIA),
+  Halogen (AMD gfx1151) nebo oMLX (Apple Silicon), ne „nějak to půjde“.
 - **Alespoň 50 tok/s v použitelné kvalitě** — pod tím se práce nedá
   dělat plynule. Podrobnosti v [metodice](/o-webu/metodika/).
 - **Záruka a servis** — u stroje za statisíce není detail.
@@ -35,10 +36,10 @@ na stránce zařízení.
 
 | Zařízení | Cena od | Za co se připlácí |
 |---|---:|---|
-| [Strix Halo](/zarizeni/strix-halo/) | 119 990 Kč | ROCm, nejnižší cena |
-| [RTX Spark notebook](/zarizeni/rtx-spark-notebook/) | 144 989 Kč | mobilita, Windows on Arm |
-| [Mac Studio](/zarizeni/mac-studio/) | 147 990 Kč | ticho, MLX, macOS |
-| [DGX Spark](/zarizeni/dgx-spark/) | 179 990 Kč | CUDA, oficiální recepty |
+| [Strix Halo](/zarizeni/strix-halo/) | 119 990 Kč | nejnižší cena; Halogen jen nativní Linux |
+| [RTX Spark notebook](/zarizeni/rtx-spark-notebook/) | 144 989 Kč | mobilita, Windows on Arm, Basalt |
+| [Mac Studio](/zarizeni/mac-studio/) | 147 990 Kč | ticho, oMLX, macOS |
+| [DGX Spark](/zarizeni/dgx-spark/) | 179 990 Kč | CUDA, Basalt, ověřené běhy |
 
 Rozdíl mezi nejlevnějším a nejdražším strojem je **60 000 Kč**. Za to
 dostanete hlavně software: CUDA, kontejnery a recepty, které někdo
@@ -71,19 +72,19 @@ pracovat a jaký runtime potřebujete rozjet.
 
 | Chcete | Vezměte | Proč |
 |---|---|---|
-| Windows a jeden stroj na práci i AI | **RTX Spark 128 GB** | plný Windows, CUDA a ovladače; vLLM běží přes komunitní port |
-| Linux, vLLM a nejmíň překvapení | **DGX Spark** | oficiální recepty a DGX OS; druhý systém ale řešíte vy |
-| Nejnižší cenu za 128 GB | **Strix Halo** | chat, RAG a kód; slabší prefill a NPU mimo hlavní cestu |
-| Ticho a nízkou spotřebu | **Mac Studio** | MLX, pasivní chlazení, žádná CUDA |
+| Windows a jeden stroj na práci i AI | **RTX Spark 128 GB** | Windows, CUDA a Basalt pro Windows ARM64 |
+| Linux, Basalt a nejmíň překvapení | **DGX Spark** | oficiální cesta a komunitní běhy Basaltu; Linux řešíte vy |
+| Nejnižší cenu za 128 GB | **Strix Halo** | Halogen na nativním Linuxu; na Windows výrazně nižší výkon |
+| Ticho a nízkou spotřebu | **Mac Studio** | oMLX, nízký hluk, žádná CUDA |
 
 Dvě věci, aby to nebylo naivní doporučení:
 
-- **RTX Spark** je nejmladší platforma. CUDA na Windows ARM je
-  developer preview a část Python ekosystému potřebuje ARM64 kola.
+- **RTX Spark** je nejmladší platforma. CUDA na Windows ARM vyžaduje
+  13.4+ a R616+ a část Python ekosystému potřebuje ARM64 kola.
   První odpoledne padne na instalaci.
-- **Strix Halo** má 50 TOPS NPU, ale Ollama ani vLLM ho nepoužívají.
-  NPU obslouží jen malé modely přes FastFlowLM; Qwen3.8 Flash Next
-  na něm nepojede.
+- **Strix Halo** má 50 TOPS NPU, ale Halogen ho nepoužívá. NPU obslouží
+  jen malé modely přes FastFlowLM; Qwen3.8 Flash Next na něm nepojede.
+  A referenční Halogen běží jen na nativním Linuxu, ne ve Windows/WSL2.
 
 ## Rozhodovací zkratka
 
@@ -123,3 +124,4 @@ Dvě věci, aby to nebylo naivní doporučení:
 
 - [Metodika](/o-webu/metodika/) — jak čteme data.
 - [Srovnání zařízení](/zarizeni/srovnani/) — ceny a specifikace.
+- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.

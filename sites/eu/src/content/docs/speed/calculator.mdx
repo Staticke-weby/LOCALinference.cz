@@ -1,7 +1,7 @@
 ---
 title: "Token speed calculator: what to expect"
 description: "Estimate local AI token speed from memory bandwidth and model size, with a table for each 128GB and 192GB device and the assumptions behind it."
-last_verified: 2026-11-05
+last_verified: 2026-12-26
 ---
 
 This is a rough planning tool, not a benchmark. It uses the roofline:
@@ -9,7 +9,11 @@ This is a rough planning tool, not a benchmark. It uses the roofline:
 **tokens/s ≈ bandwidth ÷ active bytes per token × efficiency**
 
 For Qwen3.8 Flash Next at 4-bit, active weights are about **3 GB** per
-token. Real efficiency is typically **50–70%**.
+token. Real efficiency is typically **50–70%**. The calculation ignores
+the differences between the reference packs (Basalt `NVFP4-DQ6_K`,
+Halogen `.hgn` v2, oMLX `oQ4e-mtp`) and between their engines; use it
+only as a sanity check, then read the measured range on the model and
+device pages.
 
 ## Estimate by device
 
@@ -27,9 +31,12 @@ token. Real efficiency is typically **50–70%**.
 - **MTP** — can raise decode above the plain roofline.
 - **Context and concurrency** — more KV cache and more streams reduce
   per-user speed.
+- **Engine version** — a new release of Basalt, Halogen or oMLX can
+  move performance by tens of percent.
 
 ## Where next
 
 - [Roofline](/speed/roofline/) — the formula.
+- [Model](/models/qwen3-8-flash-next/) — measured range and context.
+- [Engines](/engines/) — Basalt, Halogen and oMLX.
 - [Devices](/devices/compare/) — bandwidth.
-- [Model](/models/qwen3-8-flash-next/)

@@ -18,40 +18,6 @@ const report = [];
 let changed = 0;
 let errors = 0;
 
-// Fronta videí: co už jsme viděli nebo zamítli. Hlídač do ní jen přidává.
-const videaFile = path.join(root, 'data/videa.yaml');
-const VIDEA_HLAVICKA = `# Fronta YouTube videí k zařízením.
-# Hlídač sem automaticky přidává nová videa ze zdrojů recenze-youtube-*.
-# \`stav\`: novy | prohlednuto | pouzito | zamitnuto
-# \`kvalita\`: 1–5 (5 = nejlepší), nebo null dokud nehodnotíte
-# \`proc\`: proč takový stav; u zamitnuto povinné
-# \`zarizeni\`: id zařízení, ke kterému video patří
-# Kontrola: npm run check:videa. Přehled: npm run videa, zápis: npm run videa:zapis
-
-`;
-let videa = (fs.existsSync(videaFile) ? yaml.load(fs.readFileSync(videaFile, 'utf8')) : null) ?? [];
-if (!Array.isArray(videa)) videa = [];
-let videaZmena = false;
-
-const videoId = (url) => String(url).match(/[?&]v=([\w-]{11})/)?.[1] ?? '';
-
-/** Odhad data publikace z relativního textu ("3mo ago") při zachycení. */
-function vydanoDatum(text) {
-  const d = stariDnu(text);
-  if (d == null) return null;
-  return new Date(Date.now() - d * 86400000).toISOString().slice(0, 10);
-}
-
-function zapisVidea() {
-  if (!videaZmena) return;
-  const stary = fs.existsSync(videaFile)
-    ? (yaml.load(fs.readFileSync(videaFile, 'utf8')) ?? []).length
-    : 0;
-  if (!videa.length && stary > 0) throw new Error('Odmítám zapsat prázdnou frontu videí.');
-  fs.writeFileSync(videaFile, VIDEA_HLAVICKA + yaml.dump(videa, { lineWidth: 160, noRefs: true }));
-  videaZmena = false;
-}
-
 function hash(text) {
   return crypto.createHash('sha256').update(text).digest('hex').slice(0, 16);
 }
@@ -116,24 +82,6 @@ function klic(i) {
     .slice(0, 90);
 }
 
-/** YouTube nemá RSS pro hledání: přečte výsledky a vytáhne videa. */
-function parseYouTubeSearch(html) {
-  const items = [];
-  const re = /"videoId":"([\w-]{11})"/g;
-  let m;
-  while ((m = re.exec(html)) && items.length < 40) {
-    const okno = html.slice(m.index, m.index + 3000);
-    const title = okno.match(/"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"/)?.[1];
-    const published = okno.match(/"publishedTimeText":\{"simpleText":"([^"]+)"/)?.[1] ?? '';
-    const kanal = okno.match(/"ownerText":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"/)?.[1] ?? '';
-    const u = `https://www.youtube.com/watch?v=${m[1]}`;
-    const t = title ? decode(title) : '';
-    if (!t || items.some((x) => x.u === u)) continue;
-    items.push({ t, u, d: decode(published), k: decode(kanal) });
-  }
-  return items;
-}
-
 /** Převede "2 days ago", "3mo ago" nebo "2w ago" na dny; jinak null. */
 function stariDnu(text) {
   if (!text) return null;
@@ -170,14 +118,6 @@ function stariDneDatum(text) {
   if (relativni != null) return relativni;
   const cas = Date.parse(String(text ?? ''));
   return Number.isNaN(cas) ? null : (Date.now() - cas) / 86400000;
-}
-
-/** Ponechá jen videa z posledního týdne. */
-function cerstve(items) {
-  return items.filter((i) => {
-    const d = stariDnu(i.d);
-    return d != null && d <= 7;
-  });
 }
 
 function filtr(source, items) {
@@ -247,25 +187,30 @@ async function signature(source) {
     const m = url.match(/github\.com\/([^/]+)\/([^/#?]+)/);
     if (!m) throw new Error('nejde rozpoznat GitHub repo');
     const api = `https://api.github.com/repos/${m[1]}/${m[2]}/releases/latest`;
-    const res = await fetch(api, {
+    const ghHeaders = {
+      'user-agent': 'LocalInference-hlidac/0.1',
+      accept: 'application/vnd.github+json',
+      ...(process.env.GITHUB_TOKEN ? { authorization: 'Bearer ' + process.env.GITHUB_TOKEN } : {}),
+    };
+    const releases = await fetch(`https://api.github.com/repos/${m[1]}/${m[2]}/releases/latest`, {
       signal: AbortSignal.timeout(20000),
-      headers: {
-        'user-agent': 'LocalInference-hlidac/0.1',
-        accept: 'application/vnd.github+json',
-        ...(process.env.GITHUB_TOKEN ? { authorization: 'Bearer ' + process.env.GITHUB_TOKEN } : {}),
-      },
+      headers: ghHeaders,
     });
-    if (res.ok) {
-      const data = await res.json();
-      return { sig: `release:${data.tag_name}:${data.published_at ?? ''}`, items: [] };
+    if (releases.ok) {
+      const data = await releases.json();
+      if (data.tag_name) return { sig: `release:${data.tag_name}:${data.published_at ?? ''}`, items: [] };
+    }
+    const tags = await fetch(`https://api.github.com/repos/${m[1]}/${m[2]}/tags?per_page=1`, {
+      signal: AbortSignal.timeout(20000),
+      headers: ghHeaders,
+    });
+    if (tags.ok) {
+      const data = await tags.json();
+      if (Array.isArray(data) && data[0]?.name) return { sig: `tag:${data[0].name}:${data[0].commit?.sha ?? ''}`, items: [] };
     }
     const commits = await fetch(`https://api.github.com/repos/${m[1]}/${m[2]}/commits?per_page=1`, {
       signal: AbortSignal.timeout(20000),
-      headers: {
-        'user-agent': 'LocalInference-hlidac/0.1',
-        accept: 'application/vnd.github+json',
-        ...(process.env.GITHUB_TOKEN ? { authorization: 'Bearer ' + process.env.GITHUB_TOKEN } : {}),
-      },
+      headers: ghHeaders,
     });
     if (!commits.ok) throw new Error(`GitHub API ${commits.status}`);
     const data = await commits.json();
@@ -278,16 +223,6 @@ async function signature(source) {
     const api = `https://huggingface.co/api/models/${m[1]}/${m[2]}`;
     const data = JSON.parse(await fetchText(api));
     return { sig: `hf:${data.sha ?? ''}:${data.lastModified ?? ''}`, items: [] };
-  }
-
-  if (source.typ === 'youtube') {
-    const items = filtr(source, parseYouTubeSearch(await fetchFeed(url)))
-      .filter((i) => {
-        const d = stariDnu(i.d);
-        return d == null || d <= 30;
-      })
-      .slice(0, 20);
-    return { sig: `yt:${hash(items.map(klic).join('|') || 'prazdno')}`, items };
   }
 
   if (source.typ === 'rss') {
@@ -323,36 +258,10 @@ for (const source of sources) {
     const { sig, items } = await signature(source);
 
     const drivejsiSeen = Array.isArray(previous?.seen) ? previous.seen : null;
-    const k = (i) => (source.typ === 'youtube' ? i.u : klic(i));
+    const k = (i) => klic(i);
     const vsechnyNove = drivejsiSeen ? items.filter((i) => !drivejsiSeen.includes(k(i))) : [];
     const nove = vsechnyNove.slice(0, 20);
     const seen = [...new Set([...(drivejsiSeen ?? []), ...items.map(k)])].slice(-300);
-
-    // YouTube: nová videa zařaď do trvalé fronty, ať se nemusí procházet znovu.
-    if (source.typ === 'youtube') {
-      const znam = new Set(videa.map((v) => v.id));
-      const dnes = new Date().toISOString().slice(0, 10);
-      for (const i of items) {
-        const id = videoId(i.u);
-        if (!id || znam.has(id)) continue;
-        videa.push({
-          id,
-          url: i.u,
-          nazev: i.t,
-          kanal: i.k ?? '',
-          zarizeni: source.id.replace(/^recenze-youtube-/, ''),
-          poprve: dnes,
-          vydano: vydanoDatum(i.d),
-          vydano_odhad: true,
-          stav: 'novy',
-          kvalita: null,
-          proc: '',
-        });
-        znam.add(id);
-        videaZmena = true;
-        if (!nove.some((n) => n.u === i.u)) nove.push(i);
-      }
-    }
 
     state[source.id] = {
       url: source.url,
@@ -395,7 +304,6 @@ for (const source of sources) {
 }
 
 fs.mkdirSync(outDir, { recursive: true });
-zapisVidea();
 const currentIds = new Set(sources.map((s) => s.id));
 const nextState = Object.fromEntries(Object.entries(state).filter(([id]) => currentIds.has(id)));
 fs.writeFileSync(stateFile, JSON.stringify(nextState, null, 2) + '\n');

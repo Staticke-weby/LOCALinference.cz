@@ -1,7 +1,7 @@
 ---
 title: "Function calling v praxi: schéma, parser a validace"
 description: "Jak v praxi zapnout tool calling u Qwen3.8 Flash Next, navrhnout schéma, ověřit argumenty a vyhnout se halucinovaným voláním."
-last_verified: 2026-11-10
+last_verified: 2026-12-26
 sidebar:
   label: Function calling v praxi
   order: 2
@@ -17,7 +17,7 @@ ne jen model.
 - **Model navrhne, aplikace provede.** Nikdy nenechte model volat
   přímo bez validace.
 - **Schéma držte úzké** — méně polí, jasné typy, povinné údaje.
-- **Ve vLLM zapněte tool parser** a ověřte, že výstup je strukturovaný.
+- **V referenčním enginu ověřte tool calling a parser** a že výstup je strukturovaný.
 - **Každé volání logujte** a u citlivých akcí vyžádejte potvrzení.
 
 ## Schéma
@@ -46,14 +46,18 @@ Příklad:
 }
 ```
 
-## vLLM
+## Nastavení v referenčním enginu
 
-Qwen3.8 Flash Next používá ve vLLM přepínače:
+Qwen3.8 Flash Next tool calling podporuje. Použijte **referenční engine
+platformy** — [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/),
+nebo [oMLX](/enginy/omlx/) — a jeho OpenAI-kompatibilní endpoint.
+Přesné přepínače pro tool parser se liší podle verze enginu; jsou
+v oficiální dokumentaci příslušného enginu (Basalt, Halogen, oMLX)
+a ověřte je na jednom jednoduchém nástroji.
 
-```bash
---enable-auto-tool-choice
---tool-call-parser qwen3_coder
-```
+Starší enginy (vLLM s `--tool-call-parser`, llama.cpp s `--jinja`)
+řeší totéž, ale nejsou referenční cesta webu — jejich nastavení se
+může měnit mezi verzemi a do katalogu se nepromítá.
 
 Bez parseru může model vrátit text, který vypadá jako JSON, ale není
 to strukturované volání. Ověřte to na jednoduchém nástroji.
@@ -170,6 +174,5 @@ Agent, který běží 40 kroků, není důkaz kvality. Často je to známka,
 ## Zdroje
 
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
-- [vLLM — tool calling](https://docs.vllm.ai/en/latest/features/tool_calling.html)
-- [vLLM recipes — Qwen3.8 Flash Next](https://recipes.vllm.ai/Qwen/Qwen3.8-Flash-Next)
+- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy
 - [OWASP — LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/)

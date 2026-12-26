@@ -1,25 +1,25 @@
 ---
 title: "NVFP4: co to je a proč se používá na DGX Spark"
-description: "NVFP4 je 4bitový formát NVIDIA pro běh modelů na Blackwellu. Vysvětlíme, co znamená pro Qwen3.8 Flash Next, kde se liší od GGUF a kdy kvalita bolí."
-last_verified: 2026-11-10
+description: "NVFP4 je 4bitový formát NVIDIA pro běh modelů na Blackwellu. Vysvětlíme, co znamená pro Qwen3.8 Flash Next, jak se liší od balíků Halogenu a oMLX a kdy kvalita bolí."
+last_verified: 2026-12-26
 sidebar:
   label: NVFP4
   order: 8
 ---
 
 **NVFP4** je 4bitový číselný formát NVIDIA pro běh modelů v nízké
-přesnosti. Na DGX Spark je to nativní cesta, jak dostat Qwen3.8 Flash
-Next do 128 GB a přitom neztratit příliš kvality. Není to ale univerzální
-formát — mimo NVIDIA hardware nefunguje.
+přesnosti. Na DGX Spark je referenční balík Basaltu `NVFP4-DQ6_K`
+s int8 KV cache. Není to univerzální formát — mimo NVIDIA hardware
+nefunguje.
 
 ## Rychlá odpověď
 
 - **NVFP4 = 4 bity na váhu** plus sdílené škálování po blocích, které
   drží rozsah hodnot.
 - **Qwen3.8 Flash Next v NVFP4 má ~101 GB**, takže na 128GB boxu
-  zbyde ~27 GB na KV cache a režii.
-- **Je vázaný na NVIDIA Blackwell** a engine, který ho podporuje
-  (typicky vLLM). Na Strix Halo nebo Macu ho nespustíte.
+  zbyde zhruba 27 GB na KV cache a režii.
+- **Je vázaný na NVIDIA Blackwell** a referenční engine
+  [Basalt](/enginy/basalt/). Na Strix Halo nebo Macu ho nespustíte.
 
 ## Co to je
 
@@ -33,19 +33,19 @@ naivní zaokrouhlení každé hodnoty zvlášť.
 Prakticky to znamená: méně bitů na váhu, ale režie na škály. Proto
 výsledná velikost není přesně čtvrtina BF16, ale o něco víc.
 
-## Srovnání formátů
+## Srovnání referenčních balíků
 
-| Formát | Bity | Qwen3.8 FN | Hardware | Engine | Přenositelnost |
-|---|---:|---:|---|---|---|
-| **NVFP4** | 4 | ~101 GB | NVIDIA Blackwell | vLLM | jen NVIDIA |
-| **FP8** | 8 | ~176 GB | NVIDIA, AMD | vLLM, SGLang | širší |
-| **GGUF Q4_K_M** | 4 | ~95 GB | CPU, GPU | llama.cpp | vysoká |
-| **MLX 4bit** | 4 | ~88 GB | Apple Silicon | MLX | jen Apple |
+| Platforma / engine | Balík | Qwen3.8 FN | Hardware | Přenositelnost |
+|---|---|---:|---|---|
+| **Basalt** | `NVFP4-DQ6_K` + int8 KV | ~101 GB | NVIDIA Blackwell | jen NVIDIA |
+| **Halogen** | výchozí `v2` `.hgn` (+ ngram, drafter) | ~62,1 GiB váhy + 47,7 GiB ngram (paged) | AMD gfx1151 | jen AMD gfx1151, Linux |
+| **oMLX** | `oQ4e-mtp` | 100,3 GiB (107,67 GB) | Apple Silicon | jen Apple |
+| **GGUF Q4** (mimo katalog) | 4bitová kvantizace | ~90–100 GB | CPU, GPU | přenosná |
 
-Čísla jsou orientační a pocházejí z model cardů a receptů, ne z našeho
-měření. Liší se podle verze kvantizace a toho, co je součástí souboru.
+Čísla jsou orientační a pocházejí z dokumentace enginů a model cardů,
+ne z našeho měření.
 
-## Proč 101 GB a ne 88 GB
+## Proč ~101 GB
 
 Kdyby šlo jen o 180 miliard parametrů × 0,5 bajtu, vyšlo by ~90 GB.
 Jenže Qwen3.8 Flash Next má 125B hlavní model, 51B N-gram embedding
@@ -54,19 +54,19 @@ je výsledek kolem 101 GB. Po načtení na 128GB boxu zbývá zhruba
 **27 GB** na [KV cache](/slovnik/pamet/kv-cache/), aktivace a systém.
 
 To stačí na 128k kontext, ale ne na mnoho dlouhých dotazů najednou.
-Když potřebujete víc souběžnosti, snižte kontext nebo kvantizujte
+Když potřebujete víc souběžnosti, snižte kontext nebo použijte int8
 KV cache.
 
 ## Kde se potká
 
-- **[vLLM](/slovnik/software/vllm/)** na DGX Spark — oficiální recept
-  pro Qwen3.8 Flash Next.
+- **[Basalt](/enginy/basalt/) 0.11.0** na DGX Spark — referenční balík
+  `NVFP4-DQ6_K`.
 - **Blackwell GPU** — formát je vázaný na hardware NVIDIA.
-- **RTX Spark** — CUDA má, ale podpora NVFP4 závisí na verzi enginu
-  a Windows ARM64 portu.
+- **RTX Spark** — Basalt pro Windows Arm64 (CUDA 13.4+ / R616);
+  čísla z N1X zatím chybí.
 
-Na Strix Halo NVFP4 neběží; tam se používá [GGUF](/slovnik/software/gguf/)
-kvantizace. Na Macu zase MLX 4bit.
+Na Strix Halo NVFP4 neběží; tam je referenční Halogen se svým `.hgn`
+formátem. Na Macu oMLX s MLX kvantizací.
 
 ## Kde je kompromis
 
@@ -83,9 +83,8 @@ kvantizace. Na Macu zase MLX 4bit.
 - **Máte Strix Halo nebo Mac** — formát tam neběží.
 - **Potřebujete maximální přesnost** — např. právní text, lékařské
   záznamy, finanční výpočty.
-- **Nemáte engine s podporou NVFP4** — starší vLLM nebo jiný runtime.
-- **Potřebujete přenést model mezi platformami** — vezměte GGUF nebo
-  FP8.
+- **Potřebujete přenést model mezi platformami** — vyberte balík
+  cílové platformy: Halogen v2 (AMD) nebo oQ4e-mtp (Apple).
 
 ## Jak ověřit kvalitu
 
@@ -98,14 +97,14 @@ kvantizace. Na Macu zase MLX 4bit.
 ## Kudy dál
 
 - [Co je kvantizace](/slovnik/software/kvantizace/) — obecný princip.
-- [Co je GGUF](/slovnik/software/gguf/) — varianta pro llama.cpp.
-- [Co je vLLM](/slovnik/software/vllm/) — engine, který NVFP4 používá.
+- [Co je GGUF](/slovnik/software/gguf/) — formát starých enginů.
+- [Basalt](/enginy/basalt/) — referenční engine, který NVFP4 používá.
 - [Co je KV cache](/slovnik/pamet/kv-cache/) — co zbývá po načtení.
 - [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — kolik zabere.
 
 ## Zdroje
 
-- [vLLM recipes — Qwen3.8 Flash Next](https://recipes.vllm.ai/Qwen/Qwen3.8-Flash-Next)
+- [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt)
 - [NVIDIA — Qwen3.8 Flash Next FP4 Local](https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local)
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
 - [NVIDIA — DGX Spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/)

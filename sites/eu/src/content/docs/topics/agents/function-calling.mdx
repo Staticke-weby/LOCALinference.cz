@@ -1,7 +1,7 @@
 ---
 title: "Function calling in practice: schema, parser and validation"
 description: "How to switch on tool calling for Qwen3.8 Flash Next, design the schema, validate the arguments and avoid hallucinated calls."
-last_verified: 2026-11-11
+last_verified: 2026-12-26
 ---
 
 **Function calling** is the model's ability to ask for a function to be
@@ -15,8 +15,7 @@ validation decide the outcome, not the model alone.
   call anything directly without validation.
 - **Keep the schema narrow** — fewer fields, clear types, required
   values.
-- **Switch on the tool parser in vLLM** and verify that the output is
-  structured.
+- **Switch on the tool parser in your reference engine** (Basalt, Halogen or oMLX) and verify that the output is structured.
 - **Log every call** and require confirmation for sensitive actions.
 
 ## The schema
@@ -45,17 +44,20 @@ Example:
 }
 ```
 
-## vLLM
+## The reference engines
 
-In vLLM, Qwen3.8 Flash Next uses these switches:
+The reference engines for this site — [Basalt](/engines/basalt/) on
+NVIDIA, [Halogen](/engines/halogen/) on AMD gfx1151 (native Linux
+only) and [oMLX](/engines/omlx/) on Apple Silicon — serve an
+OpenAI-compatible API with tool calling. Exact switches and
+configuration keys differ by engine and version; check the engine's
+documentation and the pack's model card.
 
-```bash
---enable-auto-tool-choice
---tool-call-parser qwen3_coder
-```
+Without a tool parser the model may return text that looks like JSON
+but is not a structured call. Verify it on a simple tool.
 
-Without the parser the model may return text that looks like JSON but
-is not a structured call. Verify it on a simple tool.
+Other engines (vLLM, llama.cpp, Ollama, LM Studio, SGLang) are **not
+the reference route** on this site.
 
 ## Validation and retry
 
@@ -173,6 +175,7 @@ that it went round in circles.
 ## Sources
 
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
-- [vLLM — tool calling](https://docs.vllm.ai/en/latest/features/tool_calling.html)
-- [vLLM recipes — Qwen3.8 Flash Next](https://recipes.vllm.ai/Qwen/Qwen3.8-Flash-Next)
+- [Basalt — documentation](https://github.com/jesdga95/basalt/tree/main/docs)
+- [Halogen — repository](https://github.com/peonist-ai/halogen-flash-server)
+- [oMLX — repository](https://github.com/jundot/omlx)
 - [OWASP — LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/)

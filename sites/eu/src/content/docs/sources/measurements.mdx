@@ -1,16 +1,20 @@
 ---
 title: "Measurements: local AI performance data"
-description: "Measured local AI performance: Qwen3.8 Flash Next, image and video generation on 128GB devices, with configuration and source."
-last_verified: 2026-11-05
+description: "Measured local AI performance for Qwen3.8 Flash Next and the first-wave models on 128GB devices, with reference engine, pack, configuration and source."
+last_verified: 2026-12-26
 ---
 
 We collect public measurements rather than running our own. Each entry
-has a device, model, quantization, engine, context and source.
+has a device, model, reference engine and its version, pack, context
+and source.
 
 ## What is in the table
 
-- **Qwen3.8 Flash Next** — decode, prefill, TTFT and context on DGX
-  Spark, Strix Halo, RTX Spark and Mac.
+- **First-wave models** — Qwen3.8 Flash Next, Qwen4-35B-A3B and
+  Qwen3.8-27B on DGX Spark, Strix Halo, Gorgon Halo, RTX Spark and Mac.
+- **Reference engine only** — Basalt on NVIDIA, Halogen on AMD gfx1151
+  and oMLX on Apple Silicon. Other engines are not used in the
+  catalogue.
 - **Image generation** — Z-Image, FLUX and Qwen-Image.
 - **Video and 3D** — Wan, LTX, HunyuanVideo and TRELLIS.2.
 
@@ -19,6 +23,12 @@ has a device, model, quantization, engine, context and source.
 - **Raw values first.** We show the configuration before any comparison.
 - **Ranges, not one number.** When sources disagree, both are shown.
 - **No normalisation without a formula.** Calculated values are marked.
+- **Engine version matters.** Basalt between versions can change
+  performance by tens of percent; every record names its version and
+  pack.
+- **Missing data is stated.** For example, there is no upstream Basalt
+  community run of Qwen3.8 Flash Next on RTX Spark as of 26 December
+  2026.
 
 Every figure on this site links to its source and carries a date, so
 you can check it without leaving the page.
@@ -26,5 +36,6 @@ you can check it without leaving the page.
 ## Where next
 
 - [Model](/models/qwen3-8-flash-next/) — context and memory.
+- [Engines](/engines/) — Basalt, Halogen and oMLX.
 - [Devices](/devices/compare/) — bandwidth by device.
 - [What we do not know](/sources/what-we-dont-know/) — gaps.

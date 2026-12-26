@@ -34,8 +34,9 @@ function cislo(v: number | null, jednotka: string): string {
       <tr>
         {showZarizeni && <th>Zařízení</th>}
         {showModel && <th>Model</th>}
-        <th>Kvantizace</th>
+        <th>Balík</th>
         <th>Engine</th>
+        <th>Fixtura</th>
         <th>Kontext</th>
         <th>TTFT</th>
         <th>Prefill</th>
@@ -50,9 +51,10 @@ function cislo(v: number | null, jednotka: string): string {
         <tr>
           {showZarizeni && <td>{nazevZarizeni(m.zarizeni)}</td>}
           {showModel && <td>{nazevModelu(m.model)}</td>}
-          <td>{m.kvantizace}</td>
-          <td>{m.engine}{m.engine_verze ? ` ${m.engine_verze}` : ''}</td>
-          <td class="li-cislo">{m.kontext ? `${formatCislo(m.kontext)}` : '—'}</td>
+          <td>{m.balik}</td>
+          <td>{m.engine} {m.engine_verze}</td>
+          <td>{m.fixtura}</td>
+          <td class="li-cislo">{m.kontext ? `${formatCislo(m.kontext)}` : '-'}</td>
           <td class="li-cislo">{cislo(m.ttft_ms, 'ms')}</td>
           <td class="li-cislo">{cislo(m.prefill_toks, 'tok/s')}</td>
           <td class="li-cislo">{mereniRychlost(m)}</td>

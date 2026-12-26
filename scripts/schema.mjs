@@ -60,6 +60,8 @@ export const zarizeni = z.object({
     .optional(),
   cpu: z.string().min(1),
   gpu: z.string().min(1),
+  platforma: z.enum(['nvidia', 'amd-gfx1151', 'apple-silicon']),
+  engine: z.enum(['basalt', 'halogen', 'omlx']),
   os: z.array(z.string().min(1)).min(1),
   software: z.array(z.string().min(1)).min(1),
   prikon_w: z.number().positive().nullable(),
@@ -137,10 +139,51 @@ export const rtxNotebookOem = strixHaloOem;
 
 export const rtxMiniOem = strixHaloOem;
 
+export const engineId = z.enum(['basalt', 'halogen', 'omlx']);
+
+export const engineZaznam = z.object({
+  id: engineId,
+  nazev: z.string().min(2),
+  platforma: z.enum(['nvidia', 'amd-gfx1151', 'apple-silicon']),
+  licence: z.string().min(2),
+  licence_url: url.optional(),
+  verze: z.string().min(1),
+  verze_vydano: datum.nullable().optional(),
+  web: url,
+  repo: url.optional(),
+  dokumentace: url.optional(),
+  stranka: z.string().min(1),
+  poznamka: z.string().min(2),
+  pozadavky: z.string().min(2).optional(),
+  zdroje: z.array(url).min(1),
+  overeno: datum,
+});
+
+export const balik = z.object({
+  engine: engineId,
+  nazev: z.string().min(1),
+  format: z.string().min(1).optional(),
+  vahy_gb: z.number().positive().nullable(),
+  bpw: z.number().positive().nullable().optional(),
+  min_ram_gb: z.number().positive().nullable().optional(),
+  referencni: z.boolean().default(false),
+  zdroj: url.optional(),
+  poznamka: z.string().optional(),
+});
+
+export const podporaEnginu = z.object({
+  ano: z.boolean(),
+  balik: z.string().min(1).nullable().optional(),
+  od_verze: z.string().min(1).nullable().optional(),
+  poznamka: z.string().optional(),
+});
+
 export const model = z.object({
   id,
   nazev: z.string().min(2),
   vyrobce: z.string().min(1),
+  verze: z.string().min(1),
+  revize: z.string().nullable().optional(),
   architektura: z.enum(['MoE', 'dense']),
   parametry_celkem_b: z.number().positive(),
   parametry_aktivni_b: z.number().positive(),
@@ -161,15 +204,12 @@ export const model = z.object({
     .optional(),
   modality: z.array(z.string().min(1)).min(1),
   licence: z.string().min(1),
-  kvantizace: z
-    .array(
-      z.object({
-        nazev: z.string().min(1),
-        vahy_gb: z.number().positive().nullable(),
-        engine: z.string().min(1).nullable(),
-      }),
-    )
-    .default([]),
+  baliky: z.array(balik).min(1),
+  podpora: z.object({
+    basalt: podporaEnginu,
+    halogen: podporaEnginu,
+    omlx: podporaEnginu,
+  }),
   role: z.enum(['minimum', 'vyssi', 'special']),
   stav: z.enum(['doporuceny', 'pod-hranici', 'jen-pro-velke', 'referencni']),
   stranka: z.string().optional(),
@@ -182,9 +222,12 @@ export const mereni = z.object({
   datum,
   zarizeni: id,
   model: id,
+  model_verze: z.string().min(1),
   kvantizace: z.string().min(1),
-  engine: z.string().min(1),
-  engine_verze: z.string().nullable(),
+  balik: z.string().min(1),
+  engine: engineId,
+  engine_verze: z.string().min(1),
+  fixtura: z.enum(['kod', 'proza', 'konverzace', 'json', 'agregat', 'prefill', 'mix']),
   kontext: z.number().positive().nullable(),
   kontext_strop: z.number().positive().nullable(),
   ttft_ms: z.number().nonnegative().nullable(),
@@ -223,7 +266,7 @@ export const zdroj = z.object({
   id,
   nazev: z.string().min(2),
   url,
-  typ: z.enum(['rss', 'github', 'hf', 'html', 'api', 'youtube']),
+  typ: z.enum(['rss', 'github', 'hf', 'html', 'api']),
   co_sledujeme: z.array(z.string().min(1)).min(1),
   filtr: z.array(z.string().min(1)).optional(),
   frekvence: z.enum(['denne', 'tydne', 'mesicne', 'ctvrtletne']),
@@ -258,7 +301,7 @@ export const tema = z.object({
 
 export const zmena = z.object({
   datum,
-  typ: z.enum(['cena', 'model', 'mereni', 'zdroj', 'obsah']),
+  typ: z.enum(['cena', 'model', 'mereni', 'zdroj', 'obsah', 'engine']),
   titulek: z.string().min(3),
   co_se_zmenilo: z.string().min(3),
   dotcene_stranky: z.array(z.string().min(1)).default([]),

@@ -1,7 +1,7 @@
 ---
 title: "128GB devices: what runs and what it costs"
-description: "Seven turnkey machines for local AI: 128GB and 192GB, memory, bandwidth, US list prices and what they run. No retailer links."
-last_verified: 2026-11-05
+description: "Seven turnkey machines for local AI: 128GB and 192GB, memory, bandwidth, US list prices and the reference engine for each platform. No retailer links."
+last_verified: 2026-12-26
 ---
 
 import TabulkaZarizeniEn from '../../../components/TabulkaZarizeniEn.astro';
@@ -23,20 +23,34 @@ has to fit on one machine, including KV cache and a useful context.
 
 ## What runs on them
 
-The model this site is built around is **Qwen3.8 Flash Next**. It fits
-on every device in the table at 4-bit or NVFP4, with a recommended
-operating context of 128K tokens.
+The catalogue has a small, multi-model first wave: **Qwen3.8 Flash
+Next** as the baseline, **Qwen4-35B-A3B** as the fast MoE and
+**Qwen3.8-27B** as the dense compromise. All three are supported by the
+three reference engines.
 
-Some devices are faster than others. CUDA machines generally beat
-ROCm and Metal on prefill; Apple Silicon is the quietest and most
-efficient. The [model page](/models/qwen3-8-flash-next/) explains the
-trade-offs, and each device page lists the measured numbers we have.
+Each platform has **one reference engine**:
+
+| Platform | Devices | Reference engine |
+|---|---|---|
+| NVIDIA | DGX Spark, RTX Spark mini, RTX Spark notebook | [Basalt](/engines/basalt/) |
+| AMD gfx1151 | Strix Halo, Gorgon Halo 192 GB | [Halogen](/engines/halogen/) — native Linux only |
+| Apple Silicon | Mac Studio, MacBook Pro | [oMLX](/engines/omlx/) |
+
+Other engines (vLLM, llama.cpp, Ollama, LM Studio, TensorFold and
+forks) are not the reference route on this site. The
+[model page](/models/qwen3-8-flash-next/) explains the trade-offs, and
+each device page lists the reference engine and the measured numbers
+we have.
 
 ## Where the limits are
 
 - **Long context** costs memory and speed. 128K is a working point,
-  262K is the ceiling.
+  262K is the ceiling for Qwen3.8 Flash Next; Qwen4-35B-A3B has a 1M
+  ceiling and Qwen3.8-27B 262K.
 - **Concurrency** is limited by memory bandwidth. One box is for one to
   four users, not a department.
 - **Availability** differs by country. This edition does not link to
   retailers.
+- **Missing numbers are stated:** upstream Basalt performance for RTX
+  Spark is not available yet; Halogen figures for 0.24.2 still need
+  re-measuring.

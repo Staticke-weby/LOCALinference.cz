@@ -1,28 +1,37 @@
 ---
 title: "Why MoE: sparse models on one box"
-description: "Mixture-of-experts models activate only a few parameters per token. Why that makes 180B models practical on 128 GB."
-last_verified: 2026-11-05
+description: "Mixture-of-experts models activate only a few parameters per token. Why that makes 180B models practical on 128 GB and how the first-wave models differ."
+last_verified: 2026-12-26
 ---
 
 A **mixture-of-experts (MoE)** model has many parameters but activates
-only a few per token. Qwen3.8 Flash Next has 180B parameters in total
-and activates **6B per token**.
+only a few per token. **Qwen3.8 Flash Next** has 180B parameters in
+total and activates **6B per token**. **Qwen4-35B-A3B** has 35B in
+total and about 3B active per token.
 
 ## Why it matters
 
-- **Memory** still has to hold all weights: about 100 GB at 4-bit.
-- **Compute per token** is closer to a 6B model, so decode is faster.
+- **Memory** still has to hold all weights: about 101 GB for
+  Qwen3.8 Flash Next on Basalt, about 20 GB for Qwen4-35B-A3B.
+- **Compute per token** is closer to the active parameter count, so
+  decode is faster.
 - **Bandwidth** still limits decode: each token reads the active
   experts, not the whole model.
 
 ## The trade-off
 
 MoE is efficient at inference but needs more memory than a dense model
-of the same active size. That is exactly why 128 GB is the minimum:
-enough memory for the weights, with room for KV cache.
+of the same active size. **Qwen3.8-27B** is the dense model in the
+first wave: all 27B parameters are active for every token, so it fits
+in a small footprint but serves fewer concurrent users at speed.
+
+That is exactly why 128 GB is the minimum for the baseline: enough
+memory for the weights, with room for KV cache.
 
 ## Where next
 
-- [Model](/models/qwen3-8-flash-next/)
+- [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/)
+- [Qwen4-35B-A3B](/models/qwen4-35b-a3b/)
+- [Qwen3.8-27B](/models/qwen3-8-27b/)
 - [How it works](/getting-started/how-it-works/)
 - [Dictionary](/dictionary/performance/decode/)

@@ -1,7 +1,7 @@
 ---
 title: "pi: minimální agent do terminálu s lokálním modelem"
-description: "pi je malý coding agent pro terminál. Připojíte ho k llama.cpp routeru, Ollama nebo vLLM a rozšíříte podle sebe. Instalace, config a limity."
-last_verified: 2026-11-11
+description: "pi je malý coding agent pro terminál. Připojíte ho k referenčnímu enginu platformy (Basalt, Halogen, oMLX) přes OpenAI endpoint. Instalace, config a limity."
+last_verified: 2026-12-26
 sidebar:
   hidden: true
 ---
@@ -13,8 +13,9 @@ snadno připojí k lokálnímu modelu a snadno se rozšíří.
 ## Rychlá odpověď
 
 - **MIT, terminál, macOS/Linux/Windows.** Node 22.19+.
-- **Lokální model:** llama.cpp router, Ollama, LM Studio, vLLM
-  přes `models.json`.
+- **Lokální model:** referenční engine platformy ([Basalt](/enginy/basalt/),
+  [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/)) přes `models.json`;
+  v dokumentaci najdete i starší llama.cpp router, Ollamu nebo vLLM.
 - **Silná stránka:** jednoduchost a rozšiřitelnost.
 - **Slabina:** žádné GUI, žádná týmová správa, schvalování záleží
   na konfiguraci.
@@ -28,48 +29,30 @@ RPC a TypeScript SDK. Používá se i jako základ dalších nástrojů
 
 ## Připojení lokálního modelu
 
-**llama.cpp router** je nejpřímější cesta:
-
-```bash
-llama-server \
-  --models-dir ~/models \
-  --no-models-autoload \
-  --jinja \
-  --host 127.0.0.1 \
-  --port 8080 \
-  -ngl 999 \
-  -c 32768
-```
-
-Pak v pi:
-
-```text
-/login llama.cpp
-/llama
-/model
-```
-
-`--jinja` zapíná chat template a tool calling. Bez něj model
-nebude volat nástroje správně. `--models-dir` ukáže na složku
-s GGUF soubory; `--no-models-autoload` drží načítání pod kontrolou.
-
-**Ollama nebo vLLM** přes `models.json`:
+**Referenční engine platformy** je nejjednodušší cesta: vystaví
+OpenAI-kompatibilní API a pi se k němu připojí přes `models.json`.
 
 ```json
 {
   "providers": {
-    "ollama": {
-      "baseUrl": "http://localhost:11434/v1",
+    "lokalni": {
+      "baseUrl": "http://127.0.0.1:8000/v1",
       "api": "openai-completions",
-      "apiKey": "ollama",
-      "models": [{ "id": "qwen3.5:27b" }]
+      "apiKey": "lokalni",
+      "models": [{ "id": "qwen3.8-flash-next" }]
     }
   }
 }
 ```
 
-Klíč `apiKey` je u Ollamy formální; server ho ignoruje. U vLLM
-použijte skutečný token, pokud ho server vyžaduje.
+Podle platformy zadejte endpoint referenčního enginu: **Basalt** podle
+konfigurace `basalt serve`, **Halogen** na `http://127.0.0.1:8731/v1`
+(API klíč), **oMLX** na `http://127.0.0.1:8000/v1`.
+
+Starší enginy (llama.cpp router s `--jinja` a GGUF, Ollama na `:11434`,
+vLLM) pi také připojí, ale nejsou referenční cesta webu a jejich čísla
+se do katalogu nepřenášejí. Bez správného chat template a tool parseru
+model nebude volat nástroje správně.
 
 ## Instalace
 
@@ -146,8 +129,7 @@ Do promptu nedávejte tokeny a klíče.
   workspace.
 - [MausBot](/temata/agenti/nastroje/mausbot/) — desktop s kartami.
 - [OpenClaw](/temata/agenti/nastroje/openclaw/) — gateway.
-- [LM Studio](/temata/agenti/nastroje/lm-studio/) — server pro model.
-- [llama.cpp](/slovnik/software/llamacpp/) — engine.
+- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
 - [Function calling](/slovnik/software/function-calling/) — nástroje.
 - [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — model.
 

@@ -1,7 +1,7 @@
 ---
 title: "Kde provozovat agenty: harnessy, workspace a gateway"
 description: "Přehled nezávislých nástrojů pro běh lokálních agentů: pi, omp, OpenCode, OpenChamber, MausBot, OpenClaw, Hermes a Herdr. Bez velkých poskytovatelů."
-last_verified: 2026-11-11
+last_verified: 2026-12-26
 sidebar:
   label: Kde provozovat agenty
   order: 6
@@ -29,7 +29,7 @@ kód, a neporovnává nástroje velkých poskytovatelů.
 | Vrstva | Co dělá | Příklad |
 |---|---|---|
 | **Model** | generuje tokeny | Qwen3.8 Flash Next |
-| **Engine** | obsluhuje model a API | vLLM, llama.cpp |
+| **Engine** | obsluhuje model a API | [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) |
 | **Harness** | vede smyčku a volá nástroje | pi, omp, OpenCode |
 | **Workspace** | ukazuje session a diff | OpenChamber |
 | **Nástroj** | čte soubor, spouští test | funkce nebo MCP server |
@@ -100,38 +100,37 @@ Když neumí připojit lokální endpoint, do tohoto článku nepatří.
 ## Lokální endpoint v praxi
 
 Většina harnessů mluví OpenAI protokolem. Stačí jim base URL,
-klíč a model ID:
+klíč a model ID. Použijte **referenční engine platformy**:
 
-**Ollama:**
+**Basalt (NVIDIA — DGX Spark, RTX Spark):**
 
 ```text
-base URL: http://localhost:11434/v1
-model: qwen3.5:27b
-klíč: nechat prázdné
+base URL: podle konfigurace `basalt serve` (viz návod)
+model: Qwen3.8-Flash-Next (balík NVFP4-DQ6_K)
+klíč: nechat prázdné / podle konfigurace
 ```
 
-**vLLM:**
+**Halogen (AMD gfx1151 — Strix/Gorgon Halo, nativní Linux):**
 
-```bash
-vllm serve Qwen/Qwen3.8-Flash-Next \
-  --port 8000 --max-model-len 32768
+```text
+base URL: http://127.0.0.1:8731/v1
+model: Qwen3.8 Flash Next (výchozí v2 checkpoint)
+klíč: API klíč podle konfigurace
 ```
+
+**oMLX (Apple Silicon — Mac Studio, MacBook Pro):**
 
 ```text
 base URL: http://127.0.0.1:8000/v1
-model: Qwen/Qwen3.8-Flash-Next
+model: Qwen3.8-Flash-Next-oQ4e-mtp
+klíč: podle konfigurace
 ```
 
-**llama.cpp:**
-
-```bash
-llama-server -m model.gguf --jinja \
-  --host 127.0.0.1 --port 8080 -ngl 999 -c 32768
-```
-
-`--jinja` je důležitý: bez něj model nedostane správný chat
-template a tool calling se rozpadne. U všech tří platí, že model
-musí tool calling opravdu umět; ne každý GGUF ho má.
+Starší enginy (Ollama na `:11434`, vLLM na `:8000`, llama.cpp
+`llama-server` na `:8080` s `--jinja`) jsou jiná cesta, ne referenční
+engine webu; harness je připojí stejně přes OpenAI endpoint, ale jejich
+čísla a balíky do katalogu nepatří. U všech platí, že model musí tool
+calling opravdu umět.
 
 ## Jak vypadá smyčka
 
@@ -152,8 +151,10 @@ před první užitečnou větou.
 Lokální model v harnessu selhává nejčastěji na třech místech:
 
 **1. Chat template.** Model dostane text bez správných značek a
-neví, kde je systémová zpráva. U llama.cpp to řeší `--jinja`;
-u vLLM se template načte z modelu. Když model odpovídá mimo
+neví, kde je systémová zpráva. U referenčních enginů (Basalt, Halogen,
+oMLX) se šablona načte z modelu nebo podle oficiální dokumentace
+enginu; u starších enginů to řeší `--jinja` u llama.cpp nebo
+`--chat-template` u vLLM. Když model odpovídá mimo
 formát nebo ignoruje instrukce, začněte tady.
 
 **2. Parser nástrojů.** Model vrátí JSON v textu, ale harness
@@ -184,9 +185,11 @@ model zvládne jedno volání spolehlivě, zvládne i smyčku.
 ### pi
 
 Minimalistický agent v terminálu, MIT, od Earendil Works. Umí
-llama.cpp router, Ollama, LM Studio, vLLM i SGLang přes
-`models.json`. Silný je v jednoduchosti: snadno se rozšíří a dá se
-použít i jako SDK. Podrobnosti v [podstránce pi](/temata/agenti/nastroje/pi/).
+lokální OpenAI-kompatibilní endpointy (referenční Basalt, Halogen,
+oMLX) a v dokumentaci i starší llama.cpp router, Ollamu, LM Studio
+nebo vLLM přes `models.json`. Silný je v jednoduchosti: snadno se
+rozšíří a dá se použít i jako SDK. Podrobnosti v
+[podstránce pi](/temata/agenti/nastroje/pi/).
 
 ### omp
 
@@ -201,18 +204,21 @@ Open-source terminálový coding agent, na kterém stojí OpenChamber.
 Podporuje providers včetně lokálních endpointů. Podrobnosti
 v [podstránce OpenCode a OpenChamber](/temata/agenti/nastroje/opencode-a-openchamber/).
 
-## Model runnery
+## Model runnery a referenční enginy
 
-Ne každý nástroj je harness. **LM Studio** a **Hermes Desktop**
-dávají model a OpenAI server, ale nevedou smyčku samy.
+Referenční engine platformy ([Basalt](/enginy/basalt/),
+[Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/)) je vrstva, která
+model obsluhuje a dává OpenAI API. Ostatní nástroje typu **LM Studio**
+a **Hermes Desktop** jsou starší runnery mimo referenční strategii:
 
 - [LM Studio](/temata/agenti/nastroje/lm-studio/) — GUI, server
-  na `:1234`, tool use a MCP; agent se k němu připojí.
+  na `:1234`, tool use a MCP; není referenční engine webu.
 - [Hermes Desktop](/temata/agenti/nastroje/hermes-desktop/) —
-  jednoklikový llama.cpp, katalog modelů a 64k minimum.
+  starší runner nad llama.cpp, katalog modelů a 64k minimum; není
+  referenční engine webu.
 
-Když chcete agenta, potřebujete ještě harness. Když chcete jen
-lokální API pro svůj kód, stačí runner.
+Když chcete agenta, potřebujete harness nad referenčním enginem.
+Když chcete jen lokální API pro svůj kód, stačí referenční engine.
 
 ## Desktopové workspace
 
@@ -236,16 +242,18 @@ Xorg, Wayland ne. Podrobnosti v
 
 ### OpenClaw
 
-Gateway, který zpřístupní agenta z chatů. Umí lokální Ollama
-a OpenAI endpoint. Výchozí nastavení shellu je benevolentní;
+Gateway, který zpřístupní agenta z chatů. Umí OpenAI-kompatibilní
+endpoint lokálních referenčních enginů (Basalt, Halogen, oMLX);
+dokumentace zmiňuje i starší Ollamu. Výchozí nastavení shellu je benevolentní;
 licence se v dokumentaci rozchází (MIT vs. Apache-2.0). Podrobnosti
 v [podstránce OpenClaw](/temata/agenti/nastroje/openclaw/).
 
 ### Hermes
 
 Self-hosted asistent a gateway od Nous Research. Připojí libovolný
-OpenAI kompatibilní endpoint, včetně Ollama, vLLM a llama.cpp.
-Pro agentní práci vyžaduje aspoň 64k kontextu. Má desktop preview,
+OpenAI kompatibilní endpoint — na zařízeních katalogu referenční
+Basalt, Halogen nebo oMLX (dokumentace zmiňuje i starší Ollama, vLLM
+a llama.cpp). Pro agentní práci vyžaduje aspoň 64k kontextu. Má desktop preview,
 kanály a schvalování příkazů. Podrobnosti v
 [podstránce Hermes](/temata/agenti/nastroje/hermes/).
 
@@ -323,7 +331,9 @@ harness nekonkuruje modelu o GPU, ale může konkurovat o CPU a disk.
 Firma chce agenta na extrakci faktur. Postup:
 
 1. **Harness:** OpenCode nebo pi v kontejneru bez sítě.
-2. **Model:** Qwen3.8 Flash Next přes vLLM na 128GB boxu.
+2. **Model:** Qwen3.8 Flash Next přes referenční engine ([Basalt](/enginy/basalt/)
+   na NVIDIA boxu, [Halogen](/enginy/halogen/) na Strix Halo s Linuxem,
+   [oMLX](/enginy/omlx/) na Macu).
 3. **Nástroje:** čtení PDF, OCR, zápis JSON.
 4. **Oprávnění:** read-only vstup, výstup do jednoho adresáře.
 5. **Schválení:** zápis do účetnictví kartou.
@@ -448,4 +458,5 @@ text vám je nevyvrátí; jen říká, že lokální cesta jde i bez nich.
 - [OpenClaw](https://github.com/openclaw/openclaw)
 - [Hermes Agent — dokumentace](https://hermes-agent.nousresearch.com/docs/)
 - [Herdr](https://herdr.dev/)
+- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy
 - [Metodika](/o-webu/metodika/)

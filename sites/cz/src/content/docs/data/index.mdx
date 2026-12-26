@@ -1,7 +1,7 @@
 ---
 title: "Data a měření: co tvrdí zdroje a co z toho plyne"
-description: "Přehled všech měření lokální AI na 128GB zařízeních: decode, prefill, TTFT, kontext, konfigurace, kdo měřil a jak je to důvěryhodné."
-last_verified: 2026-11-10
+description: "Přehled měření lokální AI na 128GB zařízeních: tři referenční enginy (Basalt, Halogen, oMLX), více modelů, decode, prefill, kontext, konfigurace a vázání na verze."
+last_verified: 2026-12-26
 sidebar:
   label: Přehled měření
   order: 1
@@ -20,24 +20,40 @@ použití.
 ## Všechna měření na jednom místě
 
 Tabulka obsahuje každé měření z `data/mereni.yaml` s konfigurací,
-zdrojem a datem. Filtr podle zařízení funguje i bez JavaScriptu —
-bez něj se zobrazí všechna měření.
+zdrojem a datem. Měření se dělí podle **tří referenčních enginů** —
+[Basalt](/enginy/basalt/) pro NVIDIA, [Halogen](/enginy/halogen/) pro AMD
+gfx1151 a [oMLX](/enginy/omlx/) pro Apple Silicon — a podle **modelů
+první vlny**: [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/),
+[Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) a
+[Qwen3.8-27B](/modely/qwen3-8-27b/). Filtr podle zařízení funguje i bez
+JavaScriptu — bez něj se zobrazí všechna měření.
 
 <PrehledMereni />
 
 ## Jak číst tabulku
 
+- **Engine a verze** jsou u každého řádku. Číslo platí jen pro danou verzi
+  enginu, verzi/revizi modelu a balík; nová verze enginu může výkon změnit
+  i o desítky procent.
+- **Kvantizace a balík** určují, co se vlastně měřilo: Basalt
+  `NVFP4-DQ6_K`, Halogen `.hgn` (výchozí v2, ht4, ht5) nebo oMLX oQ4e-mtp.
 - **Decode** je rychlost generování po prvním tokenu. U rozptylu
   uvádíme minimum–maximum, ne jen nejlepší číslo.
 - **Prefill** je rychlost čtení zadání; u dlouhých dokumentů rozhoduje
   víc než decode.
 - **Kontext** je délka vstupu při měření. Číslo bez kontextu není
-  srovnatelné.
+  srovnatelné. Maximum modelu není doporučený provozní bod.
 - **Sběh.** znamená souběžnost; agregát při více požadavcích není
   rychlost jednoho uživatele.
 - **Měřil** a **Dův.** říkají, kdo číslo naměřil a jak mu věříme.
 - **Zdroj** vede na původní měření; bez něj by číslo nemělo být
   v katalogu.
+
+Čísla z různých enginů se v jedné tabulce nesrovnávají jako laboratorní
+test. Srovnávat lze v rámci platformy (stejný referenční engine,
+nastavení a model) nebo „doporučenou sestavu platformy“ s vysvětlením
+rozdílu. Ostatní enginy mimo Basalt, Halogen a oMLX se v katalogu
+nepoužívají jako doporučení ani jako čísla.
 
 ## Co obsahuje datová karta
 
@@ -52,14 +68,22 @@ bez něj se zobrazí všechna měření.
 ## Podrobná datová karta
 
 - [Qwen3.8 Flash Next na Strix Halo 128 GB](/data/qwen3-8-flash-next-strix-halo/) —
-  příklad rozptylu 41–79 tok/s a vlivu prefillu.
+  Halogen, výchozí v2, kód 100 / próza 70 tok/s a podmínky měření.
 
 ## Co u lokální AI ještě chybí
 
-- DGX Spark a Strix Halo: TTFT a prefill na jednotném promptu.
-- Všechna zařízení: souběžnost 4+.
-- RTX Spark mini: první veřejné měření.
-- Dlouhý kontext: kvalita a rychlost na 128k a 262k.
+- **Basalt 0.11.0:** přeměřit DGX Spark na aktuální verzi; většina
+  komunitních běhů je ze starších verzí 0.6.x–0.10.0.
+- **Halogen 0.24.2:** potvrdit čísla na Strix Halu a nezávislé měření
+  na Gorgon Halu (dnes jen starší 0.20.7 od Petronelly).
+- **RTX Spark mini i notebook:** v upstream Basaltu chybí první veřejné
+  měření Qwen3.8 Flash Next, Qwen4-35B-A3B i Qwen3.8-27B.
+- **oMLX:** sjednotit měření referenčního balíku `oQ4e-mtp` na M5 Max
+  128 GB (decode, prefill, TTFT, souběžnost) a ověřit na 0.8.9.
+- **Všechna zařízení:** TTFT na jednotném promptu, souběžnost 4+,
+  kvalita a rychlost na 128k–1M kontextu.
+- **Qwen3.8-27B:** Basalt a Halogen mají jen starší verze (0.6.2,
+  0.21.0); aktuální čísla chybí.
 
 Celý seznam je v [Co nevíme](/zdroje/co-nevime/) a v
 [registru mezer](https://github.com/Staticke-weby/LOCALinference.cz/blob/main/data/chybi.yaml).

@@ -1,7 +1,7 @@
 ---
 title: "Slovník lokální AI: pojmy a zkratky bez balastu"
-description: "CUDA, ROCm, vLLM, llama.cpp, TTFT, prefill, KV cache, kvantizace a další. Slovník pojmů s vysvětlením a odkazy na souvislosti."
-last_verified: 2026-11-04
+description: "Basalt, Halogen, oMLX, CUDA, ROCm, TTFT, prefill, KV cache, kvantizace a další. Slovník pojmů s vysvětlením a odkazy na souvislosti."
+last_verified: 2026-12-26
 sidebar:
   label: Přehled slóvníku
   order: 0
@@ -62,7 +62,10 @@ Jak rychle to běží a co ta čísla znamenají.
 
 ## Software a runtime
 
-Na čem model běží a v jakém formátu je uložený.
+Na čem model běží a v jakém formátu je uložený. Referenční enginy
+platform katalogu jsou [Basalt](/enginy/basalt/) (NVIDIA),
+[Halogen](/enginy/halogen/) (AMD gfx1151) a [oMLX](/enginy/omlx/)
+(Apple Silicon); vLLM, llama.cpp a Ollama jsou tu jako výklad.
 
 <CardGrid>
   <LinkCard
@@ -78,12 +81,12 @@ Na čem model běží a v jakém formátu je uložený.
   <LinkCard
     title="vLLM"
     href="/slovnik/software/vllm/"
-    description="Server pro víc uživatelů. Kdy se vyplatí."
+    description="Server pro víc požadavků. Jiná cesta, není referenční engine webu."
   />
   <LinkCard
     title="llama.cpp"
     href="/slovnik/software/llamacpp/"
-    description="Nejjednodušší cesta k modelu pro jednoho uživatele."
+    description="Starší engine s GGUF. Jiná cesta, není referenční engine webu."
   />
   <LinkCard
     title="Kvantizace"
@@ -93,7 +96,7 @@ Na čem model běží a v jakém formátu je uložený.
   <LinkCard
     title="GGUF"
     href="/slovnik/software/gguf/"
-    description="Formát souboru s modelem pro llama.cpp."
+    description="Formát souboru pro llama.cpp. Není referenční balík katalogu."
   />
   <LinkCard
     title="Hugging Face"
@@ -113,7 +116,7 @@ Na čem model běží a v jakém formátu je uložený.
   <LinkCard
     title="Ollama"
     href="/slovnik/software/ollama/"
-    description="Nejjednodušší start. Kde má strop."
+    description="Jednodušší start mimo katalog. Není referenční engine webu."
   />
   <LinkCard
     title="Vulkan"
@@ -235,5 +238,6 @@ Pojmy, které mají vlastní delší stránku mimo slovník.
 
 - [Metodika](/o-webu/metodika/) — jak čteme data a proč neodhadujeme.
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
-- [llama.cpp](https://github.com/ggml-org/llama.cpp) — backendy a formáty.
-- [vLLM](https://docs.vllm.ai/) — dokumentace serveru.
+- [Basalt](https://github.com/jesdga95/basalt) — referenční engine pro NVIDIA.
+- [Halogen](https://github.com/peonist-ai/halogen-flash-server) — referenční engine pro AMD gfx1151.
+- [oMLX](https://github.com/jundot/omlx) — referenční engine pro Apple Silicon.

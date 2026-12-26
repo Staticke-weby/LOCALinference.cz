@@ -1,7 +1,7 @@
 ---
 title: "MausBot: a desktop agent with approvals and a local model"
 description: "MausBot is an open-source desktop harness with approval cards. It connects a local model through an OpenAI-compatible endpoint and runs on localhost."
-last_verified: 2026-11-11
+last_verified: 2026-12-26
 ---
 
 **MausBot** is an open-source desktop application in which every chat
@@ -12,7 +12,9 @@ keeps data locally.
 ## Short answer
 
 - **Apache-2.0, desktop for macOS, Windows and Ubuntu.**
-- **Local model:** through an OpenAI-compatible endpoint.
+- **Local model:** through an OpenAI-compatible endpoint — use the
+  reference engine for your platform: [Basalt](/engines/basalt/),
+  [Halogen](/engines/halogen/) or [oMLX](/engines/omlx/).
 - **Approval:** every risky action as a card.
 - **Network:** the harness on `127.0.0.1`, no open port.
 - **Watch out:** Ubuntu requires Xorg; Wayland is not supported.
@@ -29,21 +31,23 @@ the main benefit: the agent does not work silently.
 
 ## Connecting a local model
 
-MausBot speaks an OpenAI-compatible endpoint, so you can connect:
+MausBot speaks an OpenAI-compatible endpoint. Use the reference engine
+for your platform:
 
-- **Ollama** — `http://localhost:11434/v1`,
-- **vLLM** — `http://localhost:8000/v1`,
-- **LM Studio** — its local endpoint,
-- **llama.cpp server** — with `--jinja`.
+- **Basalt** on DGX Spark or RTX Spark — use the port from its
+  configuration;
+- **Halogen** on AMD gfx1151 — port 8731, with its API key;
+- **oMLX** on Apple Silicon — port 8000.
 
-The procedure is in the engine settings: choose an
-OpenAI-compatible provider, enter the base URL, the key (often empty
-locally) and the model ID. Exact keys can differ between versions;
-check the documentation.
+In the engine settings choose an OpenAI-compatible provider, enter the
+base URL (`http://127.0.0.1:<port>/v1`), the key if the engine requires
+one, and the model ID. Exact keys can differ between versions; check
+the documentation.
 
-According to the documentation MausBot also runs CLI engines; a
-local endpoint is the way to avoid the cloud. Check which engines
-your version supports.
+Other engines (Ollama, vLLM, LM Studio, llama.cpp) are **not the
+reference route** on this site. According to the documentation MausBot
+also runs CLI engines; a local endpoint is the way to avoid the cloud.
+Check which engines your version supports.
 
 ## Install
 
@@ -119,7 +123,8 @@ a machine switched on, the cloud is better.
 - **Desktop only.** It is not a server for a team.
 - **Platforms.** Ubuntu with Xorg; not Wayland.
 - **Engines.** The local endpoint has to be compatible; not every
-  engine can do tool calling.
+  engine can do tool calling, and the reference engines differ in what
+  they expose.
 - **Vendor material.** MausBot has its own comparison pages; treat
   claims about competitors as the vendor's claims.
 
@@ -142,6 +147,7 @@ a machine switched on, the cloud is better.
 ## Where next
 
 - [Agents](/topics/agents/) — the hub for everything an agent needs.
+- [Engines](/engines/) — Basalt, Halogen and oMLX.
 - [OpenCode and OpenChamber](/topics/agents/tools/opencode-and-openchamber/) —
   the alternative with a workspace.
 - [pi](/topics/agents/tools/pi/) — a minimal harness.

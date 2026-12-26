@@ -1,0 +1,62 @@
+---
+title: "Modely lokální AI na 128 GB: přehled katalogu"
+description: "Které modely poběží na 128GB zařízeních s referenčními enginy Basalt, Halogen a oMLX: Qwen3.8 Flash Next, Qwen4-35B-A3B a Qwen3.8-27B."
+last_verified: 2026-12-26
+sidebar:
+  label: Přehled modelů
+  order: 0
+---
+
+Katalog webu staví na **třech referenčních enginech** — jeden na platformu:
+[Basalt](/enginy/basalt/) pro NVIDIA (DGX Spark, RTX Spark),
+[Halogen](/enginy/halogen/) pro AMD gfx1151 (Strix Halo, Gorgon Halo,
+nativní Linux) a [oMLX](/enginy/omlx/) pro Apple Silicon (Mac Studio,
+MacBook Pro). Do katalogu patří jen hotová zařízení se 128 GB paměti a víc
+a jen modely, které se celé vejdou na jedno zařízení včetně KV cache.
+
+> **Toto jsou převzatá data, ne naše měření.** Specifikace pocházejí
+> z model cardů, rychlosti z veřejných měření výrobců enginů a komunity.
+> Čísla platí pro uvedenou verzi modelu, verzi enginu a balík.
+
+## První vlna modelů
+
+| Model | Typ | Aktivní parametry | Kontext | Vision | Licence | Stránka |
+|---|---|---|---|---|---|---|
+| Qwen3.8 Flash Next | MoE (180B celkem) | 6B | 262 144 (1M s YaRN) | ano | Qwen Community License 1.0 | [detail](/modely/qwen3-8-flash-next/) |
+| Qwen4-35B-A3B | MoE (35B celkem) | ~3B | 1 048 576 | ano | Qwen Community License 1.0 | [detail](/modely/qwen4-35b-a3b/) |
+| Qwen3.8-27B | dense (27B) | 27B | 262 144 | ano | Qwen Community License 1.0 | [detail](/modely/qwen3-8-27b/) |
+
+Všechny tři modely podporují všechny tři referenční enginy; konkrétní
+balíky a minimální verze enginů jsou v maticích podpory na stránkách
+modelů. Ostatní enginy (vLLM, llama.cpp, Ollama, LM Studio, SGLang,
+TensorFold a forky) nejsou referenční cesta ani zdroj čísel v katalogu.
+
+## Který model kdy
+
+- **[Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/)** — základní model
+  katalogu. Největší kapacita (180B celkem), hodí se na složitější
+  úlohy, kód, RAG a agenty.
+- **[Qwen4-35B-A3B](/modely/qwen4-35b-a3b/)** — nejrychlejší MoE díky
+  ~3B aktivním parametrům a 1M kontextu; vhodný na rychlý chat, kód,
+  agentní smyčky a víc souběžných uživatelů.
+- **[Qwen3.8-27B](/modely/qwen3-8-27b/)** — dense kompromis s malým
+  paměťovým otiskem; dává smysl pro jednoho uživatele, ne pro
+  souběžnost.
+
+## Kudy dál
+
+- [Proč MoE](/modely/proc-moe/) — proč rozhodují aktivní parametry.
+- [Enginy](/enginy/) — Basalt, Halogen, oMLX.
+- [Přehled měření](/data/) — všechna měření s verzí enginu a balíkem.
+- [Srovnání zařízení](/zarizeni/srovnani/) — ceny a specifikace.
+- [Abliterovaná varianta Qwen3.8 Flash Next](/modely/qwen3-8-flash-next-abliterated/) —
+  draft, co je doložené a co ne.
+
+## Zdroje
+
+- [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
+- [Qwen4-35B-A3B — model card](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+- [Qwen3.8-27B — model card](https://huggingface.co/Qwen/Qwen3.8-27B)
+- [Basalt — seznam modelů](https://github.com/jesdga95/basalt/blob/main/docs/models/index.md)
+- [Halogen — dokumentace](https://github.com/peonist-ai/halogen-flash-server)
+- [oMLX — repozitář](https://github.com/jundot/omlx)

@@ -775,3 +775,42 @@
   co_se_zmenilo: "Surface Laptop Ultra: levnější varianta je bez adaptéru (168 990 Kč), dražší s adaptérem (170 990 Kč); obě mají odkaz na produkt. ProArt P16 měl dva záznamy se stejnou konfigurací — levnější za 130 990 Kč nesl zastaralou cenu, zůstává jeden za 153 990 Kč. Ceny v textech srovnány."
   dotcene_stranky: [zarizeni/rtx-spark-notebook, temata/rtx-spark, vyber/rozpocet, temata/cena-lokalni-ai]
   zdroj: https://www.alza.cz/notebooky-rtx-spark/18924563.htm
+
+- datum: 2026-12-26
+  typ: engine
+  titulek: "Tři referenční enginy a multi-modelový katalog"
+  co_se_zmenilo: "Web přešel na jeden referenční engine na platformu: Basalt (NVIDIA), Halogen (AMD gfx1151) a oMLX (Apple Silicon); katalog je multi-modelový (Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B). Staré enginy se nedoporučují, YouTube pipeline zrušena. Přibyly stránky /enginy/ a slovníková hesla."
+  dotcene_stranky:
+    - /
+    - zarizeni
+    - modely
+    - navody
+    - enginy
+    - slovnik
+  zdroj: https://github.com/jesdga95/basalt
+
+- datum: 2026-12-26
+  typ: mereni
+  titulek: "Nová měření z referenčních enginů"
+  co_se_zmenilo: "Původních 30 měření bylo nahrazeno záznamy z Basaltu, Halogenu a oMLX s vazbou na verzi enginu, modelu, balík a fixturu. Čísla jsou z veřejných zdrojů (Basalt community runs, Halogen performance, Petronella, oMLX benchmarky)."
+  dotcene_stranky:
+    - data
+    - zdroje/mereni
+    - zarizeni/dgx-spark
+    - zarizeni/strix-halo
+    - zarizeni/gorgon-halo
+    - zarizeni/mac-studio
+    - modely/qwen3-8-flash-next
+    - modely/qwen4-35b-a3b
+    - modely/qwen3-8-27b
+  zdroj: https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md
+
+- datum: 2026-12-26
+  typ: obsah
+  titulek: "Konec YouTube pipeline a přepis návodů"
+  co_se_zmenilo: "Odstraněna fronta videí, YouTube zdroje, komponenty Videa/VideaEn a skripty videa*. Návody a stránky zařízení vedou na Basalt, Halogen a oMLX."
+  dotcene_stranky:
+    - navody
+    - zarizeni
+    - o-webu/metodika
+  zdroj: https://omlx.ai/benchmarks/performance

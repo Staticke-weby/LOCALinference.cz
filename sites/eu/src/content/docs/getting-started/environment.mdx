@@ -1,22 +1,29 @@
 ---
 title: "Environment: what you need before the first model"
-description: "What you need before running local AI: a 128GB machine, drivers, Python, Git, disk and a Hugging Face account."
-last_verified: 2026-11-05
+description: "What you need before running local AI: a 128GB machine, drivers, the reference engine, disk and a Hugging Face account."
+last_verified: 2026-12-26
 ---
 
 Before the first model, check the machine, the drivers and the disk.
 
 ## Hardware
 
-- **128 GB unified memory** — the minimum for Qwen3.8 Flash Next.
-- **Free disk** — 30 GB for the first model, more for video and 3D.
+- **128 GB unified memory** — the minimum for the baseline Qwen3.8
+  Flash Next; smaller machines are not in the catalogue.
+- **Free disk** — about 100 GB for the Qwen3.8 Flash Next reference
+  pack, more for video and 3D.
 - **Stable power and cooling** — laptops throttle under long runs.
 
 ## Software
 
-- **GPU driver** — NVIDIA, AMD or macOS; install updates before models.
-- **Python 3.12+** — for helper scripts and runtimes.
-- **Git** — to fetch ComfyUI and model repositories.
+- **Reference engine for your platform** — [Basalt](/engines/basalt/)
+  on NVIDIA, [Halogen](/engines/halogen/) on AMD gfx1151 (native Linux
+  only) or [oMLX](/engines/omlx/) on Apple Silicon.
+- **GPU driver** — NVIDIA CUDA 13+ (on Windows Arm64 CUDA 13.4+,
+  driver R616+), AMD gfx1151 ROCm/Linux or macOS 15+.
+- **Python 3.12+** — for helper scripts; the reference engine guides
+  list what each needs.
+- **Git** — to fetch model repositories.
 - **A terminal** — the guides use commands; no GUI is required.
 
 ## Accounts

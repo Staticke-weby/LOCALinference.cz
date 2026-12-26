@@ -1,7 +1,7 @@
 ---
-title: "Compare 128GB and 192GB devices: memory, bandwidth and price"
-description: "Side-by-side comparison of turnkey 128GB and 192GB devices: memory, bandwidth, US list price, OS and what runs. No retailer links."
-last_verified: 2026-11-06
+title: "Compare 128GB and 192GB devices: engine, memory, bandwidth and price"
+description: "Side-by-side comparison of turnkey 128GB and 192GB devices: reference engine, memory, bandwidth, US list price, OS and limits. No retailer links."
+last_verified: 2026-12-26
 ---
 
 import TabulkaZarizeniEn from '../../../components/TabulkaZarizeniEn.astro';
@@ -10,16 +10,30 @@ Every device has **128 GB of unified memory or more**. The differences
 are bandwidth, software stack, cooling and price.
 
 The one exception above 128 GB is [Gorgon Halo 192 GB](/devices/gorgon-halo/):
-it gives Qwen3.8 Flash Next more precision and context, not a way to run
-huge models.
+it gives the models more precision, context and concurrency, not a way
+to run huge models.
 
 <TabulkaZarizeniEn />
 
+## Reference engine per platform
+
+Each device has one reference engine; numbers in the catalogue come
+only from it. This is the **recommended configuration of the
+platform**, not the same software compared across different hardware:
+each engine uses its own weight format and quantization.
+
+| Device | Reference engine | Platform note |
+|---|---|---|
+| DGX Spark | [Basalt](/engines/basalt/) 0.11.0 | Linux Arm64, DGX OS |
+| RTX Spark mini / notebook | [Basalt](/engines/basalt/) 0.11.0 | Windows 11 Arm64, CUDA 13.4+, driver R616+; upstream Qwen3.8 FN data not available yet |
+| Strix Halo / Gorgon Halo | [Halogen](/engines/halogen/) 0.24.2 | Native Linux only; no Windows, no WSL2 |
+| Mac Studio / MacBook Pro | [oMLX](/engines/omlx/) 0.8.9 | macOS 15+ |
+
 ## What matters most
 
-1. **Software stack.** CUDA (DGX Spark, RTX Spark) has the widest tool
-   support. ROCm (Strix Halo) and Metal (Mac) are capable but some tools
-   are missing.
+1. **Software stack.** CUDA (DGX Spark, RTX Spark), ROCm/Linux
+   (Strix Halo) and MLX/Metal (Mac) are capable, but each has its own
+   reference engine and limits. Halogen does not run on Windows.
 2. **Bandwidth.** It sets the ceiling for token generation. 273–614 GB/s
    is the range here.
 3. **Form.** A box stays cool and quiet; a laptop travels but throttles.
@@ -28,6 +42,9 @@ huge models.
 
 ## What runs on all of them
 
-Qwen3.8 Flash Next fits on every device at 4-bit or NVFP4, with 128K
-tokens as the recommended operating context. The
+Three models form the first wave: **Qwen3.8 Flash Next** (baseline,
+180B MoE, 6B active), **Qwen4-35B-A3B** (fast MoE, 35B total, ~3B
+active, 1M context ceiling) and **Qwen3.8-27B** (dense, 27B, lower
+concurrency). All three are supported by Basalt, Halogen and oMLX. Use
+128K tokens as the recommended operating context. The
 [model page](/models/qwen3-8-flash-next/) explains the trade-offs.

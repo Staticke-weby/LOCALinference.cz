@@ -1,99 +1,163 @@
 ---
-title: "Mac: jak spustit Qwen3.8 Flash Next (MLX a llama.cpp)"
-description: "První spuštění Qwen3.8 Flash Next na Macu s 128 GB: MLX server, oMLX, llama.cpp s Metalem a připojení z jiného zařízení v síti."
-last_verified: 2026-11-04
+title: "Mac: jak spustit lokální AI s oMLX (návod)"
+description: "První spuštění Qwen3.8 Flash Next na Macu s Apple Silicon: oMLX 0.8.9, balík oQ4e-mtp, nastavení paměti a MTP, API na portu 8000 a připojení klienta."
+last_verified: 2026-12-26
 sidebar:
   label: Mac
   order: 4
 ---
 
-Na Macu s Apple Silicon a 128 GB paměti běží Qwen3.8 Flash Next přes
-**MLX** nebo **llama.cpp s Metalem**. Není potřeba CUDA ani Linux.
+Na Macu s Apple Silicon běží lokální model přes **oMLX** — referenční
+engine pro Apple Silicon. Není potřeba CUDA ani Linux. Návod platí pro
+Mac Studio i MacBook Pro; doporučená konfigurace v katalogu je **M5 Max
+s 128 GB** unified paměti.
 
 ## Co budete potřebovat
 
-- Mac s **Apple Silicon** a **128 GB unified paměti** (M5 Max).
-- **macOS** aktuální verze.
-- **~90–100 GB volného disku** na model.
-- Účet na [Hugging Face](/slovnik/software/huggingface/) a token, pokud
-  model vyžaduje souhlas s licencí.
+- Mac s **Apple Silicon** (M1–M5), **macOS 15** nebo novější.
+- Pro plný Qwen3.8 Flash Next **128 GB unified paměti** (doporučená
+  konfigurace M5 Max 40jádrový).
+- **~110 GB volného disku** na balík modelu.
+- [oMLX](/enginy/omlx/) v0.8.9 (Apache-2.0) a případně účet na
+  [Hugging Face](/slovnik/software/huggingface/) a token.
 
-## Krok 1: nainstalujte MLX
+## Krok 1: Instalace oMLX
 
-Pro příkazovou řádku stačí Python:
+Na [GitHub Releases](https://github.com/jundot/omlx/releases/tag/v0.8.9)
+stáhněte DMG podle verze macOS:
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -U mlx-lm
-```
+- **macos15-sequoia** pro macOS 15 (Sequoia),
+- **macos26-27** pro novější macOS.
 
-Kdo chce grafické rozhraní, použije **oMLX** z [omlx.ai](https://omlx.ai/).
-
-## Krok 2: stáhněte model
+Alternativně přes Homebrew:
 
 ```bash
-export HF_TOKEN="hf_váš_token"
-huggingface-cli download mlx-community/Qwen3.8-Flash-Next-4bit
+brew tap jundot/omlx https://github.com/jundot/omlx
+brew install jundot/omlx/omlx --with-custom-kernel
 ```
 
-Pro 128 GB se hodí 4bitová nebo 3bitová varianta. Kontrola: model
-musí mít včetně [KV cache](/slovnik/pamet/kv-cache/) rezervu do 128 GB.
+Volba `--with-custom-kernel` nainstaluje oMLX s vlastními jádry.
 
-## Krok 3: spusťte server
+*Zdroj: [oMLX — README](https://github.com/jundot/omlx),
+[Releases v0.8.9](https://github.com/jundot/omlx/releases/tag/v0.8.9).*
+
+## Krok 2: Spuštění serveru
+
+Můžete spustit grafickou aplikaci, nebo server z terminálu:
 
 ```bash
-mlx_lm.server --model mlx-community/Qwen3.8-Flash-Next-4bit --port 8080
+omlx serve --model-dir ~/models
 ```
 
-Server nabízí API kompatibilní s OpenAI na `http://localhost:8080/v1`.
-V oMLX se model vybere v aplikaci a server se zapne tlačítkem.
+`--model-dir` je složka, kam oMLX ukládá a ze které načítá modely.
+Administrace a dashboard běží na `http://localhost:8000/admin`, API na
+`http://localhost:8000/v1`.
 
-## Alternativa: llama.cpp s Metalem
+*Zdroj: [oMLX — README](https://github.com/jundot/omlx).*
+
+## Krok 3: Stažení modelu
+
+V administraci (`/admin`) otevřete dashboard/downloader a stáhněte
+referenční balík **`Jundot/Qwen3.8-Flash-Next-oQ4e-mtp`**:
+
+- formát **oQ4e-mtp**, 4bit, **4,785 bpw** včetně n-gram tabulky,
+- velikost **100,3 GiB** (107,7 GB).
+
+Jde o standardní MLX formát s MTP (multi-token prediction): model
+předpovídá několik tokenů dopředu, což zrychluje decode.
+Alternativy jsou `oQ4h` (trellis, jen oMLX, stejná velikost, mírně
+pomalejší decode) a `oQ5e` (vyšší kvalita, ale větší nároky); referenční
+balík webu je `oQ4e-mtp`.
+
+*Zdroj: [oMLX — docs/oQ_Quantization.md](https://github.com/jundot/omlx/blob/main/docs/oQ_Quantization.md),
+[Hugging Face — Jundot/Qwen3.8-Flash-Next-oQ4e-mtp](https://huggingface.co/Jundot/Qwen3.8-Flash-Next-oQ4e-mtp).*
+
+## Krok 4: Nastavení paměti a MTP
+
+V administraci (`/admin`):
+
+1. **Zapněte MTP / Lightning MTP** — bez něj model poběží pomaleji.
+2. **Nastavte memory guard** s rezervou pro systém. Model při běhu
+   zatěžuje MLX paměť přibližně **75–90 GB**, systémový peak se může
+   dostat až k **~115 GB** ze 128 GB. Na Macu nesmí běžet nic dalšího
+   náročného na paměť.
+3. **KV cache** a maximální kontext nastavte podle potřeby; 262 144 je
+   nativní strop modelu, ne doporučený provozní bod. Při delším kontextu
+   roste paměťový nárok a klesá rychlost — viz
+   [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/).
+
+*Zdroj: [oMLX — README](https://github.com/jundot/omlx) a
+[docs/oQ_Quantization.md](https://github.com/jundot/omlx/blob/main/docs/oQ_Quantization.md).*
+
+## Krok 5: Ověření API a připojení klienta
+
+V terminálu ověřte seznam modelů:
 
 ```bash
-brew install llama.cpp
-llama-server -m Qwen3.8-Flash-Next-Q4_K_M.gguf --port 8080 -c 32768
+curl http://localhost:8000/v1/models
 ```
 
-Metal backend je součástí macOS buildu. Hodí se, když chcete
-[GGUF](/slovnik/software/gguf/) a přenositelnost.
+Chat přes OpenAI API:
 
-## Krok 4: připojte se z jiného zařízení
+```bash
+curl http://localhost:8000/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model":"Jundot/Qwen3.8-Flash-Next-oQ4e-mtp","messages":[{"role":"user","content":"Ahoj, odpověz jednou větou."}]}'
+```
 
-- Zjistěte IP Macu (`ipconfig getifaddr en0`).
-- V aplikaci nastavte `http://IP:8080/v1` jako OpenAI endpoint.
-- Mac nesmí uspávat: **Nastavení → Displej → Zabraňte spánku**.
+Z jiného zařízení v síti použijte `http://IP-Macu:8000/v1` v libovolném
+OpenAI-klientovi. Klienty, které se připojují k běžícímu serveru, otevřete příkazem
+`omlx launch` (viz README). Mac nesmí uspávat: **Nastavení → Displej →
+Zabraňte spánku**. **Admin ani API nevystavujte do internetu**; nechte je
+v důvěryhodné síti a chraňte přístup podle dokumentace oMLX.
+
+## Jak rychle to běží (orientačně)
+
+Na **M5 Max 40c, 128 GB**, balík **oQ4e-mtp** s MTP (starší benchmarky
+z verze 0.7.0):
+
+- Qwen3.8 Flash Next: decode přibližně **67–87 tok/s** při kontextu
+  32k–128k, prefill **~2,4–2,6 tis. tok/s**,
+- [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/): decode **~145–179 tok/s**,
+  prefill **~3,9–5,1 tis. tok/s**,
+- [Qwen3.8-27B](/modely/qwen3-8-27b/): decode **~50–73 tok/s**.
+
+Čísla platí pro uvedenou konfiguraci, balík a verzi; novější verze oMLX
+mohou být rychlejší. Na MacBooku Pro se přidává tepelný throttling — při
+dlouhém zátěži udrží nižší výkon než Mac Studio se stejným čipem. Aktuální
+měření najdete v [měřeních](/zdroje/mereni/).
+
+*Zdroj: [oMLX — benchmarky](https://omlx.ai/benchmarks/performance).*
 
 ## Když to nefunguje
 
 | Příznak | Co zkontrolovat |
 |---|---|
-| Model se nenačte | máte 128 GB a dost místa na disku |
-| Pomalé | běží jiná aplikace náročná na GPU |
-| Padá po minutě | teplota a throttling, viz [Co je throttling](/slovnik/provoz/throttling/) |
-| Nevidí model | cestu k souboru a název repozitáře |
+| oMLX nejde otevřít | macOS 15+ a správný DMG (macos15-sequoia vs. macos26-27) nebo Homebrew |
+| Model se nenačte | je stažený v `/admin` do `--model-dir`, sedí název repozitáře a je 128 GB paměti |
+| Server padá nebo systém zamrzá | memory guard, zavřete ostatní aplikace, zkontrolujte volnou paměť (peak až ~115 GB) |
+| Pomalý decode | zapnuté MTP / Lightning MTP, verze oMLX, nic dalšího neběží na GPU |
+| Pomalé na MacBooku | teplota a throttling, nabíječka; viz [Co je throttling](/slovnik/provoz/throttling/) |
+| Port 8000 obsazený | změňte port v nastavení oMLX podle dokumentace |
+| Z jiného zařízení to nejde | stejná síť, IP Macu, firewall, správný port |
 
 Když tabulka nestačí, pokračujte v
-[řešení problémů](/temata/provoz/reseni-problemu/) — společný postup
-pro všechny platformy.
-
-## Jak rychle to běží
-
-Na M5 Max s 128 GB a oQ3 kvantizací: **30 tok/s** na 8k kontextu,
-**24 tok/s** na 32k a **26 tok/s** na 64k. Prefill 1,4 tis. tok/s.
-Podrobnosti v [měřeních](/zdroje/mereni/).
+[řešení problémů](/temata/provoz/reseni-problemu/) — společný postup pro
+všechny platformy.
 
 ## Kudy dál
 
+- [oMLX](/enginy/omlx/) — engine, licence, kvantizace a verze.
 - [Mac Studio](/zarizeni/mac-studio/) — stolní varianta.
 - [MacBook Pro](/zarizeni/macbook-pro/) — přenosná varianta.
-- [Co je llama.cpp](/slovnik/software/llamacpp/) — engine a formáty.
-- [Co je Hugging Face](/slovnik/software/huggingface/) — token a modely.
+- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/),
+  [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/),
+  [Qwen3.8-27B](/modely/qwen3-8-27b/).
 
 ## Zdroje
 
-- [MLX — dokumentace](https://ml-explore.github.io/mlx/)
-- [oMLX — benchmarky](https://omlx.ai/benchmarks/performance/7fpjs406)
-- [llama.cpp — build](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md)
-
+- [oMLX — GitHub (README)](https://github.com/jundot/omlx)
+- [oMLX — docs/oQ_Quantization.md](https://github.com/jundot/omlx/blob/main/docs/oQ_Quantization.md)
+- [oMLX — Releases v0.8.9](https://github.com/jundot/omlx/releases/tag/v0.8.9)
+- [oMLX — benchmarky](https://omlx.ai/benchmarks/performance)
+- [Hugging Face — Jundot/Qwen3.8-Flash-Next-oQ4e-mtp](https://huggingface.co/Jundot/Qwen3.8-Flash-Next-oQ4e-mtp)

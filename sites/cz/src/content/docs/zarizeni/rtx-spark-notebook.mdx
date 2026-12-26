@@ -1,7 +1,7 @@
 ---
 title: "RTX Spark notebook 128 GB skladem: cena a kde koupit"
-description: "Notebook se 128 GB unified a 300 GB/s. Co o RTX Spark notebook víme, vLLM pod Windows ARM64, zkušenosti a recenze."
-last_verified: 2026-12-21
+description: "Notebook se 128 GB unified a 300 GB/s. Co o RTX Spark notebooku víme, referenční Basalt na Windows Arm64, throttling, zkušenosti a recenze."
+last_verified: 2026-12-26
 typ: zarizeni
 id: rtx-spark-notebook
 sidebar:
@@ -19,11 +19,12 @@ import TabulkaMereni from '../../../components/TabulkaMereni.astro';
 import TabulkaZarizeni from '../../../components/TabulkaZarizeni.astro';
 import GenerovaniNaZarizeni from '../../../components/GenerovaniNaZarizeni.astro';
 import Zkusenosti from '../../../components/Zkusenosti.astro';
-import Videa from '../../../components/Videa.astro';
 
 **Verdikt:** Notebook se 128 GB unified paměti a CUDA, který si vezmete
 na cesty — ale jen pro jednoho člověka, který ho opravdu využije.
-Na sdílený provoz a audit je to špatná volba.
+Referenční engine je [Basalt](/enginy/basalt/) 0.11.0 pro Windows 11
+Arm64; čísla pro Qwen3.8 Flash Next na N1X v upstream datech zatím
+chybí. Na sdílený provoz a audit je to špatná volba.
 
 <aside class="tip">
 **Pro koho:** jeden náročný uživatel, práce offline, data nesmí opustit stroj.
@@ -35,9 +36,9 @@ Na sdílený provoz a audit je to špatná volba.
 Windows po první chat s modelem.
 
 > **Toto jsou převzatá data, ne naše měření.** Parametry pocházejí z oficiální
-> dokumentace NVIDIA, ceny z veřejných nabídek OEM a rychlosti z veřejných
-> komunitních měření. Kde měření chybí, je to označené. Podrobnosti v
-> [metodice](/o-webu/metodika/).
+> dokumentace NVIDIA, ceny z veřejných nabídek OEM a fyzikální limity
+> z recenzí. Výkon Qwen3.8 Flash Next v referenčním Basaltu na N1X nemá
+> veřejný upstream běh. Podrobnosti v [metodice](/o-webu/metodika/).
 
 <RozcestnikZarizeni navod="/navody/rtx-spark/" />
 
@@ -83,25 +84,23 @@ displejem, úložištěm, zárukou a tím, jestli je adaptér v balení.
 
 <TabulkaMereni zarizeni="rtx-spark-notebook" />
 
-**Kontext měření:** starší test z 31. 10. 2026 byl SPEED-Bench coding,
-80 konverzací, jeden RTX Spark N1X 128 GB, jeden uživatel: raná verze
-portu 53,2 tok/s, po optimalizaci 70,44 tok/s. Aktuální README portu
-v0.2.2 (15. 12. 2026) uvádí na ASUS ProArt P14 v sparkDash s profilem
-DFlash2 + MTP (performance) **116,65 tok/s v kódu / 72,41 tok/s v próze**
-(×1, medián 3 běhů) a **266,05 / 182,88 tok/s** při pěti souběžných
-proudech (agregát); výchozí profil 115,78 / 74,41 a v SPEED-Bench coding
-65,83 tok/s. Jsou to vlastní čísla autorů portu, ne nezávislý test.
+**Hardware:** stejný čip a paměť jako stolní RTX Spark mini — N1X,
+20 jader Grace, GPU Blackwell RTX s 6 144 jádry, 128 GB LPDDR5X-9400
+(300 GB/s), Windows 11 Arm64 a CUDA.
 
-**Co to mění:** nativní vLLM na Windows ARM64 existuje a nepotřebuje WSL.
-Je to ale **komunitní port**, ne oficiální Windows podpora vLLM. Podporuje
-Qwen3.8-Flash-Next-FP4-Local, MTP, CUDA graphs a až 16 souběžných requestů.
+**Referenční engine:** [Basalt](/enginy/basalt/) 0.11.0 (upstream, MIT).
+Basalt oficiálně podporuje Windows 11 Arm64 na N1X (`sm_121`) a vyžaduje
+CUDA 13.4+ a ovladač R616+. Referenční balík pro Qwen3.8 Flash Next je
+`NVFP4-DQ6_K` s `--kv int8`, výchozím drafterem (MTP) a thinking off.
 
-**Důvěryhodnost:** nízká–střední. Jeden uživatel, jeden notebook, raný port.
-Nejsou to nezávislé laboratorní testy a nejsou to próza ani dlouhý kontext.
+**Čísla zatím nejsou.** V upstream repozitáři Basaltu není k 26. 12. 2026
+žádný komunitní běh Qwen3.8 Flash Next na N1X (mini ani notebook).
+Čísla z forků ani jiných, nereferenčních enginů do katalogu nebereme.
+Výkon doplníme po upstream datech.
 
-**Co víme:** 128 GB se vejde na Qwen3.8 Flash Next v 4bitové kvantizaci
-(cca 95–110 GB). Zbytek paměti je na kontext a systém. To je z model cardu
-a [BetterClaw](https://www.betterclaw.io/blog/rtx-spark-vs-dgx-spark),
+**Co víme:** 128 GB se vejde na Qwen3.8 Flash Next v referenčním balíku
+(kolem sta GB na váhy); zbytek paměti je na kontext a systém. Je to
+z model cardu a [BetterClaw](https://www.betterclaw.io/blog/rtx-spark-vs-dgx-spark),
 ne z měření.
 
 ## Co na něm poběží z generativních modelů
@@ -110,31 +109,30 @@ ne z měření.
 
 ## Jak rychle běží Qwen3.8 Flash Next na RTX Spark notebook
 
-**Co víme z veřejných zdrojů:** [CTOL](https://www.ctol.digital/news/nvidia-rtx-spark-laptop-within-8-percent-of-dgx-spark-speed)
-cituje Artificial Analysis, podle kterého je 128GB notebook do 8 % od DGX
-Spark v jejich lokálním agentním testu. Není to tok/s a není to náš test;
-bereme to jako signál, ne jako číslo do tabulky.
+**Zatím bez čísel.** Ke 26. 12. 2026 nemá upstream Basalt komunitní běh
+Qwen3.8 Flash Next na N1X. Stejný čip a paměť jako mini znamenají, že až
+upstream běh bude, budou čísla platit pro oba — v notebooku je ale omezí
+teplo a baterie. Čísla forků a jiných, nereferenčních enginů do katalogu
+nepatří.
 
-**Co ještě chybí:** vlastní zveřejněná čísla pro notebook (TTFT, prefill,
-próza, dlouhý kontext a 4+ souběžných). Port sám uvádí až 16 requestů,
-ale bez veřejného měření na dlouhém kontextu to nebereme jako potvrzené.
-Na stolním ProArt GR1X dal TensorFold 1.2.7 s NVFP4 68,2 tok/s v próze,
-TTFT 107 ms a cold prefill 3 197 → 2 504 tok/s na 2k → 128k
-([NVIDIA forum](https://forums.developer.nvidia.com/t/99-tok-s-native-windows-arm64-inference-on-rtx-spark-qwen3-8-flash-next-fp4-recipe-one-click-release/389832));
-majitelé P16 a P14 hlásí téměř stejné výsledky, ale čísla nezveřejnili.
+**Co by mezeru uzavřelo:** komunitní běh `basalt-bench --community`
+(preset `community-1`) na N1X s referenčním balíkem `NVFP4-DQ6_K`,
+int8 KV, MTP a thinking off; výsledek s celou konfigurací zveřejněný
+v komunitních bězích Basaltu. Doplníme sem decode, prefill, TTFT
+i souběžnost pro mini a notebook.
 
 ## Kontext a souběžnost na RTX Spark notebook
 
 | Kontext | Co se stane | Souběžnost |
 |---|---|---|
-| 32k | bezpečný provoz | 1 |
-| 128k | dlouhé dokumenty, KV cache roste | 1 |
-| 262k | maximum modelu, KV cache na hraně | 1 |
-| 1M | teoreticky s YaRN, na notebooku nepoužitelné | 0–1 |
+| 32k | bezpečný provoz pro chat, dokumenty a kód | data zatím nejsou |
+| 128k | dlouhé dokumenty, KV cache roste | data zatím nejsou |
+| 262k | nativní maximum modelu, na 128 GB jen s malou KV cache | data zatím nejsou |
+| 1M | s YaRN nad nativní maximum, na notebooku nepraktické | data zatím nejsou |
 
 Maximum není doporučení. Na notebooku je navíc limitem baterie a teplota:
 dlouhý kontext a dlouhé generování znamenají trvalou zátěž. Konkrétní
-chování je `[DOPLNIT: měření]`.
+chování Basaltu na 128k a 262k data zatím nejsou.
 
 ## Co od RTX Spark notebook čekat
 
@@ -144,37 +142,41 @@ chování je `[DOPLNIT: měření]`.
 - **Nejlepší využití:** člověk, který pracuje na cestě a chce mít model
   u sebe, bez posílání dat do cloudu.
 - **Kde narazí:** throttling, spánek a zavření víka, hluk, výdrž baterie.
-  Konkrétní čísla `[DOPLNIT]`.
+  Konkrétní čísla throttlingu a výdrže data zatím nejsou.
 
 ## Windows on Arm: co čekat
 
-- **CUDA na Windows ARM je developer preview** (CUDA 13.4, 2026).
-  Ollama a llama.cpp fungují, ale část Python stacku potřebuje ARM64 kola.
+- **CUDA na Windows ARM:** referenční Basalt na Windows 11 Arm64
+  vyžaduje CUDA 13.4+ a ovladač R616+ (`sm_121`); NVIDIA vede CUDA 13.4
+  pro Windows on Arm jako první verzi, XDA ji popisuje jako „verzi 1“.
 - **Paměť:** Windows dělí unified pool na GPU-dedikovanou část a shared;
   podíl se nastavuje ručně.
-- **vLLM** je komunitní port, ne oficiální Windows build.
+- **Referenční engine:** Basalt je na Windows 11 Arm64 oficiálně
+  podporovaný; jiné enginy na Windows Arm64 jsou komunitní cesta mimo
+  referenční katalog.
 - **Smart App Control** může blokovat nepodepsané nástroje.
 - **Windows proti Linuxu:** na MSI Prestige N16 Flip AI+ (N1X, 128 GB)
-  dal stejný llama.cpp s gpt-oss-120b 65,4 tok/s na Windows 11 ARM64,
-  65,1 ve WSL a jen 13,9 tok/s na nativním Linuxu. Příčina je chybějící
-  ACPI zařízení „NVIDIA Platform Controllers and Framework“: GPU zůstane
-  na ~780 MHz. Recenzent to ověřil přepínačem ve Windows — vypnuté
-  zařízení srazilo 83 na 31 tok/s, zapnuté vrátilo ~78
-  ([MindStudio](https://www.mindstudio.ai/blog/rtx-spark-windows-vs-linux-vs-wsl-benchmark)).
-  Jeden stroj a jeden recenzent, ale mechanismus je doložený.
+  recenzent ověřil, že bez ACPI zařízení „NVIDIA Platform Controllers
+  and Framework“ zůstane GPU na nízkých clockech; přepínačem ve Windows
+  se výkon vrátil. Jeden stroj a jeden recenzent, ale mechanismus je
+  doložený.
+- **Kvalita na Windows:** správci Basaltu uvádějí, že kvalita na Windows
+  on Arm není změřená.
 
 ## Na co si dát pozor
 
 - **Throttling:** 45–80 W v tenkém šasi znamená trvalý ventilátor a vyšší
   povrchovou teplotu. Notebook je stavěný na krátké špičky, ne na osm hodin
-  plné zátěže. Hlučnost a teploty `[DOPLNIT: měření]`.
-- **Baterie:** výdrž při běžné práci a při trvalé inferenci je
-  `[DOPLNIT: měření]`. Delší agentní úloha pravděpodobně znamená být na
-  kabelu; konkrétní čísla neuvádíme, dokud nebudou podložená.
-- **Windows/Arm:** nativní vLLM port existuje, ale je komunitní early
-  preview. Oficiální vLLM Windows nepodporuje; chování je jiné než na
-  Linuxu a část ekosystému může chybět. Není to „menší DGX Spark“; je to
-  další karanténní třída.
+  plné zátěže. Hlučnost a teploty pro tento notebook data zatím nejsou;
+  u stolního mini se stejnou čipovou sadou jsou změřené (viz stránka
+  [RTX Spark mini](/zarizeni/rtx-spark-mini/)).
+- **Baterie:** výdrž při běžné práci a při trvalé inferenci data zatím
+  nejsou. Delší agentní úloha pravděpodobně znamená být na kabelu;
+  konkrétní čísla neuvádíme, dokud nebudou podložená.
+- **Windows/Arm:** referenční Basalt je na Windows 11 Arm64 oficiálně
+  podporovaný (CUDA 13.4+, R616+), ale bez veřejného měření na N1X.
+  Část ekosystému může chybět; není to „menší DGX Spark“, je to další
+  platforma s vlastními limity.
 - **Audit:** logy žijí na jednom disku. Bez registru verzí a telemetrie
   nevíte, který model a s jakými daty běžel.
 - **Cena:** 128GB konfigurace začíná kolem 135 tis. Kč (5 900 USD, odhad), ne na 59 tis. Kč (2 599 USD).
@@ -194,12 +196,11 @@ chování je `[DOPLNIT: měření]`.
 
 <TabulkaZarizeni filtr={["rtx-spark-notebook", "rtx-spark-mini"]} />
 
-Stejná paměť, bandwidth i systém, takže decode Qwen3.8 FN je stejný:
-35,37 tok/s v llama.cpp a podle README vLLM portu v0.2.2 až 116,65 tok/s
-v kódu / 72,41 tok/s v próze na ProArt P14 (oba extrémy na notebooku;
-na mini nezměřeno zvlášť). Rozhoduje forma a trvalý výkon: notebook
-vyhraje na cestách, mini drží clocky při dlouhém běhu. Konkrétní
-rozdíl v trvalém výkonu `[DOPLNIT: měření]`.
+Stejná paměť, bandwidth i systém, takže decode Qwen3.8 FN v Basaltu má
+být stejný; v upstream datech ale běh na N1X zatím není ani pro jedno
+zařízení. Rozhoduje forma a trvalý výkon: notebook vyhraje na cestách,
+mini drží clocky při dlouhém běhu. Konkrétní rozdíl v trvalém výkonu
+data zatím nejsou.
 
 ## Kde koupit
 
@@ -211,16 +212,13 @@ Na Alza.cz k 21. 12. 2026: Lenovo Yoga Pro 9 128GB/2TB skladem více než 5 ks u
 
 <Zkusenosti id="rtx-spark-notebook" />
 
-## RTX Spark notebook na YouTube – video recenze
-
-<Videa id="rtx-spark-notebook" />
-
 ## Kudy dál
 
-- přehledu variant níže — české ceny variant.
 - [RTX Spark mini](/zarizeni/rtx-spark-mini/) — stolní varianta.
 - [Návod pro RTX Spark](/navody/rtx-spark/) — první spuštění.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — referenční model.
+- [Enginy: Basalt](/enginy/basalt/) — referenční engine pro NVIDIA zařízení.
+- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/), [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) a [Qwen3.8-27B](/modely/qwen3-8-27b/) — modely první vlny.
+- [Srovnání zařízení](/zarizeni/srovnani/) — všechny 128GB stroje.
 - [Co nevíme](/zdroje/co-nevime/) — chybějící měření.
 
 ## Zdroje
@@ -245,13 +243,7 @@ Na Alza.cz k 21. 12. 2026: Lenovo Yoga Pro 9 128GB/2TB skladem více než 5 ks u
   ASUS ProArt P14 128GB za 148 tis. Kč (6 499 USD, odhad; 10/2026).
 - [Presenc AI — RTX Spark local LLM benchmarks](https://presenc.ai/research/nvidia-rtx-spark-local-llm-benchmarks-2026) —
   proč zatím nejsou veřejná měření.
-- [CTOL — RTX Spark laptop vs DGX Spark](https://www.ctol.digital/news/nvidia-rtx-spark-laptop-within-8-percent-of-dgx-spark-speed) —
-  Artificial Analysis, do 8 % od DGX Spark.
-- [NVIDIA forum — Native vLLM for RTX Spark on Windows ARM64](https://forums.developer.nvidia.com/t/native-vllm-for-rtx-spark-on-windows-arm64-w-qwen3-8-flash-next-fp4-local/387069) —
-  první verze, 53,2 tok/s, bez WSL (27. 10. 2026).
-- [NVIDIA forum — Native vLLM on RTX Spark, 2× faster](https://forums.developer.nvidia.com/t/native-vllm-on-rtx-spark-windows-arm64-2x-faster-than-nvidias-llama-cpp-recipe/387530) —
-  70,44 tok/s vs. 35,37 tok/s, MTP, CUDA graphs, 16 requestů (31. 10. 2026).
-- [GitHub — vllm-for-rtx-spark](https://github.com/devjeonghwan/vllm-for-rtx-spark) —
-  kód, buildy a benchmarky komunitního portu.
-- [vLLM docs — GPU installation](https://docs.vllm.ai/en/latest/getting_started/installation/gpu/) —
-  oficiální vLLM Windows nativně nepodporuje; port je komunita.
+- [Basalt — repozitář a dokumentace](https://github.com/jesdga95/basalt) — licence MIT, aktuální v0.11.0, podpora Windows 11 Arm64 / sm_121, CUDA 13.4+, R616+.
+- [Basalt — releases](https://github.com/jesdga95/basalt/releases)
+- [Basalt — komunitní běhy Qwen3.8 Flash Next](https://github.com/jesdga95/basalt/tree/main/docs/community/runs/qwen3.8-flash-next) — k 26. 12. 2026 bez běhu na N1X.
+- [Basalt — komunitní měření](https://basaltllm.com/community/)

@@ -14,7 +14,7 @@ export default defineConfig({
     starlight({
       title: 'LOCALinference',
       description:
-        'Local AI on turnkey 128GB devices. What runs, how fast and what it costs.',
+        'Local AI on turnkey 128GB devices. Three reference engines (Basalt, Halogen, oMLX), Qwen models, what runs, how fast and what it costs.',
       favicon: '/favicon.svg',
       defaultLocale: 'root',
       locales: {
@@ -107,9 +107,20 @@ export default defineConfig({
           ],
         },
         {
-          label: 'Model',
+          label: 'Engines',
+          items: [
+            { label: 'Overview', link: '/engines/' },
+            { label: 'Basalt (NVIDIA)', link: '/engines/basalt/' },
+            { label: 'Halogen (AMD)', link: '/engines/halogen/' },
+            { label: 'oMLX (Mac)', link: '/engines/omlx/' },
+          ],
+        },
+        {
+          label: 'Models',
           items: [
             { label: 'Qwen3.8 Flash Next', link: '/models/qwen3-8-flash-next/' },
+            { label: 'Qwen4-35B-A3B', link: '/models/qwen4-35b-a3b/' },
+            { label: 'Qwen3.8-27B', link: '/models/qwen3-8-27b/' },
             { label: 'Qwen3.8 abliterated', link: '/models/qwen3-8-flash-next-abliterated/' },
             { label: 'Why MoE', link: '/models/why-moe/' },
           ],

@@ -1,18 +1,20 @@
 ---
 title: "Proč jsou MoE modely rychlejší na 128 GB"
-description: "Dense model se 70B na malé krabici běží ~5 tok/s. MoE se 6B aktivních dá 40–70 tok/s. Vysvětlení, proč rozhodují aktivní parametry."
-last_verified: 2026-11-04
+description: "Dense model se 27B na 128 GB dá 15–38 tok/s. MoE Qwen4-35B-A3B se ~3B aktivními dá 145–216 tok/s. Vysvětlení, proč rozhodují aktivní parametry."
+last_verified: 2026-12-26
 sidebar:
   label: Proč MoE
-  order: 2
+  order: 4
 ---
 
-Na hotovém zařízení s 128 GB paměti se vejde i dense model se 70 miliardami
-parametrů. Jenže se vejde a **běží kolem 5 tok/s** — což není denní práce.
-Rozhoduje počet **aktivních** parametrů, ne celkových.
+Na hotovém zařízení s 128 GB paměti se vejde i dense model s desítkami
+miliard parametrů. Jenže se vejde a **běží řádově pomaleji** než MoE
+model podobné velikosti — často 15–38 tok/s místo stovek. Rozhoduje počet
+**aktivních** parametrů, ne celkových.
 
 > **Toto jsou převzatá data, ne naše měření.** Čísla pocházejí z veřejných
-> měření; konfigurace je u zdrojů. Podrobnosti v [metodice](/o-webu/metodika/).
+> měření referenčních enginů (Basalt, Halogen, oMLX); konfigurace je u
+> zdrojů. Podrobnosti v [metodice](/o-webu/metodika/).
 
 <figure style="margin:1.2rem 0">
   <svg style="width:100%;height:auto;max-width:760px" viewBox="0 0 760 200" role="img" aria-labelledby="moe-diagram-title" xmlns="http://www.w3.org/2000/svg">
@@ -31,7 +33,7 @@ Rozhoduje počet **aktivních** parametrů, ne celkových.
     <text x="660" y="85" text-anchor="middle" fill="currentColor" font-size="15">token</text>
     <text x="660" y="108" text-anchor="middle" fill="currentColor" font-size="12">rychlejší decode</text>
   </svg>
-  <figcaption style="color:var(--sl-color-gray-3);font-size:var(--sl-text-sm);margin-top:0.35rem">Paměť drží všechny experty, ale výpočet jen aktivní část.</figcaption>
+  <figcaption style="color:var(--sl-color-gray-3);font-size:var(--sl-text-sm);margin-top:0.35rem">Paměť drží všechny experty, ale výpočet jen aktivní část. Příklad: Qwen3.8 Flash Next (512 expertů, 10 routed + 1 shared).</figcaption>
 </figure>
 
 ## Dense model: proč je na 128 GB pomalý
@@ -41,8 +43,12 @@ Rozhoduje počet **aktivních** parametrů, ne celkových.
 přečtených z paměti na každý token.
 
 Na zařízení s propustností 273 GB/s je teoretický strop
-`273 / 35 = 7,8 tok/s`. Reálně se dostanete na ~5 tok/s. Model se do
-paměti vejde, ale provozovat se nedá.
+`273 / 35 = 7,8 tok/s` (výpočet z propustnosti a velikosti vah). Model se
+do paměti vejde, ale provozovat se nedá. Reálný dense model katalogu,
+**Qwen3.8-27B**, má při 26,75 miliardy parametrů a 4bitovém balení
+menší stopu, ale na Strix Halu s Halogenem dává **15,1 tok/s bez
+draftingu a 37,9 tok/s s draftingem** a na Macu s oMLX ~50–73 tok/s
+podle kontextu.
 
 ## MoE model: proč je na 128 GB rychlejší
 
@@ -50,25 +56,37 @@ paměti vejde, ale provozovat se nedá.
 jen několik z nich. Celkové parametry určují kapacitu a paměť; aktivní
 parametry určují rychlost.
 
-Qwen3.8 Flash Next má 180 miliard parametrů celkem, ale jen **6 miliard
-aktivních** na token. Na DGX Spark to je kolem 70 tok/s podle Qwen/NVIDIA
-a 36,8–45,8 tok/s v nezávislém měření
-([madeye](https://madeye.github.io/qwen38-flash-next-on-dgx-spark/)).
+- **Qwen3.8 Flash Next** má 180 miliard parametrů celkem, ale jen
+  **6 miliard aktivních** na token. Na DGX Sparku s Basaltem (NVFP4,
+  int8 KV) dává prózu 58,9–62,7 tok/s a vážený decode 90,3–101,6 tok/s;
+  na Strix Halu s Halogenem (výchozí v2) kód 100 a prózu 70 tok/s;
+  na M5 Max 40c 128 GB s oMLX ~60–113 tok/s podle balíku a nastavení.
+- **Qwen4-35B-A3B** má 35 miliard parametrů celkem, ale jen **~3 miliardy
+  aktivní** na token (256 expertů na vrstvu, top-8 + 1 shared). Na
+  Strix Halu s Halogenem dá 161–163 tok/s na jednom streamu a 436–449
+  tok/s při 64 streamech; na M5 Max s oMLX 144,6 tok/s na 4k a 178,9 na
+  32k; na DGX Sparku s Basaltem vážený decode 158,8–216,8 tok/s.
 
 ## Srovnání MoE a dense modelů
 
-- **Qwen3.8 Flash Next na DGX Spark:** 36,8–45,8 tok/s v nezávislém měření
-  ([madeye](https://madeye.github.io/qwen38-flash-next-on-dgx-spark/)).
-- **Qwen3.8 Flash Next na RTX Spark notebook:** až 116,65 tok/s v kódu
-  v sparkDash na ProArt P14 s vLLM portem v0.2.2
-  ([README](https://github.com/devjeonghwan/vllm-for-rtx-spark)); starší
-  test portu dal 70,44 tok/s v SPEED-Bench coding.
-- **Dense 70B na Strix Halo 128:** kolem 5 tok/s
-  ([llamaperf](https://llamaperf.com/gpu/strix-halo-128gb)). To je celý
-  důvod, proč se u těchto zařízení bavíme o MoE.
+| Model | Typ | Aktivní parametry | Engine / zařízení | Decode (1 stream) |
+|---|---|---|---|---|
+| Qwen3.8 Flash Next | MoE | 6B z 180B | [Halogen](/enginy/halogen/) / Strix Halo | 100 kód / 70 próza tok/s (0.20.7) |
+| Qwen4-35B-A3B | MoE | ~3B z 35B | [Halogen](/enginy/halogen/) / Strix Halo | 161–163 tok/s (0.22.0) |
+| Qwen3.8-27B | dense | 27B | [Halogen](/enginy/halogen/) / Strix Halo | 37,9 s draftingem / 15,1 bez (0.21.0) |
+| Qwen4-35B-A3B | MoE | ~3B z 35B | [oMLX](/enginy/omlx/) / M5 Max 128 GB | 144,6 tok/s @4k, 178,9 @32k (0.8.5) |
+| Qwen3.8-27B | dense | 27B | [oMLX](/enginy/omlx/) / M5 Max 128 GB | 72,7 tok/s @32k (0.7.0) |
+| Qwen3.8 Flash Next | MoE | 6B z 180B | [Basalt](/enginy/basalt/) / DGX Spark | próza 58,9–62,7 tok/s (komunita) |
+| Qwen4-35B-A3B | MoE | ~3B z 35B | [Basalt](/enginy/basalt/) / DGX Spark | próza 77,6–105,6 tok/s (komunita) |
+| Qwen3.8-27B | dense | 27B | [Basalt](/enginy/basalt/) / DGX Spark | próza 27,1 tok/s (0.6.2) |
 
-Čísla nejsou srovnatelná bez konfigurace: jiný engine, kvantizace a délka
-běhu. Podrobnosti jsou v [metodice](/o-webu/metodika/).
+Čísla jsou z různých enginů, balíků a nastavení, takže je nesrovnávejte
+jako laboratorní test. Srovnávat lze v rámci stejné platformy a stejného
+referenčního enginu: na Strix Halu je MoE Qwen4-35B-A3B při stejné
+rodině enginů zhruba 4–10× rychlejší než dense Qwen3.8-27B; na Macu je
+rozdíl ~2–2,5×. Ostatní enginy (vLLM, llama.cpp, Ollama, LM Studio
+a další) nejsou referenční a jejich čísla do katalogu nebereme.
+Podrobnosti jsou v [metodice](/o-webu/metodika/).
 
 ## Kde MoE modely zaostávají
 
@@ -77,24 +95,34 @@ běhu. Podrobnosti jsou v [metodice](/o-webu/metodika/).
 - **Režie routeru** — rozhodování, který expert, něco stojí.
 - **Paměť navíc** — celkové parametry se musí vejít, i když se nečtou.
 - **Kvalita** — MoE není automaticky lepší; záleží na tréninku a datech.
+  Menší MoE Qwen4-35B-A3B má jen ~3B aktivních parametrů a na nejsložitější
+  úlohy nestačí; na ty je v katalogu Qwen3.8 Flash Next (180B celkem).
 
 ## Co z toho plyne pro nákup AI boxu
 
-- **128 GB** je minimum pro Qwen3.8 Flash Next.
+- **128 GB** je minimum pro Qwen3.8 Flash Next i pro pohodlný provoz
+  dalších modelů první vlny.
 - **Menší zařízení** do katalogu nezařazujeme.
 - **Víc uživatelů** se řeší počtem boxů, ne 192GB strojem.
-- **Dense modely** na těchto zařízeních nejsou rozumná volba.
+- **Dense modely** na těchto zařízeních nejsou rozumná volba pro víc
+  uživatelů; Qwen3.8-27B dává smysl jen pro jednoho uživatele.
 - **Počet aktivních parametrů** je první číslo, které se u modelu díváte.
 
 ## Kudy dál
 
 - [Jak to funguje](/zaciname/jak-to-funguje/) — váhy, kvantizace, roofline.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — referenční model.
+- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — základní model katalogu.
+- [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) — rychlý MoE s 1M kontextem.
+- [Qwen3.8-27B](/modely/qwen3-8-27b/) — dense kompromis.
 - [Roofline](/rychlost/roofline/) — vzorec a příklady.
 
 ## Zdroje
 
+- [Basalt — seznam modelů](https://github.com/jesdga95/basalt/blob/main/docs/models/index.md)
+- [Basalt — komunitní běhy](https://github.com/jesdga95/basalt/tree/main/docs/community/runs)
+- [Halogen — měření a podmínky](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
+- [Halogen — repozitář a dokumentace](https://github.com/peonist-ai/halogen-flash-server)
+- [oMLX — benchmarky](https://omlx.ai/benchmarks/performance)
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
-- [madeye — DGX Spark measurement](https://madeye.github.io/qwen38-flash-next-on-dgx-spark/)
-- [llamaperf — Strix Halo 128GB](https://llamaperf.com/gpu/strix-halo-128gb)
-- [NVIDIA forum — native vLLM on RTX Spark](https://forums.developer.nvidia.com/t/native-vllm-on-rtx-spark-windows-arm64-2x-faster-than-nvidias-llama-cpp-recipe/387530)
+- [Qwen4-35B-A3B — model card](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+- [Qwen3.8-27B — model card](https://huggingface.co/Qwen/Qwen3.8-27B)

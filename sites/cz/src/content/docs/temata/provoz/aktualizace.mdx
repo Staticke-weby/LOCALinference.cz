@@ -1,20 +1,22 @@
 ---
 title: "Aktualizace lokální AI: verze, test a rollback"
-description: "Jak aktualizovat model, engine a ovladače bez výpadku. Pinované verze, testovací prostředí, zálohy a rollback."
-last_verified: 2026-11-10
+description: "Jak aktualizovat model, referenční engine a ovladače bez výpadku. Pinované verze, testovací prostředí, zálohy a rollback."
+last_verified: 2026-12-26
 sidebar:
   label: Aktualizace
   order: 3
 ---
 
-Lokální AI se mění: nové verze vLLM, llama.cpp, ovladačů a modelů.
+Lokální AI se mění: nové verze [Basaltu](/enginy/basalt/),
+[Halogenu](/enginy/halogen/), [oMLX](/enginy/omlx/), ovladačů a modelů.
 Aktualizace může zlepšit rychlost, ale také rozbít API nebo změnit
-chování. Bez pinovaných verzí a rollbacku se z provozu stane
-experiment.
+chování. Čísla jsou navíc vázaná na verzi enginu — nová verze může výkon
+změnit i o desítky procent. Bez pinovaných verzí a rollbacku se z provozu
+stane experiment.
 
 ## Rychlá odpověď
 
-- **Pinujte verze** modelu, enginu, ovladačů a konfigurace.
+- **Pinujte verze** modelu, enginu, balíku, ovladačů a konfigurace.
 - **Testujte ve stagingu**, ne na produkci.
 - **Mějte rollback** a zálohu konfigurace.
 - **Zapisujte změny** a důvod.
@@ -24,11 +26,11 @@ experiment.
 | Co | Proč |
 |---|---|
 | **Model** | jiná revize může mít jiné chování |
-| **Kvantizace** | NVFP4/FP8/GGUF se liší |
-| **Engine** | vLLM/llama.cpp verze mění API |
+| **Balík** | NVFP4-DQ6_K, Halogen v2/ht43, oQ4e-mtp se liší |
+| **Engine** | verze Basalt / Halogen / oMLX mění API i výkon |
 | **Ovladače** | CUDA/ROCm ovlivní výkon |
-| **OS** | DGX OS, Ubuntu, Windows |
-| **Konfigurace** | teplota, kontext, MTP, KV cache |
+| **OS** | DGX OS, Ubuntu, Windows, macOS |
+| **Konfigurace** | teplota, kontext, MTP/drafter, KV cache |
 
 Pinujte konkrétní revizi nebo tag, ne „latest“.
 
@@ -38,7 +40,7 @@ Pinujte konkrétní revizi nebo tag, ne „latest“.
 2. **Zálohujte** konfiguraci a data.
 3. **Nasaďte do stagingu** se stejnou konfigurací.
 4. **Spusťte testy** — API, kvalita, výkon, paměť.
-5. **Porovnejte s baseline.**
+5. **Porovnejte s baseline** (a poznamenejte novou verzi enginu k číslům).
 6. **Nasaďte na produkci** v okně s nízkým provozem.
 7. **Sledujte** metriky a chyby.
 8. **Při problému rollback.**
@@ -73,10 +75,10 @@ Rollback musí být rychlý. Když trvá hodiny, není to rollback.
 
 ## Příklad: rollback
 
-Nová verze vLLM zhorší tool calling. Ve stagingu testy projdou, ale
-v produkci agent přestane volat nástroj. Rollback na předchozí image
-a konfiguraci vrátí provoz do stavu před aktualizací. Bez pinované
-verze byste nevěděli, kam se vrátit.
+Nová verze Halogenu nebo Basaltu zhorší tool calling. Ve stagingu testy
+projdou, ale v produkci agent přestane volat nástroj. Rollback na
+předchozí image a konfiguraci vrátí provoz do stavu před aktualizací.
+Bez pinované verze byste nevěděli, kam se vrátit.
 
 ## Matice rizika
 
@@ -86,7 +88,7 @@ se mění:
 | Co aktualizujete | Riziko | Test | Rollback |
 |---|---|---|---|
 | Model (nová revize) | vysoké | kvalita a tool calling | předchozí revize |
-| Engine (vLLM, llama.cpp) | vysoké | API, výkon, paměť | předchozí image |
+| Engine (Basalt, Halogen, oMLX) | vysoké | API, výkon, paměť | předchozí verze/image |
 | Ovladač CUDA/ROCm | střední | výkon, stabilita | předchozí ovladač |
 | OS | vysoké | vše | snapshot |
 | Konfigurace promptu | nízké | 20 úloh | git |
@@ -102,7 +104,8 @@ měsíce pinuje revize a mění se vědomě, ne při každém vydání.
 - **Nekompatibilita** s novým klientem nebo API.
 
 Naopak „vyšla nová verze“ není důvod. Provoz, který funguje, nemá
-smysl měnit v pátek odpoledne.
+smysl měnit v pátek odpoledne. U Basaltu a Halogenu navíc po aktualizaci
+znovu změřte výkon — čísla se mezi verzemi mohou výrazně lišit.
 
 ## Checklist
 
@@ -128,13 +131,13 @@ smysl měnit v pátek odpoledne.
 - [API server](/temata/provoz/api-server/) — přístup.
 - [Monitoring](/temata/provoz/monitoring/) — metriky.
 - [Bezpečnost provozu](/temata/provoz/bezpecnost-provozu/) — obrana.
-- [vLLM](/slovnik/software/vllm/) — engine.
-- [llama.cpp](/slovnik/software/llamacpp/) — engine.
+- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
 - [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — model.
 
 ## Zdroje
 
-- [vLLM — releases](https://github.com/vllm-project/vllm/releases)
-- [llama.cpp — releases](https://github.com/ggml-org/llama.cpp/releases)
+- [Basalt — releases](https://github.com/jesdga95/basalt/releases)
+- [Halogen — changelog](https://github.com/peonist-ai/halogen-flash-server/blob/main/CHANGELOG.md)
+- [oMLX — releases](https://github.com/jundot/omlx/releases)
 - [NVIDIA — DGX Spark dokumentace](https://docs.nvidia.com/dgx/dgx-spark/)
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)

@@ -1,7 +1,7 @@
 ---
 title: "LM Studio: lokální server a GUI pro modely"
-description: "LM Studio spustí lokální model a nabídne OpenAI kompatibilní server na :1234. Vysvětlíme, k čemu je, jak ho připojit k agentovi a kde je limit."
-last_verified: 2026-11-11
+description: "LM Studio spustí lokální model a nabídne OpenAI kompatibilní server na :1234. Vysvětlíme, k čemu je, proč není referenční engine webu a kde je limit."
+last_verified: 2026-12-26
 sidebar:
   hidden: true
 ---
@@ -11,12 +11,19 @@ testování lokálních modelů. Není to agentní harness; je to
 **model runner a chat**, který umí vystavit OpenAI kompatibilní
 server, na který se připojí agent.
 
+> **Není referenční engine webu.** Od 26. 12. 2026 mají platformy
+> katalogu referenční enginy [Basalt](/enginy/basalt/),
+> [Halogen](/enginy/halogen/) a [oMLX](/enginy/omlx/). LM Studio je
+> starší runner (GGUF/MLX), jehož čísla se do katalogu nepřenášejí.
+
 ## Rychlá odpověď
 
 - **GUI pro modely** — GGUF i MLX, stahování a ladění.
 - **Server na `http://localhost:1234/v1`** s OpenAI API.
 - **Tool use a MCP** — model musí umět tool calling.
 - **Není harness** — sám nevede smyčku ani neschvaluje akce.
+- **Není referenční engine** — na zařízeních katalogu použijte
+  Basalt, Halogen, nebo oMLX.
 - **Výchozí bez autentizace** — jen localhost.
 
 ## Co to je
@@ -101,11 +108,11 @@ To je nejčastější důvod, proč „agent v LM Studio nefunguje“.
 - [OpenCode a OpenChamber](/temata/agenti/nastroje/opencode-a-openchamber/) —
   harness a workspace.
 - [Hermes Desktop](/temata/agenti/nastroje/hermes-desktop/) — jiný
-  runner s llama.cpp.
+  starší runner mimo referenční enginy.
 - [omp](/temata/agenti/nastroje/omp/) — agent s LSP.
 - [MausBot](/temata/agenti/nastroje/mausbot/) — desktop s kartami.
 - [OpenClaw](/temata/agenti/nastroje/openclaw/) — gateway.
-- [Ollama](/slovnik/software/ollama/) — alternativa.
+- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
 - [Function calling](/slovnik/software/function-calling/) — tools.
 - [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — model.
 

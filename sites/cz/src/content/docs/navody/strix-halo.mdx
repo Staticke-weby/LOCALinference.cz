@@ -1,7 +1,7 @@
 ---
-title: "Strix Halo: jak spustit lokální AI (Windows a Linux)"
-description: "Od vybalení po první chat s Qwen3.8 Flash Next na 128GB Strix Halo: ovladače, ROCm nebo Vulkan, llama.cpp a první dotaz na Windows i Linuxu."
-last_verified: 2026-11-04
+title: "Strix Halo a Gorgon Halo: jak spustit lokální AI s Halogenem (návod)"
+description: "První spuštění Qwen3.8 Flash Next na AMD gfx1151 s Halogenem 0.24.2: nativní Linux, BIOS UMA carve-out na minimum, jádro se SVM, Podman a připojení klienta."
+last_verified: 2026-12-26
 sidebar:
   label: Strix Halo
   order: 2
@@ -9,118 +9,186 @@ sidebar:
 
 import AlzaCena from '../../../components/AlzaCena.astro';
 
-Tento návod platí pro 128GB boxy s **AMD Ryzen AI Max+ 395** (Strix Halo),
-například Acemagic A10A, Acer Veriton RA110, GMKtec EVO-X2 nebo Framework
-Desktop. Většina OEM boxů dnes přichází s **Windows 11 Pro**; Linux je
-volitelná cesta pro ty, kdo chtějí ROCm a serverový provoz.
+Tento návod platí pro 128GB boxy s **AMD Ryzen AI Max+ 395** (Strix Halo,
+architektura gfx1151), například Acemagic A10A, Acer Veriton RA110, GMKtec
+EVO-X2 nebo Framework Desktop, i pro **Gorgon Halo** s 192 GB. Oba čipy
+mají stejné GPU gfx1151 a stejný postup.
 
-> **Co budete potřebovat:** 128 GB RAM, Windows 11 Pro nebo Ubuntu 24.04,
-> aktuální AMD ovladače, internet a přibližně 100 GB místa pro plný model.
+**Referenční cesta je nativní Linux + Halogen.** Halogen je jen pro nativní
+Linux (WSL2 nepodporuje) a jen pro gfx1151. Většina OEM boxů dnes přichází
+s Windows 11; na Windows referenční cesta neexistuje — výkon je tam výrazně
+nižší (viz sekce „Windows a Strix Halo“ níže).
 
-## Windows 11: Qwen3.8 Flash Next na Strix Halo
+> **Co budete potřebovat:** Strix Halo (nebo Gorgon Halo) s gfx1151, nativní
+> Linux (Ubuntu nebo jiná distribuce), Podman, jádro s AMD gfx1151 KFD
+> opravami a `CONFIG_HSA_AMD_SVM`, přístup do BIOS/UEFI, internet a
+> přibližně 120 GB volného místa (váhy mají ~113 GiB). Pro spuštění
+> kontejneru potřebujete oprávnění k `/dev/kfd` a `/dev/dri`.
 
-### Krok 1: Aktualizujte systém a ovladače
+Halogen je proprietární engine pod licencí Peonist **EULA** (použití zdarma
+včetně komerčního, bez zdrojových kódů, zákaz redistribuce upraveného
+obrazu, bez záruky). Aktuální verze k 26. 12. 2026 je **v0.24.2**.
+Podrobnosti na stránce [Halogen](/enginy/halogen/).
 
-1. **Settings → Windows Update** a nainstalujte vše.
-2. Nainstalujte nejnovější **AMD Adrenalin** z
-   [amd.com/support](https://www.amd.com/en/support).
-3. Restartujte. Ověřte, že Windows vidí Radeon 8060S v
-   **Task Manager → Performance → GPU**.
+## Krok 1: BIOS a UMA carve-out
 
-### Krok 2: Qwen3.8 Flash Next přes llama.cpp
+Na Strix Halo je „VRAM“ vyhrazená část systémové paměti (UMA carve-out /
+dedicated graphics memory). Pro Halogen nastavte v BIOSu **explicitní
+minimum** (nejmenší povolenou hodnotu), **ne Auto**:
 
-Plný 180B model je na 128GB Strix Halo těsný a komunitně podporovaný.
-Nejjednodušší cesta je **llama.cpp s Vulkanem**:
+1. Vstupte do BIOS/UEFI (klávesa se liší podle OEM).
+2. Najděte položku **UMA Frame Buffer Size** / **Dedicated Graphics
+   Memory** a nastavte nejmenší možnou hodnotu místo `Auto`.
+3. Uložte a restartujte.
 
-1. Stáhněte [llama.cpp releases](https://github.com/ggml-org/llama.cpp/releases)
-   a vyberte **Windows x64 Vulkan** build.
-2. Rozbalte do `C:\llama.cpp`.
-3. V PowerShellu v této složce spusťte:
+Halogen si paměť alokuje sám; velký carve-out jen zbytečně ubere systémové
+paměti. Konkrétní název položky se liší podle výrobce boxu.
 
-```powershell
-.\llama-server.exe -hf unsloth/Qwen3.8-Flash-Next-GGUF:UD-Q4_K_XL `
-  -c 131072 -ngl 99 --host 127.0.0.1 --port 8080
-```
+*Zdroj: [Halogen — docs/getting-started.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/getting-started.md)
+a [docs/troubleshooting.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/troubleshooting.md).*
 
-4. Otevřete `http://127.0.0.1:8080` a napište dotaz.
+## Krok 2: Kontrola jádra, gfx1151 a SVM
 
-Model má přibližně 95 GB; před spuštěním zavřete ostatní aplikace.
-První načtení trvá dlouho. Pokud dojde paměť, snižte `-c` na `65536`.
-Kdyby llama.cpp tag `UD-Q4_K_XL` nenašel, stáhněte GGUF soubor ručně
-z Hugging Face a spusťte ho přes `-m cesta\\k\\souboru.gguf`.
-
-*Zdroj: [llamaperf — Strix Halo 128GB](https://llamaperf.com/gpu/strix-halo-128gb), [llama.cpp releases](https://github.com/ggml-org/llama.cpp/releases).*
-
-## Linux (Ubuntu 24.04): Qwen3.8 Flash Next přes ROCm
-
-Linux dává smysl, pokud chcete Strix Halo provozovat jako službu bez
-Windows. Postup je složitější a vyžaduje ROCm.
-
-### Krok 1: Ubuntu a ROCm
-
-1. Nainstalujte **Ubuntu 24.04 LTS** (HWE kernel).
-2. Nainstalujte **ROCm 7.x** podle oficiální AMD dokumentace.
-3. Přidejte se do skupin a restartujte:
+Halogen vyžaduje jádro s opravami KFD pro AMD gfx1151 a zapnutou SVM
+(`CONFIG_HSA_AMD_SVM`). Ověřte:
 
 ```bash
-sudo usermod -a -G render,video $USER
-sudo reboot
+uname -r
+ls /sys/class/kfd/kfd/topology/nodes/
 ```
 
-4. Ověřte GPU:
+Adresáře v `/sys/class/kfd/kfd/topology/nodes/` musí existovat a odpovídat
+gfx1151; pokud `/sys/class/kfd` chybí nebo jsou uzly prázdné, ověřte
+jádro, firmware a `CONFIG_HSA_AMD_SVM` podle
+[docs/troubleshooting.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/troubleshooting.md).
+Jádro bez těchto oprav není pro Halogen podporované.
+
+*Zdroj: [Halogen — docs/troubleshooting.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/troubleshooting.md).*
+
+## Krok 3: Stažení vah a spuštění Halogenu
+
+Halogen se distribuuje jako kontejnerový obraz na GHCR. První start
+stáhne váhy (přibližně **113 GiB**) do svazku `~/halogen-models`; dejte mu
+čas a místo na disku.
 
 ```bash
-rocminfo | grep gfx
+podman run --rm -p 8731:8731 \
+  --device /dev/kfd --device /dev/dri \
+  --group-add keep-groups \
+  --ipc=host --ulimit memlock=-1:-1 \
+  -e HALOGEN_DOWNLOAD=peonist-ai/halogen-qwen3.8-flash-next \
+  -v ~/halogen-models:/models \
+  ghcr.io/peonist-ai/halogen-flash-server:0.24.2
 ```
 
-Měli byste vidět `gfx1151`.
+Obraz potřebuje `--device /dev/kfd --device /dev/dri` a `--group-add
+keep-groups`, aby kontejner viděl GPU a měl přístup k paměti. Pro ochranu
+API si můžete nastavit klíč `HALOGEN_API_KEY` přidáním
+`-e HALOGEN_API_KEY="váš_dlouhý_klíč"` (viz
+[docs/configuration.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/configuration.md)).
 
-*Zdroj: [AMD ROCm — AI Inference on Ryzen AI Max](https://rocm.blogs.amd.com/artificial-intelligence/ryzen-uma-llm/README.html).*
+*Zdroj: [Halogen — docs/getting-started.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/getting-started.md).*
 
-### Krok 2: Qwen3.8 Flash Next přes llama.cpp ROCm
+## Krok 4: Ověření API
 
-AMD doporučuje předpřipravené **Lemonade SDK** buildy pro `gfx1151`:
-
-1. Stáhněte `llama-bxxxx-ubuntu-rocm-gfx1151-x64.zip` z
-   [lemonade-sdk/llamacpp-rocm releases](https://github.com/lemonade-sdk/llamacpp-rocm/releases/latest/).
-2. Rozbalte a spusťte:
+Halogen nabízí API kompatibilní s **OpenAI** i **Anthropic** na portu
+**8731**. V druhém terminálu ověřte seznam modelů:
 
 ```bash
-./llama-server -hf unsloth/Qwen3.8-Flash-Next-GGUF:UD-Q4_K_XL \
-  -c 131072 -ngl 99 --host 127.0.0.1 --port 8080
+curl http://127.0.0.1:8731/v1/models
 ```
 
-*Zdroj: [AMD AI Playbooks — Ryzen AI Halo](https://developer.amd.com/playbooks/clustering-rpc-server), [AMD ROCm blog](https://rocm.blogs.amd.com/artificial-intelligence/ryzen-uma-llm/README.html).*
+Odpověď vypíše dostupné modely; jejich `id` použijte v dalších
+požadavcích. Chat přes OpenAI rozhraní ověříte takto (řádku
+`Authorization` vynechejte, pokud nemáte nastavený `HALOGEN_API_KEY`):
 
-## BIOS a paměť
+```bash
+curl http://127.0.0.1:8731/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer váš_klíč" \
+  -d '{"model":"ID_MODELU_Z_VYPSANÝCH","messages":[{"role":"user","content":"Ahoj, odpověz jednou větou."}]}'
+```
 
-U Strix Halo je „VRAM“ vyhrazená část systémové paměti. Na Windows
-obvykle stačí nechat **Auto** nebo nastavit vyšší UMA carveout v BIOSu.
-Na Linuxu je doporučený **malý carveout** a využití GTT; konkrétní
-hodnoty se liší podle OEM. Podrobnosti hledejte v dokumentaci výrobce
-boxu.
+Anthropic klienti míří na `http://127.0.0.1:8731` (endpoint `/v1/messages`)
+podle
+[docs/getting-started.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/getting-started.md).
 
-**Pozor:** paměť je připájená. Z 128 GB se nedá udělat 192 GB.
+*Zdroj: [Halogen — docs/getting-started.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/getting-started.md)
+a [docs/configuration.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/configuration.md).*
+
+## Krok 5: Souběžnost a připojení z jiného zařízení
+
+Počet souběžných požadavků a velikost KV poolu (slots) se řídí konfigurací
+Halogenu; výchozí nastavení a parametry najdete v
+[docs/configuration.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/configuration.md).
+Pro více uživatelů zvyšte KV pool a počet slotů s ohledem na 128 GB
+(nebo 192 GB u Gorgon Halo).
+
+Pro přístup z jiného zařízení v síti nastavte `HALOGEN_API_KEY`, otevřete
+port 8731 ve firewallu jen pro důvěryhodnou síť a v klientovi použijte
+`http://adresa-stroje:8731/v1` (OpenAI) nebo `http://adresa-stroje:8731`
+(Anthropic). **Bez API klíče server nevystavujte mimo localhost.**
+
+## Orientační čísla
+
+Výrobcem publikované hodnoty pro výchozí konfiguraci (v2 checkpoint,
+prompt cache on, greedy, thinking off) na Strix Halo 128 GB, verze 0.20.7:
+
+- decode kód **100 tok/s** / próza **70 tok/s**,
+- prefill **1 983 / 1 876 / 1 796 tok/s** na 8k / 32k / 131k kontextu.
+
+Nezávislý test na Gorgon Halo 192 GB (Petronella, Halogen 0.20.7, 21. 11.
+2026, 1 stream) dal **89,9 / 69,4 tok/s** (kód / próza) a prefill přibližně
+**2,3 tis. tok/s**. Podle changelogu se rychlost ani kvalita do v0.22
+neměnila; **čísla na aktuální 0.24.2 je třeba potvrdit**. Podrobnosti a
+podmínky jsou v [měřeních](/zdroje/mereni/).
+
+*Zdroj: [Halogen — docs/performance.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md),
+[Petronella Technology Group — Gorgon Halo](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/).*
+
+## Windows a Strix Halo
+
+Na Windows není referenční cesta. Halogen neběží na Windows ani ve **WSL2**
+— vyžaduje nativní Linux s gfx1151. Komunitní cesty na Windows (llama.cpp
+nebo Lemonade) dávají u Qwen3.8 Flash Next zhruba **38 tok/s** decode, tedy
+výrazně méně než Halogen na Linuxu; jsou to jiné, non-referenční enginy a
+jejich čísla do katalogu nedáváme. Pokud Strix Halo potřebujete s Windows,
+zvažte jiný stroj, nebo počítejte s násobně nižším výkonem.
+
+*Vysvětlení a kontext: [Halogen — README](https://github.com/peonist-ai/halogen-flash-server).*
 
 ## Když to nefunguje
 
 | Příznak | Co zkontrolovat |
 |---|---|
-| GPU není vidět | Adrenalin/ROCm, `rocminfo`, BIOS carveout |
-| Model padá na paměť | zavřete aplikace, snižte `-c`, použijte menší kvantizaci |
-| Pomalé | zkontrolujte power limit, teploty a Vulkan vs. ROCm |
-| Windows nevidí 128 GB | 32bit omezení nehrozí; zkontrolujte BIOS a verzi Windows |
+| `/dev/kfd` nebo `/dev/dri` chybí | jádro s gfx1151 KFD opravami, firmware, `CONFIG_HSA_AMD_SVM`; viz docs/troubleshooting.md |
+| Kontejner GPU nevidí | `--device /dev/kfd --device /dev/dri --group-add keep-groups` |
+| Server padá na paměť nebo hlásí GTT | BIOS UMA carve-out na **minimum** (ne Auto), uvolněte RAM, zmenšete KV pool a počet slotů; zkontrolujte pin guard a GTT podle docs/troubleshooting.md |
+| První start visí nebo je dlouhý | stahuje ~113 GiB vah; sledujte logy a místo na disku |
+| API vrací 401/403 | nastavený `HALOGEN_API_KEY` a posílaný klíč v hlavičce |
+| Z jiného zařízení to nejde | firewall, port 8731, API klíč, stejná síť |
+| Na Windows nebo WSL2 to nejde | Halogen je jen nativní Linux |
 
 Když tabulka nestačí, pokračujte v
-[řešení problémů](/temata/provoz/reseni-problemu/) — společný postup
-pro všechny platformy.
+[docs/troubleshooting.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/troubleshooting.md)
+a v [řešení problémů](/temata/provoz/reseni-problemu/).
+
+## Co dál
+
+- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — co model zvládne.
+- [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) a
+  [Qwen3.8-27B](/modely/qwen3-8-27b/) — další modely první vlny.
+- [Halogen](/enginy/halogen/) — licence, verze a podpora modelů.
+- [Měření](/zdroje/mereni/) — doložené běhy s podmínkami.
 
 <AlzaCena kategorie="boxy" />
 
 ## Zdroje
 
-- [AMD ROCm — AI Inference on Ryzen AI Max](https://rocm.blogs.amd.com/artificial-intelligence/ryzen-uma-llm/README.html)
-- [AMD AI Playbooks — Ryzen AI Halo](https://developer.amd.com/playbooks/clustering-rpc-server)
-- [Strix Halo Guide](https://hogeheer499-commits.github.io/strix-halo-guide/)
-- [llama.cpp releases](https://github.com/ggml-org/llama.cpp/releases)
-- [llamaperf — Strix Halo 128GB](https://llamaperf.com/gpu/strix-halo-128gb)
+- [Halogen — GitHub (README)](https://github.com/peonist-ai/halogen-flash-server)
+- [Halogen — docs/getting-started.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/getting-started.md)
+- [Halogen — docs/configuration.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/configuration.md)
+- [Halogen — docs/troubleshooting.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/troubleshooting.md)
+- [Halogen — docs/performance.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
+- [Halogen — LICENSE (EULA)](https://github.com/peonist-ai/halogen-flash-server/blob/main/LICENSE.md)
+- [Petronella Technology Group — Gorgon Halo (Halogen 0.20.7)](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/)

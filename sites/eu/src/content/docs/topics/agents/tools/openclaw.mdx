@@ -1,7 +1,7 @@
 ---
 title: "OpenClaw: a gateway for local agents from chat apps"
 description: "OpenClaw is a self-hosted gateway that exposes an agent from Telegram, Slack and other channels. Local model, permissions and security risks."
-last_verified: 2026-11-11
+last_verified: 2026-12-26
 ---
 
 **OpenClaw** is a gateway that connects an agent to chat channels.
@@ -11,7 +11,9 @@ Slack. It works with local models, but its defaults are permissive.
 ## Short answer
 
 - **A self-hosted gateway**, not a model and not a harness.
-- **Local model:** Ollama or an OpenAI-compatible endpoint.
+- **Local model:** any OpenAI-compatible endpoint — use the reference
+  engine for your platform: [Basalt](/engines/basalt/),
+  [Halogen](/engines/halogen/) or [oMLX](/engines/omlx/).
 - **Channels:** Telegram, Slack, Discord and others.
 - **Risk:** the default exec is wide open; the gateway must not be
   public.
@@ -28,14 +30,18 @@ layer for reaching a harness from your phone.
 ## Connecting a local model
 
 1. Install OpenClaw and go through onboarding.
-2. In the provider settings, pick Ollama or your own
-   OpenAI-compatible endpoint.
+2. In the provider settings, pick a custom OpenAI-compatible endpoint
+   pointing at your reference engine: Halogen on port 8731 with an API
+   key, oMLX on port 8000, or Basalt on the port in its configuration.
 3. Verify that the model can do tool calling.
 4. Test a simple tool from the chat.
 
 Specific config keys change between versions; check them in the
 documentation. The same rules apply for a local model: the right
 model ID, enough context and the tool parser turned on.
+
+Other engines such as Ollama or vLLM are **not the reference route** on
+this site.
 
 ## Install
 
@@ -103,10 +109,12 @@ them means fewer ways for something to go wrong.
 ## Where next
 
 - [Agents](/topics/agents/) — the hub for everything an agent needs.
+- [Engines](/engines/) — Basalt, Halogen and oMLX.
 - [Hermes](/topics/agents/tools/hermes/) — the alternative with memory.
 - [MausBot](/topics/agents/tools/mausbot/) — a desktop with approval cards.
 - [pi](/topics/agents/tools/pi/) — a minimal harness.
-- [Hermes Desktop](/topics/agents/tools/hermes-desktop/) — local models in one click.
+- [Hermes Desktop](/topics/agents/tools/hermes-desktop/) — a desktop GUI
+  for Hermes (not a reference engine).
 - [Agent security](/topics/agents/agent-security/) — exposure and injection.
 
 ## Sources

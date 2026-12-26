@@ -1,0 +1,63 @@
+---
+title: "Halogen: the reference engine for AMD Strix Halo and Gorgon Halo"
+description: "Halogen is a fast inference engine for AMD gfx1151 (Strix Halo, Gorgon Halo), native Linux only. Version 0.24.2, EULA, default v2 checkpoint."
+last_verified: 2026-12-26
+---
+
+**Verdict:** **Halogen** is the reference engine for AMD gfx1151 devices —
+Strix Halo (128 GB) and Gorgon Halo (192 GB). It is **native Linux only** (no
+Windows, no WSL2); current version **0.24.2**. Where it supports a model it is
+by far the fastest path on this silicon, which is why it is the reference.
+
+> **Third-party data, not our own measurement.** Numbers are from the vendor's
+> `docs/performance.md` and one independent test on Gorgon Halo (Petronella).
+
+## What Halogen runs
+
+- Kernels written for one GPU (gfx1151) and model families; no generic
+  fallback. Default image serves **Qwen3.8 Flash Next** (default v2
+  checkpoint), plus **Qwen4-35B-A3B** (ht4 since 0.22.0, ht5 since 0.24.0,
+  vision since 0.22.2) and **Qwen3.8-27B** (ht4 since 0.21.0). Flint and
+  Inkling 2 Mini previews are not reference.
+- OpenAI and Anthropic compatible API on port 8731, prompt cache, KV pool,
+  parallel slots.
+- Licence is a **proprietary EULA** (Peonist, LLC): free to use including
+  commercial, no source, modified images may not be redistributed, no
+  warranty. Not open source.
+
+## Requirements
+
+- AMD Ryzen AI Max+ (gfx1151); BIOS **UMA carve-out to explicit minimum** (not
+  Auto); native Linux with AMD gfx1151 KFD fixes and `CONFIG_HSA_AMD_SVM`.
+- Podman/Docker; first start downloads ~113 GiB of weights. Image
+  `ghcr.io/peonist-ai/halogen-flash-server:0.24.2`.
+- **Windows is not supported:** community llama.cpp/Lemonade deliver about
+  38 tok/s decode for Qwen3.8 Flash Next on Strix Halo (non-reference) versus
+  ~100 code / 70 prose in Halogen. If you need Windows, consider another
+  machine.
+
+## Speed (Qwen3.8 Flash Next, default v2, ~85 W)
+
+| Metric | Strix Halo 128 GB (v0.20.7) | Gorgon Halo 192 GB (Petronella, v0.20.7) |
+|---|---:|---:|
+| Code decode, 1 stream | 100 tok/s | 89.9 tok/s |
+| Prose decode, 1 stream | 70 tok/s | 69.4 tok/s |
+| Prefill 8K / 32K / 131K | 1,983 / 1,876 / 1,796 tok/s | 2,314 @9K / 2,257 @37K |
+| Aggregate 4 / 16 streams | — | 115 / 163 tok/s |
+
+Vendor says v0.22.0 kept quality and speed unchanged; current 0.24.2 awaits
+re-measurement. Qwen4-35B-A3B (0.22.0, ht4): ~161 tok/s single-stream code,
+436–449 tok/s at 64 streams, prefill 3,417–3,856 tok/s @8K. Qwen3.8-27B
+(0.21.0, ht4): 37.9 tok/s with drafting (15.1 without).
+
+## Read next
+
+- [Guide: Strix Halo](/guides/strix-halo/) · [Strix Halo](/devices/strix-halo/) · [Gorgon Halo](/devices/gorgon-halo/)
+- [Models](/models/) · [Data](/data/)
+
+## Sources
+
+- [GitHub peonist-ai/halogen-flash-server](https://github.com/peonist-ai/halogen-flash-server)
+- [Performance (docs/performance.md)](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
+- [Getting started](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/getting-started.md) and [EULA](https://github.com/peonist-ai/halogen-flash-server/blob/main/LICENSE.md)
+- [Petronella — Gorgon Halo 192 GB](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/)

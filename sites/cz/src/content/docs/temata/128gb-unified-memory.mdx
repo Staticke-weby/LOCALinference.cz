@@ -1,7 +1,7 @@
 ---
 title: "128 GB unified memory: proč je minimum pro lokální AI"
 description: "Proč 128 GB unified paměti stačí na Qwen3.8 Flash Next, co se do ní vejde, jak souvisí s kontextem a proč 64 GB nestačí."
-last_verified: 2026-12-21
+last_verified: 2026-12-26
 sidebar:
   label: 128 GB paměti
   order: 7
@@ -42,7 +42,8 @@ model „vejde“.
 
 ## Co se do 128 GB vejde
 
-- **Qwen3.8 Flash Next** v NVFP4 nebo GGUF Q4 — ano, to je základ.
+- **Qwen3.8 Flash Next** v referenčním balíku platformy (Basalt
+  NVFP4-DQ6_K, Halogen v2, oMLX oQ4e-mtp) — ano, to je základ.
 - **Menší modely** pro specializované úlohy — ano, pokud jim dáte
   dost místa na kontext.
 - **Generativní modely** na obrázky, audio nebo 3D — ano, ale jeden
@@ -97,8 +98,8 @@ ne doporučený provoz.
 |---|---|---|
 | [Strix Halo](/zarizeni/strix-halo/) | 119 990 Kč | nejnižší cena, Windows/Linux, ROCm |
 | [RTX Spark notebook](/zarizeni/rtx-spark-notebook/) | 144 989 Kč | mobilita, Windows, CUDA |
-| [DGX Spark](/zarizeni/dgx-spark/) | 179 990 Kč | CUDA, Linux, vLLM, tým |
-| [Mac Studio](/zarizeni/mac-studio/) | 147 990 Kč | MLX, tiché studio, Apple |
+| [DGX Spark](/zarizeni/dgx-spark/) | 179 990 Kč | CUDA, Linux, Basalt, tým |
+| [Mac Studio](/zarizeni/mac-studio/) | 147 990 Kč | oMLX, tiché studio, Apple |
 | [Gorgon Halo](/zarizeni/gorgon-halo/) | 6 199 USD | 192 GB pro delší kontext |
 
 Ceny jsou české maloobchodní, vč. DPH, k datu ověření. US ceny a
@@ -188,8 +189,10 @@ Pro dokumentový RAG proto platí:
    další box.
 2. **Jaký kontext potřebujete?** 32k, 128k, nebo 262k? Maximum není
    denní provoz.
-3. **Jakou kvantizaci unesete?** NVFP4, GGUF Q4, nebo FP8?
-4. **Jaký software potřebujete?** CUDA/vLLM, ROCm, MLX, nebo Windows?
+3. **Jakou kvantizaci unesete?** NVFP4 (Basalt), Halogen v2/ht43,
+   nebo oQ4e-mtp?
+4. **Jaký software potřebujete?** CUDA/Basalt, Halogen (nativní Linux),
+   oMLX (macOS), nebo Windows?
 5. **Kdo to bude spravovat?** Bez správce se box za půl roku rozpadne.
 
 Když odpovíte na těchto pět otázek, výběr zařízení je výrazně
@@ -216,13 +219,14 @@ Nedává smysl, když:
 
 | Zařízení | Paměť | Software | Kdy |
 |---|---|---|---|
-| DGX Spark | 128 GB, 273 GB/s | CUDA, DGX OS | tým, vLLM |
-| Strix Halo | 128 GB, 256 GB/s | ROCm, Vulkan | nejnižší cena |
-| RTX Spark | 128 GB, 300 GB/s | CUDA, Windows | mobilita |
-| Mac Studio | 128 GB, 614 GB/s | MLX | ticho, Apple |
+| DGX Spark | 128 GB, 273 GB/s | CUDA, DGX OS, Basalt | tým, ověřené běhy |
+| Strix Halo | 128 GB, 256 GB/s | Halogen, nativní Linux | nejnižší cena |
+| RTX Spark | 128 GB, 300 GB/s | CUDA, Windows Arm64, Basalt | mobilita |
+| Mac Studio | 128 GB, 614 GB/s | oMLX, macOS 15+ | ticho, Apple |
 
-Stejná kapacita, jiný software a jiná propustnost. Proto se stejný
-model chová na každém stroji jinak.
+Stejná kapacita, jiný referenční engine a jiná propustnost. Proto se
+stejný model chová na každém stroji jinak a čísla se srovnávají jen
+v rámci platformy.
 
 ## Co si zapamatovat
 
@@ -249,7 +253,9 @@ model chová na každém stroji jinak.
 ## Zdroje
 
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
-- [vLLM recipes — Qwen3.8 Flash Next](https://recipes.vllm.ai/Qwen/Qwen3.8-Flash-Next)
+- [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt)
+- [Halogen — GitHub (peonist-ai/halogen-flash-server)](https://github.com/peonist-ai/halogen-flash-server)
+- [oMLX — GitHub (jundot/omlx)](https://github.com/jundot/omlx)
 - [NVIDIA — DGX Spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/)
 - [AMD — Ryzen AI Max+ 395](https://www.amd.com/en/products/processors/laptop/ryzen/ai-max-300-series/amd-ryzen-ai-max-plus-395.html)
 - [Apple — Mac Studio specifikace](https://www.apple.com/mac-studio/specs/)

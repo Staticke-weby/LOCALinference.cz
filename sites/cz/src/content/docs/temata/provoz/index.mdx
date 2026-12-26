@@ -1,7 +1,7 @@
 ---
 title: "Provoz lokální AI: server, monitoring a bezpečnost"
 description: "Jak provozovat lokální AI pro tým: API server, autentizace, monitoring, aktualizace, bezpečnost, GDPR a AI Act."
-last_verified: 2026-11-10
+last_verified: 2026-12-26
 sidebar:
   label: Provoz a bezpečnost
   order: 11
@@ -14,7 +14,7 @@ provoz na 128GB boxu.
 
 ## Rychlá odpověď
 
-- **API server** — vLLM nebo llama.cpp, ne chat v terminálu.
+- **API server** — referenční engine platformy (Basalt, Halogen, oMLX), ne chat v terminálu.
 - **Autentizace** — kdokoli na portu nesmí používat model.
 - **Monitoring** — tok/s, TTFT, fronta, paměť, chyby.
 - **Aktualizace** — pinované verze a plán obnovy.
@@ -24,8 +24,8 @@ provoz na 128GB boxu.
 
 | Vrstva | Minimum |
 |---|---|
-| **Model** | Qwen3.8 Flash Next |
-| **Engine** | vLLM (tým) / llama.cpp (jeden uživatel) |
+| **Model** | Qwen3.8 Flash Next (katalog multi-modelový: Qwen4-35B-A3B, Qwen3.8-27B) |
+| **Engine** | referenční engine platformy: Basalt / Halogen / oMLX |
 | **Přístup** | reverzní proxy, TLS, přihlášení |
 | **Monitoring** | metriky a logy |
 | **Zálohy** | konfigurace a data |
@@ -85,10 +85,10 @@ a citlivých dat je to složitější. Podrobnosti jsou v
 
 ## Příklad: malý tým
 
-Čtyři lidé, jeden DGX Spark, vLLM na interní síti. Proxy řeší TLS
-a přihlášení. Monitoring hlídá TTFT a frontu. Aktualizace se testují
-na stagingu. Logy jdou do firemního úložiště. To je minimální provoz,
-který zvládne jeden správce.
+Čtyři lidé, jeden DGX Spark s [Basaltem](/enginy/basalt/) na interní
+síti. Proxy řeší TLS a přihlášení. Monitoring hlídá TTFT a frontu.
+Aktualizace se testují na stagingu. Logy jdou do firemního úložiště.
+To je minimální provoz, který zvládne jeden správce.
 
 ## Role a odpovědnosti
 
@@ -118,7 +118,7 @@ nemá baseline a alerty, se ladí podle stížností.
 
 ## Kdy to nepoužívat
 
-- Jeden uživatel a jednorázový test — stačí llama.cpp.
+- Jeden uživatel a jednorázový test — stačí referenční engine na localhostu.
 - Data jsou veřejná a model nic nemění.
 - Nemáte nikoho, kdo bude provoz spravovat.
 - Nemáte oprávnění a audit.
@@ -145,7 +145,9 @@ měnit model, ověřte, že engine vidí GPU a že se model vešel i s KV cache.
 
 ## Zdroje
 
-- [vLLM — dokumentace](https://docs.vllm.ai/)
+- [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt)
+- [Halogen — GitHub (peonist-ai/halogen-flash-server)](https://github.com/peonist-ai/halogen-flash-server)
+- [oMLX — GitHub (jundot/omlx)](https://github.com/jundot/omlx)
 - [OWASP — LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 - [GDPR — oficiální text](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
 - [AI Act — oficiální text](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)

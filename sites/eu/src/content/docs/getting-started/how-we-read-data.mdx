@@ -1,7 +1,7 @@
 ---
 title: "How we read data: sources, dates and ranges"
-description: "How LOCALinference reads public benchmarks: source types, dates, measured versus calculated values and why we publish gaps."
-last_verified: 2026-11-05
+description: "How LOCALinference reads public benchmarks: reference engines, source types, dates, measured versus calculated values and why we publish gaps."
+last_verified: 2026-12-26
 ---
 
 We do not run our own benchmarks. Every number comes from a public
@@ -10,10 +10,17 @@ source, with a date and a configuration.
 ## What we record
 
 - **Source type** — vendor, independent lab or community.
-- **Configuration** — device, model, quantization, engine, context,
-  concurrency.
+- **Configuration** — device, model and model version, reference engine
+  and its version, pack, context, concurrency.
 - **Type** — measured or calculated.
 - **Confidence** — high, medium or low.
+
+## Reference engines
+
+Each platform has one reference engine: Basalt (NVIDIA), Halogen (AMD
+gfx1151) and oMLX (Apple Silicon). Numbers from other engines are not
+used in the catalogue, and numbers from one engine are not mixed with
+another in one table without saying so.
 
 ## What we do with disagreements
 
@@ -30,5 +37,6 @@ We do not pick the best number.
 ## Where next
 
 - [Methodology](/about/methodology/) — the full method.
+- [Engines](/engines/) — Basalt, Halogen and oMLX.
 - [What we do not know](/sources/what-we-dont-know/) — open gaps.
 - [Measurements](/sources/measurements/) — the data table.

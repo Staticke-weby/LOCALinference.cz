@@ -1,0 +1,67 @@
+---
+title: "Halogen: referenční engine pro AMD Strix Halo a Gorgon Halo"
+description: "Halogen je výkonný inference engine pro AMD gfx1151 (Strix Halo, Gorgon Halo), jen nativní Linux. Verze 0.24.2, EULA, výchozí v2 checkpoint a měření."
+last_verified: 2026-12-26
+---
+
+**Verdikt:** **Halogen** je referenční engine webu pro AMD zařízení s gfx1151 —
+Strix Halo (128 GB) a Gorgon Halo (192 GB). Je to **jen nativní Linux** (žádná
+Windows cesta, WSL2 nepodporován); aktuální verze **0.24.2**. Kde model
+podporuje, je na tomto železe zdaleka nejrychlejší — proto je referenčním
+enginem a proto se bez něj Strix Halo nevyplatí.
+
+> **Toto jsou převzatá data, ne naše měření.** Čísla pocházejí z výrobcem
+> publikovaných měření v `docs/performance.md` a z jednoho nezávislého testu
+> na Gorgon Halo (Petronella).
+
+## Co Halogen umí
+
+- Jádra psaná pro jeden GPU (gfx1151) a rodiny modelů; žádný univerzální
+  fallback. Výchozí image servíruje **Qwen3.8 Flash Next** (výchozí checkpoint
+  v2), v témže image i **Qwen4-35B-A3B** (ht4 od 0.22.0, ht5 od 0.24.0, vision
+  od 0.22.2) a **Qwen3.8-27B** (ht4 od 0.21.0). Preview Flint a Inkling 2 Mini
+  nejsou referenční.
+- OpenAI i Anthropic kompatibilní API na portu 8731, prompt cache, KV pool,
+  souběžné sloty, agentní tahy s mediánem asi 2 s na dlouhém kontextu.
+- Licence je **proprietární EULA** (Peonist, LLC): použití zdarma včetně
+  komerčního, bez zdrojáků, úprava a redistribuce upraveného obrazu
+  zakázána, bez záruky. Není to open source.
+
+## Požadavky
+
+- AMD Ryzen AI Max+ (gfx1151); BIOS **UMA carve-out / dedicated graphics
+  memory na explicitní minimum** (ne Auto), nativní Linux s jádrem obsahujícím
+  AMD gfx1151 KFD opravy a `CONFIG_HSA_AMD_SVM`.
+- Podman/Docker; první start stahuje ~113 GiB vah. Doporučený image
+  `ghcr.io/peonist-ai/halogen-flash-server:0.24.2`.
+- **Windows není podporováno**: komunitní llama.cpp/Lemonade dávají na Strix
+  Halo kolem 38 tok/s decode u Qwen3.8 Flash Next (non-referenční), proti
+  ~100 kód / 70 próza u Halogenu. Kdo potřebuje Windows, ať zváží jiný stroj.
+
+## Jak rychle (Qwen3.8 Flash Next, výchozí v2, ~85 W)
+
+| Metrika | Strix Halo 128 GB (v0.20.7) | Gorgon Halo 192 GB (Petronella, v0.20.7) |
+|---|---:|---:|
+| Kód (decode, 1 stream) | 100 tok/s | 89,9 tok/s |
+| Próza (decode, 1 stream) | 70 tok/s | 69,4 tok/s |
+| Prefill 8K / 32K / 131K | 1 983 / 1 876 / 1 796 tok/s | 2 314 @9k / 2 257 @37k tok/s |
+| Agregát 4 / 16 streamů | — | 115 / 163 tok/s |
+
+Výrobce uvádí, že v0.22.0 potvrdilo kvalitu i rychlost beze změny; aktuální
+image 0.24.2 čeká na přeměření. Qwen4-35B-A3B (0.22.0, ht4): ~161 tok/s
+single-stream kód, 436–449 tok/s při 64 streamech, prefill 3 417–3 856 tok/s
+@8K. Qwen3.8-27B (0.21.0, ht4): 37,9 tok/s s draftingem (15,1 bez).
+
+## Kudy dál
+
+- [Návod: Strix Halo](/navody/strix-halo/) · [Strix Halo](/zarizeni/strix-halo/) · [Gorgon Halo](/zarizeni/gorgon-halo/)
+- [Modely](/modely/) — Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B
+- [Data: rozptyl měření](/data/qwen3-8-flash-next-strix-halo/)
+
+## Zdroje
+
+- [GitHub peonist-ai/halogen-flash-server](https://github.com/peonist-ai/halogen-flash-server)
+- [Měření (docs/performance.md)](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
+- [Getting started](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/getting-started.md) a [EULA](https://github.com/peonist-ai/halogen-flash-server/blob/main/LICENSE.md)
+- [Petronella — Gorgon Halo 192 GB](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/)
+- [Váhy Qwen3.8 Flash Next (HF)](https://huggingface.co/peonist-ai/halogen-qwen3.8-flash-next)

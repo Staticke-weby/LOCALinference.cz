@@ -1,0 +1,115 @@
+---
+title: "Qwen4-35B-A3B on 128 GB: the fast MoE"
+description: "Qwen4-35B-A3B: 35B MoE with 3B active parameters, vision and 1M context. Supported by Basalt, Halogen and oMLX on 128GB devices, with ample memory headroom."
+last_verified: 2026-12-26
+---
+
+**Qwen4-35B-A3B** is the fast MoE model in the first wave of the
+catalogue. With **35 billion parameters in total and about 3 billion
+active per token**, it fits on a 128GB machine with a large memory
+reserve, leaving room for long context and concurrent sessions.
+
+> **These are borrowed data, not our measurements.** Specifications
+> come from the model card and engine documentation; speeds come from
+> public engine and community measurements. See the
+> [methodology](/about/methodology/).
+
+## Specifications
+
+| Parameter | Value |
+|---|---|
+| Architecture | MoE, 40 layers (30 GDN + 10 QSA), 256 experts per layer, top-8 + 1 shared |
+| Total parameters | 35B |
+| Active parameters | ~3B per token |
+| Native context | 1,048,576 tokens (1M) |
+| Recommended operating context | 131,072 (128K) |
+| Vision | yes (text and images) |
+| License | Qwen Community License 1.0 |
+| Checkpoint | `Qwen/Qwen4-35B-A3B`, checked 26 December 2026 |
+
+The recommended operating context is 128K, not the 1M ceiling. Longer
+context costs memory and prefill time, and quality can degrade on
+retrieval tasks.
+
+## Memory, packs and support matrix
+
+Every platform has one reference engine. Other engines (vLLM,
+llama.cpp, Ollama, LM Studio, SGLang, TensorFold and forks) are not the
+reference route on this site.
+
+| Engine | Platform | Support | Pack | Weights / memory | Minimum version |
+|---|---|---|---|---|---|
+| [Basalt](/engines/basalt/) | NVIDIA | yes | `Qwen4-35B-A3B-NVFP4` | about 20 GB | 0.7.0 (verified 0.11.0) |
+| [Halogen](/engines/halogen/) | AMD gfx1151, native Linux | yes | `qwen4-35b-a3b-ht4.hgn` (4-bit), `ht5` (5-bit) | ht4 18.4 GB; ht5 23.4 GB | 0.22.0; ht5 and its drafter from 0.24.0; vision from 0.22.2 |
+| [oMLX](/engines/omlx/) | Apple Silicon, macOS 15+ | yes | `Qwen4-35B-A3B-oQ4e-mtp` | about 30 GB weights; peak MLX ~22–40 GB by context (about 36 GB at 32k) | 0.8.5 (verified 0.8.9) |
+
+All three engines support it; the fit on 128 GB has plenty of room
+compared with Qwen3.8 Flash Next. Basalt uses an NVFP4 `.basalt` pack
+with MTP/DFlash drafters (two drafters), vision and 1M context. Halogen
+ships `ht4` as the default and `ht5` as the closer-to-original 5-bit
+checkpoint (KL 0.035, top-1 92.3 %) with its own drafter; the 1M
+context is available. oMLX uses `oQ4e-mtp` with Lightning MTP, vision
+and 1M context; `oQ6e`/`oQ8` are alternatives.
+
+## What it can do
+
+- **Fast daily chat and coding** on one 128GB machine, with a memory
+  headroom that leaves plenty for long context.
+- **Vision:** text and images.
+- **Long context:** up to 1M tokens natively; use 128K as the working
+  setting.
+- **Tool calling and agents:** like other Qwen models, it depends on
+  the chat template and engine configuration; test it on your tasks.
+
+We do not have an independent quality benchmark for this model; the
+engine documentation and model card are the place to check current
+benchmarks and licence terms.
+
+## How fast it runs
+
+- **Basalt / DGX Spark (GB10, NVFP4, int8 KV, MTP):** **104.8 tok/s
+  prose** at 16k and **7,235 tok/s prefill** at 16k / **7,006 tok/s** at
+  64k (v0.10.0 community run). Their weighted decode is 216.8, JSON
+  283.3 and conversation 132.7 tok/s; weighted decode is not prose.
+- **Halogen on gfx1151 (ht4, v0.22.0):** about **161 tok/s single-stream
+  code** and **436 tok/s at 64 streams**; prefill **3,417–3,856 tok/s**
+  at 8k. That is faster than Qwen3.8 Flash Next on the same box, with a
+  much smaller memory footprint.
+- **oMLX on M5 Max 40c, 128 GB (oQ4e-mtp, v0.8.5):** **178.9 tok/s
+  code decode** at 32k with **5,126 tok/s prefill**, peak MLX memory
+  about 36 GB; at 128k context roughly 108 tok/s, and batch 8× reaches
+  333.5 tok/s. Across community sessions, roughly **145–179 tok/s**
+  one stream.
+
+These are public engine or community numbers, not our tests. Speeds
+are tied to the engine version and pack.
+
+## Where it pays off, and where it does not
+
+- **Best for:** users who want the fastest model in the first wave and
+  can trade some quality against Qwen3.8 Flash Next. It also leaves
+  more memory for long context and multiple sessions.
+- **Not for:** tasks that need the strongest general quality; check the
+  model card and engine docs for benchmarks before choosing.
+- **Context:** 1M is a ceiling; 128K is the recommended operating point.
+- **Concurrency:** one box still serves roughly one to four users in
+  comfortable operation.
+
+## Where next
+
+- [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) — the baseline
+  model.
+- [Qwen3.8-27B](/models/qwen3-8-27b/) — dense compromise.
+- [Engines: Basalt, Halogen, oMLX](/engines/) — reference engines.
+- [Devices](/devices/) — what runs it and what it costs.
+- [Methodology](/about/methodology/) — how we read the numbers.
+
+## Sources
+
+- [Qwen4-35B-A3B — model card](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+- [Basalt — Qwen4-35B-A3B docs](https://github.com/jesdga95/basalt/blob/main/docs/models/qwen4-35b-a3b.md)
+- [Basalt — Qwen4-35B-A3B pack](https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt)
+- [Halogen — Qwen4-35B-A3B docs](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/qwen4-35b-a3b.md)
+- [Halogen — performance](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
+- [oMLX — Qwen4-35B-A3B benchmark](https://omlx.ai/benchmarks/performance/egdoz225)
+- [oMLX — repository](https://github.com/jundot/omlx)

@@ -1,7 +1,7 @@
 ---
 title: "Roofline: the bandwidth ceiling for local AI"
 description: "Why memory bandwidth sets the maximum tokens per second, and how to check whether a measurement is physically plausible."
-last_verified: 2026-11-05
+last_verified: 2026-12-26
 ---
 
 Token generation reads model weights. The theoretical ceiling is:
@@ -11,7 +11,8 @@ Token generation reads model weights. The theoretical ceiling is:
 For a 6B-active model at 4-bit, one token reads roughly **3 GB** of
 active weights. On a 273 GB/s device the ceiling is about **90 tok/s**;
 real measurements land lower because of overhead, KV cache and
-inefficiency.
+inefficiency. This is a simplified calculation, not a prediction for a
+specific engine and pack.
 
 ## Device bandwidth
 
@@ -29,9 +30,15 @@ inefficiency.
 - If it is **far below**, look for CPU fallback, heat or a bad
   quantization.
 - The ceiling is not a promise; it is a sanity check.
+- Each platform uses its own reference engine and pack: Basalt
+  `NVFP4-DQ6_K` on NVIDIA, Halogen `.hgn` v2 on AMD gfx1151 and oMLX
+  `oQ4e-mtp` on Apple Silicon. Exceeding the simplified ceiling with MTP
+  is expected on structured or predictable text, not a measurement
+  error.
 
 ## Where next
 
 - [Calculator](/speed/calculator/) — estimate your device.
 - [Tokens per second](/dictionary/performance/tokens-per-second/)
 - [Model](/models/qwen3-8-flash-next/)
+- [Engines](/engines/) — Basalt, Halogen and oMLX.

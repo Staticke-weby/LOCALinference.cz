@@ -1,7 +1,7 @@
 ---
 title: "When local AI does not work: symptoms and fixes"
-description: "Will not start, runs slowly or answers badly? Tables of symptoms, causes and checks for Windows, DGX OS, Strix Halo and macOS."
-last_verified: 2026-11-11
+description: "Will not start, runs slowly or answers badly? Tables of symptoms, causes and checks for Basalt, Halogen and oMLX on Windows, DGX OS, Linux and macOS."
+last_verified: 2026-12-26
 ---
 
 Most problems with local AI have four causes: the model did not fit, the
@@ -19,6 +19,9 @@ them it is. The tables below go from the most common to the rarest.
   [throttling](/dictionary/operations/throttling/), not a weak model.
 - **Poor quality** is usually quantization, sampling temperature or a
   wrong chat template, not a "stupid model".
+- **Reference engines:** [Basalt](/engines/basalt/) on NVIDIA,
+  [Halogen](/engines/halogen/) on AMD gfx1151 (native Linux only) and
+  [oMLX](/engines/omlx/) on Apple Silicon.
 
 ## Decision tree
 
@@ -59,28 +62,30 @@ them it is. The tables below go from the most common to the rarest.
 | Platform | Command | What to look for |
 |---|---|---|
 | NVIDIA (DGX, RTX) | `nvidia-smi` | card name, driver, MiB in use |
-| AMD (Strix Halo) | `rocminfo` | an agent with `gfx1151` |
+| AMD (Strix Halo, Gorgon Halo) | `rocminfo` | an agent with `gfx1151` |
 | Apple | `system_profiler SPDisplaysDataType` | the chip and its core count |
 | Engine | the start-up log | `cuda`, `rocm`, `metal` or `cpu` |
 
 When the log says `cpu`, that is the most common cause of a "slow model".
 The engine works, it just does not see the graphics card — usually
-because of a wrong PyTorch build or a wrong driver.
+because of a wrong driver, a wrong CUDA/ROCm version or, on AMD, a
+kernel without gfx1151 SVM support.
 
 ## The model will not start
 
 | Symptom | Cause | What to do |
 |---|---|---|
 | `out of memory` while loading | model plus KV cache did not fit | shorten the context, lower the quantization, smaller batch |
-| `unknown model architecture` | an old engine | update [vLLM](/dictionary/software/vllm/) or [llama.cpp](/dictionary/software/llamacpp/) |
-| `no kernel image is available` | torch does not match the architecture | reinstall torch for the right CUDA |
+| `unknown model architecture` | an old engine or wrong pack | update [Basalt](/engines/basalt/), [Halogen](/engines/halogen/) or [oMLX](/engines/omlx/) to the supported version; use the reference pack |
+| `no kernel image is available` | driver/CUDA mismatch | update the driver to the version the engine requires |
 | `permission denied` on the model files | wrong permissions | fix the owner and the permissions |
 | start-up takes many minutes | loading from a slow disk | keep the model on NVMe, not on a network drive |
-| `CUDA error: driver too old` | the driver is older than the runtime | update the driver |
+| `CUDA error: driver too old` | the driver is older than the runtime | update the driver (RTX Spark needs R616+ / CUDA 13.4+) |
 
-On the [DGX Spark](/devices/dgx-spark/) the official path is the NVIDIA
-container; outside it, CUDA and driver versions can drift apart. Stick
-to the [guide](/guides/dgx-spark/), not to blog recipes.
+On the [DGX Spark](/devices/dgx-spark/) the reference path is Basalt on
+DGX OS; on [RTX Spark](/devices/rtx-spark-mini/) it is Basalt on
+Windows 11 Arm64. Stick to the [guide](/guides/dgx-spark/), not to blog
+recipes.
 
 ## It runs slowly
 
@@ -88,9 +93,10 @@ to the [guide](/guides/dgx-spark/), not to blog recipes.
 |---|---|---|
 | tens of seconds per token | computation on the CPU | check the GPU in the log |
 | speed drops after a minute | [throttling](/dictionary/operations/throttling/) | improve cooling, lower the [power limit](/dictionary/operations/power-limit/) |
-| the first answer takes long, then it is fast | prefill of a long prompt | shorten the context, enable [prefix caching](/dictionary/memory/prefix-caching/) and [flash attention](/dictionary/software/flash-attention/) |
+| the first answer takes long, then it is fast | prefill of a long prompt | shorten the context, enable prefix caching where the engine supports it and [flash attention](/dictionary/software/flash-attention/) |
 | slower with every user | queue and KV cache | lower concurrency, watch [monitoring](/topics/operations/monitoring/) |
-| much slower than the tables | a different quantization or context | compare the configuration, not just the model |
+| much slower than the tables | a different quantization, pack or context | compare the configuration, not just the model |
+| all tokens slow on Strix Halo | wrong memory carve-out | BIOS dedicated memory to minimum, check Halogen troubleshooting |
 
 Before you start fixing anything, work out the
 [roofline](/speed/roofline/): when a measured number exceeds the
@@ -103,7 +109,7 @@ it, something other than memory is holding it back.
 |---|---|---|
 | it repeats itself, will not hold a format | sampling temperature | lower the temperature, cap max tokens |
 | it does not understand the system prompt | chat template | use the template from the model card |
-| it mixes languages | weak quantization | try a higher precision |
+| it mixes languages | weak quantization | use the reference pack or a higher precision |
 | it loses information in the middle | [context rot](/dictionary/memory/context-rot/) | shorter context, RAG |
 | it invents tools | function calling | check the schema and the response format |
 
@@ -112,19 +118,21 @@ it, something other than memory is holding it back.
 | Platform | Typical problem | Where to look |
 |---|---|---|
 | Windows x64 | CPU fallback, driver | `nvidia-smi`, the ComfyUI log |
-| Windows on Arm | a missing ARM64 wheel | build from source, or skip the node |
-| DGX OS | CUDA version outside the container | the official NVIDIA container |
-| Strix Halo | ROCm and `gfx1151` | `rocminfo`, [ROCm](/dictionary/software/rocm/) |
-| macOS | MPS versus CPU | `mlx-lm`, the engine log |
+| Windows on Arm | a missing ARM64 wheel | build from source, or skip the node; Basalt has a Windows Arm64 build |
+| DGX OS | CUDA version mismatch | Basalt docs and `basalt doctor` |
+| Strix Halo / Gorgon Halo | ROCm, kernel SVM and `gfx1151`; Windows is not supported by Halogen | `rocminfo`, Halogen troubleshooting |
+| macOS | MPS versus CPU | oMLX log, `system_profiler` |
+| RTX Spark | no upstream Basalt numbers yet | [What we do not know](/sources/what-we-dont-know/) |
 
 On Windows on Arm the problems show up mainly with custom ComfyUI nodes:
 some packages have no ARM64 wheel and the install ends with an error. The
 [Windows recipe](/generation/recipes/windows/) lists the specific
 packages that NVIDIA names.
 
-On Strix Halo the most common cause is the combination of driver and
-ROCm version. When `rocminfo` sees the card but the engine does not, the
-problem is in the runtime, not in the hardware.
+On Strix Halo the most common cause is the combination of driver,
+kernel and ROCm version. When `rocminfo` sees the card but the engine
+does not, the problem is in the runtime, not in the hardware. Remember
+that Halogen is native Linux only; WSL2 and Windows are not supported.
 
 ## What to send to support
 
@@ -133,8 +141,7 @@ work":
 
 1. **The symptom** — the exact message or number, not an impression.
 2. **The environment** — device, OS, engine and driver versions.
-3. **The configuration** — model, quantization, context, batch, the
-   command.
+3. **The configuration** — model, pack, context, batch, the command.
 
 Without these the problem cannot be reproduced and the answer will be a
 guess.
@@ -152,14 +159,14 @@ guess.
 - [Updates](/topics/operations/updates/) — versions and rollback.
 - [API server](/topics/operations/api-server/) — when access fails.
 - [Windows 11](/topics/local-ai-on-windows-11/) — platform specifics.
-- [Throttling](/dictionary/operations/throttling/) — why performance
-  drops.
+- [Throttling](/dictionary/operations/throttling/) — why performance drops.
 - [KV cache](/dictionary/memory/kv-cache/) — why memory runs out.
 
 ## Sources
 
-- [vLLM — troubleshooting](https://docs.vllm.ai/en/latest/usage/troubleshooting.html)
-- [llama.cpp — GitHub issues](https://github.com/ggml-org/llama.cpp/issues)
+- [Basalt — repository and docs](https://github.com/jesdga95/basalt)
+- [Halogen — troubleshooting](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/troubleshooting.md)
+- [oMLX — repository](https://github.com/jundot/omlx)
 - [ComfyUI — documentation](https://docs.comfy.org/)
 - [NVIDIA — DGX Spark documentation](https://docs.nvidia.com/dgx/dgx-spark/)
 - [ROCm — documentation](https://rocm.docs.amd.com/)

@@ -1,7 +1,7 @@
 ---
 title: "Co nainstalovat pro lokální AI: prostředí krok za krokem"
-description: "Node, Python, Git a runtime pro lokální model. Co potřebujete na počítači, než stáhnete první model, a co naopak nepotřebujete."
-last_verified: 2026-11-04
+description: "Python, Git a referenční engine pro lokální model: Basalt, Halogen nebo oMLX. Co potřebujete na počítači, než stáhnete první model, a co naopak nepotřebujete."
+last_verified: 2026-12-26
 sidebar:
   label: Prostředí
   order: 4
@@ -12,18 +12,21 @@ a většina z nich už tam je.
 
 ## Co potřebujete
 
-- **Node 22+** — jen pro build tohoto webu, ne pro běh modelu.
 - **Python 3.12+** — pro nástroje kolem modelů: konvertory, skripty,
-  `huggingface-cli`, vLLM.
+  `huggingface-cli` a Basalt.
 - **Git** — verze konfigurací a měřicích skriptů.
-- **Runtime podle zařízení:**
+- **Runtime podle zařízení** — vždy jeden referenční engine platformy:
 
-| Zařízení | Runtime |
-|---|---|
-| DGX Spark | vLLM (oficiální recept), llama.cpp |
-| RTX Spark | llama.cpp CUDA, komunitní vLLM port |
-| Strix Halo | llama.cpp Vulkan (Windows), ROCm (Linux) |
-| Mac | llama.cpp Metal, MLX |
+| Zařízení | Referenční engine | Poznámka |
+|---|---|---|
+| DGX Spark | [Basalt](/enginy/basalt/) (Linux Arm64) | NVFP4-DQ6_K, CUDA |
+| RTX Spark | [Basalt](/enginy/basalt/) (Windows Arm64) | vyžaduje CUDA 13.4+ a ovladač R616+ |
+| Strix Halo, Gorgon Halo | [Halogen](/enginy/halogen/) | jen nativní Linux, ne WSL2; jádro se SVM, UMA carve-out |
+| Mac Studio, MacBook Pro | [oMLX](/enginy/omlx/) | macOS 15+, MLX |
+
+Staré enginy (vLLM, llama.cpp, Ollama, LM Studio) jsou jiná cesta, ne
+referenční engine webu. Vysvětlení, co které je, najdete ve
+[slovníku](/slovnik/#software-a-runtime).
 
 ## Jak začít bezpečně
 
@@ -37,11 +40,13 @@ source .venv/bin/activate
 2. Nainstalujte `huggingface_hub` pro stahování modelů.
 3. Ověřte, že nástroj vidí vaše zařízení (`nvidia-smi`, `rocm-smi`,
    nebo `system_profiler`).
-4. Stáhněte menší model na test, než půjdete na Qwen3.8 Flash Next.
+4. Postupujte podle [návodu pro své zařízení](/navody/) — první test
+   udělejte s referenčním enginem, ne s komunitním forkem.
 
 ## Co nepotřebujete
 
-- **Docker** — užitečný, ale není podmínka. vLLM ho používá, llama.cpp ne.
+- **Docker** — u Basaltu a oMLX ne; Halogen běží v podman obrazu, ale
+  není to obecná podmínka webu.
 - **CUDA toolkit** — ovladač většinou stačí; toolkit jen pro buildy.
 - **Různé „one-click“ instalátory** z neznámých zdrojů. Modely a skripty
   stahujte z oficiálních míst a ověřujte hash.
@@ -50,11 +55,13 @@ source .venv/bin/activate
 
 - [Co je Hugging Face](/slovnik/software/huggingface/) — odkud modely.
 - [Návody](/navody/) — první spuštění podle zařízení.
-- [Co je vLLM](/slovnik/software/vllm/) — server pro tým.
+- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
 - [Slovník](/slovnik/) — všechny pojmy na jednom místě.
 
 ## Zdroje
 
 - [Python — dokumentace](https://docs.python.org/3/)
 - [huggingface_hub](https://huggingface.co/docs/huggingface_hub/)
-- [llama.cpp — build](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md)
+- [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt)
+- [Halogen — GitHub (peonist-ai/halogen-flash-server)](https://github.com/peonist-ai/halogen-flash-server)
+- [oMLX — GitHub (jundot/omlx)](https://github.com/jundot/omlx)

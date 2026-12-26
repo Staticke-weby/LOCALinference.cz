@@ -1,0 +1,63 @@
+---
+title: "Basalt: the reference engine for NVIDIA DGX Spark and RTX Spark"
+description: "Basalt is the upstream inference engine for NVIDIA Blackwell (DGX Spark, RTX Spark mini and laptop). MIT licence, NVFP4 packs, version 0.11.0."
+last_verified: 2026-12-26
+---
+
+**Verdict:** **Basalt** is the reference engine for NVIDIA devices — DGX Spark
+(GB10, Linux Arm64) and RTX Spark mini/laptop (N1X, Windows 11 Arm64). It is
+the **upstream** project (we do not use forks), MIT licensed, current version
+**0.11.0** (23 Dec 2026). It has the widest curated model list of the three
+engines and its community runs are the basis of the catalogue numbers.
+
+> **Third-party data, not our own measurement.** Numbers come from upstream
+> `basalt-bench --community` runs published in the repository.
+
+## What Basalt runs
+
+- NVIDIA Blackwell: x64 cards, DGX Spark (GB10) and RTX Spark (N1X, Windows on
+  Arm). OpenAI and Anthropic compatible API.
+- Default model packs are `.basalt` files; the reference Qwen3.8 Flash Next
+  pack is **`NVFP4-DQ6_K`** with `--kv int8`; MTP drafter is on by default.
+- Vision (dynamic), tools/structured output, up to 64 parallel requests
+  depending on memory, multiple models in one server.
+- Widest curated list: Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B, Gemma
+  4, Mistral 5 Nano, GLM-5.3-Flash, Muse Glimmer 1.5, Inkling 2 Mini, Hy4/Hy4.1,
+  ERNIE-5.5, DeepSeek V4.1 and more.
+
+## Requirements
+
+- **DGX Spark / GB10:** Linux Arm64, CUDA 13, driver R580+, 128 GB unified;
+  release archive `linux-arm64`, `uv sync`, `bin/basalt doctor`.
+- **RTX Spark / N1X:** Windows 11 Arm64, CUDA 13.4+, driver R616+, cuBLAS 13
+  DLLs next to `basalt.exe`; archive `windows-arm64`.
+- **Caveat:** RTX Spark is officially supported, but the maintainers have no
+  measured Windows quality and there is no upstream community Qwen3.8 Flash
+  Next run on N1X (as of 26 Dec 2026). We do not use fork numbers.
+
+## Speed (Qwen3.8 Flash Next on DGX Spark, GB10)
+
+Community runs, `NVFP4-DQ6_K`, int8 KV, 140 W SoC, 122 GiB unified:
+
+| Fixture / metric | Value | Engine version |
+|---|---:|---|
+| Prose decode | 58.9–62.7 tok/s | v0.7.3–0.10.0 |
+| Conversation decode | 62.3–69.5 tok/s | v0.7.3–0.10.0 |
+| JSON / structured output | 107.6–123.9 tok/s | v0.7.3–0.10.0 |
+| Prefill 16K / 64K | 2,433–2,663 / 2,552–2,900 tok/s | v0.6.1–0.10.0 |
+
+**Current 0.11.0 awaits re-measurement** — releases change model performance
+by tens of percent.
+
+## Read next
+
+- [Guides: DGX Spark](/guides/dgx-spark/) and [RTX Spark](/guides/rtx-spark/)
+- [Models](/models/) · [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/)
+- [Devices](/devices/dgx-spark/)
+
+## Sources
+
+- [Basalt](https://basaltllm.com/) and [engine](https://basaltllm.com/engine/)
+- [GitHub jesdga95/basalt](https://github.com/jesdga95/basalt)
+- [Model list](https://github.com/jesdga95/basalt/blob/main/docs/models/index.md)
+- [Community runs](https://basaltllm.com/community/) and [PR #1139](https://github.com/jesdga95/basalt/pull/1139)

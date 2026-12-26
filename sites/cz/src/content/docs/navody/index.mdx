@@ -1,7 +1,7 @@
 ---
-title: "Návody: zprovoznění lokální AI na 128GB boxu"
-description: "Krok za krokem od vybalení po první chat. Návody pro DGX Spark, RTX Spark mini/notebook a Strix Halo na Windows i Linuxu."
-last_verified: 2026-11-04
+title: "Návody: zprovoznění lokální AI na třech referenčních enginech"
+description: "Krok za krokem od vybalení po první chat. Návody pro DGX Spark a RTX Spark s Basaltem, Strix Halo a Gorgon Halo s Halogenem a Mac s oMLX."
+last_verified: 2026-12-26
 sidebar:
   label: Přehled návodů
   order: 0
@@ -13,30 +13,49 @@ Výrobci obvykle řeknou, jak stroj zapnout, ale ne jak na něm rozjet
 model. Tady jsou návody pro každou platformu v katalogu. Cíl je stejný:
 **co nejdřív chatovat s modelem** a vědět, co dělat, když to nefunguje.
 
-| Zařízení | OS | Model | Backend |
+Každá platforma má **jeden referenční engine**. Čísla v katalogu jsou jen
+z něj, takže se nemíchají různé enginy a nastavení:
+
+| Zařízení | OS | Referenční engine | Model |
 |---|---|---|---|
-| [DGX Spark](/navody/dgx-spark/) | DGX OS (Ubuntu) | Qwen3.8 Flash Next | vLLM, oficiální recept NVIDIA |
-| [RTX Spark mini/notebook](/navody/rtx-spark/) | Windows 11 Arm64 | Qwen3.8 Flash Next | vLLM, komunitní ARM64 build |
-| [Strix Halo](/navody/strix-halo/) | Windows 11 / Ubuntu | Qwen3.8 Flash Next | llama.cpp Vulkan/ROCm |
+| [DGX Spark](/navody/dgx-spark/) | DGX OS (Linux Arm64) | [Basalt](/enginy/basalt/) | Qwen3.8 Flash Next, balík NVFP4-DQ6_K |
+| [RTX Spark mini/notebook](/navody/rtx-spark/) | Windows 11 Arm64 | [Basalt](/enginy/basalt/) | Qwen3.8 Flash Next (podpora je, čísla zatím ne) |
+| [Strix Halo](/navody/strix-halo/) a Gorgon Halo | nativní Linux | [Halogen](/enginy/halogen/) | Qwen3.8 Flash Next, výchozí v2 |
+| Mac Studio / MacBook Pro | macOS 15+ | [oMLX](/enginy/omlx/) | Qwen3.8 Flash Next, balík oQ4e-mtp |
 
-## Co mají návody pro lokální AI společné
+## Co mají návody společné
 
-- **Všechny návody končí u Qwen3.8 Flash Next.** Jiný model v katalogu
-  není; web řeší jen tento model a jak ho na daném stroji provozovat.
-- **Plný model je velký.** Qwen3.8 Flash Next má přes 100 GB a první
-  načtení trvá dlouho. Není to známka poruchy.
-- **API je OpenAI-kompatibilní.** Většina klientů (Open WebUI, OpenCode,
-  LM Studio, curl) se připojí na `/v1`.
-- **Nevystavujte API do internetu.** Lokální server nemá autentizaci.
+- **Začínáme základním modelem.** První spuštění míří na
+  [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/). Na všech třech enginech
+  běží i další modely první vlny:
+  [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) a
+  [Qwen3.8-27B](/modely/qwen3-8-27b/).
+- **Plný model je velký.** Qwen3.8 Flash Next má přes 100 GB a první načtení
+  trvá dlouho. Není to známka poruchy.
+- **API je kompatibilní s OpenAI.** Halogen navíc nabízí i Anthropic
+  rozhraní. Klienti typu Open WebUI, OpenCode nebo `curl` se připojí na
+  `/v1`.
+- **Nevystavujte API do internetu.** Basalt a oMLX chraňte v důvěryhodné
+  síti; Halogen lze ochránit klíčem `HALOGEN_API_KEY`. Server mimo localhost
+  vždy zabezpečte podle dokumentace enginu.
 
-## Co se u DGX, RTX a Strix Halo liší
+## Co se u platforem liší
 
-- **DGX Spark** má CUDA a DGX OS; nejjednodušší je oficiální vLLM recept.
-- **RTX Spark** je Windows Arm64; model berte od NVIDIA (NVFP4) a
-  runtime z komunitního vLLM buildu pro ARM64. llama.cpp CUDA je
-  oficiální alternativa, ale pomalejší.
-- **Strix Halo** je x86 s ROCm/Vulkan; na Windows je nejjednodušší
-  Vulkan, na Linuxu ROCm nebo Lemonade build.
+- **[DGX Spark](/navody/dgx-spark/)** má DGX OS (Ubuntu na Arm64), ovladač
+  R580+ a CUDA 13. Basalt si stáhnete jako release archiv `linux-arm64`.
+- **[RTX Spark](/navody/rtx-spark/)** je Windows 11 Arm64. Basalt je pro něj
+  oficiálně podporovaný (`windows-arm64`, CUDA 13.4+, ovladač R616+), ale
+  kvalita běhu na Windows zatím není změřená.
+- **[Strix Halo](/navody/strix-halo/)** a **Gorgon Halo** vyžadují nativní
+  Linux a [Halogen](/enginy/halogen/). Na Windows referenční cesta není;
+  výkon tam je výrazně nižší.
+- **Mac** (Apple Silicon M1–M5, macOS 15+) jede přes
+  [oMLX](/enginy/omlx/). Doporučená konfigurace je M5 Max s 128 GB.
+
+Krátká poznámka k jiným cestám: Ollama, LM Studio, vLLM, llama.cpp ani
+SGLang v návodech nedoporučujeme. Čísla z nich se s referenčními enginy
+nemíchají; vysvětlení najdete ve
+[slovníku](/slovnik/software/llamacpp/).
 
 ## Kde začít s lokální AI
 
@@ -50,7 +69,7 @@ model. Tady jsou návody pro každou platformu v katalogu. Cíl je stejný:
 
 ## Zdroje
 
+- [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt)
+- [Halogen — GitHub (peonist-ai/halogen-flash-server)](https://github.com/peonist-ai/halogen-flash-server)
+- [oMLX — GitHub (jundot/omlx)](https://github.com/jundot/omlx)
 - [NVIDIA DGX Spark — First Boot](https://docs.nvidia.com/dgx/dgx-spark/first-boot.html)
-- [NVIDIA Local AI Inference Recipes](https://nvidia.github.io/local-ai-inference-recipes/)
-- [Ollama — Qwen3.8 Flash Next](https://ollama.com/library/qwen3.8-flash-next)
-- [AMD ROCm — Ryzen AI Max](https://rocm.blogs.amd.com/artificial-intelligence/ryzen-uma-llm/README.html)

@@ -1,7 +1,7 @@
 ---
 title: "Hermes: a self-hosted agent and gateway with a local model"
-description: "Hermes Agent from Nous Research is a self-hosted assistant with channels and approvals. It connects Ollama, vLLM and llama.cpp, and requires 64k context."
-last_verified: 2026-11-11
+description: "Hermes Agent from Nous Research is a self-hosted assistant with channels and approvals. Connect it to Basalt, Halogen or oMLX over an OpenAI-compatible endpoint; it requires 64k context."
+last_verified: 2026-12-26
 ---
 
 **Hermes Agent** is a self-hosted assistant and gateway from Nous
@@ -13,11 +13,16 @@ citizen.
 ## Short answer
 
 - **MIT, self-hosted, macOS/Linux/WSL2.**
-- **Local model:** Ollama, vLLM, llama.cpp, SGLang, LocalAI.
+- **Local model:** the OpenAI-compatible endpoint of the reference
+  engine for your platform — [Basalt](/engines/basalt/),
+  [Halogen](/engines/halogen/) or [oMLX](/engines/omlx/).
 - **Minimum [64k context](/dictionary/memory/context/)** for agentic
   work with tools.
 - **Channels:** Telegram, Discord, Slack, WhatsApp, Signal, email.
 - **Approval:** commands and actions can be confirmed.
+- **Not the reference route on this site:** other engines such as
+  Ollama, vLLM, llama.cpp or SGLang. They are not used for catalogue
+  devices or numbers.
 
 ## What it is
 
@@ -31,40 +36,26 @@ the web — which is why it needs permissions and supervision.
 
 ## Connecting a local model
 
-**Ollama:**
-
-```bash
-ollama serve
-```
-
-Then:
-
-```text
-hermes model
-# Custom endpoint
-# URL: http://localhost:11434/v1
-# key: leave empty
-# model: qwen3.5:27b
-# context: 64000
-```
-
-**vLLM or llama.cpp:**
+Start the reference engine for your platform per its guide, then point
+Hermes at its OpenAI-compatible endpoint as a custom provider:
 
 ```yaml
 # ~/.hermes/config.yaml
 model:
   default: "qwen3.8-flash-next"
   provider: "custom"
-  base_url: "http://127.0.0.1:8000/v1"
+  base_url: "http://127.0.0.1:<port>/v1"
 ```
 
-For llama.cpp use `--jinja` so that the chat template and tool
-calling work. With vLLM, check `--max-model-len` and the KV cache.
+Use the port and model ID from your engine: Halogen serves on port 8731
+with an API key, oMLX on port 8000, and Basalt uses the port in its
+configuration. If the engine requires a key, put it in the provider
+settings, not in the prompt.
 
 **Mind the context:** Hermes refuses anything below 64,000 tokens,
-because the system prompt, tool schemas and history need room. With
-Ollama the default context varies with memory; set
-`OLLAMA_CONTEXT_LENGTH=64000`.
+because the system prompt, tool schemas and history need room. Check
+that the context limit of your engine and pack is at least 64k (the
+reference packs on 128GB devices are configured for 128K).
 
 ## Install
 
@@ -73,9 +64,6 @@ Ollama the default context varies with memory; set
 3. Choose a custom endpoint and enter the URL, key and model.
 4. Verify tool calling on a simple task.
 5. Optionally connect a channel (Telegram, Discord…).
-
-The desktop preview can manage a local llama.cpp server, including
-downloading a model and setting the context.
 
 ## Workflow
 
@@ -140,15 +128,16 @@ a path for prompt injection from incoming messages.
 ## Where next
 
 - [Agents](/topics/agents/) — the hub for everything an agent needs.
-- [Hermes Desktop](/topics/agents/tools/hermes-desktop/) — a local model in one click.
+- [Engines](/engines/) — Basalt, Halogen and oMLX.
+- [Hermes Desktop](/topics/agents/tools/hermes-desktop/) — a desktop
+  GUI for Hermes that is not a reference engine.
 - [OpenClaw](/topics/agents/tools/openclaw/) — the alternative gateway.
 - [MausBot](/topics/agents/tools/mausbot/) — a desktop with approval cards.
 - [Agent memory](/topics/agent-memory/) — what the agent keeps.
-- [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) — the model.
+- [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) — the baseline model.
 
 ## Sources
 
 - [Hermes Agent — documentation](https://hermes-agent.nousresearch.com/docs/) — 11 November 2026
 - [Hermes — providers and local endpoints](https://hermes-agent.nousresearch.com/docs/integrations/providers) — 11 November 2026
-- [Hermes — Ollama setup](https://hermes-agent.nousresearch.com/docs/guides/local-ollama-setup) — 11 November 2026
 - [Methodology](/about/methodology/)

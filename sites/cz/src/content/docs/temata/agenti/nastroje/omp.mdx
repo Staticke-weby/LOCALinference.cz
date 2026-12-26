@@ -1,7 +1,7 @@
 ---
 title: "omp: terminálový agent s LSP, debuggerem a subagenty"
-description: "oh my pi (omp) je fork pi s LSP, DAP, subagenty a lokálními providery. Instalace, připojení Ollama nebo llama.cpp a kde je limit."
-last_verified: 2026-11-11
+description: "oh my pi (omp) je fork pi s LSP, DAP, subagenty a lokálními providery. Instalace, připojení referenčního enginu a kde je limit."
+last_verified: 2026-12-26
 sidebar:
   hidden: true
 ---
@@ -13,7 +13,9 @@ edits. Zůstává open source a umí lokální modely.
 ## Rychlá odpověď
 
 - **MIT, terminál, macOS/Linux/Windows.** Vyžaduje Bun 1.3.14+.
-- **Lokální model:** Ollama, LM Studio, llama.cpp, vLLM.
+- **Lokální model:** referenční engine platformy ([Basalt](/enginy/basalt/),
+  [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/)); v dokumentaci
+  najdete i starší Ollamu, LM Studio, llama.cpp a vLLM.
 - **Silná stránka:** LSP a DAP v terminálu, subagenti, worktrees.
 - **Slabina:** mladý projekt, hodně možností, rychlý vývoj.
 
@@ -32,12 +34,15 @@ Není to náhrada IDE. Je to agent, který se chová víc jako IDE.
 
 ## Připojení lokálního modelu
 
-Podle dokumentace a recenzí funguje stejná cesta jako u pi:
+Stejná cesta jako u pi: připojte **referenční engine platformy** přes
+jeho OpenAI-kompatibilní endpoint —
 
-- **Ollama** na `http://localhost:11434/v1`,
-- **LM Studio** na svém OpenAI endpointu,
-- **llama.cpp server** s `--jinja`,
-- **vLLM** s OpenAI API.
+- **Basalt** (NVIDIA) podle konfigurace `basalt serve`,
+- **Halogen** (AMD gfx1151, nativní Linux) na `http://127.0.0.1:8731/v1`,
+- **oMLX** (Apple Silicon) na `http://127.0.0.1:8000/v1`.
+
+Starší Ollama, LM Studio, llama.cpp a vLLM jsou jiná cesta, ne
+referenční engine webu.
 
 Konfigurace je v `~/.omp/agent/models.yml` (models) a
 `~/.omp/agent/settings.yml` (nástroje a chování). Přesné položky
@@ -128,7 +133,7 @@ Na nedůvěryhodný kód použijte [sandbox](/temata/provoz/sandbox-agentu/).
   workspace.
 - [MausBot](/temata/agenti/nastroje/mausbot/) — desktop s kartami.
 - [Hermes](/temata/agenti/nastroje/hermes/) — gateway.
-- [LM Studio](/temata/agenti/nastroje/lm-studio/) — server pro model.
+- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
 - [Herdr](/temata/agenti/nastroje/herdr/) — orchestrace.
 - [MCP](/slovnik/software/mcp/) — nástroje.
 - [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — model.

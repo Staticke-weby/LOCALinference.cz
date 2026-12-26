@@ -1,0 +1,67 @@
+---
+title: "Basalt: referenční engine pro NVIDIA DGX Spark a RTX Spark"
+description: "Basalt je upstream inference engine pro NVIDIA Blackwell (DGX Spark, RTX Spark mini a notebook). Licence MIT, balíky NVFP4, verze 0.11.0 a měření na GB10."
+last_verified: 2026-12-26
+---
+
+**Verdikt:** **Basalt** je referenční engine webu pro NVIDIA zařízení —
+DGX Spark (GB10, Linux Arm64) a RTX Spark mini/notebook (N1X, Windows 11
+Arm64). Je to **upstream** projekt (forky nepoužíváme), licence MIT, aktuální
+verze **0.11.0** (23. 12. 2026). Na BG10 má nejširší podporu modelů a jeho
+komunitní běhy jsou základem čísel v katalogu.
+
+> **Toto jsou převzatá data, ne naše měření.** Čísla pocházejí z upstream
+> komunitních běhů `basalt-bench --community` zveřejněných v repozitáři.
+
+## Co Basalt umí
+
+- Běží na NVIDIA Blackwell: x64 (RTX 50xx/Pro), DGX Spark (GB10) a RTX Spark
+  (N1X, Windows on Arm). API je OpenAI i Anthropic kompatibilní.
+- Výchozí balíky jsou `.basalt` soubory; pro Qwen3.8 Flash Next je referenční
+  **`NVFP4-DQ6_K`** s `--kv int8`. MTP drafter je v balíku a je zapnutý.
+- Podporuje vision (i dynamicky), nástroje/strukturovaný výstup, až 64
+  souběžných požadavků (podle paměti), více modelů v jednom serveru.
+- Nejširší kurátorovaný seznam modelů: Qwen3.8 Flash Next, Qwen4-35B-A3B,
+  Qwen3.8-27B, Gemma 4, Mistral 5 Nano, GLM-5.3-Flash, Muse Glimmer 1.5,
+  Inkling 2 Mini, Hy4/Hy4.1, ERNIE-5.5, DeepSeek V4.1 a další.
+
+## Požadavky
+
+- **DGX Spark / GB10:** Linux Arm64, CUDA 13, driver R580+, alespoň 128 GB
+  unified paměti; stačí stáhnout `basalt-v0.11.0-linux-arm64.tar.gz`, `uv sync`
+  a ověřit `bin/basalt doctor`.
+- **RTX Spark / N1X:** Windows 11 Arm64, CUDA 13.4+, driver R616+ (CUDA 13.4
+  je první se podporou Windows na Arm), cuBLAS 13 DLL vedle `basalt.exe`;
+  archiv `windows-arm64`.
+- **Pozor:** na RTX Sparku je oficiálně podporovaný běh, ale správci nemají
+  změřenou kvalitu na Windows a v upstream repu není komunitní běh Qwen3.8
+  Flash Next na N1X (stav 26. 12. 2026). Čísla z forků do katalogu nedáváme.
+
+## Jak rychle (Qwen3.8 Flash Next na DGX Spark, GB10)
+
+Komunitní běhy, balík `NVFP4-DQ6_K`, int8 KV, 140 W SoC TDP, 122 GiB unified:
+
+| Fixtura / metrika | Hodnota | Verze enginu |
+|---|---:|---|
+| Próza (decode) | 58,9–62,7 tok/s | v0.6.1–0.10.0 |
+| Konverzace (decode) | 62,3–69,5 tok/s | v0.6.1–0.10.0 |
+| JSON / strukturovaný výstup | 107,6–123,9 tok/s | v0.6.1–0.10.0 |
+| Prefill 16K / 64K | 2 433–2 663 / 2 552–2 900 tok/s | v0.6.1–0.10.0 |
+
+Čísla jsou z běhů publikovaných v [`docs/community/runs/`](https://github.com/jesdga95/basalt/tree/main/docs/community/runs/qwen3.8-flash-next)
+(preset `community-1`). **Aktuální 0.11.0 čeká na přeměření** — vydání mění
+výkon modelů i o desítky procent.
+
+## Kudy dál
+
+- [Návody: DGX Spark](/navody/dgx-spark/) a [RTX Spark](/navody/rtx-spark/)
+- [Modely](/modely/) — Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B
+- [Stránka Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) · [Zařízení](/zarizeni/dgx-spark/)
+
+## Zdroje
+
+- [Basalt — web](https://basaltllm.com/) a [engine](https://basaltllm.com/engine/)
+- [GitHub jesdga95/basalt](https://github.com/jesdga95/basalt) (README, `docs/platforms.md`, `docs/arm64.md`)
+- [Seznam modelů](https://github.com/jesdga95/basalt/blob/main/docs/models/index.md)
+- [Komunitní běhy](https://basaltllm.com/community/) a [PR #1139](https://github.com/jesdga95/basalt/pull/1139), [PR #1650](https://github.com/jesdga95/basalt/pull/1650)
+- [Qwen3.8-Flash-Next-Basalt na HF](https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt)

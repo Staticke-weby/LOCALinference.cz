@@ -1,0 +1,152 @@
+---
+title: "Qwen3.8-27B: dense model na 128 GB a kdy se vyplatí"
+description: "Dense model s 27B parametry, 262k kontextem a vision. Balíky pro Basalt, Halogen a oMLX, rychlost, souběžnost a kde dává smysl proti MoE modelům."
+last_verified: 2026-12-26
+sidebar:
+  label: Qwen3.8-27B
+  order: 3
+---
+
+import TabulkaMereni from '../../../components/TabulkaMereni.astro';
+
+**Verdikt:** Dense kompromis katalogu. Vejde se s velkou rezervou paměti a
+na Macu s MTP dává použitelnou rychlost, ale protože při každém tokenu
+počítá všechny parametry, má výrazně nižší propustnost a souběžnost než
+MoE modely Qwen3.8 Flash Next a Qwen4-35B-A3B.
+
+> **Toto jsou převzatá data, ne naše měření.** Specifikace pocházejí
+> z model cardu, rychlosti z veřejných měření výrobců enginů a komunity.
+> Podrobnosti v [metodice](/o-webu/metodika/).
+
+## Co to znamená v praxi
+
+- **K čemu je:** jednoduchý chat, shrnutí, překlady a úlohy pro jednoho
+  uživatele, kde stačí menší model a hlavně není potřeba souběžnost.
+- **Kolik lidí obslouží:** spíš jednoho až dva uživatele; při víc
+  souběžných streamech rychlost rychle klesá (dense model čte při každém
+  tokenu všechny váhy).
+- **Co od něj čekat:** malý paměťový otisk (~12–16 GB podle balíku),
+  kvalitu na úrovni 27B dense modelu, ne 180B MoE.
+- **Kde nestačí:** víc uživatelů, agentní smyčky s dlouhým kontextem a
+  úlohy, kde je potřeba maximální kvalita.
+
+## Qwen3.8-27B: specifikace a kontext
+
+| Parametr | Hodnota | Zdroj |
+|---|---|---|
+| Architektura | dense, 27B parametrů | [model card](https://huggingface.co/Qwen/Qwen3.8-27B) |
+| Aktivní parametry | 27B na token (dense) | model card |
+| Nativní maximum kontextu | 262 144 | model card |
+| Vision | ano | model card |
+| Licence | Qwen Community License 1.0 | [model card](https://huggingface.co/Qwen/Qwen3.8-27B) |
+
+**Verze a revize modelu:** údaje platí pro checkpoint `Qwen/Qwen3.8-27B`
+zkontrolovaný k 26. 12. 2026 a uvedené verze enginů. Čísla rychlosti
+jsou vázaná na verzi modelu, verzi enginu a balík.
+
+**Kontext:** 262 144 tokenů je nativní strop. Dense model drží všechny
+váhy aktivní, takže s rostoucím kontextem roste hlavně KV cache a klesá
+rychlost; doporučený provozní bod je podle dostupné paměti nižší než
+maximum.
+
+**Licence:** Qwen Community License 1.0; není to Apache-2.0. Pro interní
+nasazení v malé firmě platí stejné podmínky jako u Qwen3.8 Flash Next
+(zachovat licenci; nad limity uživatelů/obratu uvést název modelu;
+Model-as-a-Service a samostatný AI asistent potřebují zvláštní licenci).
+
+## Co umí Qwen3.8-27B
+
+- **Dense kvalita:** při 27B parametrech jde o menší model než
+  Qwen3.8 Flash Next (180B celkem) i než větší dense modely; vhodný
+  jako rychlá lokální alternativa, ne náhrada velkého modelu.
+- **Vision:** model card uvádí vision; konkrétní vision benchmarky
+  z model cardu jsou měření výrobce.
+- **Jazyky a nástroje:** multilingvní model Qwen; tool calling a formát
+  závisí na šabloně a verzi enginu.
+- **Kvalita:** veřejné nezávislé srovnání kvality k 26. 12. 2026 nemáme
+  doložené; benchmarky výrobce berte jako orientaci.
+
+## Software pro Qwen3.8-27B: tři referenční enginy
+
+Ostatní enginy (vLLM, llama.cpp, Ollama, LM Studio, SGLang, TensorFold
+a forky) nejsou referenční cesta ani zdroj čísel v katalogu.
+
+| Platforma | Referenční engine | Referenční balík |
+|---|---|---|
+| NVIDIA (DGX Spark, RTX Spark) | [Basalt](/enginy/basalt/) | `Qwen3.8-27B-QUASAR-NVFP4` |
+| AMD gfx1151 (Strix Halo, Gorgon Halo) | [Halogen](/enginy/halogen/) | `qwen38-27b-ht4.hgn` (12,8 GiB) |
+| Apple Silicon (Mac Studio, MacBook Pro) | [oMLX](/enginy/omlx/) | `oQ4e-mtp` (~15–16 GB) |
+
+### Matice podpory
+
+| Engine | Platforma | Podpora | Balík | Minimální verze / ověřeno |
+|---|---|---|---|---|
+| [Basalt](/enginy/basalt/) | NVIDIA | ano | `Qwen3.8-27B-QUASAR-NVFP4` | ověřeno 0.6.2, aktuální 0.11.0 |
+| [Halogen](/enginy/halogen/) | AMD gfx1151, nativní Linux | ano | `qwen38-27b-ht4.hgn` | ověřeno 0.21.0, aktuální 0.24.2 |
+| [oMLX](/enginy/omlx/) | Apple Silicon, macOS 15+ | ano | `oQ4e-mtp` | ověřeno 0.7.0, novější 0.8.6rc2 / 0.8.9 |
+
+## Kolik paměti potřebuje Qwen3.8-27B
+
+| Engine | Balík | Váhy a paměť | Minimální zařízení | Poznámka |
+|---|---|---|---|---|
+| [Basalt](/enginy/basalt/) | `Qwen3.8-27B-QUASAR-NVFP4` | velikost podle karty balíku | 128 GB | referenční; NVFP4 |
+| [Halogen](/enginy/halogen/) | `qwen38-27b-ht4.hgn` | 12,8 GiB | 128 GB | referenční; drafting zapnutý v defaultu |
+| [oMLX](/enginy/omlx/) | `oQ4e-mtp` | ~15–16 GB (model card fcmeyer ~16 GB) | 128 GB | referenční; standardní MLX formát |
+
+Model se vejde i na menší paměť než 128 GB, ale katalog webu pokrývá jen
+hotová zařízení se 128 GB a víc; na 128GB stroji zůstává většina paměti
+na KV cache a další modely vedle něj. Konkrétní velikost balíku Basaltu
+je uvedená na kartě balíku v jeho repozitáři.
+
+## Jak rychle běží Qwen3.8-27B
+
+<TabulkaMereni model="qwen3-8-27b" />
+
+**Co z čísel plyne pro denní použití:**
+
+- **Basalt / DGX Spark (GB10), 0.6.2** (komunitní běh `andreazauli`):
+  vážený decode 69,4 tok/s, próza 27,1, konverzace 34,6, JSON
+  116,7 tok/s; prefill 3 169,9 tok/s na 16k a 2 388 na 64k. Je to
+  starší verze enginu; pro aktuální 0.11.0 čísla chybí a jsou otevřenou
+  mezerou.
+- **Halogen / Strix Halo, 0.21.0:** decode 37,9 tok/s s draftingem,
+  bez draftingu jen 15,1 tok/s; prefill 578 / 605 / 530 tok/s na
+  2k / 8k / 32k. Dense model je citlivý na zapnutý drafter.
+- **oMLX / M5 Max, 128 GB, `oQ4e-mtp`, 0.7.0:** na 32k prefill 651 tok/s
+  a decode 72,7; na 64k 557,8 / 50,6; na 128k 390,8 / 31,4; peak
+  paměti 28–42 GB. Starší 0.6.x dával ~54–57 tok/s. V novějším
+  0.8.6rc2 s MTP ~91,2 tok/s v kódu (Jacar); DFlash2 139,8 tok/s.
+  Jsou to různé konfigurace a verze, ne hlavní číslo jedné tabulky.
+- **RTX Spark:** upstream Basalt nemá pro tento model komunitní běh na
+  N1X; podpora je dokumentovaná, čísla chybí.
+
+## Kde Qwen3.8-27B dává smysl
+
+- **Jeden uživatel, menší model:** ano, malý paměťový otisk a na Macu
+  s MTP použitelná rychlost.
+- **Kód na Macu:** ano, s `oQ4e-mtp` a novějším oMLX je decode
+  ~91 tok/s (0.8.6rc2, kód).
+- **Dlouhý kontext 128k:** na Macu ano s poklesem na ~31 tok/s; na
+  Strix Halu s Halogenem omezeno prefillem.
+- **Víc uživatelů nebo agentů:** ne, dense model nemá rezervu
+  propustnosti; tam patří Qwen4-35B-A3B.
+- **Maximální kvalita:** ne, tam je Qwen3.8 Flash Next.
+
+## Kudy dál
+
+- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — základní model katalogu.
+- [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) — rychlý MoE s 1M kontextem.
+- [Enginy: Basalt, Halogen, oMLX](/enginy/) — referenční enginy.
+- [Proč MoE](/modely/proc-moe/) — proč rozhodují aktivní parametry.
+- [Jak čteme data](/zaciname/jak-cteme-data/) — TTFT, prefill a rozpětí.
+- [Metodika](/o-webu/metodika/) — proč neodhadujeme.
+
+## Zdroje
+
+- [Qwen3.8-27B — model card](https://huggingface.co/Qwen/Qwen3.8-27B)
+- [Basalt — seznam modelů a balíky](https://github.com/jesdga95/basalt/blob/main/docs/models/index.md)
+- [Basalt — komunitní běhy](https://github.com/jesdga95/basalt/tree/main/docs/community/runs)
+- [Halogen — README](https://github.com/peonist-ai/halogen-flash-server)
+- [Halogen — měření (docs/performance.md)](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
+- [oMLX — benchmarky Qwen3.8-27B (h40nw2do)](https://omlx.ai/benchmarks/performance/h40nw2do)
+- [oMLX — benchmarky Qwen3.8-27B (rh4z8pxo)](https://omlx.ai/benchmarks/performance/rh4z8pxo)

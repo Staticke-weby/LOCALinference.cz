@@ -1,7 +1,7 @@
 ---
 title: "Srovnání 128GB a 192GB AI strojů: cena, výkon a Qwen3.8 Flash Next"
-description: "Přehled hotových 128GB a 192GB strojů podle paměti, propustnosti a ceny. Kolik stojí, co na nich poběží a proč menší zařízení do katalogu nepatří."
-last_verified: 2026-12-21
+description: "Přehled hotových 128GB a 192GB strojů podle paměti, propustnosti, referenčního enginu a ceny. Kolik stojí, co na nich poběží a proč menší zařízení do katalogu nepatří."
+last_verified: 2026-12-26
 sidebar:
   label: Srovnání
   order: 1
@@ -16,9 +16,14 @@ Menší zařízení nezařazujeme: Qwen3.8 Flash Next se na ně nevejde
 v použitelné kvalitě i s rozumným kontextem.
 
 Jediná výjimka nad 128 GB je [Gorgon Halo 192 GB](/zarizeni/gorgon-halo/) —
-dává prostor pro Qwen3.8 Flash Next ve vyšší kvantizaci a s delším
-kontextem, ne pro obří modely. Pro víc uživatelů se škáluje počtem boxů,
-ne dražším strojem.
+dává prostor pro Qwen3.8 Flash Next s delším kontextem a víc
+souběžnými požadavky, ne pro obří modely. Pro víc uživatelů se škáluje
+počtem boxů, ne dražším strojem.
+
+**Každá platforma má svůj referenční engine:** NVIDIA → **Basalt**,
+AMD gfx1151 → **Halogen**, Apple Silicon → **oMLX**. Čísla níže proto
+nejsou srovnání stejného softwaru na různém železe, ale „co zařízení
+dá s doporučenou sestavou platformy“.
 
 <TabulkaZarizeni />
 
@@ -38,8 +43,11 @@ jsou v samostatných přehledech:
 
 1. **Kolik lidí to má obsloužit?** Do čtyř stačí jeden box. Pro víc
    přidávejte boxy, ne dražší stroj.
-2. **Jaká data a software?** Pokud potřebujete CUDA a NVIDIA stack,
-   berte DGX Spark nebo RTX Spark. Pokud ne, Strix Halo je levnější.
+2. **Jaký software a platformu?** Referenční engine se řídí platformou:
+   [Basalt](/enginy/basalt/) na NVIDIA (DGX Spark, RTX Spark mini
+   a notebook), [Halogen](/enginy/halogen/) na AMD gfx1151 (Strix Halo,
+   Gorgon Halo — jen nativní Linux) a [oMLX](/enginy/omlx/) na Apple
+   Silicon (Mac Studio, MacBook Pro).
 3. **Jaký máte rozpočet?** Strix Halo 128 GB začíná kolem 79 tis. Kč
    bez DPH; DGX Spark je zhruba dvojnásobek. Rozdíl je ekosystém
    a podpora, ne jen výkon.
@@ -47,53 +55,96 @@ jsou v samostatných přehledech:
 ## Jak číst srovnání
 
 - **Paměť** rozhoduje, který model se vejde celý. Pro Qwen3.8 Flash Next
-  potřebujete 128 GB; 192 GB dává smysl jen pro větší modely.
-- **Bandwidth** rozhoduje o decode. PC boxy mají 256–300 GB/s.
+  potřebujete 128 GB; 192 GB dává smysl pro delší kontext a souběžnost,
+  ne pro obří modely.
+- **Engine a balík** rozhodují spolu s pamětí: Basalt jede v NVFP4,
+  Halogen v `.hgn`/v2, oMLX v MLX oQ4e. Čísla mezi platformami jsou
+  orientační, ne laboratorní srovnání 1:1.
+- **Bandwidth** rozhoduje o decode. PC boxy mají 256–300 GB/s, Mac
+  Studio 614 GB/s.
 - **Cena** je bez DPH a dopravy, k datu u zařízení.
 - **Forma** rozhoduje o provozu: notebook na cesty, mini PC na stůl.
 
+## Referenční sestavy a jejich čísla (26. 12. 2026)
+
+Jedna tabulka na platformu, vždy s referenčním enginem, balíkem a verzí.
+Nejde o stejný software na různém železe: každý řádek je doporučená
+sestava dané platformy.
+
+| Zařízení | Referenční engine (verze) | Decode Qwen3.8 Flash Next | Prefill | Poznámka |
+|---|---|---|---|---|
+| DGX Spark (GB10) | [Basalt](/enginy/basalt/) 0.11.0 (čísla z 0.6.2–0.10.0) | vážený 90,3–101,6 / próza 58,9–62,7 / JSON 107,6–123,9 tok/s | 16k 2 433–2 663; 64k 2 552–2 900 tok/s | 5 upstream komunitních běhů, `NVFP4-DQ6_K`, int8 KV |
+| RTX Spark mini / notebook (N1X) | Basalt 0.11.0 | data zatím nejsou | data zatím nejsou | Windows 11 Arm64, `sm_121`, CUDA 13.4+, R616+; žádný upstream běh na N1X |
+| Strix Halo 128 GB | [Halogen](/enginy/halogen/) 0.24.2 (čísla 0.20.7/0.22.0) | kód 100 / próza 70 tok/s | 8k / 32k / 131k: 1 983 / 1 876 / 1 796 tok/s | jen nativní Linux; výchozí v2 checkpoint |
+| Gorgon Halo 192 GB | Halogen 0.24.2 (test 0.20.7) | kód 89,9 / próza 69,4 tok/s; 4 streamy 115 a 16 streamů 163 tok/s celkem | 2 314 @9k / 2 257 @37k tok/s | nezávislý test Petronella; jen nativní Linux |
+| Mac Studio / MacBook Pro (M5 Max 40c, 128 GB) | [oMLX](/enginy/omlx/) 0.8.9 (data 0.7.x–0.8.x) | 32k 87,2; 64k 79,2; 128k 67,4 tok/s (0.8.x ~66–77) | 32k 2 576; 64k 2 482; 128k 2 397 tok/s | balík `oQ4e-mtp`; peak MLX ~71–80 GB, systém až ~110–115 GB |
+
+**Co z toho plyne:** na DGX Sparku je potřeba číst prózu a JSON zvlášť,
+ne vážený průměr; na Strix a Gorgon Halo je výchozí Halogen (kód ~100
+a próza ~70 tok/s) a jediná referenční cesta je nativní Linux; na Macu
+drží 4bit oQ4e + MTP 67–87 tok/s podle kontextu. RTX Spark je jediná
+platforma bez upstream čísel — čísla forků do katalogu nebereme.
+
 ## Co na 128GB AI boxu poběží: Qwen3.8 Flash Next
 
-| Model | Kvantizace | Váhy | Celkem při 128k | Vejde se? |
-|---|---|---|---|---|
-| Qwen3.8 Flash Next | NVFP4 | ~101 GB | ~125 GB | ano, těsně |
+Referenční balík se liší podle platformy:
+
+| Platforma | Referenční engine | Referenční balík | Poznámka |
+|---|---|---|---|
+| NVIDIA (DGX Spark, RTX Spark) | Basalt 0.11.0 | `NVFP4-DQ6_K` + `--kv int8` | na DGX Spark 5 komunitních běhů; na RTX Spark upstream běh zatím není |
+| AMD gfx1151 (Strix Halo, Gorgon Halo) | Halogen 0.24.2 | výchozí v2 (`.hgn` + ngram + drafter r2) | jen nativní Linux; `ht43` jen opt-in |
+| Apple Silicon (Mac Studio, MacBook Pro) | oMLX 0.8.9 | `Qwen3.8-Flash-Next-oQ4e-mtp` (4,785 bpw, 100,3 GiB) | peak MLX ~71–80 GB, se systémem až ~110–115 GB |
 
 **128k je strop, ne cíl.** Qwen3.8 má nativně 262k, ale na 128GB boxu
 je 128k kontext těsný a 262k je maximum modelu, ne doporučený provozní
-bod. Konkrétní chování při souběžnosti je `[DOPLNIT: měření]`.
+bod. Konkrétní chování při souběžnosti se liší podle enginu a pro
+některé kombinace data zatím nejsou.
 
 ## Který 128GB AI box zvolit
 
 | Potřeba | Volba |
 |---|---|
-| Nejnižší cena za Qwen3.8 FN | Strix Halo 128 GB |
-| CUDA a stálý provoz | RTX Spark mini nebo DGX Spark |
-| Práce na cestě | RTX Spark notebook |
+| Nejnižší cena za Qwen3.8 FN | Strix Halo 128 GB (Halogen, nativní Linux) |
+| CUDA a stálý provoz | RTX Spark mini nebo DGX Spark (Basalt) |
+| Práce na cestě | RTX Spark notebook (Basalt) nebo MacBook Pro (oMLX) |
+| Ticho a macOS | Mac Studio (oMLX) |
+| Windows 11 jako podmínka | RTX Spark mini / notebook (Basalt); Strix/Gorgon Halo na Windows referenční cestu nemají |
 | Víc uživatelů | přidat další 128GB box, ne dražší stroj |
 
 ## Která zařízení běží na Windows 11
 
 Windows 11 je pro část firem rozhodující: stroj se dá použít jako
-běžný počítač, ne jen jako AI server.
+běžný počítač, ne jen jako AI server. **Referenční cesta** ale rozhoduje
+víc než samotný systém.
 
-| Zařízení | Systém |
-|---|---|
-| Strix Halo 128 GB | Windows 11 Pro nebo Linux |
-| RTX Spark mini 128 GB | Windows 11 |
-| RTX Spark notebook 128 GB | Windows 11 |
-| DGX Spark 128 GB | DGX OS / Ubuntu |
+| Zařízení | Systém | Referenční engine |
+|---|---|---|
+| DGX Spark 128 GB | DGX OS / Ubuntu | Basalt (Linux Arm64) |
+| RTX Spark mini 128 GB | Windows 11 Arm64 | Basalt (CUDA 13.4+, R616+) |
+| RTX Spark notebook 128 GB | Windows 11 Arm64 | Basalt (CUDA 13.4+, R616+) |
+| Strix Halo 128 GB | nativní Linux; Windows 11 jen mimo referenční cestu | Halogen (jen nativní Linux, ne WSL2) |
+| Gorgon Halo 192 GB | nativní Linux | Halogen (jen nativní Linux, ne WSL2) |
+| Mac Studio | macOS 15+ | oMLX |
+| MacBook Pro | macOS 15+ | oMLX |
 
-Podrobnosti, software a limity jsou v tématu
+Na Strix a Gorgon Halo je referenční cesta nativní Linux + Halogen
+(ne Windows, ne WSL2); komunitní llama.cpp/Lemonade na Windows jsou
+výrazně pomalejší (~38 tok/s u Strix Halo) a nejsou referenční. Kdo
+Windows potřebuje, najde referenční engine jen u RTX Spark (Basalt).
+Podrobnosti v tématu
 [lokální AI na Windows 11](/temata/lokalni-ai-na-windows-11/).
 
 ## Kudy dál
 
+- [Enginy: Basalt, Halogen, oMLX](/enginy/) — co který umí a pro která zařízení je.
 - [Strix Halo](/zarizeni/strix-halo/)
 - [RTX Spark mini](/zarizeni/rtx-spark-mini/)
 - [RTX Spark notebook](/zarizeni/rtx-spark-notebook/)
 - [DGX Spark](/zarizeni/dgx-spark/)
-- [DGX Spark OEM](/zarizeni/dgx-spark/)
-- [Strix Halo OEM](/zarizeni/strix-halo/)
+- [Gorgon Halo 192 GB](/zarizeni/gorgon-halo/)
+- [Mac Studio](/zarizeni/mac-studio/)
+- [MacBook Pro](/zarizeni/macbook-pro/)
+- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/), [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) a [Qwen3.8-27B](/modely/qwen3-8-27b/)
 
 ## Zdroje
 
@@ -102,4 +153,7 @@ Podrobnosti, software a limity jsou v tématu
 - [Microsoft — Surface Laptop Ultra](https://www.microsoft.com/en-us/store/configure/surface-laptop-ultra/8wg5vqp0x4b8)
 - [Compute Market — Strix Halo ceny](https://www.compute-market.com/blog/strix-halo-mini-pc-local-ai-2026)
 - [AMD Ryzen AI Max+ 395](https://www.amd.com/en/products/processors/laptop/ryzen/ai-300-series/amd-ryzen-ai-max-plus-395.html)
-
+- [Basalt — repozitář a komunitní běhy](https://github.com/jesdga95/basalt/tree/main/docs/community/runs/qwen3.8-flash-next) — `NVFP4-DQ6_K`, DGX Spark.
+- [Halogen — performance](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md) — výchozí v2, gfx1151.
+- [Petronella — Gorgon Halo 192 GB s Halogenem 0.20.7](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/)
+- [oMLX — benchmarky](https://omlx.ai/benchmarks/performance) — M5 Max 40c, 128 GB, 4bit + MTP.

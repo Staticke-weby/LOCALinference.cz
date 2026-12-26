@@ -1,7 +1,7 @@
 ---
 title: "API server pro lokální AI: přístup, TLS a limity"
-description: "Jak bezpečně vystavit lokální model jako API pro tým. Reverzní proxy, autentizace, TLS, rate limit a health check."
-last_verified: 2026-11-10
+description: "Jak bezpečně vystavit lokální model jako API pro tým. Reverzní proxy, autentizace, TLS, rate limit a health check s referenčními enginy."
+last_verified: 2026-12-26
 sidebar:
   label: API server
   order: 1
@@ -18,18 +18,23 @@ pro každého v síti.
 - **Autentizace je povinná**, i v lokální síti.
 - **TLS** řeší odposlech; bez něj neposílejte citlivá data.
 - **Rate limit a health check** jsou součást provozu, ne bonus.
+- **Server dodává referenční engine platformy:** Basalt, Halogen, nebo
+  oMLX — ne komunitní forky a staré enginy.
 
 ## Architektura
 
 | Vrstva | Co dělá | Příklad |
 |---|---|---|
-| **Model server** | inference a OpenAI API | vLLM, llama.cpp |
+| **Model server** | inference a OpenAI API | [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) |
 | **Reverzní proxy** | TLS, auth, limit | Caddy, Nginx |
 | **Aplikace** | chat, RAG, agent | interní nástroj |
 | **Monitoring** | metriky a logy | Prometheus, logy |
 
 Model server poslouchejte na `localhost` nebo interní síti, ne na
-veřejné IP.
+veřejné IP. Výchozí endpointy jsou u každého enginu jiné: Halogen
+poslouchá na `:8731`, oMLX na `:8000`, Basalt podle konfigurace
+`basalt serve` v příslušném návodu. Vždy je ověřte v
+[dokumentaci enginu](/navody/) a v konfiguraci.
 
 ## Autentizace
 
@@ -63,7 +68,7 @@ Bez limitu jeden uživatel vytlačí ostatní z KV cache.
 ## Logy
 
 - **Kdo** volal.
-- **Kdy** a s jakým modelem.
+- **Kdy** a s jakým modelem a verzí enginu.
 - **Kolik tokenů**.
 - **Latence** a chyby.
 - **Bez obsahu** citlivých promptů, pokud to není nutné.
@@ -72,14 +77,17 @@ Logy musí mít retenci a přístupová práva.
 
 ## Příklad: interní endpoint
 
-Model běží na `localhost:8000`. Proxy na `ai.firma.local` řeší TLS
+Model běží lokálně (např. Halogen na `:8731`, oMLX na `:8000`, Basalt
+na svém portu podle konfigurace). Proxy na `ai.firma.local` řeší TLS
 a přihlášení. Klient dostane API klíč s limitem. Požadavky jdou na
-`/v1/chat/completions`. Port 8000 není dostupný z jiné sítě. To je
-základ, ke kterému se přidává monitoring a logy.
+OpenAI-kompatibilní endpoint `/v1/chat/completions`. Port model serveru
+není dostupný z jiné sítě. To je základ, ke kterému se přidává monitoring
+a logy.
 
 ## Jak vypadá požadavek
 
-Klient posílá OpenAI-kompatibilní JSON:
+Klient posílá OpenAI-kompatibilní JSON (Basalt, Halogen i oMLX mají
+OpenAI-kompatibilní API):
 
 ```bash
 curl https://ai.firma.local/v1/chat/completions \
@@ -100,11 +108,12 @@ a jednodušší logování.
 ## Kolik požadavků zvládne
 
 Kapacita se počítá z agregátu, ne z počtu lidí. Ilustrativní
-**výpočet** při ~100 tok/s agregátu a průměrné odpovědi 400 tokenů:
+**výpočet** při ~113 tok/s agregátu (4 streamy kódu, Halogen 0.20.6 na
+Strix Halo) a průměrné odpovědi 400 tokenů:
 
 ```
-požadavků za sekundu ≈ 100 / 400 = 0,25
-požadavků za minutu ≈ 15
+požadavků za sekundu ≈ 113 / 400 = 0,28
+požadavků za minutu ≈ 17
 ```
 
 To je teoretický strop při nepřetržitém generování. Reálně počítejte
@@ -121,7 +130,7 @@ do čtyř lidí to stačí; pro víc boxů je potřeba fronta v proxy
 | `504 Gateway Timeout` | proxy timeout kratší než odpověď | prodloužit timeout |
 | Odpověď chodí po částech | `stream: true` | klient musí číst stream |
 | Model neodpovídá | port není dostupný | health check a logy |
-| Padá při souběhu | málo KV cache | omezit `max-num-seqs` |
+| Padá při souběhu | málo KV cache | omezit KV pool / souběžnost v enginu |
 
 ## Checklist
 
@@ -146,13 +155,15 @@ do čtyř lidí to stačí; pro víc boxů je potřeba fronta v proxy
 - [Monitoring](/temata/provoz/monitoring/) — metriky.
 - [Aktualizace](/temata/provoz/aktualizace/) — verze.
 - [Bezpečnost provozu](/temata/provoz/bezpecnost-provozu/) — obrana.
-- [vLLM](/slovnik/software/vllm/) — server.
+- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
 - [Lokální AI pro firmy](/temata/lokalni-ai-pro-firmy/) — provoz.
 - [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — model.
 
 ## Zdroje
 
-- [vLLM — dokumentace](https://docs.vllm.ai/)
+- [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt)
+- [Halogen — konfigurace a API](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/configuration.md)
+- [oMLX — GitHub (jundot/omlx)](https://github.com/jundot/omlx)
 - [Caddy — dokumentace](https://caddyserver.com/docs/)
 - [Nginx — dokumentace](https://nginx.org/en/docs/)
 - [OWASP — LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/)

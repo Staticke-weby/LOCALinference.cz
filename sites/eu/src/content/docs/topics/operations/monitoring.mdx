@@ -1,7 +1,7 @@
 ---
 title: "Monitoring local AI: what to measure and when to raise an alarm"
 description: "How to monitor a local model: tok/s, TTFT, queue, KV cache, memory, temperature and errors. Practical metrics and a checklist."
-last_verified: 2026-11-11
+last_verified: 2026-12-26
 ---
 
 Monitoring is not just a graph. It is how you find out that the model is
@@ -15,6 +15,9 @@ oversized request** — before the users notice.
 - **Add temperature and throttling** on laptops and small boxes.
 - **Log errors** and restarts.
 - **Set alerts from a baseline**, not from a feeling.
+- **Use your reference engine's own logs and endpoints:**
+  [Basalt](/engines/basalt/), [Halogen](/engines/halogen/) or
+  [oMLX](/engines/omlx/).
 
 ## What to measure
 
@@ -31,15 +34,16 @@ oversized request** — before the users notice.
 
 ## How to collect it
 
-- **vLLM** has metrics and a Prometheus endpoint; use the official
-  documentation.
-- **The llama.cpp server** logs requests and speeds.
+- **Basalt, Halogen and oMLX** log requests and speeds; record those
+  logs and expose them in your monitoring. Check each engine's
+  documentation for the metrics and endpoints it provides.
 - **NVIDIA:** `nvidia-smi` or DCGM.
 - **AMD:** `rocm-smi`.
+- **Apple:** `powermetrics` and system memory tools.
 - **System:** CPU, RAM, disk, network.
 
-Store metrics with a timestamp and the model, otherwise they cannot be
-compared.
+Store metrics with a timestamp, the model, the engine version and the
+pack, otherwise they cannot be compared.
 
 ## Baseline
 
@@ -144,14 +148,16 @@ logs.
 - [API server](/topics/operations/api-server/) — access.
 - [Updates](/topics/operations/updates/) — versions.
 - [Operational security](/topics/operations/security/) — defence.
-- [vLLM](/dictionary/software/vllm/) — metrics.
+- [Engines](/engines/) — Basalt, Halogen and oMLX.
 - [TTFT](/dictionary/performance/ttft/) — the wait.
 - [How many users a box handles](/choosing/how-many-users/) —
   concurrency.
 
 ## Sources
 
-- [vLLM — metrics](https://docs.vllm.ai/en/latest/design/metrics.html)
+- [Basalt — repository and docs](https://github.com/jesdga95/basalt)
+- [Halogen — repository](https://github.com/peonist-ai/halogen-flash-server)
+- [oMLX — repository](https://github.com/jundot/omlx)
 - [Prometheus — documentation](https://prometheus.io/docs/)
 - [NVIDIA — nvidia-smi](https://developer.nvidia.com/nvidia-system-management-interface)
 - [AMD — rocm-smi](https://rocm.docs.amd.com/projects/rocm_smi_lib/en/latest/)

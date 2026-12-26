@@ -1,0 +1,67 @@
+# Tři referenční enginy webu. Jeden engine na platformu, jen upstream.
+# `platforma`: nvidia | amd-gfx1151 | apple-silicon
+# `stranka`: interní cesta k přehledu enginu.
+# `overeno`: datum poslední kontroly verze a zdrojů.
+
+- id: basalt
+  nazev: Basalt
+  platforma: nvidia
+  licence: MIT
+  licence_url: https://github.com/jesdga95/basalt/blob/main/LICENSE
+  verze: "0.11.0"
+  verze_vydano: 2026-12-23
+  web: https://basaltllm.com/
+  repo: https://github.com/jesdga95/basalt
+  dokumentace: https://github.com/jesdga95/basalt/tree/main/docs
+  stranka: /enginy/basalt/
+  pozadavky: "Linux Arm64 (DGX Spark, GB10) nebo Windows 11 Arm64 (RTX Spark, N1X); CUDA 13 (na Windows Arm64 13.4+), driver R580+ (na Windows Arm64 R616+); build i pro x64. Balíky se stahují z Hugging Face."
+  poznamka: "Upstream Basalt, ne forky. Neširší kurátorovaný seznam modelů mezi třemi enginy. Vydání mění výkon modelů i o desítky procent, čísla jsou vázaná na verzi. Na RTX Sparku zatím chybí upstream komunitní běh Qwen3.8 Flash Next."
+  zdroje:
+    - https://basaltllm.com/
+    - https://github.com/jesdga95/basalt
+    - https://github.com/jesdga95/basalt/releases
+    - https://basaltllm.com/community/
+    - https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt
+  overeno: 2026-12-26
+
+- id: halogen
+  nazev: Halogen
+  platforma: amd-gfx1151
+  licence: Proprietární EULA (zdarma k použití, bez zdrojáků)
+  licence_url: https://github.com/peonist-ai/halogen-flash-server/blob/main/LICENSE.md
+  verze: "0.24.2"
+  verze_vydano: null
+  web: https://peonist.ai/halogen/
+  repo: https://github.com/peonist-ai/halogen-flash-server
+  dokumentace: https://peonist-ai.github.io/halogen-flash-server/
+  stranka: /enginy/halogen/
+  pozadavky: "Jen nativní Linux na AMD gfx1151 (Strix Halo, Gorgon Halo), ne Windows ani WSL2. BIOS UMA carve-out na minimum, jádro s AMD gfx1151 KFD opravami a CONFIG_HSA_AMD_SVM. Podman/Docker image, váhy ~113 GiB při prvním startu."
+  poznamka: "Jádra psaná pro jeden model a jeden GPU; nejrychlejší cesta na gfx1151 tam, kde model podporuje. Hlavní modely: Qwen3.8 Flash Next (výchozí v2), Qwen4-35B-A3B (ht4/ht5), Qwen3.8-27B (ht4); preview Flint a Inkling 2 Mini nejsou referenční. Výchozí checkpoint je v2 (~4,16 bpw); ht43 je jen opt-in paměťová varianta."
+  zdroje:
+    - https://github.com/peonist-ai/halogen-flash-server
+    - https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md
+    - https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/getting-started.md
+    - https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/troubleshooting.md
+    - https://huggingface.co/peonist-ai/halogen-qwen3.8-flash-next
+  overeno: 2026-12-26
+
+- id: omlx
+  nazev: oMLX
+  platforma: apple-silicon
+  licence: Apache-2.0
+  licence_url: https://github.com/jundot/omlx/blob/main/LICENSE
+  verze: "0.8.9"
+  verze_vydano: 2026-12-23
+  web: https://omlx.ai/
+  repo: https://github.com/jundot/omlx
+  dokumentace: https://github.com/jundot/omlx/blob/main/docs/oQ_Quantization.md
+  stranka: /enginy/omlx/
+  pozadavky: "macOS 15+ na Apple Silicon (M1–M5). DMG z GitHub Releases (doporučený, obsahuje zkompilovaná jádra) nebo Homebrew/source build, který pro nativní jádra potřebuje plný Xcode s Metal toolchainem."
+  poznamka: "Nejširší dostupnost modelů díky MLX ekosystému; výchozí a doporučená kvantizace je oQe (zde referenční 4bit balík oQ4e-mtp), volitelně oQh trellis jen pro oMLX (trochu pomalejší decode) nebo oQ5e (vyšší kvalita). Na 128 GB Macu je 4bit Flash-Next těsnější (~100 GiB balík, peak MLX 75–90 GB)."
+  zdroje:
+    - https://omlx.ai/
+    - https://github.com/jundot/omlx
+    - https://github.com/jundot/omlx/releases
+    - https://github.com/jundot/omlx/blob/main/docs/oQ_Quantization.md
+    - https://omlx.ai/benchmarks/performance
+  overeno: 2026-12-26

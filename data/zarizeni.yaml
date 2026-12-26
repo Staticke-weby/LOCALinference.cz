@@ -25,8 +25,10 @@
     poznamka: "Nejlevnější GB10 OEM 179 990 Kč (Lenovo ThinkStation PGX 1TB); ASUS GX10 1TB 181 990 Kč; GIGABYTE ATOM 4TB 184 990 Kč; ASUS GX10 2TB 204 990 Kč; Lenovo 4TB 249 990 Kč; NVIDIA DGX Spark 4TB 219 990 Kč; ASUS GX10 4TB 229 990 Kč (na objednávku); HP ZGX Nano bez ceny a nedostupné; vč. DPH. Dell Pro Max s GB10 4TB je skladem 1 ks u dodavatele (249 990 Kč), 2TB je momentálně nedostupné (188 990 Kč)."
   cpu: GB10 Grace Blackwell
   gpu: Blackwell
+  platforma: nvidia
+  engine: basalt
   os: [DGX OS, Ubuntu]
-  software: [CUDA, vLLM, SGLang, llama.cpp]
+  software: [Basalt, CUDA 13]
   prikon_w: 140
   prikon_pozn: "140 W čip, 240 W napájení"
   hmotnost_kg: null
@@ -59,8 +61,10 @@
     poznamka: "ASUS ProArt GR1X 128GB/2TB 194 990 Kč vč. DPH (skladem > 5 ks). 64GB varianta 129 990 Kč; MSI EdgeMesa N AI+ 128 GB je v nabídce bez ceny a nedostupná."
   cpu: NVIDIA Arm SoC
   gpu: Blackwell
+  platforma: nvidia
+  engine: basalt
   os: [Windows 11]
-  software: [CUDA, llama.cpp, Ollama, LM Studio]
+  software: [Basalt, CUDA 13]
   prikon_w: 140
   prikon_pozn: "140 W"
   hmotnost_kg: null
@@ -96,8 +100,10 @@
     poznamka: "Lenovo Yoga Pro 9 128GB/2TB 144 989 Kč (skladem > 5 ks u dodavatele); ASUS ProArt P14 128GB/1TB 147 990 Kč (skladem > 5 ks); MSI Prestige N16 Flip 128GB/2TB 149 990 Kč (skladem 1 ks); ASUS ProArt P16 128GB/1TB 153 990 Kč (skladem 5 ks); Surface Laptop Ultra 168 990 Kč (na objednávku) a 170 990 Kč (skladem 2 ks u dodavatele); vč. DPH."
   cpu: NVIDIA Grace 20 jader
   gpu: Blackwell RTX
+  platforma: nvidia
+  engine: basalt
   os: [Windows 11]
-  software: [CUDA, "vLLM (Windows ARM64 port)", llama.cpp, Ollama, LM Studio]
+  software: [Basalt, CUDA 13]
   prikon_w: 80
   prikon_pozn: "45–80 W"
   hmotnost_kg: null
@@ -137,8 +143,10 @@
     poznamka: "Acemagic A10A a Acer Veriton RA110, 128GB/2TB, 119 990 Kč, vč. DPH. Oba jsou na cestě (> 5 ks); termín dodání Alza neuvádí."
   cpu: Ryzen AI Max+ 395
   gpu: Radeon 8060S
+  platforma: amd-gfx1151
+  engine: halogen
   os: [Windows 11, Linux]
-  software: [ROCm, Vulkan, llama.cpp, vLLM-ROCm]
+  software: [Halogen, ROCm]
   prikon_w: null
   hmotnost_kg: null
   prodejce: [GMKtec, Minisforum, Beelink, HP]
@@ -161,8 +169,10 @@
   stranka: /zarizeni/mac-studio/
   cpu: Apple M5 Max (18 jader)
   gpu: Apple M5 Max (40 jader)
+  platforma: apple-silicon
+  engine: omlx
   os: [macOS]
-  software: [MLX, llama.cpp, Ollama, LM Studio]
+  software: [oMLX, MLX]
   prikon_w: null
   prikon_pozn: "max. 480 W"
   hmotnost_kg: 2.7
@@ -208,8 +218,10 @@
   stranka: /zarizeni/macbook-pro/
   cpu: Apple M5 Max (18 jader)
   gpu: Apple M5 Max (40 jader)
+  platforma: apple-silicon
+  engine: omlx
   os: [macOS]
-  software: [MLX, llama.cpp, Ollama, LM Studio]
+  software: [oMLX, MLX]
   prikon_w: null
   hmotnost_kg: 2.15
   prodejce: [Apple, Alza]
@@ -255,14 +267,14 @@
     poznamka: "192 GB od 6 199 USD (BOSGAME), HP ZBook Ultra G3a 7 449 USD; bez DPH a dopravy."
   cpu: Ryzen AI Max+ PRO 495
   gpu: Radeon 8065S
+  platforma: amd-gfx1151
+  engine: halogen
   os:
     - Windows 11
     - Linux
   software:
+    - Halogen
     - ROCm
-    - Vulkan
-    - llama.cpp
-    - vLLM-ROCm
   prikon_w: 120
   prikon_pozn: 120 W provozní režim, až 160 W špička
   hmotnost_kg: null

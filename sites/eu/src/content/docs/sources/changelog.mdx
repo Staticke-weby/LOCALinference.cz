@@ -1,7 +1,7 @@
 ---
 title: "Changelog: what changed on this site"
 description: "What changed on LOCALinference: new pages, price updates, measurements and corrections, each with a date and a source."
-last_verified: 2026-11-05
+last_verified: 2026-12-26
 ---
 
 This edition keeps its own record of what changed here: new pages,
@@ -9,8 +9,26 @@ measurement updates and corrections, each with a date.
 
 ## What changed here
 
+- **December 2026** — moved the catalogue to three reference engines
+  (Basalt for NVIDIA, Halogen for AMD gfx1151, oMLX for Apple Silicon),
+  a multi-model first wave (Qwen3.8 Flash Next, Qwen4-35B-A3B,
+  Qwen3.8-27B) and removed video review links. The guides, model pages,
+  device pages and topics were rewritten around the reference engines.
 - **November 2026** — English edition launched: devices, configurations,
   model, generation, guides, dictionary and topics.
+
+## What changed in the strategy
+
+- **One reference engine per platform** — Basalt (upstream, v0.11.0,
+  MIT), Halogen (v0.24.2, proprietary EULA, native Linux only) and oMLX
+  (v0.8.9, Apache-2.0, macOS 15+).
+- **Reference packs** — Basalt `NVFP4-DQ6_K` + `--kv int8`, Halogen
+  default `v2` (`ht43` opt-in), oMLX `oQ4e-mtp`.
+- **No video review components** on device pages (the video queue was
+  removed).
+- **Old engines** (vLLM, llama.cpp, Ollama, LM Studio, SGLang,
+  TensorFold, forks) are no longer recommended or used as numbers in
+  the catalogue.
 
 ## Why a changelog
 
@@ -20,4 +38,5 @@ page carries a `last_verified` date.
 ## Where next
 
 - [Sources](/sources/sources/)
+- [Engines](/engines/)
 - [Methodology](/about/methodology/)

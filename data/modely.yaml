@@ -1,13 +1,14 @@
-# Katalog modelů. Jediný model katalogu je Qwen3.8 Flash Next.
-# Web neřeší jiné modely ani zařízení pod 128 GB.
-# Jen modely, které se celé vejdou na jedno zařízení (včetně KV cache).
-# Modely vyžadující pool nebo offload nezařazujeme.
-# `kontext.doporuceny` je null, dokud pro něj nemáme podložené doporučení.
-# `vision: true` je výchozí předpoklad; výjimky označ.
+# Katalog modelů. Více modelů; každý model má balíky podle referenčních enginů
+# (basalt / halogen / omlx) a matici podpory. Čísla jsou vázaná na verzi enginu
+# a verzi/revizi modelu. Jen modely, které se celé vejdou na jedno zařízení
+# včetně KV cache a rozumného kontextu.
+# `referencni: true` = balík, který web používá pro měření daného enginu.
 
 - id: qwen3-8-flash-next
   nazev: Qwen3.8 Flash Next
   vyrobce: Qwen
+  verze: "2026-08-26"
+  revize: "Qwen/Qwen3.8-Flash-Next"
   architektura: MoE
   parametry_celkem_b: 180
   parametry_aktivni_b: 6
@@ -15,22 +16,201 @@
     max: 262144
     max_rozsireni: 1000000
     doporuceny: 131072
-    poznamka: "128K je běžný provozní bod; 256K pro agentní úlohy. Maximum 262K je strop, ne cíl."
+    poznamka: "Nativní maximum 262 144; 1M je opt-in přes YaRN (jiná konfigurace). 128K je běžný provozní bod, maximum je strop, ne cíl."
   vision: true
   modality: [text, obraz]
   licence: Qwen Community License 1.0
-  kvantizace:
-    - {nazev: NVFP4, vahy_gb: 101, engine: vLLM}
-    - {nazev: FP8, vahy_gb: 176, engine: vLLM}
-    - {nazev: MLX 4bit, vahy_gb: 88, engine: MLX}
-    - {nazev: GGUF UD-IQ4_XS, vahy_gb: 94, engine: llama.cpp}
-    - {nazev: GGUF UD-Q4_K_XL, vahy_gb: 111, engine: llama.cpp}
+  baliky:
+    - engine: basalt
+      nazev: Qwen3.8-Flash-Next NVFP4-DQ6_K
+      format: NVFP4 (dense projekce Q6_K)
+      vahy_gb: 101
+      bpw: null
+      min_ram_gb: 128
+      referencni: true
+      zdroj: https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt
+      poznamka: "Výchozí basaltový balík; kv int8, výchozí MTP drafter. Alternativy NVFP4-DQ8 a Unsloth UD-* balíky."
+    - engine: halogen
+      nazev: halogen v2 (qwen38-flash-next-v2.hgn)
+      format: .hgn (vlastní, 4,16 bpw průměr)
+      vahy_gb: 66.7
+      bpw: 4.16
+      min_ram_gb: 128
+      referencni: true
+      zdroj: https://huggingface.co/peonist-ai/halogen-qwen3.8-flash-next
+      poznamka: "62,1 GiB checkpoint + 47,7 GiB ngram tabulka (paged) + 1,39 GiB drafter r2. ht43 je opt-in varianta ~8 GiB menší, prefill o 6–10 % pomalejší."
+    - engine: omlx
+      nazev: Qwen3.8-Flash-Next-oQ4e-mtp
+      format: MLX safetensors (oQe 4bit)
+      vahy_gb: 107.7
+      bpw: 4.785
+      min_ram_gb: 128
+      referencni: true
+      zdroj: https://huggingface.co/Jundot/Qwen3.8-Flash-Next-oQ4e-mtp
+      poznamka: "100,275 GiB (4,785 bpw včetně n-gram tabulky), MTP zachováno, standardní MLX. Alternativy: oQ4h (oQh trellis jen oMLX, mírně pomalejší decode), oQ5e (vyšší kvalita, větší)."
+  podpora:
+    basalt:
+      ano: true
+      balik: Qwen3.8-Flash-Next NVFP4-DQ6_K
+      od_verze: "0.1.0"
+      poznamka: "NVFP4 balík výchozí; MTP, vision, 262K kontext."
+    halogen:
+      ano: true
+      balik: halogen v2
+      od_verze: "0.15.0"
+      poznamka: "Výchozí checkpoint v2; ht43 opt-in; 262K nativně, 1M YaRN opt-in."
+    omlx:
+      ano: true
+      balik: Qwen3.8-Flash-Next-oQ4e-mtp
+      od_verze: "0.6.3"
+      poznamka: "oQ4e-mtp; MTP/Lightning MTP, vision, 262K kontext."
   role: minimum
-  stav: doporuceny
+  stav: referencni
   stranka: /modely/qwen3-8-flash-next/
   zdroje:
     - https://huggingface.co/Qwen/Qwen3.8-Flash-Next
     - https://qwen.ai/blog?id=qwen3.8-flash-next
-    - https://recipes.vllm.ai/Qwen/Qwen3.8-Flash-Next
-  overeno: 2026-11-09
+    - https://github.com/jesdga95/basalt/blob/main/docs/models/qwen38-flash-next.md
+    - https://github.com/peonist-ai/halogen-flash-server
+    - https://github.com/jundot/omlx/blob/main/docs/oQ_Quantization.md
+  overeno: 2026-12-26
 
+- id: qwen4-35b-a3b
+  nazev: Qwen4-35B-A3B
+  vyrobce: Qwen
+  verze: "2026-11"
+  revize: "Qwen/Qwen4-35B-A3B"
+  architektura: MoE
+  parametry_celkem_b: 35
+  parametry_aktivni_b: 3
+  kontext:
+    max: 1048576
+    max_rozsireni: null
+    doporuceny: 131072
+    poznamka: "MoE 40 vrstev (30 GDN + 10 QSA), 256 expertů na vrstvu, top-8 + 1 shared. Rychlý model s velkou rezervou v paměti."
+  vision: true
+  modality: [text, obraz]
+  licence: Qwen Community License 1.0
+  baliky:
+    - engine: basalt
+      nazev: Qwen4-35B-A3B-NVFP4
+      format: NVFP4 (basaltový .basalt balík)
+      vahy_gb: 20
+      bpw: null
+      min_ram_gb: 128
+      referencni: true
+      zdroj: https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt
+      poznamka: "Výchozí NVFP4 balík; na 12/16GB karty jsou STQ balíky, pro 128GB zařízení NVFP4."
+    - engine: halogen
+      nazev: qwen4-35b-a3b-ht4.hgn (4bit) / ht5 (5bit)
+      format: .hgn (vlastní)
+      vahy_gb: 18.4
+      bpw: 4
+      min_ram_gb: 128
+      referencni: true
+      zdroj: https://huggingface.co/peonist-ai/halogen-qwen4-35b-a3b-ht4
+      poznamka: "ht4 18,4 GB (výchozí), ht5 23,4 GB od 0.24.0 (bližší originálu, KL 0,035, top-1 92,3 %); vision od 0.22.2; 5bit checkpoint má od 0.24.0 vlastní drafter."
+    - engine: omlx
+      nazev: Qwen4-35B-A3B-oQ4e-mtp
+      format: MLX safetensors (oQe 4bit)
+      vahy_gb: 30
+      bpw: 4.8
+      min_ram_gb: 128
+      referencni: true
+      zdroj: https://omlx.ai/benchmarks/performance/egdoz225
+      poznamka: "oQ4e-mtp; peak MLX ~22–40 GB podle kontextu; lze i oQ6e/oQ8."
+  podpora:
+    basalt:
+      ano: true
+      balik: Qwen4-35B-A3B-NVFP4
+      od_verze: "0.7.0"
+      poznamka: "MTP/DFlash 2 drattery, vision, 1M kontext."
+    halogen:
+      ano: true
+      balik: qwen4-35b-a3b-ht4.hgn
+      od_verze: "0.22.0"
+      poznamka: "ht5 a jeho drafter od 0.24.0; vision od 0.22.2; 1M kontext."
+    omlx:
+      ano: true
+      balik: Qwen4-35B-A3B-oQ4e-mtp
+      od_verze: "0.8.5"
+      poznamka: "oQ4e-mtp, Lightning MTP, vision, 1M kontext; trust_remote_code."
+  role: vyssi
+  stav: doporuceny
+  stranka: /modely/qwen4-35b-a3b/
+  zdroje:
+    - https://github.com/jesdga95/basalt/blob/main/docs/models/qwen4-35b-a3b.md
+    - https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/qwen4-35b-a3b.md
+    - https://omlx.ai/benchmarks/performance/egdoz225
+    - https://huggingface.co/Qwen/Qwen4-35B-A3B
+  overeno: 2026-12-26
+
+- id: qwen3-8-27b
+  nazev: Qwen3.8-27B
+  vyrobce: Qwen
+  verze: "2026-11"
+  revize: "Qwen/Qwen3.8-27B"
+  architektura: dense
+  parametry_celkem_b: 27
+  parametry_aktivni_b: 27
+  kontext:
+    max: 262144
+    max_rozsireni: null
+    doporuceny: 131072
+    poznamka: "Dense model; menší souběžnost než MoE modely, vhodný pro jednoho uživatele a kratší kontext."
+  vision: true
+  modality: [text, obraz]
+  licence: Qwen Community License 1.0
+  baliky:
+    - engine: basalt
+      nazev: Qwen3.8-27B QUASAR-NVFP4
+      format: NVFP4 (QUASAR checkpoint)
+      vahy_gb: null
+      bpw: null
+      min_ram_gb: 128
+      referencni: true
+      zdroj: https://huggingface.co/jesdga/Qwen3.8-27B-Basalt
+      poznamka: "QUASAR-NVFP4 balík, DFlash 2 drafter; 262K kontext."
+    - engine: halogen
+      nazev: qwen38-27b-ht4.hgn
+      format: .hgn (vlastní, 4bit)
+      vahy_gb: 12.8
+      bpw: 4
+      min_ram_gb: 128
+      referencni: true
+      zdroj: https://huggingface.co/peonist-ai/halogen-qwen3.8-27b
+      poznamka: "12,8 GiB checkpoint; drafting on default (37,9 tok/s vs 15,1 bez)."
+    - engine: omlx
+      nazev: Qwen3.8-27B-oQ4e-mtp
+      format: MLX safetensors (oQe 4bit)
+      vahy_gb: 16
+      bpw: 4.9
+      min_ram_gb: 128
+      referencni: true
+      zdroj: https://huggingface.co/fcmeyer/Qwen3.8-27B-MLX-oQ4e-mtp
+      poznamka: "~16 GB, MTP head zachováno; Lightning MTP. Alternativa oQ5e."
+  podpora:
+    basalt:
+      ano: true
+      balik: Qwen3.8-27B QUASAR-NVFP4
+      od_verze: "0.4.0"
+      poznamka: "DFlash 2 drafter, vision, 262K kontext."
+    halogen:
+      ano: true
+      balik: qwen38-27b-ht4.hgn
+      od_verze: "0.21.0"
+      poznamka: "ht4 12,8 GiB; drafting, 262K kontext."
+    omlx:
+      ano: true
+      balik: Qwen3.8-27B-oQ4e-mtp
+      od_verze: "0.6.2"
+      poznamka: "oQ4e-mtp, Lightning MTP, vision."
+  role: special
+  stav: doporuceny
+  stranka: /modely/qwen3-8-27b/
+  zdroje:
+    - https://github.com/jesdga95/basalt/blob/main/docs/models/qwen38-27b.md
+    - https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md
+    - https://omlx.ai/benchmarks/performance/h40nw2do
+    - https://huggingface.co/Qwen/Qwen3.8-27B
+  overeno: 2026-12-26

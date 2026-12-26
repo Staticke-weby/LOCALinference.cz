@@ -1,7 +1,7 @@
 ---
 title: "Strix Halo 128 GB skladem: cena a kde koupit"
-description: "128 GB unified od 79 tis. Kč (3 449 USD, odhad). Co na Strix Halo běží, jak rychle, zkušenosti majitelů a recenze."
-last_verified: 2026-12-21
+description: "128 GB unified od 79 tis. Kč (3 449 USD, odhad). Co na Strix Halo běží s Halogenem, jak rychle, zkušenosti majitelů a recenze."
+last_verified: 2026-12-26
 sidebar:
   label: Strix Halo
   order: 4
@@ -16,36 +16,40 @@ import RychlaFakta from '../../../components/RychlaFakta.astro';
 import TabulkaMereni from '../../../components/TabulkaMereni.astro';
 import GenerovaniNaZarizeni from '../../../components/GenerovaniNaZarizeni.astro';
 import Zkusenosti from '../../../components/Zkusenosti.astro';
-import Videa from '../../../components/Videa.astro';
 
-**Verdikt:** Nejlevnější cesta k 128 GB unified paměti. Qwen3.8 Flash Next
-na něm běží, ale prefill je slabší než u CUDA strojů — dlouhé dokumenty
-znamenají delší čekání na první token.
+**Verdikt:** Nejlevnější cesta k 128 GB unified paměti. Referenční
+engine je [Halogen](/enginy/halogen/) 0.24.2, který běží **jen na
+nativním Linuxu** (ne Windows, ne WSL2). Qwen3.8 Flash Next na něm běží,
+ale prefill je slabší než u CUDA strojů — dlouhé dokumenty znamenají
+delší čekání na první token.
 
 <aside class="tip">
-**Pro koho:** 1–4 lidé, kteří chtějí data u sebe a nepotřebují CUDA.
-**Pro koho ne:** nejrychlejší prefill, nejzralejší software, 20+ uživatelů.
+**Pro koho:** 1–4 lidé, kteří chtějí data u sebe, nepotřebují CUDA
+a nevadí jim nativní Linux.
+**Pro koho ne:** Windows, nejrychlejší prefill, nejzralejší software, 20+ uživatelů.
 **Minimum pro denní práci:** Qwen3.8 Flash Next na 128 GB.
 </aside>
 
 **První spuštění:** [návod krok za krokem](/navody/strix-halo/) — od
-Windows nebo Linuxu po první chat s modelem.
+nativního Linuxu po první chat s modelem.
 
 > **Toto jsou převzatá data, ne naše měření.** Specifikace a ceny jsou
-> z oficiálních zdrojů, rychlosti z veřejných komunitních reportů. Kde
-> měření chybí, je `[DOPLNIT]`. Podrobnosti v [metodice](/o-webu/metodika/).
+> z oficiálních zdrojů, rychlosti z dokumentace Halogenu (výrobce
+> enginu). Kde měření chybí, je to v textu řečeno. Podrobnosti v
+> [metodice](/o-webu/metodika/).
 
 <RozcestnikZarizeni navod="/navody/strix-halo/" />
 
 ## Co to znamená v praxi
 
 - **Pro jaké úlohy:** dokumenty, chat, kód, RAG a agenti, kde nechcete
-  platit CUDA daň a nevadí vám slabší prefill.
+  platit CUDA daň a nevadí vám slabší prefill ani nativní Linux.
 - **Kolik lidí obslouží:** 1–4 uživatele; na víc přidejte box.
 - **Co to stojí:** od 79 tis. Kč (3 449 USD, odhad) bez DPH; česká
   maloobchodní cena 128GB/2TB je 119 990 Kč vč. DPH.
-- **Kde narazíte:** [ROCm](/slovnik/software/rocm/) není tak zralý jako [CUDA](/slovnik/software/cuda/), prefill je slabší
-  a paměť je připájená.
+- **Kde narazíte:** referenční engine [Halogen](/enginy/halogen/) je jen
+  nativní Linux (ne Windows ani WSL2) a má proprietární licenci; prefill
+  je slabší a paměť je připájená.
 
 ## Rychlá fakta
 
@@ -54,8 +58,10 @@ Windows nebo Linuxu po první chat s modelem.
 ## Konfigurace
 
 Katalog řeší **jen 128GB verzi**. Paměť je připájená a GPU vidí zhruba
-**96 GB** ze 128GB poolu. Menší konfigurace do katalogu nezařazujeme,
-protože na nich Qwen3.8 Flash Next neběží.
+**96 GB** ze 128GB poolu. Pro Halogen je potřeba v BIOSu nastavit **UMA
+carve-out na minimum** a mít jádro s podporou **SVM** pro gfx1151.
+Menší konfigurace do katalogu nezařazujeme, protože na nich Qwen3.8 Flash
+Next neběží.
 
 **České ceny:** Acemagic A10A a Acer Veriton RA110 s 128 GB a 2TB
 jsou za **119 990 Kč vč. DPH**. Přehled je v
@@ -71,21 +77,48 @@ mají stejný čip Ryzen AI Max+ 395 a 128 GB; liší se tělem a zárukou.
 <AlzaCena kategorie="boxy" />
 
 - **119 990 Kč** za 128GB/2TB je nejnižší cena v katalogu.
-- **Proti GB10** je to o 43 000 Kč méně; rozdíl je v ekosystému (ROCm, Vulkan).
+- **Proti GB10** je to o 43 000 Kč méně; rozdíl je v ekosystému (nativní
+  Linux a Halogen místo CUDA).
 
 ## Co na Strix Halo poběží: Qwen3.8 Flash Next
 
 <TabulkaMereni zarizeni="strix-halo" model="qwen3-8-flash-next" />
 
-**Co z toho plyne:** decode se v reportech pohybuje zhruba 36–63 tok/s
-podle enginu a kvantizace. Prefill je 0,5–2,4 tis. tok/s a s délkou promptu
-klesá. Na 32k prompt to může být 16–40 s před prvním tokenem.
-Oficiální AMD benchmark HIP EP v0.5.3 dává TTFT **8,19 s na 128 tokenech,
-11,42 s na 2 048 a 34,44 s na 16 384**, s decode 31,93 / 31,16 / 30,67
-tok/s. Je to jiný engine než llama.cpp, takže čísla nejde srovnat 1:1,
-ale TTFT pro Strix Halo je jím změřené. Na 128K vstupu GEEKOM naměřil
-15,45 tok/s (UD-Q4_K_XL s MTP draftem) proti 32,43 tok/s na krátkém
-vstupu.
+**Referenční engine: [Halogen](/enginy/halogen/) 0.24.2.** Licence je
+proprietární EULA — použití zdarma včetně komerčního, ale bez zdrojáků,
+zákaz redistribuce upraveného obrazu a bez záruky. Halogen je jen
+nativní Linux na AMD gfx1151 (ne Windows, ne WSL2); vyžaduje UMA
+carve-out na minimum a jádro se SVM.
+
+**Referenční balík** je výchozí **v2** checkpoint (`qwen38-flash-next-v2.hgn`
++ ngram tabulka + drafter r2; cca 4,16 bpw), prompt cache on, thinking
+off, kolem 85 W. `ht43` je jen opt-in paměťová varianta (~8 GiB méně,
+prefill o 6–10 % pomalejší), ne referenční.
+
+**Naměřená čísla (výrobce Halogenu):**
+
+| Metrika | Halogen (výchozí v2, prompt cache on) |
+|---|---|
+| Decode kód / próza | 100 / 70 tok/s |
+| Prefill 8k / 32k / 131k | 1 983 / 1 876 / 1 796 tok/s |
+| Agentní tah (kontext 30–96k) | medián 2,1 s, první token 1,2 s |
+| Kontext | nativně 262 144, 1M opt-in |
+| Souběžnost | 4 souběžné streamy v kódu ~113 tok/s celkem (0.20.6) |
+
+Čísla jsou publikována pro **Halogen 0.20.7** a v **0.22.0** potvrzena
+beze změny kvality i rychlosti; aktuální **0.24.2** je třeba potvrdit
+novým měřením. Nejsou to naše měření. Pro plánování berte spodní hranici
+z měřeného rozsahu, ne zaokrouhlené maximum.
+
+**Co z toho plyne:** na chat a kód je 70–100 tok/s pohodlné; prefill
+1,8–2,0 tis. tok/s znamená u dlouhých vstupů delší čekání na první token
+než u CUDA strojů. Na 8k–131k prefill klesá jen mírně (1 983 → 1 796).
+
+**Jiné možnosti mimo referenční cestu:** na Windows Halogen nejede.
+Komunitní `llama.cpp` / Lemonade dávají na Strix Halo kolem 38 tok/s
+decode u Qwen3.8 Flash Next (než ~100 kód / 70 próza u Halogenu) a nejsou
+referenční engine. Kdo Windows potřebuje, ať zváží jiný stroj —
+[RTX Spark](/zarizeni/rtx-spark-mini/) nebo [DGX Spark](/zarizeni/dgx-spark/).
 
 ## Co na něm poběží z generativních modelů
 
@@ -93,19 +126,24 @@ vstupu.
 
 ## Jak rychle běží Qwen3.8 Flash Next na Strix Halo
 
-- **Chat:** 40–60 tok/s je pohodlné čtení.
-- **Agent:** na krátkém kontextu použitelné; na 128k+ počítejte s nižší
-  rychlostí (GEEKOM 15,45 tok/s) a delším TTFT (HIP EP 34,4 s na 16k).
-- **Dlouhé dokumenty:** prefill je hlavní limit, ne decode. Upravený
-  fork llama.cpp (Vulkan, QSA + MTP) zvládl 1M kontext: prefill step
-  k 1M 329 tok/s, cold 32k 501 tok/s a 0→1M 41,4 min; decode 35,5 tok/s
-  na 1M. Je to jeden komunitní fork, ne upstream.
-- **Souběžnost:** většina reportů je single-stream; 4+ je `[DOPLNIT]`.
+- **Chat:** próza ~70 tok/s, kód ~100 tok/s — pohodlné čtení.
+- **Agent:** agentní tah medián 2,1 s, první token 1,2 s.
+- **Dlouhé dokumenty:** prefill 8k 1 983, 32k 1 876, 131k 1 796 tok/s;
+  hlavní limit u dlouhých vstupů je prefill, ne decode.
+- **Kontext:** nativně 262 144 tokenů; 1M je opt-in jiná konfigurace
+  (YaRN), ne výchozí stav.
+- **Souběžnost:** 4 souběžné streamy v kódu daly ~113 tok/s celkem
+  (0.20.6); pro víc streamů a 0.24.2 je potřeba měření. Čísla pro 1M
+  kontext na 0.24.2 zatím nejsou.
+
+Čísla platí pro referenční balík v2 a konfiguraci výše. Halogen 0.20.7
+je výrobcem publikovaná hodnota; 0.22.0 ji potvrdilo, 0.24.2 čeká na
+potvrzení.
 
 ## Co NPU skutečně umí
 
 „50 TOPS“ je číslo pro INT8 a konkrétní runtime, ne pro váš model.
-**Ollama ani vLLM NPU nepoužívají** — běží na GPU. NPU se ovládá
+**Referenční Halogen NPU nepoužívá** — jede na GPU. NPU se ovládá
 samostatně přes FastFlowLM nebo Ryzen AI SDK; na Linuxu potřebuje
 jádro 7.0+ (nebo `amdxdna-dkms`), XRT a firmware.
 
@@ -118,9 +156,13 @@ ne jako cestu, jak zrychlit hlavní práci.
 
 ## Na co si dát pozor
 
-- **[ROCm](/slovnik/software/rocm/)** není tak zralý jako [CUDA](/slovnik/software/cuda/). Některé optimalizace (FP8 KV cache,
-  spekulativní dekódování) nemusí být dostupné.
-- **Prefill** je slabší; u dlouhých promptů se to projeví víc než u decode.
+- **Jen nativní Linux.** Halogen nepodporuje Windows ani WSL2; vyžaduje
+  UMA carve-out na minimum a jádro se SVM. Kdo Windows potřebuje, nemá
+  na Strix Halo referenční cestu.
+- **Proprietární licence.** Halogen je zdarma včetně komerčního použití,
+  ale bez zdrojáků, s EULA a bez záruky; není to open source.
+- **Prefill** je slabší než u CUDA; u dlouhých promptů se to projeví víc
+  než u decode.
 - **Cena paměti** roste; 128 GB není levné, i když je to nejlevnější
   cesta v této třídě.
 - **Dostupnost** OEM boxů se mění; ceny jsou k datu u zařízení.
@@ -133,7 +175,8 @@ ne jako cestu, jak zrychlit hlavní práci.
 
 | Situace | Doporučení |
 |---|---|
-| 1–4 lidé, citlivá data, rozpočet | **Ano** |
+| 1–4 lidé, citlivá data, rozpočet, nativní Linux | **Ano** |
+| Windows je podmínka | **Ne** — Halogen je jen nativní Linux; spíš RTX Spark |
 | CUDA a nejzralejší stack | Spíš DGX Spark nebo RTX Spark |
 | Práce na cestě | Spíš RTX Spark notebook |
 | 200B+ model | Ne, potřebujete 192 GB+ |
@@ -148,13 +191,11 @@ Na Alza.cz k 21. 12. 2026: Acemagic A10A i Acer Veriton RA110 jsou na cestě (> 
 
 <Zkusenosti id="strix-halo" />
 
-## Strix Halo na YouTube – video recenze
-
-<Videa id="strix-halo" />
-
 ## Kudy dál
 
 - [DGX Spark](/zarizeni/dgx-spark/) — CUDA varianta.
+- [Enginy: Halogen](/enginy/halogen/) — referenční engine pro gfx1151.
+- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/), [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) a [Qwen3.8-27B](/modely/qwen3-8-27b/) — modely první vlny.
 - [Strix Halo OEM a české ceny](/zarizeni/strix-halo/) — 128GB boxy.
 - [RTX Spark notebook](/zarizeni/rtx-spark-notebook/) — mobilní varianta.
 - [Data: Qwen3.8 FN na Strix Halo](/data/qwen3-8-flash-next-strix-halo/) —
@@ -166,14 +207,11 @@ Na Alza.cz k 21. 12. 2026: Acemagic A10A i Acer Veriton RA110 jsou na cestě (> 
 - [GMKtec — Strix Halo OEM](https://www.gmktec.com/)
 - [Compute Market — Strix Halo ceny](https://www.compute-market.com/blog/strix-halo-mini-pc-local-ai-2026)
 - [AMD Ryzen AI Max+ 395](https://www.amd.com/en/products/processors/laptop/ryzen/ai-300-series/amd-ryzen-ai-max-plus-395.html)
-- [llamaperf — Strix Halo 128GB](https://llamaperf.com/gpu/strix-halo-128gb)
-- [AMD HIP EP — benchmarky](https://rocm.github.io/hip-ep/docs/benchmarks/) —
-  TTFT a decode Qwen3.8 Flash-Next na Strix Halo (v0.5.3, 15. 12. 2026).
-- [GEEKOM — Qwen benchmarky na Strix Halo](https://huggingface.co/Qwen/Qwen3.8-Flash-Next/discussions/78) —
-  32,43 tok/s na 128 tokenech, 15,45 tok/s na 128K vstupu.
-- [llama.cpp discussion — 1M kontext na Strix Halo](https://github.com/ggml-org/llama.cpp/discussions/30282) —
-  komunitní fork vahpetr, prefill a decode podle hloubky.
+- [Halogen — repozitář a dokumentace](https://github.com/peonist-ai/halogen-flash-server) — aktuální v0.24.2, jen nativní Linux / gfx1151.
+- [Halogen — performance](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md) — kód 100 / próza 70 tok/s, prefill a agentní tah (0.20.7; 0.22.0 potvrzeno).
+- [Halogen — licence EULA](https://github.com/peonist-ai/halogen-flash-server/blob/main/LICENSE.md) — proprietární, použití zdarma.
+- [Halogen — CHANGELOG](https://github.com/peonist-ai/halogen-flash-server/blob/main/CHANGELOG.md)
 - [AMD — ROCm kompatibilita (gfx1151)](https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html)
 - [AMD — Ryzen AI Software pro Linux (NPU)](https://ryzenai.docs.amd.com/en/latest/linux.html)
 - [FastFlowLM — NPU na Linuxu](https://fastflowlm.com/docs/install_lin)
-- [nix-amd-ai — měření NPU a Vulkanu na Strix Halo](https://github.com/noamsto/nix-amd-ai/blob/main/docs/performance.md)
+- [nix-amd-ai — měření NPU na Strix Halo](https://github.com/noamsto/nix-amd-ai/blob/main/docs/performance.md)

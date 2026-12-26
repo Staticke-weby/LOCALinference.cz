@@ -1,7 +1,7 @@
 ---
 title: "pi: a minimal terminal agent with a local model"
-description: "pi is a small coding agent for the terminal. Connect it to a llama.cpp router, Ollama or vLLM and extend it to suit you. Install, config and limits."
-last_verified: 2026-11-11
+description: "pi is a small coding agent for the terminal. Connect it to the local OpenAI-compatible endpoint of Basalt, Halogen or oMLX and extend it to suit you."
+last_verified: 2026-12-26
 ---
 
 **pi** is a minimalist agent harness for the terminal. It does not
@@ -12,11 +12,17 @@ model and easy to extend.
 ## Short answer
 
 - **MIT, terminal, macOS/Linux/Windows.** Node 22.19+.
-- **Local model:** llama.cpp router, Ollama, LM Studio, vLLM through
+- **Local model:** any OpenAI-compatible endpoint, including the
+  reference engines [Basalt](/engines/basalt/),
+  [Halogen](/engines/halogen/) and [oMLX](/engines/omlx/) through
   `models.json`.
 - **Strength:** simplicity and extensibility.
 - **Weakness:** no GUI, no team management, approval depends on the
   configuration.
+- **Not the reference route on this site:** other engines such as
+  llama.cpp, Ollama, LM Studio or vLLM. They can be configured in pi if
+  you use them, but they are not the reference engines for catalogue
+  devices.
 
 ## What it is
 
@@ -28,50 +34,29 @@ base for other tools (for example OpenClaw or
 
 ## Connecting a local model
 
-The **[llama.cpp](/dictionary/software/llamacpp/) router** is the most
-direct route:
-
-```bash
-llama-server \
-  --models-dir ~/models \
-  --no-models-autoload \
-  --jinja \
-  --host 127.0.0.1 \
-  --port 8080 \
-  -ngl 999 \
-  -c 32768
-```
-
-Then inside pi:
-
-```text
-/login llama.cpp
-/llama
-/model
-```
-
-`--jinja` turns on the chat template and tool calling. Without it
-the model will not call tools correctly. `--models-dir` points at
-the folder with GGUF files; `--no-models-autoload` keeps loading
-under control.
-
-**Ollama or vLLM** through `models.json`:
+pi talks to a local OpenAI-compatible endpoint. Start the reference
+engine for your platform per its guide — Basalt on NVIDIA, Halogen on
+AMD gfx1151 or oMLX on Apple Silicon — and add the endpoint to
+`models.json`:
 
 ```json
 {
   "providers": {
-    "ollama": {
-      "baseUrl": "http://localhost:11434/v1",
+    "local": {
+      "baseUrl": "http://127.0.0.1:<port>/v1",
       "api": "openai-completions",
-      "apiKey": "ollama",
-      "models": [{ "id": "qwen3.5:27b" }]
+      "apiKey": "<token if the engine requires one>",
+      "models": [{ "id": "qwen3.8-flash-next" }]
     }
   }
 }
 ```
 
-The `apiKey` field is formal with Ollama; the server ignores it.
-With vLLM, use a real token if the server requires one.
+Use the port and model ID from your engine: Halogen serves on port
+8731 and uses an API key; oMLX on port 8000; for Basalt use the port
+from its configuration. The exact `models.json` keys are in the pi
+documentation. Tool calling needs a model and engine configuration that
+support it; verify it on one simple tool.
 
 ## Install
 
@@ -144,16 +129,14 @@ tokens and keys into the prompt.
 ## Where next
 
 - [Agents](/topics/agents/) — the hub for everything an agent needs.
+- [Engines](/engines/) — Basalt, Halogen and oMLX.
 - [omp](/topics/agents/tools/omp/) — the fork with LSP and subagents.
 - [OpenCode and OpenChamber](/topics/agents/tools/opencode-and-openchamber/) —
   a harness and a workspace.
-- [MausBot](/topics/agents/tools/mausbot/) — a desktop with approval cards.
-- [OpenClaw](/topics/agents/tools/openclaw/) — a gateway from chat apps.
-- [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) — the model.
+- [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) — the baseline model.
 
 ## Sources
 
 - [pi — GitHub](https://github.com/earendil-works/pi) — 11 November 2026
-- [pi — llama.cpp](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/llama-cpp.md) — 11 November 2026
 - [pi — models](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/models.md) — 11 November 2026
 - [Methodology](/about/methodology/)

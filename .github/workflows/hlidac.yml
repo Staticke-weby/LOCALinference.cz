@@ -22,15 +22,14 @@ jobs:
       - run: npm run hlidac
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - run: npm run videa:hodnotit
       # Report je generovaný výstup (vystup/ je v .gitignore), takže se necommituje.
-      # Do gitu jde jen stav hlídače a fronta videí.
-      - name: Uložit stav a frontu videí
+      # Do gitu jde jen stav hlídače.
+      - name: Uložit stav hlídače
         if: always()
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "hlídač: aktualizace stavu zdrojů"
-          file_pattern: data/stav-zdroju.json data/videa.yaml
+          file_pattern: data/stav-zdroju.json
       - name: Report do souhrnu běhu
         if: always()
         run: |

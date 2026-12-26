@@ -1,889 +1,781 @@
-# Měření a datové body. Každý záznam má zdroj, konfiguraci a důvěryhodnost.
-# `typ`: namereno (převzato od zdroje) | vypocet (z podložených vstupů) | vlastni (dnes nepoužíváme)
-# `mereno_kym`: vyrobce | nezavisle | komunita | my
+# Měření a datové body. Jen referenční engine zařízení:
+#   NVIDIA (dgx-spark, rtx-spark-*) -> basalt
+#   AMD gfx1151 (strix-halo, gorgon-halo) -> halogen
+#   Apple Silicon (mac-studio, macbook-pro) -> omlx
+# Každý záznam nese model (+ verzi), balík, engine a jeho verzi, fixturu a zdroj.
+# `typ`: namereno (převzato od zdroje) | vypocet (z podložených vstupů)
+# `mereno_kym`: vyrobce | nezavisle | komunita
+# `fixtura`: kod | proza | konverzace | json | prefill | agregat | mix
 
-- id: 2026-10-22-dgx-spark-qwen38-recipe-median
-  datum: 2026-10-22
+# --- Basalt / DGX Spark (GB10), Qwen3.8 Flash Next -------------------------
+
+- id: 2026-12-02-dgx-spark-basalt-qwen38-proza-061
+  datum: 2026-12-02
   zarizeni: dgx-spark
   model: qwen3-8-flash-next
-  kvantizace: NVFP4
-  engine: vLLM
-  engine_verze: "nightly 8e2beaa3 + 14 patches"
-  kontext: null
+  model_verze: "Qwen3.8-Flash-Next (2026-08-26)"
+  kvantizace: NVFP4-DQ6_K
+  balik: NVFP4-DQ6_K
+  engine: basalt
+  engine_verze: "0.6.1"
+  fixtura: proza
+  kontext: 16384
   kontext_strop: 262144
   ttft_ms: null
-  prefill_toks: null
-  decode_toks: 69.3
+  prefill_toks: 2433.2
+  decode_toks: 61.4
   agregat_toks: null
   soubeznost: 1
   nastaveni:
     mtp: true
-    mtp_draft_tokens: 6
-    kv_cache: "MTP BF16, QSA FP8"
-    flash_attention: null
-    chunked_prefill: true
+    kv_cache: int8
     teplota: 0
-    power_limit_w: null
+    power_limit_w: 140
+    soubeznost_testu: "community-1 preset"
   typ: namereno
   mereno_kym: komunita
   duveryhodnost: stredni
-  normalizace: "median 40 promptů, 1 stream, thinking off; 3 běhy"
-  interpretace: "Optimalizovaný komunitní recept se 14 patchi; próza 41,0, kód 70-74. Ukazuje, že ~70 tok/s je na jednom boxu dosažitelné, ale není to výchozí konfigurace."
-  zdroj: https://forums.developer.nvidia.com/t/six-weeks-optimizing-qwen3-8-flash-next-on-one-dgx-spark-67-5-tok-s-median-decode-80-on-structured-work-reproducible-recipe-with-raw-data/385463
-  poznamka: "Build 2026-10-22; měřeno 22. 10. 2026, kontrola 25. 10. 2026. Délky promptů harness neuvádí."
+  normalizace: "DGX Spark GB10, 122 GiB unified, Linux, 140 W SoC; cold run, preset community-1; prefill 16K, decode próza."
+  interpretace: "První várka ověřených komunitních běhů Basaltu na GB10: próza ~59–63 tok/s při 16K promptu. Vážený decode enginu (~100 tok/s) je vyšší kvůli JSON fixtuře, nesrovnávat s prózou."
+  zdroj: https://github.com/jesdga95/basalt/pull/1139
+  poznamka: "Běh z v0.6.1 (commit 5d7ebe38f8); všechny experty rezidentní, bez SSD. Zdroj dat: docs/community/runs/qwen3.8-flash-next/6c7e09a86ea9.json."
 
-- id: 2026-10-22-dgx-spark-qwen38-recipe-6stream
-  datum: 2026-10-22
+- id: 2026-12-02-dgx-spark-basalt-qwen38-json-061
+  datum: 2026-12-02
   zarizeni: dgx-spark
   model: qwen3-8-flash-next
+  model_verze: "Qwen3.8-Flash-Next (2026-08-26)"
+  kvantizace: NVFP4-DQ6_K
+  balik: NVFP4-DQ6_K
+  engine: basalt
+  engine_verze: "0.6.1"
+  fixtura: json
+  kontext: null
+  kontext_strop: 262144
+  ttft_ms: null
+  prefill_toks: null
+  decode_toks: 123.9
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    mtp: true
+    kv_cache: int8
+    teplota: 0
+    power_limit_w: 140
+  typ: namereno
+  mereno_kym: komunita
+  duveryhodnost: stredni
+  normalizace: "Stejný běh jako proza-061; fixtura struct (JSON), greedy, thinking off."
+  interpretace: "JSON je nejrychlejší fixtura Basaltu (123,9 tok/s) díky MTP; neplánovat podle ní chat."
+  zdroj: https://github.com/jesdga95/basalt/pull/1139
+  poznamka: "v0.6.1, community-1."
+
+- id: 2026-12-20-dgx-spark-basalt-qwen38-proza-0100
+  datum: 2026-12-20
+  zarizeni: dgx-spark
+  model: qwen3-8-flash-next
+  model_verze: "Qwen3.8-Flash-Next (2026-08-26)"
+  kvantizace: NVFP4-DQ6_K
+  balik: NVFP4-DQ6_K
+  engine: basalt
+  engine_verze: "0.10.0"
+  fixtura: proza
+  kontext: 16384
+  kontext_strop: 262144
+  ttft_ms: null
+  prefill_toks: 2662.6
+  decode_toks: 62.7
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    mtp: true
+    kv_cache: int8
+    teplota: 0
+    power_limit_w: 140
+  typ: namereno
+  mereno_kym: komunita
+  duveryhodnost: nizka
+  normalizace: "DGX Spark GB10, 122 GiB, Linux; preset community-1; prefill 16K, decode próza; jeden běh."
+  interpretace: "Próza drží ~60–63 tok/s i po aktualizaci na v0.10.0; prefill 16K ~2,66 tis. tok/s."
+  zdroj: https://github.com/jesdga95/basalt/blob/main/docs/community/runs/qwen3.8-flash-next/e1dca0761868.json
+  poznamka: "HCube00, v0.10.0 (commit a4cfc94f79)."
+
+- id: 2026-12-20-dgx-spark-basalt-qwen38-prefill-64k-0100
+  datum: 2026-12-20
+  zarizeni: dgx-spark
+  model: qwen3-8-flash-next
+  model_verze: "Qwen3.8-Flash-Next (2026-08-26)"
+  kvantizace: NVFP4-DQ6_K
+  balik: NVFP4-DQ6_K
+  engine: basalt
+  engine_verze: "0.10.0"
+  fixtura: prefill
+  kontext: 65536
+  kontext_strop: 262144
+  ttft_ms: null
+  prefill_toks: 2900.4
+  decode_toks: null
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    mtp: true
+    kv_cache: int8
+    teplota: 0
+    power_limit_w: 140
+  typ: namereno
+  mereno_kym: komunita
+  duveryhodnost: nizka
+  normalizace: "Stejný běh jako proza-0100; cold prefill 64K promptu."
+  interpretace: "Prefill na 64K je ~2,9 tis. tok/s; delší kontext rychlost na Basaltu drží."
+  zdroj: https://github.com/jesdga95/basalt/blob/main/docs/community/runs/qwen3.8-flash-next/e1dca0761868.json
+  poznamka: "v0.10.0, NVFP4-DQ6_K, int8 KV. Aktuální 0.11.0 čeká na přeměření."
+
+# --- Basalt / DGX Spark (GB10), Qwen4-35B-A3B ------------------------------
+
+- id: 2026-12-20-dgx-spark-basalt-qwen4-proza
+  datum: 2026-12-20
+  zarizeni: dgx-spark
+  model: qwen4-35b-a3b
+  model_verze: "Qwen4-35B-A3B (2026-11)"
   kvantizace: NVFP4
-  engine: vLLM
-  engine_verze: "nightly 8e2beaa3 + 14 patches"
+  balik: Qwen4-35B-A3B-NVFP4
+  engine: basalt
+  engine_verze: "0.10.0"
+  fixtura: proza
+  kontext: 16384
+  kontext_strop: 1048576
+  ttft_ms: null
+  prefill_toks: 7234.7
+  decode_toks: 104.8
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    mtp: true
+    kv_cache: int8
+    teplota: 0
+    power_limit_w: 140
+  typ: namereno
+  mereno_kym: komunita
+  duveryhodnost: nizka
+  normalizace: "DGX Spark GB10, 122 GiB, Linux; preset community-1; prefill 16K, decode próza."
+  interpretace: "Qwen4-35B-A3B je na GB10 zhruba 1,7× rychlejší v próze než Flash Next; s rezervou paměti. Vážený decode 216,8, JSON 283,3, konverzace 132,7."
+  zdroj: https://github.com/jesdga95/basalt/blob/main/docs/community/runs/qwen4-35b-a3b/6b0cfb6fafea.json
+  poznamka: "HCube00, v0.10.0 (commit a4cfc94f79); NVFP4."
+
+- id: 2026-12-20-dgx-spark-basalt-qwen4-prefill-64k
+  datum: 2026-12-20
+  zarizeni: dgx-spark
+  model: qwen4-35b-a3b
+  model_verze: "Qwen4-35B-A3B (2026-11)"
+  kvantizace: NVFP4
+  balik: Qwen4-35B-A3B-NVFP4
+  engine: basalt
+  engine_verze: "0.10.0"
+  fixtura: prefill
+  kontext: 65536
+  kontext_strop: 1048576
+  ttft_ms: null
+  prefill_toks: 7005.7
+  decode_toks: null
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    mtp: true
+    kv_cache: int8
+    teplota: 0
+    power_limit_w: 140
+  typ: namereno
+  mereno_kym: komunita
+  duveryhodnost: nizka
+  normalizace: "Stejný běh jako proza; cold prefill 64K."
+  interpretace: "Prefill na 64K zůstává ~7 tis. tok/s; Qwen4-35B-A3B je na Basaltu výrazně rychlejší než Flash Next i v dlouhém promptu."
+  zdroj: https://github.com/jesdga95/basalt/blob/main/docs/community/runs/qwen4-35b-a3b/6b0cfb6fafea.json
+  poznamka: "v0.10.0; další běhy v0.10.0 (hackliu) 7 362/7 182."
+
+# --- Basalt / DGX Spark (GB10), Qwen3.8-27B ---------------------------------
+
+- id: 2026-12-04-dgx-spark-basalt-qwen38-27b-proza
+  datum: 2026-12-04
+  zarizeni: dgx-spark
+  model: qwen3-8-27b
+  model_verze: "Qwen3.8-27B (2026-11)"
+  kvantizace: QUASAR-NVFP4
+  balik: Qwen3.8-27B QUASAR-NVFP4
+  engine: basalt
+  engine_verze: "0.6.2"
+  fixtura: proza
+  kontext: 16384
+  kontext_strop: 262144
+  ttft_ms: null
+  prefill_toks: 3169.9
+  decode_toks: 27.1
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    mtp: true
+    kv_cache: int8
+    teplota: 0
+    power_limit_w: 140
+  typ: namereno
+  mereno_kym: komunita
+  duveryhodnost: nizka
+  normalizace: "DGX Spark GB10, 122 GiB, Linux; preset community-1; prefill 16K, decode próza."
+  interpretace: "Dense 27B je v próze podstatně pomalejší než MoE modely (~27 tok/s), ale vejde se s velkou rezervou paměti; vhodné pro jednoho uživatele."
+  zdroj: https://github.com/jesdga95/basalt/blob/main/docs/community/runs/qwen3.8-27b/0cdf975e4d23.json
+  poznamka: "andreazauli, v0.6.2 (commit 9085245e02); měřeno 4. 12. 2026; aktuální 0.11.0 čeká na přeměření."
+
+- id: 2026-12-04-dgx-spark-basalt-qwen38-27b-prefill-64k
+  datum: 2026-12-04
+  zarizeni: dgx-spark
+  model: qwen3-8-27b
+  model_verze: "Qwen3.8-27B (2026-11)"
+  kvantizace: QUASAR-NVFP4
+  balik: Qwen3.8-27B QUASAR-NVFP4
+  engine: basalt
+  engine_verze: "0.6.2"
+  fixtura: prefill
+  kontext: 65536
+  kontext_strop: 262144
+  ttft_ms: null
+  prefill_toks: 2388.0
+  decode_toks: null
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    mtp: true
+    kv_cache: int8
+    teplota: 0
+    power_limit_w: 140
+  typ: namereno
+  mereno_kym: komunita
+  duveryhodnost: nizka
+  normalizace: "Stejný běh; cold prefill 64K."
+  interpretace: "Prefill 64K ~2,4 tis. tok/s; u dense modelu roste vliv délky promptu."
+  zdroj: https://github.com/jesdga95/basalt/blob/main/docs/community/runs/qwen3.8-27b/0cdf975e4d23.json
+  poznamka: "v0.6.2."
+
+# --- Halogen / Strix Halo, Qwen3.8 Flash Next -------------------------------
+
+- id: 2026-11-21-strix-halo-halogen-qwen38-kod
+  datum: 2026-11-21
+  zarizeni: strix-halo
+  model: qwen3-8-flash-next
+  model_verze: "Qwen3.8-Flash-Next (2026-08-26)"
+  kvantizace: halogen v2 (4,16 bpw)
+  balik: halogen-v2
+  engine: halogen
+  engine_verze: "0.20.7"
+  fixtura: kod
+  kontext: null
+  kontext_strop: 262144
+  ttft_ms: null
+  prefill_toks: null
+  decode_toks: 100.2
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    mtp: true
+    kv_cache: null
+    prompt_cache: true
+    teplota: 0
+    power_limit_w: null
+  typ: namereno
+  mereno_kym: vyrobce
+  duveryhodnost: nizka
+  normalizace: "AMD Ryzen AI Max+ 395, 128 GB unified, ~85 W sustained package power; výchozí image (v2 checkpoint, prompt cache on, greedy, thinking off); decode při psaní kódu."
+  interpretace: "Výrobcem udávaných 100 tok/s v kódu (próza 70) na výchozí konfiguraci. Je to strop referenčního enginu na Strix Halo; v0.22.0 potvrzeno beze změny kvality/rychlosti, aktuální image je 0.24.2 (čeká na přeměření)."
+  zdroj: https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md
+  poznamka: "v0.20.7; výrobce = Peonist, LLC. Ostatní enginy na stejném boxu jsou výrazně pomalejší."
+
+- id: 2026-11-21-strix-halo-halogen-qwen38-proza
+  datum: 2026-11-21
+  zarizeni: strix-halo
+  model: qwen3-8-flash-next
+  model_verze: "Qwen3.8-Flash-Next (2026-08-26)"
+  kvantizace: halogen v2 (4,16 bpw)
+  balik: halogen-v2
+  engine: halogen
+  engine_verze: "0.20.7"
+  fixtura: proza
+  kontext: null
+  kontext_strop: 262144
+  ttft_ms: null
+  prefill_toks: null
+  decode_toks: 70.2
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    mtp: true
+    kv_cache: null
+    prompt_cache: true
+    teplota: 0
+  typ: namereno
+  mereno_kym: vyrobce
+  duveryhodnost: nizka
+  normalizace: "Stejná konfigurace; decode anglická próza."
+  interpretace: "Próza je pomalejší než kód kvůli nižší úspěšnosti spekulativního dekódování; pro plánování berte 70 tok/s, ne 100."
+  zdroj: https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md
+  poznamka: "v0.20.7; výrobce."
+
+- id: 2026-11-21-strix-halo-halogen-qwen38-prefill-8k
+  datum: 2026-11-21
+  zarizeni: strix-halo
+  model: qwen3-8-flash-next
+  model_verze: "Qwen3.8-Flash-Next (2026-08-26)"
+  kvantizace: halogen v2 (4,16 bpw)
+  balik: halogen-v2
+  engine: halogen
+  engine_verze: "0.20.7"
+  fixtura: prefill
+  kontext: 8192
+  kontext_strop: 262144
+  ttft_ms: null
+  prefill_toks: 1983.0
+  decode_toks: null
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    prompt_cache: false
+    teplota: 0
+  typ: namereno
+  mereno_kym: vyrobce
+  duveryhodnost: nizka
+  normalizace: "Výchozí image, sweep, prompt cache off (cold), 8 192-token prompt."
+  interpretace: "Cold prefill ~2 tis. tok/s; 8k prompt se načte zhruba za 4 s."
+  zdroj: https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md
+  poznamka: "v0.20.7."
+
+- id: 2026-11-21-strix-halo-halogen-qwen38-prefill-32k
+  datum: 2026-11-21
+  zarizeni: strix-halo
+  model: qwen3-8-flash-next
+  model_verze: "Qwen3.8-Flash-Next (2026-08-26)"
+  kvantizace: halogen v2 (4,16 bpw)
+  balik: halogen-v2
+  engine: halogen
+  engine_verze: "0.20.7"
+  fixtura: prefill
+  kontext: 32768
+  kontext_strop: 262144
+  ttft_ms: null
+  prefill_toks: 1876.0
+  decode_toks: null
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    prompt_cache: false
+    teplota: 0
+  typ: namereno
+  mereno_kym: vyrobce
+  duveryhodnost: nizka
+  normalizace: "Výchozí image, sweep, prompt cache off, 32 768-token prompt."
+  interpretace: "Prefill 32K ~1,88 tis. tok/s (TTFT ~17,5 s); pokles proti 8K je malý."
+  zdroj: https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md
+  poznamka: "v0.20.7."
+
+- id: 2026-11-21-strix-halo-halogen-qwen38-prefill-128k
+  datum: 2026-11-21
+  zarizeni: strix-halo
+  model: qwen3-8-flash-next
+  model_verze: "Qwen3.8-Flash-Next (2026-08-26)"
+  kvantizace: halogen v2 (4,16 bpw)
+  balik: halogen-v2
+  engine: halogen
+  engine_verze: "0.20.7"
+  fixtura: prefill
+  kontext: 131072
+  kontext_strop: 262144
+  ttft_ms: null
+  prefill_toks: 1796.0
+  decode_toks: null
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    prompt_cache: false
+    teplota: 0
+  typ: namereno
+  mereno_kym: vyrobce
+  duveryhodnost: nizka
+  normalizace: "Výchozí image, sweep, prompt cache off, 131 072-token prompt."
+  interpretace: "Prefill 128K ~1,8 tis. tok/s, tedy jen ~4 % pod 32K; na dlouhý kontext je Halogen silný."
+  zdroj: https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md
+  poznamka: "v0.20.7."
+
+# --- Halogen / Strix Halo, Qwen4-35B-A3B ------------------------------------
+
+- id: 2026-12-05-strix-halo-halogen-qwen4-kod
+  datum: 2026-12-05
+  zarizeni: strix-halo
+  model: qwen4-35b-a3b
+  model_verze: "Qwen4-35B-A3B (2026-11)"
+  kvantizace: halogen ht4 (4bit)
+  balik: qwen4-35b-a3b-ht4.hgn
+  engine: halogen
+  engine_verze: "0.22.0"
+  fixtura: kod
+  kontext: null
+  kontext_strop: 1048576
+  ttft_ms: null
+  prefill_toks: null
+  decode_toks: 161.0
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    mtp: true
+    prompt_cache: true
+    teplota: 0
+  typ: namereno
+  mereno_kym: vyrobce
+  duveryhodnost: nizka
+  normalizace: "AMD Ryzen AI Max+ 395, 128 GB, ~85 W; výchozí image, ht4 18,4 GB, greedy 1 stream; rozsah výrobce 161–163 tok/s."
+  interpretace: "Qwen4-35B-A3B je na Halogenu rychlejší než Flash Next (~161 vs 100 tok/s) a má mnohem menší paměťovou stopu; od 0.24.0 je i 5bit ht5."
+  zdroj: https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md
+  poznamka: "v0.22.0; dolní hranice rozsahu 161–163."
+
+- id: 2026-12-05-strix-halo-halogen-qwen4-vice-streamu
+  datum: 2026-12-05
+  zarizeni: strix-halo
+  model: qwen4-35b-a3b
+  model_verze: "Qwen4-35B-A3B (2026-11)"
+  kvantizace: halogen ht4 (4bit)
+  balik: qwen4-35b-a3b-ht4.hgn
+  engine: halogen
+  engine_verze: "0.22.0"
+  fixtura: agregat
+  kontext: null
+  kontext_strop: 1048576
+  ttft_ms: null
+  prefill_toks: null
+  decode_toks: null
+  agregat_toks: 436.0
+  soubeznost: 64
+  nastaveni:
+    mtp: true
+    kv_slots: 64
+    teplota: 0
+  typ: namereno
+  mereno_kym: vyrobce
+  duveryhodnost: nizka
+  normalizace: "Stejná konfigurace, HALOGEN_KV_SLOTS=64, HALOGEN_KV_POOL_POSITIONS=393216; 64 souběžných streamů, greedy, celkový agregát."
+  interpretace: "Agregát 436 tok/s při 64 streamech (výrobce uvádí 436–449); ukazuje, že pro mnoho krátkých agentních session je Halogen výrazně nad single-stream číslem."
+  zdroj: https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md
+  poznamka: "v0.22.0; dolní hranice rozsahu."
+
+- id: 2026-12-05-strix-halo-halogen-qwen4-prefill-8k
+  datum: 2026-12-05
+  zarizeni: strix-halo
+  model: qwen4-35b-a3b
+  model_verze: "Qwen4-35B-A3B (2026-11)"
+  kvantizace: halogen ht4 (4bit)
+  balik: qwen4-35b-a3b-ht4.hgn
+  engine: halogen
+  engine_verze: "0.22.0"
+  fixtura: prefill
+  kontext: 8192
+  kontext_strop: 1048576
+  ttft_ms: null
+  prefill_toks: 3417.0
+  decode_toks: null
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    teplota: 0
+  typ: namereno
+  mereno_kym: vyrobce
+  duveryhodnost: nizka
+  normalizace: "Stejná konfigurace, sweep, 8 192-token prompt; výrobce uvádí rozsah 3 417–3 856 tok/s na dvou strojích."
+  interpretace: "Prefill Qwen4 je ~1,8× rychlejší než u Flash Next; dolní hranice 3,4 tis. tok/s."
+  zdroj: https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md
+  poznamka: "v0.22.0; dolní hranice."
+
+# --- Halogen / Strix Halo, Qwen3.8-27B --------------------------------------
+
+- id: 2026-11-15-strix-halo-halogen-qwen38-27b-kod
+  datum: 2026-11-15
+  zarizeni: strix-halo
+  model: qwen3-8-27b
+  model_verze: "Qwen3.8-27B (2026-11)"
+  kvantizace: halogen ht4 (4bit)
+  balik: qwen38-27b-ht4.hgn
+  engine: halogen
+  engine_verze: "0.21.0"
+  fixtura: kod
+  kontext: null
+  kontext_strop: 262144
+  ttft_ms: null
+  prefill_toks: null
+  decode_toks: 37.9
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    mtp: true
+    prompt_cache: true
+    teplota: 0
+  typ: namereno
+  mereno_kym: vyrobce
+  duveryhodnost: nizka
+  normalizace: "AMD Ryzen AI Max+ 395, 128 GB, ~85 W; v0.21.0, qwen38-27b-ht4.hgn 12,8 GiB; decode s draftingem, průměr 3 strojů; bez draftingu 15,1 tok/s."
+  interpretace: "Dense 27B je na Strix Halo použitelný s draftingem (~38 tok/s), ale bez něj padá na 15 tok/s; menší souběžnost než MoE."
+  zdroj: https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md
+  poznamka: "v0.21.0; výrobce; aktuální image 0.24.2 čeká na přeměření."
+
+# --- Halogen / Gorgon Halo 192 GB (Petronella) ------------------------------
+
+- id: 2026-11-21-gorgon-halo-halogen-qwen38-kod
+  datum: 2026-11-21
+  zarizeni: gorgon-halo
+  model: qwen3-8-flash-next
+  model_verze: "Qwen3.8-Flash-Next (2026-08-26)"
+  kvantizace: halogen v2 (4,16 bpw)
+  balik: halogen-v2
+  engine: halogen
+  engine_verze: "0.20.7"
+  fixtura: kod
+  kontext: null
+  kontext_strop: 262144
+  ttft_ms: null
+  prefill_toks: null
+  decode_toks: 89.9
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    mtp: true
+    prompt_cache: true
+    teplota: 0
+  typ: namereno
+  mereno_kym: nezavisle
+  duveryhodnost: stredni
+  normalizace: "Minisforum MS-S1 MAX, Ryzen AI Max+ PRO 495, Radeon 8065S (gfx1151), 192 GB unified; halogen 0.20.7; medián 3 běhů, 512-token decode, kód, greedy."
+  interpretace: "Stejná gfx1151 architektura jako Strix Halo, více paměti (192 GB) ale stejná propustnost; Halogen na Gorgonu drží ~90 tok/s v kódu."
+  zdroj: https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/
+  poznamka: "Nezávislý test Petronella Technology Group, 21. 11. 2026; výrobce Halogenu Gorgon Halo nejmenuje, jen gfx1151. Aktuální 0.24.2 čeká na přeměření."
+
+- id: 2026-11-21-gorgon-halo-halogen-qwen38-proza
+  datum: 2026-11-21
+  zarizeni: gorgon-halo
+  model: qwen3-8-flash-next
+  model_verze: "Qwen3.8-Flash-Next (2026-08-26)"
+  kvantizace: halogen v2 (4,16 bpw)
+  balik: halogen-v2
+  engine: halogen
+  engine_verze: "0.20.7"
+  fixtura: proza
+  kontext: null
+  kontext_strop: 262144
+  ttft_ms: null
+  prefill_toks: null
+  decode_toks: 69.4
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    mtp: true
+    prompt_cache: true
+    teplota: 0
+  typ: namereno
+  mereno_kym: nezavisle
+  duveryhodnost: stredni
+  normalizace: "Stejný stroj a test; próza, medián 3 běhů."
+  interpretace: "Próza ~69 tok/s, stejná jako na 128GB Strix Halo; 192 GB nepřidává rychlost, jen kapacitu."
+  zdroj: https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/
+  poznamka: "Petronella, halogen 0.20.7."
+
+- id: 2026-11-21-gorgon-halo-halogen-qwen38-agregat-4
+  datum: 2026-11-21
+  zarizeni: gorgon-halo
+  model: qwen3-8-flash-next
+  model_verze: "Qwen3.8-Flash-Next (2026-08-26)"
+  kvantizace: halogen v2 (4,16 bpw)
+  balik: halogen-v2
+  engine: halogen
+  engine_verze: "0.20.7"
+  fixtura: agregat
   kontext: null
   kontext_strop: 262144
   ttft_ms: null
   prefill_toks: null
   decode_toks: null
-  agregat_toks: 91.9
-  soubeznost: 6
-  nastaveni:
-    mtp: true
-    mtp_draft_tokens: 3
-    kv_cache: "MTP BF16, QSA FP8"
-    flash_attention: null
-    chunked_prefill: true
-    teplota: 0
-    power_limit_w: null
-  typ: namereno
-  mereno_kym: komunita
-  duveryhodnost: stredni
-  normalizace: "6 streamů, batch aggregate, 1 běh; thinking off"
-  interpretace: "Agregát ~92 tok/s při 6 streamech. Jeden box, ne pool; TTFT a rozptyl nejsou změřené."
-  zdroj: https://forums.developer.nvidia.com/t/six-weeks-optimizing-qwen3-8-flash-next-on-one-dgx-spark-67-5-tok-s-median-decode-80-on-structured-work-reproducible-recipe-with-raw-data/385463
-  poznamka: "Harness headline je median batch agregátů; měřeno 22. 10. 2026."
-
-- id: 2026-09-10-dgx-spark-qwen38-prose
-  datum: 2026-09-10
-  zarizeni: dgx-spark
-  model: qwen3-8-flash-next
-  kvantizace: NVFP4
-  engine: vLLM
-  engine_verze: "nightly 8a728663"
-  kontext: 32768
-  kontext_strop: 262144
-  ttft_ms: 236
-  prefill_toks: 1824.95
-  decode_toks: 36.83
-  agregat_toks: null
-  soubeznost: 1
-  nastaveni:
-    mtp: true
-    mtp_draft_tokens: 3
-    kv_cache: fp8
-    flash_attention: null
-    chunked_prefill: true
-    teplota: 0
-    power_limit_w: null
-  typ: namereno
-  mereno_kym: komunita
-  duveryhodnost: stredni
-  normalizace: "single-stream, 32k prompt, thinking off"
-  interpretace: "Konzervativní číslo pro prózu; kód byl rychlejší."
-  zdroj: https://madeye.github.io/qwen38-flash-next-on-dgx-spark/
-  poznamka: "Prose, one request; medians of three 384-token samples."
-
-- id: 2026-09-10-dgx-spark-qwen38-code
-  datum: 2026-09-10
-  zarizeni: dgx-spark
-  model: qwen3-8-flash-next
-  kvantizace: NVFP4
-  engine: vLLM
-  engine_verze: "nightly 8a728663"
-  kontext: 32768
-  kontext_strop: 262144
-  ttft_ms: 201
-  prefill_toks: 1824.95
-  decode_toks: 45.75
-  agregat_toks: null
-  soubeznost: 1
-  nastaveni:
-    mtp: true
-    mtp_draft_tokens: 3
-    kv_cache: fp8
-    flash_attention: null
-    chunked_prefill: true
-    teplota: 0
-    power_limit_w: null
-  typ: namereno
-  mereno_kym: komunita
-  duveryhodnost: stredni
-  normalizace: "single-stream, 32k prompt, thinking off"
-  interpretace: "Kód je na této konfiguraci rychlejší než próza."
-  zdroj: https://madeye.github.io/qwen38-flash-next-on-dgx-spark/
-  poznamka: "Code, one request; medians of three 384-token samples."
-
-- id: 2026-09-10-dgx-spark-qwen38-4mix
-  datum: 2026-09-10
-  zarizeni: dgx-spark
-  model: qwen3-8-flash-next
-  kvantizace: NVFP4
-  engine: vLLM
-  engine_verze: "nightly 8a728663"
-  kontext: 32768
-  kontext_strop: 262144
-  ttft_ms: 1017
-  prefill_toks: 1824.95
-  decode_toks: null
-  agregat_toks: 100.18
+  agregat_toks: 115.0
   soubeznost: 4
   nastaveni:
     mtp: true
-    mtp_draft_tokens: 3
-    kv_cache: fp8
-    flash_attention: null
-    chunked_prefill: true
+    kv_slots: 4
+    prompt_cache: true
     teplota: 0
-    power_limit_w: null
-  typ: namereno
-  mereno_kym: komunita
-  duveryhodnost: stredni
-  normalizace: "4 mixed requests, 256-token outputs, includes prefill"
-  interpretace: "Agregát roste, ale TTFT na 4 requesty je ~1 s."
-  zdroj: https://madeye.github.io/qwen38-flash-next-on-dgx-spark/
-  poznamka: "One batch of four mixed requests."
-
-- id: 2026-10-06-dgx-spark-qwen38-llamacpp
-  datum: 2026-10-06
-  zarizeni: dgx-spark
-  model: qwen3-8-flash-next
-  kvantizace: UD-IQ4_XS
-  engine: llama.cpp
-  engine_verze: "b11429"
-  kontext: null
-  kontext_strop: null
-  ttft_ms: null
-  prefill_toks: null
-  decode_toks: 27.8
-  agregat_toks: null
-  soubeznost: 1
-  nastaveni:
-    mtp: null
-    mtp_draft_tokens: null
-    kv_cache: null
-    flash_attention: null
-    chunked_prefill: null
-    teplota: null
-    power_limit_w: null
-  typ: namereno
-  mereno_kym: komunita
-  duveryhodnost: nizka
-  normalizace: "single-stream, krátký prompt"
-  interpretace: "llama.cpp je na DGX Spark výrazně pomalejší než vLLM; není to univerzální číslo."
-  zdroj: https://www.corsair.com/us/en/explorer/corsair-pro/software/qwen38-flash-next-dgx-spark-tutorial/
-  poznamka: "Server log 25,6–25,8 tok/s; counting response 27,8 tok/s."
-
-- id: 2026-10-31-rtx-spark-notebook-qwen38-vllm
-  datum: 2026-10-31
-  zarizeni: rtx-spark-notebook
-  model: qwen3-8-flash-next
-  kvantizace: NVFP4
-  engine: vLLM
-  engine_verze: "0.32.0 + Windows ARM64 port"
-  kontext: null
-  kontext_strop: null
-  ttft_ms: null
-  prefill_toks: null
-  decode_toks: 70.44
-  agregat_toks: null
-  soubeznost: 1
-  nastaveni:
-    mtp: true
-    mtp_draft_tokens: null
-    kv_cache: null
-    flash_attention: null
-    chunked_prefill: null
-    teplota: null
-    power_limit_w: null
-  typ: namereno
-  mereno_kym: komunita
-  duveryhodnost: nizka
-  normalizace: "SPEED-Bench coding, 80 konverzací, jeden notebook"
-  interpretace: "Nativní Windows ARM64 port; není to próza ani dlouhý kontext."
-  zdroj: https://forums.developer.nvidia.com/t/native-vllm-on-rtx-spark-windows-arm64-2x-faster-than-nvidias-llama-cpp-recipe/387530
-  poznamka: "Starší měření portu (31. 10. 2026), SPEED-Bench coding. Aktuální README portu v0.2.2 (15. 12. 2026) uvádí na ProArt P14 v sparkDash 116,65 tok/s kód / 72,41 próza (×1) a 266,05 / 182,88 (×5 agregát)."
-
-- id: 2026-10-31-rtx-spark-notebook-qwen38-llamacpp
-  datum: 2026-10-31
-  zarizeni: rtx-spark-notebook
-  model: qwen3-8-flash-next
-  kvantizace: NVFP4
-  engine: llama.cpp
-  engine_verze: "NVIDIA recipe"
-  kontext: null
-  kontext_strop: null
-  ttft_ms: null
-  prefill_toks: null
-  decode_toks: 35.37
-  agregat_toks: null
-  soubeznost: 1
-  nastaveni:
-    mtp: null
-    mtp_draft_tokens: null
-    kv_cache: null
-    flash_attention: null
-    chunked_prefill: null
-    teplota: null
-    power_limit_w: null
-  typ: namereno
-  mereno_kym: komunita
-  duveryhodnost: nizka
-  normalizace: "stejný SPEED-Bench coding test jako vLLM"
-  interpretace: "Stejný test, jiný engine; vLLM port je zhruba 2× rychlejší."
-  zdroj: https://forums.developer.nvidia.com/t/native-vllm-on-rtx-spark-windows-arm64-2x-faster-than-nvidias-llama-cpp-recipe/387530
-
-- id: 2026-11-18-rtx-spark-mini-qwen38-hermes
-  datum: 2026-11-18
-  zarizeni: rtx-spark-mini
-  model: qwen3-8-flash-next
-  kvantizace: IQ4 (GGUF)
-  engine: Hermes
-  engine_verze: null
-  kontext: null
-  kontext_strop: null
-  ttft_ms: null
-  prefill_toks: null
-  decode_toks: 30.0
-  agregat_toks: null
-  soubeznost: 1
-  nastaveni:
-    mtp: null
-    mtp_draft_tokens: null
-    kv_cache: null
-    flash_attention: null
-    chunked_prefill: null
-    teplota: null
-    power_limit_w: null
   typ: namereno
   mereno_kym: nezavisle
-  duveryhodnost: nizka
-  normalizace: "krátký chat, jeden stream; kontext, verze enginu a nastavení neuvedeny"
-  interpretace: "Zatím jediné veřejné číslo pro Qwen3.8 Flash Next na stolním RTX Spark. Berte ho jako spodní hranici: ~30 tok/s v IQ4 přes agentní nástroj, ne próza ani dlouhý kontext."
-  zdroj: https://tech.ifeng.com/c/8yAEYHt7q3u
-  poznamka: "ASUS ProArt GR1X 128 GB, recenze 18. 11. 2026. Číslo je zaokrouhlené z popisu („每秒能吐 30 个 token“); kvantizaci uvádí zdroj jen jako IQ4."
-
-- id: 2026-09-21-strix-halo-qwen38-llamacpp
-  datum: 2026-09-21
-  zarizeni: strix-halo
-  model: qwen3-8-flash-next
-  kvantizace: UD-IQ4_XS
-  engine: llama.cpp HIP
-  engine_verze: "patched HIP"
-  kontext: 95600
-  kontext_strop: 262144
-  ttft_ms: null
-  prefill_toks: 1183
-  decode_toks: 41.0
-  agregat_toks: null
-  soubeznost: 1
-  nastaveni:
-    mtp: true
-    mtp_draft_tokens: 3
-    kv_cache: Q8_0
-    flash_attention: null
-    chunked_prefill: null
-    teplota: null
-    power_limit_w: null
-  typ: namereno
-  mereno_kym: komunita
   duveryhodnost: stredni
-  normalizace: "96GB GPU carve, 95,6k prompt, single-stream"
-  interpretace: "Konzervativní Strix Halo číslo; na 86k kontextu klesá na 32,6 tok/s."
-  zdroj: https://llamaperf.com/gpu/strix-halo-128gb
+  normalizace: "Stejný stroj; 4 souběžné streamy, kód, celkový agregát."
+  interpretace: "Agregát 115 tok/s při 4 streamech; 16 streamů dávalo 163 tok/s. Vhodné pro malý tým."
+  zdroj: https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/
+  poznamka: "Petronella, halogen 0.20.7."
 
-- id: 2026-10-30-strix-halo-qwen38-gufo
-  datum: 2026-10-30
-  zarizeni: strix-halo
-  model: qwen3-8-flash-next
-  kvantizace: UD-Q4_K_XL
-  engine: Gufo / Halowin
-  engine_verze: "Windows 11"
-  kontext: 262144
-  kontext_strop: 262144
-  ttft_ms: null
-  prefill_toks: 1556
-  decode_toks: null
-  agregat_toks: null
-  rozptyl:
-    min: 54
-    max: 79
-    jine_zdroje: []
-  soubeznost: 1
-  nastaveni:
-    mtp: true
-    mtp_draft_tokens: null
-    kv_cache: null
-    flash_attention: null
-    chunked_prefill: null
-    teplota: null
-    power_limit_w: null
-  typ: namereno
-  mereno_kym: komunita
-  duveryhodnost: nizka
-  normalizace: "96GB GPU carve, MTP acceptance 53–80 %"
-  interpretace: "Horní hranice rozptylu je špička, ne plánovací číslo."
-  zdroj: https://llamaperf.com/gpu/strix-halo-128gb
+# --- oMLX / Mac Studio (M5 Max 40c, 128 GB) ---------------------------------
 
-- id: 2026-09-21-strix-halo-qwen38-vllm-awq
-  datum: 2026-09-21
-  zarizeni: strix-halo
-  model: qwen3-8-flash-next
-  kvantizace: AWQ W4A16
-  engine: vLLM fork (libstrix)
-  engine_verze: "fork"
-  kontext: 5600
-  kontext_strop: 262144
-  ttft_ms: null
-  prefill_toks: 1539
-  decode_toks: 43.0
-  agregat_toks: null
-  soubeznost: 1
-  nastaveni:
-    mtp: true
-    mtp_draft_tokens: 2
-    kv_cache: null
-    flash_attention: null
-    chunked_prefill: true
-    teplota: null
-    power_limit_w: null
-  typ: namereno
-  mereno_kym: komunita
-  duveryhodnost: nizka
-  normalizace: "5,6k prompt, n-gram streamován z disku"
-  interpretace: "Jiný engine a kvantizace; číslo není srovnatelné s llama.cpp."
-  zdroj: https://llamaperf.com/gpu/strix-halo-128gb
-
-- id: 2026-09-21-strix-halo-qwen38-strata
-  datum: 2026-09-21
-  zarizeni: strix-halo
-  model: qwen3-8-flash-next
-  kvantizace: UD-IQ4_XS
-  engine: Strata
-  engine_verze: null
-  kontext: 131072
-  kontext_strop: 262144
-  ttft_ms: null
-  prefill_toks: 770
-  decode_toks: null
-  agregat_toks: null
-  rozptyl:
-    min: 46
-    max: 53
-    jine_zdroje: []
-  soubeznost: 1
-  nastaveni:
-    mtp: null
-    mtp_draft_tokens: null
-    kv_cache: null
-    flash_attention: null
-    chunked_prefill: null
-    teplota: null
-    power_limit_w: null
-  typ: namereno
-  mereno_kym: komunita
-  duveryhodnost: nizka
-  normalizace: "mini PC, 128k kontext"
-  interpretace: "Rozpětí 46–53 tok/s; prefill 770 tok/s je nízký."
-  zdroj: https://llamaperf.com/gpu/strix-halo-128gb
-
-- id: 2026-09-21-strix-halo-qwen38-gufo7
-  datum: 2026-09-21
-  zarizeni: strix-halo
-  model: qwen3-8-flash-next
-  kvantizace: UD-Q4_K_XL
-  engine: Gufo
-  engine_verze: "7 draft tokenů"
-  kontext: 262144
-  kontext_strop: 262144
-  ttft_ms: null
-  prefill_toks: null
-  decode_toks: 60.0
-  agregat_toks: null
-  soubeznost: 1
-  nastaveni:
-    mtp: true
-    mtp_draft_tokens: 7
-    kv_cache: Q8_0
-    flash_attention: null
-    chunked_prefill: null
-    teplota: null
-    power_limit_w: null
-  typ: namereno
-  mereno_kym: komunita
-  duveryhodnost: nizka
-  normalizace: "ASUS ProArt PX13, 96GB carve, 262k"
-  interpretace: "Vyšší MTP acceptance; jeden setup, ne univerzální číslo."
-  zdroj: https://llamaperf.com/gpu/strix-halo-128gb
-
-- id: 2026-09-21-strix-halo-qwen38-gufo2
-  datum: 2026-09-21
-  zarizeni: strix-halo
-  model: qwen3-8-flash-next
-  kvantizace: UD-Q4_K_XL
-  engine: Gufo
-  engine_verze: "2 sessions"
-  kontext: 262144
-  kontext_strop: 262144
-  ttft_ms: null
-  prefill_toks: null
-  decode_toks: 40.0
-  agregat_toks: null
-  soubeznost: 2
-  nastaveni:
-    mtp: true
-    mtp_draft_tokens: null
-    kv_cache: Q8_0
-    flash_attention: null
-    chunked_prefill: null
-    teplota: null
-    power_limit_w: null
-  typ: namereno
-  mereno_kym: komunita
-  duveryhodnost: nizka
-  normalizace: "2× 262k kontext, 98,5 GB KV"
-  interpretace: "Dva dlouhé kontexty současně; na stream ~40 tok/s."
-  zdroj: https://llamaperf.com/gpu/strix-halo-128gb
-
-- id: 2026-09-19-dgx-spark-qwen38-smf
-  datum: 2026-09-19
-  zarizeni: dgx-spark
-  model: qwen3-8-flash-next
-  kvantizace: NVFP4
-  engine: vLLM
-  engine_verze: "MiaAI 24/7 kit"
-  kontext: 400
-  kontext_strop: 262144
-  ttft_ms: 255
-  prefill_toks: null
-  decode_toks: 65.3
-  agregat_toks: null
-  soubeznost: 1
-  nastaveni:
-    mtp: true
-    mtp_draft_tokens: 3
-    kv_cache: fp8
-    flash_attention: null
-    chunked_prefill: null
-    teplota: 0
-    power_limit_w: null
-  typ: namereno
-  mereno_kym: komunita
-  duveryhodnost: stredni
-  normalizace: "structured decode, 400 tokenů, thinking off"
-  interpretace: "65,3 tok/s C1, TTFT 255 ms; jiná recipe než madeye."
-  zdroj: https://www.smfclearinghouse.com/blog/2026-09-19-qwen38-flash-next-24-7-kit
-
-- id: 2026-09-09-dgx-spark-qwen38-sparklab
-  datum: 2026-09-09
-  zarizeni: dgx-spark
-  model: qwen3-8-flash-next
-  kvantizace: FTW NVFP4
-  engine: SparkLab
-  engine_verze: "0.1.0"
-  kontext: 32768
-  kontext_strop: 32768
-  ttft_ms: 386
-  prefill_toks: null
-  decode_toks: 16.42
-  agregat_toks: null
-  soubeznost: 1
-  nastaveni:
-    mtp: false
-    mtp_draft_tokens: null
-    kv_cache: null
-    flash_attention: null
-    chunked_prefill: null
-    teplota: 0
-    power_limit_w: null
-  typ: namereno
-  mereno_kym: komunita
-  duveryhodnost: nizka
-  normalizace: "batch-one, 32k cap, bez MTP"
-  interpretace: "Starší engine bez MTP; ukazuje spodní hranici rozptylu."
-  zdroj: https://github.com/sixteen-miles-labs/sparklab/blob/main/benchmarks/frameworks/QWEN38_FLASH_NEXT.md
-
-- id: 2026-08-27-mac-studio-qwen38-oq3-8k
-  datum: 2026-08-27
+- id: 2026-10-12-mac-studio-omlx-qwen38-64k
+  datum: 2026-10-12
   zarizeni: mac-studio
   model: qwen3-8-flash-next
-  kvantizace: MLX oQ3 (3bit)
-  engine: oMLX
-  engine_verze: "0.6.3rc3"
-  kontext: 8192
-  kontext_strop: null
-  ttft_ms: 5708
-  prefill_toks: 1435
-  decode_toks: 30.6
-  agregat_toks: null
-  soubeznost: 1
-  nastaveni:
-    mtp: null
-    kv_cache: null
-    teplota: null
-  typ: namereno
-  mereno_kym: komunita
-  duveryhodnost: nizka
-  normalizace: "M5 Max 40jader, 128 GB; oMLX, oQ3 MTP; 8k kontext; jeden stream"
-  interpretace: "Na Macu se 128 GB je decode kolem 30 tok/s a prefill 1,4 tis. tok/s. TTFT na 8k je 5,7 s."
-  zdroj: https://omlx.ai/benchmarks/performance/7fpjs406
-  poznamka: "Komunitní benchmark, jedna konfigurace; platí i pro MacBook Pro se stejným čipem."
-
-- id: 2026-08-27-mac-studio-qwen38-oq3-32k
-  datum: 2026-08-27
-  zarizeni: mac-studio
-  model: qwen3-8-flash-next
-  kvantizace: MLX oQ3 (3bit)
-  engine: oMLX
-  engine_verze: "0.6.3rc3"
-  kontext: 32768
-  kontext_strop: null
-  ttft_ms: null
-  prefill_toks: 1050
-  decode_toks: 24.4
-  agregat_toks: null
-  soubeznost: 1
-  nastaveni:
-    mtp: null
-    kv_cache: null
-    teplota: null
-  typ: namereno
-  mereno_kym: komunita
-  duveryhodnost: nizka
-  normalizace: "M5 Max 40jader, 128 GB; oMLX, oQ3 MTP; 32k kontext; jeden stream"
-  interpretace: "S délkou kontextu decode klesá k 24 tok/s a prefill k 1 tis. tok/s; TTFT je zhruba 31 s."
-  zdroj: https://omlx.ai/benchmarks/performance/7fpjs406
-  poznamka: "TTFT dopočten z prefillu (32768 / 1050), proto není uveden jako měřený."
-
-- id: 2026-08-27-mac-studio-qwen38-oq3-64k
-  datum: 2026-08-27
-  zarizeni: mac-studio
-  model: qwen3-8-flash-next
-  kvantizace: MLX oQ3 (3bit)
-  engine: oMLX
-  engine_verze: "0.6.3rc3"
-  kontext: 65536
-  kontext_strop: null
-  ttft_ms: null
-  prefill_toks: 814.6
-  decode_toks: 25.8
-  agregat_toks: null
-  soubeznost: 1
-  nastaveni:
-    mtp: null
-    kv_cache: null
-    teplota: null
-  typ: namereno
-  mereno_kym: komunita
-  duveryhodnost: nizka
-  normalizace: "M5 Max 40jader, 128 GB; oMLX, oQ3 MTP; 64k kontext; jeden stream"
-  interpretace: "Na 64k kontextu drží decode kolem 26 tok/s, prefill klesá na 815 tok/s."
-  zdroj: https://omlx.ai/benchmarks/performance/7fpjs406
-  poznamka: "TTFT dopočten z prefillu (65536 / 814,6), proto není uveden jako měřený."
-
-- id: 2026-11-22-rtx-spark-mini-qwen38-tensorfold-prose
-  datum: 2026-11-22
-  zarizeni: rtx-spark-mini
-  model: qwen3-8-flash-next
-  kvantizace: NVFP4 (FP4 QAD)
-  engine: TensorFold
-  engine_verze: "1.2.7"
-  kontext: 2048
-  kontext_strop: 262144
-  ttft_ms: 107
-  prefill_toks: 3197
-  decode_toks: 68.2
-  agregat_toks: null
-  soubeznost: 1
-  nastaveni:
-    mtp: null
-    mtp_draft_tokens: null
-    kv_cache: "FP8"
-    flash_attention: null
-    chunked_prefill: null
-    teplota: 0
-    power_limit_w: null
-  typ: namereno
-  mereno_kym: komunita
-  duveryhodnost: nizka
-  normalizace: "ASUS ProArt GR1X 128 GB, Windows 11 ARM64, TensorFold 1.2.7, NVIDIA FP4 QAD checkpoint, 262K kontext / FP8 KV; sparkDash, Open Local, thinking off; průměr/median neuveden"
-  interpretace: "První veřejné TTFT a prefill pro Qwen3.8 Flash Next přímo na stolním RTX Spark: TTFT 107 ms, prefill 3 197 tok/s pod 2k, decode 68,2 tok/s v próze. Kód dal 98,6 tok/s. Jeden komunitní uživatel, ovšem stejný postup potvrdili majitelé ProArt P16 a P14."
-  zdroj: https://forums.developer.nvidia.com/t/99-tok-s-native-windows-arm64-inference-on-rtx-spark-qwen3-8-flash-next-fp4-recipe-one-click-release/389832
-  poznamka: "Měřeno 22. 11. 2026 autorem receptu cho na ASUS ProArt GR1X (GB10/sm_121); sparkDash harness. Na P16/P14 uživatelé hlásí téměř stejné výsledky, bez zveřejněných čísel."
-
-- id: 2026-11-22-rtx-spark-mini-qwen38-tensorfold-5way
-  datum: 2026-11-22
-  zarizeni: rtx-spark-mini
-  model: qwen3-8-flash-next
-  kvantizace: NVFP4 (FP4 QAD)
-  engine: TensorFold
-  engine_verze: "1.2.7"
-  kontext: null
-  kontext_strop: 262144
-  ttft_ms: null
-  prefill_toks: null
-  decode_toks: null
-  agregat_toks: 162.9
-  soubeznost: 5
-  nastaveni:
-    mtp: null
-    mtp_draft_tokens: null
-    kv_cache: "FP8"
-    flash_attention: null
-    chunked_prefill: null
-    teplota: 0
-    power_limit_w: null
-  typ: namereno
-  mereno_kym: komunita
-  duveryhodnost: nizka
-  normalizace: "ASUS ProArt GR1X 128 GB, Windows 11 ARM64, TensorFold 1.2.7, NVFP4, 262K kontext / FP8 KV; 5 souběžných proudů, sparkDash, Open Local, thinking off"
-  interpretace: "Při pěti souběžných proudech agregát 162,9 tok/s v próze a 211,1 tok/s v kódu. Je to jediné veřejné číslo souběžnosti pro Qwen3.8 FN na stolním RTX Spark; není to c=4 ani c=8."
-  zdroj: https://forums.developer.nvidia.com/t/99-tok-s-native-windows-arm64-inference-on-rtx-spark-qwen3-8-flash-next-fp4-recipe-one-click-release/389832
-  poznamka: "Stejná konfigurace a datum jako single-stream záznam; agregát je 5-way, ne průměr na stream."
-
-- id: 2026-11-22-rtx-spark-mini-qwen38-tensorfold-128k
-  datum: 2026-11-22
-  zarizeni: rtx-spark-mini
-  model: qwen3-8-flash-next
-  kvantizace: NVFP4 (FP4 QAD)
-  engine: TensorFold
-  engine_verze: "1.2.7"
-  kontext: 131072
-  kontext_strop: 262144
-  ttft_ms: 52500
-  prefill_toks: 2504
-  decode_toks: null
-  agregat_toks: null
-  soubeznost: 1
-  nastaveni:
-    mtp: null
-    mtp_draft_tokens: null
-    kv_cache: "FP8"
-    flash_attention: null
-    chunked_prefill: null
-    teplota: 0
-    power_limit_w: null
-  typ: namereno
-  mereno_kym: komunita
-  duveryhodnost: nizka
-  normalizace: "ASUS ProArt GR1X 128 GB, Windows 11 ARM64, TensorFold 1.2.7, NVFP4, 262K kontext / FP8 KV; cold 2k až 128k prompt, jeden stream"
-  interpretace: "Cold prefill klesl z 3 197 tok/s na 2k na 2 504 tok/s na 128k; TTFT na 128k je přibližně 52,5 s. Rychlost dlouhého kontextu je změřená, kvalita odpovědí na 128k vs. 262k nikoli."
-  zdroj: https://forums.developer.nvidia.com/t/99-tok-s-native-windows-arm64-inference-on-rtx-spark-qwen3-8-flash-next-fp4-recipe-one-click-release/389832
-  poznamka: "Hodnota TTFT je přibližná (~52,5 s), jak uvádí zdroj; prefill je cold, ne z cache."
-
-- id: 2026-12-15-strix-halo-qwen38-hip-ep
-  datum: 2026-12-15
-  zarizeni: strix-halo
-  model: qwen3-8-flash-next
-  kvantizace: neuvedeno (ONNX/OGA)
-  engine: HIP EP / ONNX Runtime
-  engine_verze: "HIP EP 0.5.3"
-  kontext: 16384
-  kontext_strop: 262144
-  ttft_ms: 34440
-  prefill_toks: null
-  decode_toks: 30.67
-  agregat_toks: null
-  soubeznost: 1
-  nastaveni:
-    mtp: null
-    mtp_draft_tokens: null
-    kv_cache: null
-    flash_attention: null
-    chunked_prefill: null
-    teplota: null
-    power_limit_w: null
-  typ: namereno
-  mereno_kym: vyrobce
-  duveryhodnost: nizka
-  normalizace: "Ryzen AI Max (Strix Halo, gfx1151), Windows, HIP EP v0.5.3, ONNX Runtime/OGA, 128 / 2 048 / 16 384tokenový prompt; sériově, první inference vyřazena"
-  interpretace: "Oficiální benchmark AMD dává TTFT 8,19 s na 128 tokenech, 11,42 s na 2 048 a 34,44 s na 16 384; decode drží 31,93 / 31,16 / 30,67 tok/s. Je to jiný engine než llama.cpp, takže číslo není srovnatelné s komunitními reporty, ale TTFT pro Strix Halo konečně existuje."
-  zdroj: https://rocm.github.io/hip-ep/docs/benchmarks/
-  poznamka: "Hodnota je z tabulky Qwen3.8 Flash-Next (125B total, 6B active); teplotní stav neřízen, jedna fyzična stanice. Metodika: https://rocm.github.io/hip-ep/docs/benchmarks/#measurement-conditions"
-
-- id: 2026-10-24-strix-halo-qwen38-128k-geekom
-  datum: 2026-10-24
-  zarizeni: strix-halo
-  model: qwen3-8-flash-next
-  kvantizace: UD-Q4_K_XL
-  engine: llama.cpp
-  engine_verze: "ROCm 10.0.0"
-  kontext: 131072
-  kontext_strop: 262144
-  ttft_ms: null
-  prefill_toks: null
-  decode_toks: 15.45
-  agregat_toks: null
-  soubeznost: 1
-  nastaveni:
-    mtp: true
-    mtp_draft_tokens: null
-    kv_cache: null
-    flash_attention: null
-    chunked_prefill: null
-    teplota: null
-    power_limit_w: null
-  typ: namereno
-  mereno_kym: vyrobce
-  duveryhodnost: nizka
-  normalizace: "GEEKOM A9 Mega (Ryzen AI Max+ 395, 128 GB unified), ROCm 10.0.0, llama.cpp, UD-Q4_K_XL 111,4 GB s MTP draftem; 128K vstup, jeden stream"
-  interpretace: "Na 128K vstupu klesá decode na 15,45 tok/s; na 128tokenovém vstupu stejná konfigurace dává 32,43 tok/s. Dlouhý kontext tedy rychlost zhruba půlí i s MTP draftem; TTFT a prefill v souhrnu neuvedeny."
-  zdroj: https://huggingface.co/Qwen/Qwen3.8-Flash-Next/discussions/78
-  poznamka: "Vlastní měření GEEKOMu (výrobce mini PC), zveřejněné 24. 10. 2026; data: https://huggingface.co/datasets/geekom-ai/a9-mega-local-llm-benchmarks"
-
-- id: 2026-10-21-strix-halo-qwen38-1m-vahpetr
-  datum: 2026-10-21
-  zarizeni: strix-halo
-  model: qwen3-8-flash-next
-  kvantizace: neuvedeno (GGUF)
-  engine: llama.cpp fork (s1)
-  engine_verze: "v64 (b11165)"
-  kontext: 1048576
-  kontext_strop: 1048576
-  ttft_ms: null
-  prefill_toks: 329
-  decode_toks: 35.5
-  agregat_toks: null
-  soubeznost: 1
-  nastaveni:
-    mtp: true
-    mtp_draft_tokens: null
-    kv_cache: null
-    flash_attention: true
-    chunked_prefill: true
-    teplota: null
-    power_limit_w: null
-  typ: namereno
-  mereno_kym: komunita
-  duveryhodnost: nizka
-  normalizace: "Ryzen AI Max+ 395, 128 GB, Vulkan/RADV, vlastní fork llama.cpp s QSA sparse attention a MTP; cold 0→1M fill 41,4 min ve v64, jeden stream"
-  interpretace: "S upraveným forkem jde na Strix Halo zaplnit 1M kontext: prefill step k 1M 329 tok/s (v64), cold 32k 501 tok/s a 72k 417 tok/s, 0→1M 41,4 min. Decode 61 tok/s na prázdném kontextu, 45 na 524k a 35,5 na 1M. Je to jeden vývojářský fork, ne upstream llama.cpp."
-  zdroj: https://github.com/ggml-org/llama.cpp/discussions/30282
-  poznamka: "Autor vahpetr, vlákno 10. 10. 2026, aktualizace v64 21. 10. 2026; ROCm ani NVIDIA netestovány. Čísla nejsou srovnatelná se stock llama.cpp (~24-27 tok/s na 262K)."
-
-- id: 2026-09-30-dgx-spark-qwen38-velogb10-code
-  datum: 2026-09-30
-  zarizeni: dgx-spark
-  model: qwen3-8-flash-next
-  kvantizace: EXL3 3.05 bpw
-  engine: veloGB10
+  model_verze: "Qwen3.8-Flash-Next (2026-08-26)"
+  kvantizace: oQ4e-mtp (4bit)
+  balik: oQ4e-mtp
+  engine: omlx
   engine_verze: "0.7.0"
-  kontext: null
+  fixtura: kod
+  kontext: 65536
   kontext_strop: 262144
-  ttft_ms: null
-  prefill_toks: null
-  decode_toks: 137.0
+  ttft_ms: 26405
+  prefill_toks: 2482.0
+  decode_toks: 79.2
   agregat_toks: null
   soubeznost: 1
   nastaveni:
-    mtp: null
-    mtp_draft_tokens: null
+    mtp: true
     kv_cache: null
-    flash_attention: null
-    chunked_prefill: null
-    teplota: null
-    power_limit_w: null
+    teplota: 0
   typ: namereno
   mereno_kym: komunita
   duveryhodnost: nizka
-  normalizace: "jeden GB10 box (DGX Spark / GB10), veloGB10 v0.7.0, EXL3 3.05 bpw pack, code workload; TP=1"
-  interpretace: "Jednosměrný decode na kódu 137 tok/s je horní komunitní číslo pro jeden GB10 box, výrazně nad llama.cpp i vLLM. Je to preview engine jednoho autora a EXL3 3.05 bpw má nižší kvalitu; TP=2 (186 tok/s) je mimo katalog."
-  zdroj: https://forums.developer.nvidia.com/t/velogb10-v0-7-0-release-qwen3-8-flash-next-tp-2-186-tok-sec-single-at-137-tok-sec-on-code/384765
-  poznamka: "Vydání 30. 9. 2026; TP=2/TP=4 jsou dva a čtyři boxy, do katalogu nezařazujeme. Vision v této verzi chybělo."
+  normalizace: "M5 Max 40c, 128 GB, macOS 27.0.1, oMLX 0.7.0; benchmark context Code (Python), Lightning MTP, 64K; peak MLX ~74,5 GB."
+  interpretace: "Na M5 Max 128 GB je próza/kód kolem 79 tok/s @64k; TTFT ~26 s. Starší verze než aktuální 0.8.9, čísla se mohou lišit."
+  zdroj: https://omlx.ai/benchmarks/performance/u1bkaytr
+  poznamka: "Referenční oQ4e-mtp balík; veřejná oMLX benchmark session. Novější komunitní běhy 0.8.x na 128k ~66–77 tok/s."
 
-- id: 2026-12-15-rtx-spark-notebook-qwen38-vllm-sparkdash-code
-  datum: 2026-12-15
-  zarizeni: rtx-spark-notebook
+- id: 2026-10-12-mac-studio-omlx-qwen38-32k
+  datum: 2026-10-12
+  zarizeni: mac-studio
   model: qwen3-8-flash-next
-  kvantizace: NVFP4 / MXFP8
-  engine: vLLM
-  engine_verze: "0.32.0+rtx_spark.0.2.2"
-  kontext: null
+  model_verze: "Qwen3.8-Flash-Next (2026-08-26)"
+  kvantizace: oQ4e-mtp (4bit)
+  balik: oQ4e-mtp
+  engine: omlx
+  engine_verze: "0.7.0"
+  fixtura: kod
+  kontext: 32768
   kontext_strop: 262144
   ttft_ms: null
-  prefill_toks: null
-  decode_toks: 116.65
+  prefill_toks: 2576.0
+  decode_toks: 87.2
   agregat_toks: null
   soubeznost: 1
   nastaveni:
     mtp: true
-    mtp_draft_tokens: null
-    kv_cache: "FP8, 13,52 GB KV budget (96 GB preset)"
-    flash_attention: null
-    chunked_prefill: null
-    teplota: null
-    power_limit_w: null
+    teplota: 0
   typ: namereno
   mereno_kym: komunita
   duveryhodnost: nizka
-  normalizace: "ASUS ProArt P14 128 GB, Windows ARM64, vLLM port v0.2.2, profil DFlash2 + MTP (performance), sparkDash, code ×1, medián 3 běhů"
-  interpretace: "Aktuální README portu uvádí na ProArt P14 116,65 tok/s v kódu a 72,41 tok/s v próze při jednom proudu; pět proudů agregát 266,05 tok/s kód / 182,88 próza. Je to vlastní měření autorů portu, ne nezávislý test."
-  zdroj: https://github.com/devjeonghwan/vllm-for-rtx-spark
-  poznamka: "Tabulka vs. community TensorFold port (sparkDash); profile performance. Pro srovnání starší port na SPEED-Bench coding 70,44 tok/s (31. 10. 2026)."
+  normalizace: "Stejná session, 32K kontext; peak MLX ~73,4 GB."
+  interpretace: "Při 32K je decode ~87 tok/s; delší kontext rychlost mírně snižuje."
+  zdroj: https://omlx.ai/benchmarks/performance/lrer7n75
+  poznamka: "oMLX 0.7.0; referenční balík oQ4e-mtp."
 
-- id: 2026-12-15-rtx-spark-notebook-qwen38-vllm-sparkdash-prose
-  datum: 2026-12-15
-  zarizeni: rtx-spark-notebook
-  model: qwen3-8-flash-next
-  kvantizace: NVFP4 / MXFP8
-  engine: vLLM
-  engine_verze: "0.32.0+rtx_spark.0.2.2"
-  kontext: null
-  kontext_strop: 262144
-  ttft_ms: null
-  prefill_toks: null
-  decode_toks: 72.41
+- id: 2026-12-08-mac-studio-omlx-qwen4-32k
+  datum: 2026-12-08
+  zarizeni: mac-studio
+  model: qwen4-35b-a3b
+  model_verze: "Qwen4-35B-A3B (2026-11)"
+  kvantizace: oQ4e-mtp (4bit)
+  balik: oQ4e-mtp
+  engine: omlx
+  engine_verze: "0.8.5"
+  fixtura: kod
+  kontext: 32768
+  kontext_strop: 1048576
+  ttft_ms: 6392
+  prefill_toks: 5126.0
+  decode_toks: 178.9
   agregat_toks: null
   soubeznost: 1
   nastaveni:
     mtp: true
-    mtp_draft_tokens: null
-    kv_cache: "FP8, 13,52 GB KV budget (96 GB preset)"
-    flash_attention: null
-    chunked_prefill: null
-    teplota: null
-    power_limit_w: null
+    teplota: 1
   typ: namereno
   mereno_kym: komunita
   duveryhodnost: nizka
-  normalizace: "ASUS ProArt P14 128 GB, Windows ARM64, vLLM port v0.2.2, profil DFlash2 + MTP (performance), sparkDash, prose ×1, medián 3 běhů"
-  interpretace: "V próze je posun menší než v kódu: 72,41 tok/s při jednom proudu. Pro výchozí profil je to 74,41 tok/s próza a 115,78 kód."
-  zdroj: https://github.com/devjeonghwan/vllm-for-rtx-spark
-  poznamka: "Stejný benchmark a zařízení jako code ×1; jde o medián 3 běhů dle README."
+  normalizace: "M5 Max 40c, 128 GB, macOS 27.2.1, oMLX 0.8.5; Qwen4-35B-A3B-oQ4e-mtp, Code (Python), Lightning MTP, 32K kontext; peak MLX ~36 GB."
+  interpretace: "Qwen4-35B-A3B je na Macu ~2× rychlejší než Flash Next a vejde se s velkou rezervou paměti; 128k kontext ~108 tok/s."
+  zdroj: https://omlx.ai/benchmarks/performance/egdoz225
+  poznamka: "oMLX 0.8.5; session 8. 12. 2026; batch 8× 333,5 tok/s."
 
-- id: 2026-12-15-rtx-spark-notebook-qwen38-vllm-sparkdash-5stream-code
-  datum: 2026-12-15
-  zarizeni: rtx-spark-notebook
-  model: qwen3-8-flash-next
-  kvantizace: NVFP4 / MXFP8
-  engine: vLLM
-  engine_verze: "0.32.0+rtx_spark.0.2.2"
-  kontext: null
+- id: 2026-10-28-mac-studio-omlx-qwen38-27b-32k
+  datum: 2026-10-28
+  zarizeni: mac-studio
+  model: qwen3-8-27b
+  model_verze: "Qwen3.8-27B (2026-11)"
+  kvantizace: oQ4e-mtp (4bit)
+  balik: oQ4e-mtp
+  engine: omlx
+  engine_verze: "0.7.0"
+  fixtura: kod
+  kontext: 32768
   kontext_strop: 262144
   ttft_ms: null
-  prefill_toks: null
-  decode_toks: null
-  agregat_toks: 266.05
-  soubeznost: 5
+  prefill_toks: 651.2
+  decode_toks: 72.7
+  agregat_toks: null
+  soubeznost: 1
   nastaveni:
     mtp: true
-    mtp_draft_tokens: null
-    kv_cache: "FP8, 13,52 GB KV budget (96 GB preset)"
-    flash_attention: null
-    chunked_prefill: null
-    teplota: null
-    power_limit_w: null
+    teplota: 0
   typ: namereno
   mereno_kym: komunita
   duveryhodnost: nizka
-  normalizace: "ASUS ProArt P14 128 GB, Windows ARM64, vLLM port v0.2.2, profil DFlash2 + MTP (performance), sparkDash, 5 souběžných proudů (agregát)"
-  interpretace: "Při pěti souběžných proudech je agregát 266,05 tok/s v kódu a 182,88 tok/s v próze. Je to autorovo měření, medián 3 běhů."
-  zdroj: https://github.com/devjeonghwan/vllm-for-rtx-spark
+  normalizace: "M5 Max 40c, 128 GB, macOS 27.0.1, oMLX 0.7.0; Qwen3.8-27B-oQ4e-mtp, Code (Python), Lightning MTP, 32K; peak MLX ~28 GB."
+  interpretace: "Dense 27B dává na Macu ~73 tok/s při 32K, ale prefill je výrazně pomalejší než u MoE (~651 tok/s). Novější 0.8.6rc2 měřil 91,2 tok/s (Jacar)."
+  zdroj: https://omlx.ai/benchmarks/performance/h40nw2do
+  poznamka: "oMLX 0.7.0; starší verze než 0.8.9; další session rh4z8pxo 0.6.2 měla 21,9 tok/s @32k."
+
+- id: 2026-10-28-mac-studio-omlx-qwen38-27b-64k
+  datum: 2026-10-28
+  zarizeni: mac-studio
+  model: qwen3-8-27b
+  model_verze: "Qwen3.8-27B (2026-11)"
+  kvantizace: oQ4e-mtp (4bit)
+  balik: oQ4e-mtp
+  engine: omlx
+  engine_verze: "0.7.0"
+  fixtura: kod
+  kontext: 65536
+  kontext_strop: 262144
+  ttft_ms: 117494
+  prefill_toks: 557.8
+  decode_toks: 50.6
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    mtp: true
+    teplota: 0
+  typ: namereno
+  mereno_kym: komunita
+  duveryhodnost: nizka
+  normalizace: "Stejná session, 64K kontext; TTFT ~117,5 s."
+  interpretace: "Na 64K klesá decode na ~51 tok/s a TTFT je téměř 2 minuty; pro dlouhé dokumenty je 27B na Macu méně vhodný než MoE."
+  zdroj: https://omlx.ai/benchmarks/performance/h40nw2do
+  poznamka: "oMLX 0.7.0."
+
+- id: 2026-10-12-mac-studio-omlx-qwen38-128k
+  datum: 2026-10-12
+  zarizeni: mac-studio
+  model: qwen3-8-flash-next
+  model_verze: "Qwen3.8-Flash-Next (2026-08-26)"
+  kvantizace: oQ4e-mtp (4bit)
+  balik: oQ4e-mtp
+  engine: omlx
+  engine_verze: "0.7.0"
+  fixtura: kod
+  kontext: 131072
+  kontext_strop: 262144
+  ttft_ms: null
+  prefill_toks: 2397.0
+  decode_toks: 67.4
+  agregat_toks: null
+  soubeznost: 1
+  nastaveni:
+    mtp: true
+    teplota: 0
+  typ: namereno
+  mereno_kym: komunita
+  duveryhodnost: nizka
+  normalizace: "Stejná session, 128K kontext; peak MLX ~78,7 GB."
+  interpretace: "Při 128K drží Flash Next na Macu ~67 tok/s, prefill ~2,4 tis. tok/s; 128 GB je těsné (systém až ~106 GB)."
+  zdroj: https://omlx.ai/benchmarks/performance/u1bkaytr
+  poznamka: "oMLX 0.7.0; referenční balík oQ4e-mtp."

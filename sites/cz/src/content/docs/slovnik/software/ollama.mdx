@@ -1,7 +1,7 @@
 ---
-title: "Ollama: co to je a kdy přejít na llama.cpp nebo vLLM"
-description: "Ollama spustí model jedním příkazem. Vysvětlíme, co dělá pod kapotou, kdy je ideální, kde má strop a jak přejít na llama.cpp nebo vLLM."
-last_verified: 2026-11-10
+title: "Ollama: co to je a proč není referenční engine webu"
+description: "Ollama spustí model jedním příkazem. Vysvětlíme, co dělá pod kapotou, kde má strop a proč od 26. 12. 2026 není referenční engine katalogu."
+last_verified: 2026-12-26
 sidebar:
   label: Ollama
   order: 10
@@ -10,16 +10,22 @@ sidebar:
 **Ollama** je nástroj, který stáhne model a spustí ho jedním příkazem.
 Pod kapotou používá [llama.cpp](/slovnik/software/llamacpp/), ale
 schovává konfiguraci — což je jeho výhoda i limit. Pro první seznámení
-je to nejrychlejší cesta k lokálnímu modelu.
+mimo katalog je to rychlá cesta k lokálnímu modelu.
+
+> **Není referenční engine webu.** Od 26. 12. 2026 katalog stojí na
+> třech referenčních enginech: [Basalt](/enginy/basalt/) pro NVIDIA,
+> [Halogen](/enginy/halogen/) pro AMD gfx1151 a [oMLX](/enginy/omlx/)
+> pro Apple Silicon. Ollama je jiná cesta se schovanou konfigurací; její
+> čísla a balíčky se do katalogu nepřenášejí.
 
 ## Rychlá odpověď
 
-- **Ollama = nejjednodušší start.** Stáhne model, spustí server a dá
-  vám chat i API na localhostu.
-- **Hodí se pro jednoho uživatele** a rychlé testy, ne pro produkční
-  tým s frontou požadavků.
-- **Když potřebujete měřit nebo ladit**, přejděte na llama.cpp; když
-  potřebujete obsloužit víc lidí, na [vLLM](/slovnik/software/vllm/).
+- **Ollama = nejjednodušší start mimo katalog.** Stáhne model, spustí
+  server a dá vám chat i API na localhostu.
+- **Hodí se pro jednoho uživatele** a rychlé experimenty, ne pro
+  produkční tým s frontou požadavků.
+- **Na zařízeních katalogu** místo ní používejte referenční engine
+  platformy s referenčním balíkem (NVFP4-DQ6_K, Halogen v2, oQ4e-mtp).
 
 ## Co dělá pod kapotou
 
@@ -42,22 +48,26 @@ výchozím stavu bez autentizace**. Kdo se dostane na váš počítač a port,
 může model používat. Nevystavujte ho do internetu bez reverzní proxy
 a přihlášení.
 
-## Kdy je Ollama ideální
+## Kdy je Ollama ideální (mimo katalog)
 
-- **První spuštění** — chcete vidět odpověď do deseti minut.
-- **Jeden uživatel** — chat, psaní, shrnutí, experimenty.
-- **Notebook** — rychlé spuštění bez kontejneru a složité konfigurace.
-- **Test modelu** — než investujete čas do produkčního serveru.
+- **První seznámení** na běžném notebooku mimo katalogová zařízení.
+- **Jeden uživatel** a experimenty.
+- **Rychlý test modelu** mimo referenční balíky.
 
 ## Kde má strop
 
 - **Méně kontroly** nad kvantizací, kontextem a parametry enginu.
-- **Optimalizace pro víc uživatelů** není tak dobrá jako u vLLM.
+- **Optimalizace pro víc uživatelů** není tak dobrá jako u serverových
+  enginů.
 - **Měření se hůř reprodukuje** — nevidíte přesně, co se nastavilo.
 - **Verze a tagy** se mohou chovat jinak, než čekáte.
 - **Bez autentizace** — výchozí API je pro localhost, ne pro tým.
+- **Balíčky nejsou referenční** — nejde o NVFP4-DQ6_K, Halogen v2 ani
+  oQ4e-mtp.
 
 ## Ollama, llama.cpp a vLLM
+
+Všechny tři jsou starší enginy mimo referenční trojici. Pro výklad:
 
 | Co řešíte | Ollama | llama.cpp | vLLM |
 |---|---|---|---|
@@ -67,10 +77,9 @@ a přihlášení.
 | Víc uživatelů | ne | omezeně | **ano** |
 | OpenAI API | ano | ano | **ano** |
 | Měření a reprodukce | slabší | **dobrá** | **dobrá** |
-| Provoz na notebooku | **ano** | **ano** | spíš ne |
 
-Tabulka není hodnocení „lepšího“ a „horšího“. Je to volba podle fáze:
-Ollama na začátek, llama.cpp na kontrolu, vLLM na tým.
+Tabulka není hodnocení referenční cesty. Pro zařízení katalogu platí
+Basalt / Halogen / oMLX.
 
 ## Tagy a kvantizace
 
@@ -84,42 +93,35 @@ Některé tagy jsou experimentální nebo vznikly komunitně. Před použitím
 si přečtěte model card a zjistěte, z jakého základu a kvantizace
 vycházejí.
 
-## Kdy přejít jinam
+## Jak přejít na referenční engine
 
-- **Chcete měřit**: llama.cpp s explicitními parametry.
-- **Chcete obsloužit tým**: vLLM.
-- **Chcete maximální kontrolu**: llama.cpp nebo vLLM podle platformy.
-- **Chcete model automatizovat**: vLLM s OpenAI API a frontou.
-
-## Jak přejít
-
-1. **Zjistěte, jaký model a kvantizaci Ollama použila.** V chatu
-   vypište `ollama list` a podívejte se na tag.
-2. **Stáhněte stejný GGUF** z Hugging Face nebo Unsloth.
-3. **Spusťte llama.cpp** s explicitním kontextem, počtem vrstev a
-   dostupnou pamětí.
-4. **Změřte stejný prompt** jako v Ollamě. Bez stejné konfigurace
-   čísla nesrovnávejte.
-5. **Pro tým nasaďte vLLM** a nastavte autentizaci, logy a monitoring.
+1. **Zjistěte, jaký model a kvantizaci Ollama použila.**
+2. **Vyberte referenční engine platformy** — Basalt (NVIDIA), Halogen
+   (AMD gfx1151, nativní Linux), oMLX (Apple Silicon).
+3. **Použijte referenční balík** podle [modelu](/modely/qwen3-8-flash-next/)
+   a postup v [návodu](/navody/) pro své zařízení.
+4. **Změřte stejný prompt** jako dřív. Bez stejné konfigurace čísla
+   nesrovnávejte.
 
 ## Časté chyby
 
 - **Vystavení portu 11434 do internetu** bez hesla.
-- **Srovnávání čísel** z Ollamy a vLLM bez stejné kvantizace a kontextu.
+- **Srovnávání čísel** z Ollamy a referenčního enginu bez stejného
+  modelu, balíku a kontextu.
 - **Domněnka, že Ollama je „produkční server“** — není, je to start.
 - **Malý disk** — modely mají desítky GB a staré verze se hromadí.
 
 ## Kudy dál
 
+- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
 - [Co je llama.cpp](/slovnik/software/llamacpp/) — co Ollama používá.
-- [Co je vLLM](/slovnik/software/vllm/) — server pro víc lidí.
 - [Co je GGUF](/slovnik/software/gguf/) — formát modelu.
-- [Návod pro Strix Halo](/navody/strix-halo/) — první spuštění.
-- [Kolik uživatelů zvládne box](/vyber/kolik-uzivatelu/) — kdy přejít.
+- [Návody](/navody/) — první spuštění na referenčních enginech.
+- [Kolik uživatelů zvládne box](/vyber/kolik-uzivatelu/) — kapacita.
 
 ## Zdroje
 
 - [Ollama — dokumentace](https://docs.ollama.com/)
 - [Ollama — API](https://docs.ollama.com/api)
 - [llama.cpp](https://github.com/ggml-org/llama.cpp)
-- [Qwen3.8 Flash Next v Ollamě](https://ollama.com/library/qwen3.8-flash-next)
+- [Metodika](/o-webu/metodika/)

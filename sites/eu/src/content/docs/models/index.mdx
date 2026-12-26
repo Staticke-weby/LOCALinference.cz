@@ -1,0 +1,37 @@
+---
+title: "Models: the first wave on 128 GB"
+description: "The first-wave local AI models: Qwen3.8 Flash Next (baseline), Qwen4-35B-A3B (fast MoE) and Qwen3.8-27B (dense compromise), all on Basalt, Halogen and oMLX."
+last_verified: 2026-12-26
+---
+
+The catalogue has a **multi-model first wave**. All three models are
+supported by the three reference engines — [Basalt](/engines/basalt/)
+on NVIDIA, [Halogen](/engines/halogen/) on AMD gfx1151 (native Linux
+only) and [oMLX](/engines/omlx/) on Apple Silicon.
+
+| Model | Role | Architecture | Active per token | Native context | Vision |
+|---|---|---|---|---|---|
+| [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) | baseline | 180B MoE | 6B | 262K (1M YaRN opt-in) | yes |
+| [Qwen4-35B-A3B](/models/qwen4-35b-a3b/) | fast MoE | 35B MoE | ~3B | 1M | yes |
+| [Qwen3.8-27B](/models/qwen3-8-27b/) | dense compromise | 27B dense | 27B | 262K | yes |
+
+**Recommended operating context:** 128K for all three. The native
+maximum is a ceiling, not a working setting. Every model page carries a
+support matrix (Basalt / Halogen / oMLX), the reference packs and the
+measured numbers with their engine version and source.
+
+## Other pages
+
+- [Why MoE](/models/why-moe/) — why sparse models fit on one box.
+- [Abliterated Qwen3.8 Flash Next](/models/qwen3-8-flash-next-abliterated/) —
+  status of third-party abliterated builds (no reference-engine pack as
+  of December 2026).
+- [Engines](/engines/) — Basalt, Halogen and oMLX.
+- [Devices](/devices/) — what runs them and what it costs.
+
+## Sources
+
+- [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
+- [Qwen4-35B-A3B — model card](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+- [Qwen3.8-27B — model card](https://huggingface.co/Qwen/Qwen3.8-27B)
+- [Methodology](/about/methodology/)

@@ -1,7 +1,7 @@
 ---
 title: "Running local AI: server, monitoring and security"
 description: "How to run local AI for a team: API server, authentication, monitoring, updates, security, GDPR and the AI Act."
-last_verified: 2026-11-11
+last_verified: 2026-12-26
 ---
 
 Local AI is not just "start a model". When more people or a company use
@@ -11,7 +11,8 @@ security**. This cluster sums up the minimum that any deployment on a
 
 ## Short answer
 
-- **API server** — vLLM or llama.cpp, not a chat in a terminal.
+- **API server** — your platform's reference engine (Basalt, Halogen
+  or oMLX), not a chat in a terminal.
 - **Authentication** — anyone who reaches the port must not be able to
   use the model.
 - **Monitoring** — tok/s, TTFT, queue, memory, errors.
@@ -22,8 +23,8 @@ security**. This cluster sums up the minimum that any deployment on a
 
 | Layer | Minimum |
 |---|---|
-| **Model** | Qwen3.8 Flash Next |
-| **Engine** | vLLM (team) / llama.cpp (single user) |
+| **Model** | Qwen3.8 Flash Next, Qwen4-35B-A3B or Qwen3.8-27B |
+| **Engine** | [Basalt](/engines/basalt/), [Halogen](/engines/halogen/) or [oMLX](/engines/omlx/) — the reference engine for your platform |
 | **Access** | reverse proxy, TLS, sign-in |
 | **Monitoring** | metrics and logs |
 | **Backups** | configuration and data |
@@ -34,7 +35,8 @@ security**. This cluster sums up the minimum that any deployment on a
 The model should not run as an open port. You need:
 
 - **OpenAI-compatible API** — for applications and clients.
-- **Authentication** — a token, a session or a proxy.
+- **Authentication** — a token, a session or a proxy. Halogen uses an
+  API key; configure authentication for Basalt and oMLX too.
 - **TLS** — whenever traffic leaves localhost.
 - **Rate limit** — protection against overload.
 - **Logs** — who sent what.
@@ -84,10 +86,10 @@ With agents and sensitive data it gets harder. The details are in
 
 ## Example: a small team
 
-Four people, one DGX Spark, vLLM on the internal network. A proxy handles
-TLS and sign-in. Monitoring watches TTFT and the queue. Updates are
-tested on staging. Logs go to the company store. That is the minimum
-operation one administrator can handle.
+Four people, one DGX Spark, Basalt on the internal network. A proxy
+handles TLS and sign-in. Monitoring watches TTFT and the queue. Updates
+are tested on staging. Logs go to the company store. That is the
+minimum operation one administrator can handle.
 
 ## Roles and responsibilities
 
@@ -118,7 +120,8 @@ operation without a baseline and alerts is tuned by complaints.
 
 ## When not to use this
 
-- One user and a one-off test — llama.cpp is enough.
+- One user and a one-off test — a local endpoint on the reference
+  engine is enough.
 - The data is public and the model changes nothing.
 - You have nobody to run the operation.
 - You have no permissions and no audit.
@@ -145,11 +148,13 @@ together with the KV cache.
 - [Observability](/topics/observability/) — traces and audit.
 - [Backups and recovery](/topics/backups-and-recovery/) — what must not
   be lost.
-- [Local AI for business](/topics/local-ai-for-business/) — the decision.
+- [Engines](/engines/) — Basalt, Halogen and oMLX.
 
 ## Sources
 
-- [vLLM — documentation](https://docs.vllm.ai/)
+- [Basalt — repository and docs](https://github.com/jesdga95/basalt)
+- [Halogen — repository](https://github.com/peonist-ai/halogen-flash-server)
+- [oMLX — repository](https://github.com/jundot/omlx)
 - [OWASP — LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 - [GDPR — official text](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
 - [AI Act — official text](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)

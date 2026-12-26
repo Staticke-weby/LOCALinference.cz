@@ -1,0 +1,58 @@
+---
+title: "Tři referenční enginy: Basalt, Halogen a oMLX"
+description: "Jeden referenční inference engine na platformu: Basalt pro NVIDIA, Halogen pro AMD Strix a Gorgon Halo, oMLX pro Apple Silicon. Proč a s jakými balíky."
+last_verified: 2026-12-26
+---
+
+**Verdikt:** web srovnává zařízení s **jedním referenčním enginem na platformu**:
+**Basalt** na NVIDIA (DGX Spark, RTX Spark), **Halogen** na AMD gfx1151
+(Strix Halo, Gorgon Halo) a **oMLX** na Apple Silicon (Mac Studio, MacBook Pro).
+Čísla v katalogu pocházejí vždy z tohoto enginu a jsou vázaná na jeho verzi,
+verzi modelu a balík. Jiné enginy (Ollama, LM Studio, vLLM, llama.cpp, SGLang,
+TensorFold, forky…) se nedoporučují a jejich čísla v katalogu nejsou.
+
+> **Toto jsou převzatá data, ne naše měření.** Enginy jsou vyvíjené týmy a
+> komunitou; my jejich čísla citujeme s verzí a datem. Podrobnosti v
+> [metodice](/o-webu/metodika/).
+
+## Který engine kam patří
+
+| Platforma | Zařízení v katalogu | Referenční engine | Licence | Výchozí balík Qwen3.8 Flash Next |
+|---|---|---|---|---|
+| NVIDIA | DGX Spark, RTX Spark mini, RTX Spark notebook | [Basalt](/enginy/basalt/) | MIT (upstream) | `NVFP4-DQ6_K` + `--kv int8` |
+| AMD gfx1151 | Strix Halo, Gorgon Halo | [Halogen](/enginy/halogen/) | proprietární EULA (zdarma) | v2 `.hgn` checkpoint (4,16 bpw) |
+| Apple Silicon | Mac Studio, MacBook Pro | [oMLX](/enginy/omlx/) | Apache-2.0 | `Qwen3.8-Flash-Next-oQ4e-mtp` |
+
+- **Basalt** je nejširší kurátorovaný seznam modelů mezi třemi enginy; nová
+  vydání ale mění výkon modelů i o desítky procent, proto je u každého čísla
+  verze enginu.
+- **Halogen** je jen nativní Linux na gfx1151 (žádné Windows ani WSL2); kde
+  model podporuje, je nejrychlejší. Hlavní modely jsou Qwen3.8 Flash Next,
+  Qwen4-35B-A3B a Qwen3.8-27B.
+- **oMLX** zvládne modely z MLX ekosystému (mlx-lm/mlx-vlm) a vlastní
+  kvantizaci oQ/oQe/oQh; referenční je standardní oQe 4bit (`oQ4e-mtp`),
+  protože je v oMLX výchozí a doporučený.
+
+## Jak čteme čísla
+
+- Každé měření má **engine + verzi**, **model + verzi/revizi**, **balík**,
+  **fixturu** (kód, próza, JSON, konverzace, prefill, agregát), kontext,
+  souběžnost, datum a zdroj.
+- Vážený decode (např. Basalt „weighted“) není próza; v tabulkách jsou
+  jednotlivé fixtury zvlášť.
+- Srovnávat lze čísla v rámci jedné platformy a stejné konfigurace; napříč
+  platformami je to „doporučená sestava platformy“, ne stejný software na
+  různém železe. Kvantizace se mezi enginy liší (NVFP4, .hgn, MLX oQ4e).
+
+## Kudy dál
+
+- [Basalt](/enginy/basalt/) · [Halogen](/enginy/halogen/) · [oMLX](/enginy/omlx/)
+- [Modely](/modely/) — Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B
+- [Zařízení](/zarizeni/srovnani/) · [Návody](/navody/) · [Data](/data/)
+
+## Zdroje
+
+- [Basalt](https://basaltllm.com/) a [GitHub](https://github.com/jesdga95/basalt)
+- [Halogen](https://github.com/peonist-ai/halogen-flash-server)
+- [oMLX](https://github.com/jundot/omlx) a [oQ kvantizace](https://github.com/jundot/omlx/blob/main/docs/oQ_Quantization.md)
+- [Metodika](/o-webu/metodika/)

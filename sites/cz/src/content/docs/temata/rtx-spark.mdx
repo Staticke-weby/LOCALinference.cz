@@ -1,7 +1,7 @@
 ---
 title: "RTX Spark: cena, výkon a kdy se vyplatí"
-description: "RTX Spark mini a notebook 128 GB: české ceny od 144 989 Kč, Qwen3.8 Flash Next ve vLLM, CUDA na Windows ARM64 a kde jsou limity."
-last_verified: 2026-12-21
+description: "RTX Spark mini a notebook 128 GB: české ceny od 144 989 Kč, referenční engine Basalt na Windows ARM64, CUDA a kde jsou limity."
+last_verified: 2026-12-26
 sidebar:
   label: RTX Spark cena
   order: 5
@@ -20,6 +20,9 @@ RTX Spark začínají na 4 399 USD a notebooky na 5 899,99 USD.
 ## Rychlá odpověď
 
 - **Pro koho:** kdo chce Windows, CUDA a mobilitu.
+- **Referenční engine:** [Basalt](/enginy/basalt/) (upstream, MIT) pro
+  Windows ARM64 od v0.7.2, aktuální v0.11.0; vyžaduje CUDA 13.4+ a
+  ovladač R616+.
 - **Za co platíte:** Windows ekosystém a CUDA, ne nejnižší cenu.
 - **Kdy ne:** pokud chcete Linux, nejnižší cenu nebo nejzralejší
   serverový stack.
@@ -32,13 +35,16 @@ RTX Spark začínají na 4 399 USD a notebooky na 5 899,99 USD.
 | Propustnost | 300 GB/s | 300 GB/s |
 | GPU | Blackwell RTX | Blackwell RTX |
 | OS | Windows 11 | Windows 11 |
-| Software | CUDA, vLLM port, llama.cpp, Ollama, LM Studio | stejný základ |
+| Referenční engine | Basalt 0.11.0 (Windows ARM64) | stejný základ |
 | Příkon | 45–80 W | 140 W |
 | Česká cena | 144 989–170 990 Kč | 194 990 Kč |
 
 Na 128 GB poběží [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/)
-přes llama.cpp nebo komunitní vLLM port. NVFP4 závisí na verzi
-enginu a Windows ARM64.
+s [Basaltem](/enginy/basalt/) v balíku `NVFP4-DQ6_K` s int8 KV cache,
+stejně jako na DGX Spark. Ověřený referenční návod je v
+[návodu pro RTX Spark](/navody/rtx-spark/). Katalogové modely první vlny
+(vedle Qwen3.8 Flash Next i [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/)
+a [Qwen3.8-27B](/modely/qwen3-8-27b/)) Basalt na NVIDII podporuje.
 
 ## Notebook vs. mini
 
@@ -57,55 +63,35 @@ i než DGX Spark. Rozhoduje tedy software a forma, ne cena.
 
 ## Jak rychle běží Qwen3.8 Flash Next
 
-Notebook a mini mají stejný čip, paměť i systém, takže decode je
-stejný: **35,37 tok/s** v llama.cpp. Komunitní vLLM port se posunul:
-README v0.2.2 (15. 12. 2026) uvádí na ProArt P14 s profilem DFlash2 +
-MTP (performance) **116,65 tok/s v kódu a 72,41 tok/s v próze** při
-jednom proudu a **266,05 / 182,88 tok/s** při pěti proudech (agregát);
-starší test z 31. 10. dal 70,44 tok/s v SPEED-Bench coding. Jsou to
-vlastní měření autorů portu, ne nezávislý test. Na mini to nikdo
-veřejně nezopakoval, ale stejný čip a paměť dávají důvod očekávat
-podobné hodnoty. Rozdíl je v konfiguraci a v trvalém výkonu — tam má
-mini navrch.
+**Upstream Basalt zatím nemá pro RTX Spark (N1X) veřejný komunitní běh**
+Qwen3.8 Flash Next — a správci sami uvádějí, že kvalita na Windows není
+změřená. Katalog proto u RTX Sparku neuvádí referenční čísla výkonu;
+uvádí jen doloženou podporu a mezeru v datech. Podrobnosti jsou ve
+[všech měřeních](/zdroje/mereni/) a na stránkách zařízení
+[RTX Spark mini](/zarizeni/rtx-spark-mini/) a
+[RTX Spark notebook](/zarizeni/rtx-spark-notebook/).
 
-**Měření přímo z mini (22. 11. 2026):** na ASUS ProArt GR1X 128 GB
-s Windows 11 ARM64, TensorFold 1.2.7, NVIDIA NVFP4 a 262K kontextem /
-FP8 KV dal model **68,2 tok/s v próze a 98,6 tok/s v kódu**, TTFT
-**107 ms**, cold prefill **3 197 tok/s na 2k a 2 504 tok/s na 128k**
-(TTFT na 128k ~52,5 s) a při pěti souběžných proudech agregát
-**162,9 tok/s** v próze / 211,1 v kódu. Jeden komunitní uživatel;
-majitelé P16 a P14 hlásí téměř stejné výsledky
-([NVIDIA forum](https://forums.developer.nvidia.com/t/99-tok-s-native-windows-arm64-inference-on-rtx-spark-qwen3-8-flash-next-fp4-recipe-one-click-release/389832)).
-Dřívější číslo ~30 tok/s (IQ4 přes Hermes) bylo jiný engine a kvantizace.
-Na jiném modelu (Qwen3.8 27B, Q4_K_M) dal stolní N1X 13,1 / 31,4 / 40,0
-tok/s při 1 / 4 / 8 požadavcích, zatímco notebooky 12,6 / 28,1 / 33,8 a
-12,4 / 27,5 / 31,9.
+Co to znamená v praxi:
 
-| Konfigurace | Decode | Poznámka |
-|---|---:|---|
-| TensorFold 1.2.7, NVFP4, próza / kód (mini) | 68,2 / 98,6 tok/s | GR1X; TTFT 107 ms; prefill 3 197 → 2 504 tok/s (2k → 128k) |
-| TensorFold, 5 souběžných proudů (mini) | 162,9 tok/s próza | agregát; kód 211,1 tok/s |
-| llama.cpp (notebook i mini) | 35,37 tok/s | naměřeno na notebooku; stejný čip a paměť |
-| vLLM port v0.2.2, DFlash2+MTP performance (P14) | 116,65 kód / 72,41 próza tok/s | sparkDash ×1, medián 3 běhů; 5 proudů 266,05 / 182,88 tok/s agregát |
-| vLLM port, starší test 31. 10. | 70,44 tok/s | SPEED-Bench coding, starší verze portu |
-| Mini, Qwen3.8 FN v IQ4 přes Hermes | ~30 tok/s | jiný engine a kvantizace, není srovnatelné |
-| Mini vs. notebook, 27B, 8 požadavků | 40,0 vs. 31,9–33,8 tok/s | jiný model; stolní chlazení drží víc |
-
-Pro plánování berte **spodní hranici**. 116,65 tok/s je kód v
-performance presetu na ProArt P14, ne próza ani dlouhý kontext; v próze
-je to 72,41 tok/s a na baterii nebo při throttlingu může být níže.
-Pro mini je veřejné měření TTFT, prefillu a 128k z TensorFoldu; vlastní
-zveřejněná čísla pro notebook a kvalita na 128k/262k ještě chybí.
+- **Basalt je jediný referenční engine** RTX Sparku. Forky Basaltu
+  (např. SuperDistance) a staré enginy (vLLM port, llama.cpp, TensorFold,
+  Ollama) nejsou referenční cesta a jejich čísla se do katalogu
+  nepřenášejí.
+- **Rozdíl mezi notebookem a miniem** je v trvalém výkonu: mini má
+  stálé chlazení, notebook při dlouhé zátěži [throttluje](/slovnik/provoz/throttling/).
+- **Dokud čísla nebudou**, plánujte podle spodní hranice DGX Sparku
+  (stejný čip) se slevou na ARM64/Windows a ověřte si vlastní běh.
 
 ## Windows ARM64 a CUDA
 
 RTX Spark není klasický x86 notebook. Je to Windows on Arm:
 
-- **CUDA na Windows Arm** je v roce 2026 developer preview.
+- **Basalt pro Windows Arm64** vyžaduje **CUDA 13.4+ a ovladač R616+**
+  (architektura sm_121) a cuBLAS 13 DLL.
 - Část Python stacku potřebuje **Arm64 kola**.
-- **vLLM** běží přes komunitní port, ne oficiální Windows build.
 - **Smart App Control** může blokovat nepodepsané nástroje.
-- Některé aplikace se spouštětí přes emulaci a ztrácí výkon.
+- Některé aplikace se spouštějí přes emulaci a ztrácí výkon.
+- **Halogen na Windows neběží** — je jen nativní Linux pro AMD gfx1151.
 
 To neznamená, že to nefunguje. Znamená to, že počítejte s delším
 nastavením a méně ověřenou cestou než u DGX Spark.
@@ -120,11 +106,12 @@ nastavením a méně ověřenou cestou než u DGX Spark.
 
 ## Kdy ne
 
-- Chcete **nejnižší cenu** — Strix Halo je levnější.
+- Chcete **nejnižší cenu** — Strix Halo je levnější, ale s Halogenem
+  je jeho referenční cesta jen nativní Linux.
 - Potřebujete **Linux a DGX OS** — berte DGX Spark.
 - Vadí vám **Windows/Arm runtime**.
 - Potřebujete **stabilní server** pro tým — notebook není server.
-- Chcete **nejrychlejší prefill** — záleží na portu a konfiguraci.
+- Chcete **ověřená čísla výkonu** — u RTX Sparku dnes chybí.
 
 ## Provoz a TCO
 
@@ -138,16 +125,17 @@ Provozní specifika:
 - **Baterie** — při dlouhém běhu se vybije; jako UPS vydrží krátký
   výpadek.
 - **Hluk** — ventilátory podle zátěže.
-- **Aktualizace** — Windows, ovladače a ARM64 runtime.
+- **Aktualizace** — Windows, ovladače a Basalt; čísla jsou vázaná na
+  verzi enginu.
 
 ## Srovnání s alternativami
 
 | Zařízení | Výhoda | Nevýhoda |
 |---|---|---|
-| **RTX Spark notebook** | mobilita, Windows, CUDA | throttling, ARM64 |
-| **[DGX Spark](/zarizeni/dgx-spark/)** | CUDA, Linux, vLLM | není mobilní |
-| **[Strix Halo](/zarizeni/strix-halo/)** | nejnižší cena | ROCm, slabší prefill |
-| **[MacBook Pro](/zarizeni/macbook-pro/)** | MLX, výdrž, ticho | bez CUDA, macOS |
+| **RTX Spark notebook** | mobilita, Windows, CUDA, Basalt | throttling, ARM64, chybí čísla |
+| **[DGX Spark](/zarizeni/dgx-spark/)** | CUDA, Linux, ověřený Basalt | není mobilní |
+| **[Strix Halo](/zarizeni/strix-halo/)** | nejnižší cena | referenční Halogen jen na nativním Linuxu |
+| **[MacBook Pro](/zarizeni/macbook-pro/)** | oMLX, výdrž, ticho | bez CUDA, macOS |
 | **[Gorgon Halo](/zarizeni/gorgon-halo/)** | 192 GB | vyšší cena, není mobilní |
 
 ## Notebook v praxi
@@ -167,9 +155,9 @@ si v ČR připlácí za Windows a ticho.
 
 Před koupí si vyzkoušejte:
 
-- **Instalaci CUDA a ovladačů** — funguje vaše verze?
-- **vLLM port** — nastartuje a odpovídá na API?
-- **llama.cpp** — vidí GPU a používá správný backend?
+- **Instalaci CUDA 13.4+ a ovladače R616+** — funguje vaše verze?
+- **Basalt pro Windows Arm64** — nastartuje a odpovídá na API?
+- **`basalt doctor`** — vidí GPU a správný backend?
 - **Python balíčky** — mají Arm64 kola?
 - **Smart App Control** — neblokuje vaše nástroje?
 - **Throttling** — jaký výkon drží po 10 minutách?
@@ -181,7 +169,7 @@ Když některý krok nefunguje, počítejte s časem na práci.
 - **Čekat x86 software** — některé aplikace nejdou nebo jsou pomalé.
 - **Provozovat notebook jako server** — throttling a baterie.
 - **Kupovat mini jen podle US ceny** — v ČR stojí 194 990 Kč.
-- **Spoléhat na 70 tok/s** — je to optimalizovaný port, ne výchozí.
+- **Vydávat čísla forků za Basalt** — nejsou to referenční data.
 - **Ignorovat adaptér a záruku** — u některých variant chybí.
 
 ## Otázky před koupí
@@ -191,12 +179,12 @@ Když některý krok nefunguje, počítejte s časem na práci.
 3. **Jaká je přesná varianta?** 128GB/1TB vs. vyšší.
 4. **Funguje váš software na Windows ARM64?**
 5. **Jaký je reálný výkon po 10 minutách?**
-6. **Kdo vyřeší CUDA a vLLM port?**
+6. **Kdo bude spravovat Basalt a aktualizace?**
 7. **Stačí vám 1–4 uživatelé?**
 
 ## Co měřit po nasazení
 
-- **Decode** v llama.cpp a vLLM portu.
+- **Decode** v Basaltu (próza a kód zvlášť, ne vážený průměr).
 - **Throttling** po 10 a 30 minutách.
 - **Teplotu a hluk** v zátěži.
 - **Výdrž** na baterii při běžné práci.
@@ -212,10 +200,10 @@ Když některý krok nefunguje, počítejte s časem na práci.
 ## Kde je limit
 
 - **Windows ARM64** — méně zralé než Linux/x86.
+- **Chybějící měření** — upstream Basalt nemá pro N1X veřejný běh Qwen3.8 FN.
 - **Throttling** — notebook není server.
-- **Mini** — česká cena je 194 990 Kč; veřejné měření je jen komunitní (TensorFold), nezávislý test chybí.
 - **Souběžnost** — jeden box pro 1–4 lidi.
-- **CUDA** — na Arm64 je to preview, ne stoprocentní ekosystém.
+- **CUDA** — na Arm64 je potřeba CUDA 13.4+ / R616 a část ekosystému chybí.
 
 <AlzaCena kategorie="notebooky" />
 
@@ -225,7 +213,7 @@ Když některý krok nefunguje, počítejte s časem na práci.
 
 | Problém | Řešení |
 |---|---|
-| vLLM na Windows nejde | použijte komunitní port |
+| Basalt nevidí GPU | zkontrolujte CUDA 13.4+ a ovladač R616+ |
 | CUDA nevidí GPU | zkontrolujte ovladače a Arm64 |
 | Notebook throttluje | power limit a chlazení |
 | Mini stojí víc než notebook | rozhoduje stolní chlazení a Windows |
@@ -235,21 +223,22 @@ Když některý krok nefunguje, počítejte s časem na práci.
 
 - **„Notebook je server.“** Není; throttling a baterie ho limitují.
 - **„Windows ARM64 je jako x86.“** Není; část softwaru chybí.
-- **„70 tok/s je výchozí.“** Je to optimalizovaný komunitní port.
+- **„Na RTX Sparku už máme čísla Basaltu.“** Nemáme; jsou to zatím jen forky.
 
 ## Co si zapamatovat
 
 - **Notebook od 144 989 Kč**, stolní mini od 194 990 Kč.
 - **Windows a CUDA** jsou hlavní argument.
-- **35,37 tok/s** je baseline, 70 je optimalizovaný port.
+- **Referenční engine je Basalt** (Windows ARM64, CUDA 13.4+ / R616).
+- **Čísla Qwen3.8 FN z upstream Basaltu pro N1X chybí** — je to veřejná mezera.
 - **ARM64 a throttling** jsou limity.
-- **Mini má jedno komunitní měření (TensorFold), nezávislé chybí.**
 
 ## Kudy dál
 
 - [RTX Spark notebook](/zarizeni/rtx-spark-notebook/) — cena a konfigurace.
 - [RTX Spark mini](/zarizeni/rtx-spark-mini/) — co víme a co chybí.
 - [Návod pro RTX Spark](/navody/rtx-spark/) — první spuštění.
+- [Basalt](/enginy/basalt/) — referenční engine pro NVIDIA.
 - [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — co na něm poběží.
 - [CUDA](/slovnik/software/cuda/) — proč na ní záleží.
 - [Throttling](/slovnik/provoz/throttling/) — proč notebook ztrácí výkon.
@@ -259,5 +248,6 @@ Když některý krok nefunguje, počítejte s časem na práci.
 - [NVIDIA — RTX Spark](https://www.nvidia.com/en-us/products/rtx-spark/)
 - [NVIDIA — Windows on Arm porting guide](https://docs.nvidia.com/rtx-spark/rtx-spark-porting-guide/latest/overview.html)
 - [Microsoft — Surface Laptop Ultra](https://www.microsoft.com/en-us/store/configure/surface-laptop-ultra/8wg5vqp0x4b8)
-- [NVIDIA forum — native vLLM on RTX Spark](https://forums.developer.nvidia.com/t/native-vllm-on-rtx-spark-windows-arm64-2x-faster-than-nvidias-llama-cpp-recipe/387530)
-- [vllm-for-rtx-spark](https://github.com/devjeonghwan/vllm-for-rtx-spark)
+- [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt)
+- [Basalt — platformy a ARM64](https://github.com/jesdga95/basalt/blob/main/docs/platforms.md)
+- [Basalt — web](https://basaltllm.com/)

@@ -1,6 +1,6 @@
 ---
 import Cena from './Cena.astro';
-import { formatCislo, getZarizeniById, jeAlza, relOdkazu } from '../lib/data';
+import { formatCislo, getEngineById, getZarizeniById, jeAlza, relOdkazu } from '../lib/data';
 
 interface Props {
   id: string;
@@ -9,6 +9,7 @@ interface Props {
 const { id } = Astro.props;
 const z = getZarizeniById(id);
 if (!z) throw new Error(`Neznámé zařízení: ${id}`);
+const engine = getEngineById(z.engine);
 // Alza je zdroj ceny, ne podklad pro parametry; v seznamu zdrojů se neuvádí.
 const zdroje = z.zdroje.filter((u) => !jeAlza(u));
 ---
@@ -19,6 +20,7 @@ const zdroje = z.zdroje.filter((u) => !jeAlza(u));
     <tr><th>Propustnost paměti</th><td>{formatCislo(z.bandwidth_gbs)} GB/s{z.bandwidth_pozn ? ` (${z.bandwidth_pozn})` : ''}</td></tr>
     <tr><th>Cena</th><td><Cena zarizeni={z} /></td></tr>
     <tr><th>Forma</th><td>{z.kategorie}</td></tr>
+    <tr><th>Referenční engine</th><td><a href={engine?.stranka}>{engine?.nazev ?? z.engine}</a>{engine ? ` ${engine.verze}` : ''}</td></tr>
     <tr><th>OS</th><td>{z.os.join(', ')}</td></tr>
     <tr><th>Software</th><td>{z.software.join(', ')}</td></tr>
     <tr><th>Příkon</th><td>{z.prikon_pozn ?? (z.prikon_w ? `${formatCislo(z.prikon_w)} W` : '—')}</td></tr>

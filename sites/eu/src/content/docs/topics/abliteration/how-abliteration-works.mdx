@@ -1,7 +1,7 @@
 ---
 title: "How abliteration works: the refusal direction and its price"
 description: "Abliteration removes the refusal direction from a model's activations. We explain diff-in-means, orthogonalisation, LoRA and what breaks in quality."
-last_verified: 2026-11-11
+last_verified: 2026-12-26
 ---
 
 > **This is a technical explanation, not a recipe.** We do not describe
@@ -99,7 +99,7 @@ or at the final NVFP4.
 | **General quality** | worse reasoning, longer answers | benchmarks, Czech tasks |
 | **Instructions** | ignores the format or the system prompt | format tests |
 | **Tool calling** | does not call tools or sends wrong arguments | a test tool |
-| **MTP** | lower draft acceptance | measurement in vLLM |
+| **MTP** | lower draft acceptance | measurement with your engine |
 | **Vision** | worse image descriptions | a test set |
 | **Language** | worse Czech than English | a parallel set |
 | **Stability** | repetition, breakdown on long context | 32k and 128k tests |

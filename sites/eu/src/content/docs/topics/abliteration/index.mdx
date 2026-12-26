@@ -1,7 +1,7 @@
 ---
 title: "Abliterated models: what they are and what to expect"
 description: "Abliteration removes refusal from a model. We explain what changes in the weights, what follows from it, which Qwen3.8 builds fit 128 GB and where the limit is."
-last_verified: 2026-11-11
+last_verified: 2026-12-26
 ---
 
 > **This is an explanation, not a guide to bypassing safety measures.**
@@ -86,15 +86,17 @@ MTP. In NVFP4 that is around 96 GiB of weights.
 What decides, however, is the **format and how the n-grams are
 loaded**:
 
-| Device | Build | Disk | N-grams from SSD |
-|---|---|---:|---|
-| DGX Spark | DevelopingDad FP4-Local-Abliterated | 102 GB | yes |
-| DGX Spark | DevelopingDad Uncensored DGX-Spark | 184 GB | yes, mmap |
-| DGX / RTX Spark | lflare CSF-QAD-Abliterated | 103 GB | yes |
-| Strix Halo | huihui-ai GGUF (UD-IQ4_XS) | 94 GB | no |
-| Mac | the same GGUF through Metal | 94–98 GB | no |
+| Device | Build | Disk | N-grams from SSD | Reference engine pack |
+|---|---|---:|---|---|
+| DGX Spark | DevelopingDad FP4-Local-Abliterated | 102 GB | yes | no Basalt pack |
+| DGX Spark | DevelopingDad Uncensored DGX-Spark | 184 GB | yes, mmap | no Basalt pack |
+| DGX / RTX Spark | lflare CSF-QAD-Abliterated | 103 GB | yes | no Basalt pack |
+| Strix Halo | huihui-ai GGUF (UD-IQ4_XS) | 94 GB | no | no Halogen pack |
+| Mac | the same GGUF through Metal | 94–98 GB | no | no oMLX pack |
 
-The details, numbers and criteria are in
+None of the three reference engines (Basalt, Halogen, oMLX) ships a
+reference pack for an abliterated Qwen3.8 Flash Next build as of
+26 December 2026. The details, numbers and criteria are in
 [running on 128 GB](/topics/abliteration/running-on-128gb/).
 
 ## What it can cause
@@ -163,9 +165,10 @@ Yes, if it is around 102 GB and the n-grams can go to an SSD. Builds at
 184 GB do not fit on one box, even if they are called NVFP4.
 
 **Which build for RTX Spark?**
-The same FP4-Local layout as DevelopingDad; the vLLM port supports an
-NVMe PLE cache. But nobody has publicly measured an abliterated build
-on RTX Spark yet.
+The same FP4-Local layout as DevelopingDad, but no reference engine
+ships a pack for abliterated weights. Nobody has publicly measured an
+abliterated build on RTX Spark with Basalt yet; as with the base model,
+upstream Basalt performance data for N1X is not available.
 
 **Will it improve Czech?**
 No. Abliteration changes refusal, not language quality. Czech tasks

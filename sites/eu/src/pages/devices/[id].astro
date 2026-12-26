@@ -1,8 +1,6 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import AnchorHeading from '@astrojs/starlight/components/AnchorHeading.astro';
 import ZkusenostiEn from '../../components/ZkusenostiEn.astro';
-import VideaEn from '../../components/VideaEn.astro';
 import {
   getDgxSparkOem,
   getRtxNotebookOem,
@@ -55,12 +53,24 @@ const datum = new Intl.DateTimeFormat('en-US', {
   month: 'long',
   year: 'numeric',
 }).format(new Date(z.overeno));
+
+const engines: Record<string, { name: string; slug: string; version: string }> = {
+  'dgx-spark': { name: 'Basalt', slug: 'basalt', version: '0.11.0' },
+  'rtx-spark-mini': { name: 'Basalt', slug: 'basalt', version: '0.11.0' },
+  'rtx-spark-notebook': { name: 'Basalt', slug: 'basalt', version: '0.11.0' },
+  'strix-halo': { name: 'Halogen', slug: 'halogen', version: '0.24.2' },
+  'gorgon-halo': { name: 'Halogen', slug: 'halogen', version: '0.24.2' },
+  'mac-studio': { name: 'oMLX', slug: 'omlx', version: '0.8.9' },
+  'macbook-pro': { name: 'oMLX', slug: 'omlx', version: '0.8.9' },
+};
+
+const engine = engines[z.id];
 ---
 
 <StarlightPage
   frontmatter={{
     title: `${z.nazev}: specs and what runs`,
-    description: `${z.nazev}: ${z.pamet_gb} GB unified memory, ${z.bandwidth_gbs} GB/s and Qwen3.8 Flash Next. What it costs, owner experience and reviews.`,
+    description: `${z.nazev}: ${z.pamet_gb} GB unified memory, ${z.bandwidth_gbs} GB/s and its reference engine. What it costs, owner experience and reviews.`,
   }}
 >
   <p class="li-verdict">{en.verdict}</p>
@@ -72,7 +82,14 @@ const datum = new Intl.DateTimeFormat('en-US', {
       <tr><th>US list price</th><td>{cena}</td></tr>
       <tr><th>Form</th><td>{z.kategorie}</td></tr>
       <tr><th>OS</th><td>{z.os.join(', ')}</td></tr>
-      <tr><th>Software</th><td>{z.software.join(', ')}</td></tr>
+      {engine && (
+        <tr>
+          <th>Reference engine</th>
+          <td>
+            <a href={`/engines/${engine.slug}/`}>{engine.name}</a> {engine.version}
+          </td>
+        </tr>
+      )}
       <tr><th>Power</th><td>{z.prikon_w ? `${z.prikon_w} W` : '—'}</td></tr>
     </tbody>
   </table>
@@ -85,10 +102,14 @@ const datum = new Intl.DateTimeFormat('en-US', {
   <h2>What runs on it</h2>
 
   <p>
-    <strong>Qwen3.8 Flash Next</strong> fits on {z.pamet_gb} GB of unified
-    memory at 4-bit or NVFP4, with 128K tokens as the recommended operating
-    context. Read the <a href="/models/qwen3-8-flash-next/">model page</a>
-    for memory, context and limits.
+    The first wave of the catalogue is <strong>Qwen3.8 Flash Next</strong>
+    (baseline), <strong>Qwen4-35B-A3B</strong> (fast MoE) and
+    <strong>Qwen3.8-27B</strong> (dense compromise). {engine ? `${engine.name} is the reference engine for this platform; ` : ''}
+    use 128K tokens as the recommended operating context. Read the
+    <a href="/models/qwen3-8-flash-next/">model page</a>,
+    <a href="/models/qwen4-35b-a3b/">Qwen4-35B-A3B</a> or
+    <a href="/models/qwen3-8-27b/">Qwen3.8-27B</a> for memory, context and
+    limits.
   </p>
 
   <h2>Who it is for</h2>
@@ -109,19 +130,23 @@ const datum = new Intl.DateTimeFormat('en-US', {
 
   {['rtx-spark-mini', 'rtx-spark-notebook'].includes(z.id) && (
     <>
-      <h2>Windows on Arm: what to expect</h2>
+      <h2>Windows on Arm and Basalt: what to expect</h2>
       <ul>
         <li>
-          <strong>CUDA on Windows Arm is a developer preview.</strong> It arrived
-          in 2026 (CUDA 13.4) and part of the Python stack needs Arm64 wheels.
+          <strong>Basalt officially supports Windows 11 Arm64</strong> for
+          RTX Spark (N1X, <code>sm_121</code>) from version 0.7.2, with
+          CUDA 13.4+ and driver R616+.
+        </li>
+        <li>
+          <strong>Performance data is not yet available.</strong> As of
+          26 December 2026 there is no upstream community run of Qwen3.8
+          Flash Next on RTX Spark in the Basalt repository, and Windows
+          quality has not been measured. Numbers from forks are a different
+          engine and are not used in this catalogue.
         </li>
         <li>
           <strong>Memory:</strong> Windows splits the unified pool into a
           GPU-dedicated part and shared memory; the split is set manually.
-        </li>
-        <li>
-          <strong>vLLM</strong> runs through a community port, not an official
-          Windows build.
         </li>
         <li>
           <strong>Smart App Control</strong> can block unsigned tools.
@@ -132,19 +157,56 @@ const datum = new Intl.DateTimeFormat('en-US', {
 
   {z.id === 'strix-halo' && (
     <>
+      <h2>Halogen is native Linux only</h2>
+      <p>
+        <strong>The reference path is native Linux with Halogen.</strong>{' '}
+        Halogen does not run on Windows, and WSL2 is not supported. On
+        Windows there is no reference-quality path: community
+        llama.cpp/ROCm or Lemonade reach roughly 38 tok/s decode for
+        Qwen3.8 Flash Next, against about 100 tok/s code / 70 tok/s prose
+        on Halogen, and require patches. Those community numbers are not
+        used in the catalogue. If you need Windows, consider a different
+        machine.
+      </p>
       <h2>What the NPU actually does</h2>
       <p>
-        The advertised 50 TOPS is an INT8 figure for a specific runtime, not for
-        your model. <strong>Ollama and vLLM do not use the NPU</strong> — they
-        run on the GPU. The NPU needs FastFlowLM or the Ryzen AI SDK, plus XRT
-        and firmware on Linux.
+        The advertised 50 TOPS is an INT8 figure for a specific runtime, not
+        for your model. <strong>Halogen does not use the NPU</strong> —
+        Qwen3.8 Flash Next runs on the GPU. The NPU needs FastFlowLM or the
+        Ryzen AI SDK, plus XRT and firmware on Linux.
       </p>
       <p>
-        It handles small models: about 49 tok/s for a 1B model and 8 tok/s for
-        8B in community measurements. Qwen3.8 Flash Next runs on the GPU.
+        It handles small models: about 49 tok/s for a 1B model and 8 tok/s
+        for 8B in community measurements.
       </p>
     </>
   )}
+
+  {z.id === 'gorgon-halo' && (
+    <>
+      <h2>Halogen is native Linux only</h2>
+      <p>
+        <strong>The reference path is native Linux with Halogen.</strong>{' '}
+        Halogen does not run on Windows, and WSL2 is not supported. On
+        Windows there is no reference-quality path; community engines are
+        much slower and are not used in this catalogue. If you need
+        Windows, consider a different machine.
+      </p>
+    </>
+  )}
+
+  {z.id === 'mac-studio' || z.id === 'macbook-pro' ? (
+    <>
+      <h2>Memory is tight on 128 GB</h2>
+      <p>
+        oMLX uses <code>Qwen3.8-Flash-Next-oQ4e-mtp</code>, a 100.275 GiB
+        (107.67 GB) 4-bit pack. Public runs show MLX peak memory of
+        73–91 GB and system peaks up to about 115 GB of 128 GB. Keep the
+        operating context at 128K and close memory-hungry apps before a
+        long run.
+      </p>
+    </>
+  ) : null}
 
   {konfigurace.length > 0 && (
     <>
@@ -158,18 +220,14 @@ const datum = new Intl.DateTimeFormat('en-US', {
 
   <ZkusenostiEn id={z.id} />
 
-  <AnchorHeading level={2} id="youtube-video-reviews">
-    {z.nazev} on YouTube — video reviews
-  </AnchorHeading>
-
-  <VideaEn id={z.id} />
-
   <h2>More detail</h2>
 
   <p>
-    Measured speeds for this family are in the
+    Reference measurements and their configuration are in the
     <a href="/sources/measurements/">measurement table</a> and on the
-    <a href="/models/qwen3-8-flash-next/">model page</a>.
+    <a href="/models/qwen3-8-flash-next/">model page</a>. The engine's
+    licence, supported models and sources are on the
+    {engine ? <a href={`/engines/${engine.slug}/`}>{engine.name} page</a> : 'engine page'}.
   </p>
 
   {z.zdroje?.filter((s) => !jeAlza(s)).length > 0 && (

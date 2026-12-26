@@ -2,6 +2,7 @@
 import {
   getMereni,
   nazevZarizeni,
+  nazevModelu,
   mereniRychlost,
   typLabel,
   merenoKymLabel,
@@ -18,10 +19,12 @@ const zarizeni = [...new Set(mereni.map((m) => m.zarizeni))].sort((a, b) =>
 
 type Bod = { id: string; nazev: string; min: number; max: number; median: number };
 
-const body: Bod[] = [];
-for (const id of zarizeni) {
+let body: Bod[] = [];
+const dvojice = [...new Set(mereni.map((m) => `${m.zarizeni}|${m.model}`))];
+for (const klic of dvojice) {
+  const [id, model] = klic.split('|');
   const hodnoty: number[] = [];
-  for (const m of mereni.filter((x) => x.zarizeni === id)) {
+  for (const m of mereni.filter((x) => x.zarizeni === id && x.model === model)) {
     if (m.rozptyl) {
       hodnoty.push(m.rozptyl.min, m.rozptyl.max);
     } else if (m.decode_toks != null) {
@@ -32,8 +35,8 @@ for (const id of zarizeni) {
   hodnoty.sort((a, b) => a - b);
   const stred = Math.floor(hodnoty.length / 2);
   body.push({
-    id,
-    nazev: nazevZarizeni(id),
+    id: klic,
+    nazev: `${nazevZarizeni(id)} · ${nazevModelu(model)}`,
     min: hodnoty[0],
     max: hodnoty[hodnoty.length - 1],
     median:
@@ -68,8 +71,9 @@ const x = (v: number) => levy + (v / maxHodnota) * (pravy - levy);
           <th>Zařízení</th>
           <th>Datum</th>
           <th>Model</th>
-          <th>Kvantizace</th>
+          <th>Balík</th>
           <th>Engine</th>
+          <th>Fixtura</th>
           <th>Kontext</th>
           <th>Decode</th>
           <th>Prefill</th>
@@ -85,12 +89,13 @@ const x = (v: number) => levy + (v / maxHodnota) * (pravy - levy);
           <tr data-zarizeni={m.zarizeni}>
             <td>{nazevZarizeni(m.zarizeni)}</td>
             <td>{formatDatum(m.datum)}</td>
-            <td>{m.model}</td>
-            <td>{m.kvantizace}</td>
+            <td>{nazevModelu(m.model)}</td>
+            <td>{m.balik}</td>
             <td>
               {m.engine}
-              {m.engine_verze ? <span class="li-pozn"> · {m.engine_verze}</span> : null}
+              <span class="li-pozn"> · {m.engine_verze}</span>
             </td>
+            <td>{m.fixtura}</td>
             <td>{m.kontext != null ? `${formatCislo(m.kontext / 1024)}k` : '—'}</td>
             <td>{mereniRychlost(m)}</td>
             <td>{m.prefill_toks != null ? `${formatCislo(m.prefill_toks)} tok/s` : '—'}</td>
@@ -108,11 +113,11 @@ const x = (v: number) => levy + (v / maxHodnota) * (pravy - levy);
     </table>
   </div>
 
-  <h3>Decode podle zařízení</h3>
+  <h3>Decode podle zařízení a modelu</h3>
   <p class="li-pozn">
-    Rozsah všech měření v tabulce, čára uprostřed je medián. Různá kvantizace
-    a kontexty se sčítají do jednoho pruhu, proto slouží k orientaci, ne
-    k porovnání výkonu za stejných podmínek.
+    Rozsah všech měření v tabulce, čára uprostřed je medián. Různé fixtury
+    (kód, próza, JSON), kontexty a verze enginů se sčítají do jednoho pruhu,
+    proto slouží k orientaci, ne k porovnání výkonu za stejných podmínek.
   </p>
   <div class="li-tabulka-obal">
     <svg

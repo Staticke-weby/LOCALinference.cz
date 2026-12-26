@@ -1,15 +1,16 @@
 ---
 title: "Jak funguje lokální AI: váhy, kvantizace a tokeny"
-description: "Proč lokální model potřebuje 128 GB paměti, co dělá kvantizace a proč rychlost nezávisí na počtu parametrů. Vysvětlení bez magie."
-last_verified: 2026-11-04
+description: "Proč lokální model potřebuje 128 GB paměti, co dělá kvantizace a proč rychlost nezávisí na počtu parametrů. Vysvětlení bez magie, s referenčními enginy."
+last_verified: 2026-12-26
 sidebar:
   label: Jak to funguje
   order: 2
 ---
 
 Lokální AI není aplikace, kterou nainstalujete a ona „nějak funguje“.
-Je to soubor vah, program, který je načítá, a paměť, která je musí udržet.
-Když pochopíte tyto tři věci, přestanou být čísla v tabulkách záhadou.
+Je to soubor vah, program (engine), který je načítá, a paměť, která je musí
+udržet. Když pochopíte tyto tři věci, přestanou být čísla v tabulkách
+záhadou.
 
 > **Odkud jsou čísla:** Nemáme vlastní laboratoř. Čísla přebíráme
 > z veřejných měření, model cardů a dokumentace. U každého důležitého údaje
@@ -22,6 +23,8 @@ Když pochopíte tyto tři věci, přestanou být čísla v tabulkách záhadou.
 - **Kvantizace ho zmenší.** 4 bity jsou dnes standard pro lokální provoz.
 - **Rychlost určuje propustnost paměti**, ne jen počet parametrů.
 - **128 GB je minimum** pro Qwen3.8 Flash Next včetně rozumného kontextu.
+- **Engine rozhoduje:** každá platforma má jeden referenční — Basalt pro
+  NVIDIA, Halogen pro AMD gfx1151, oMLX pro Apple Silicon.
 
 ## Model a váhy: jak funguje lokální AI
 
@@ -44,8 +47,9 @@ ale může mírně ztratit kvalitu.
 |---|---|---|---|
 | FP16 | 16 | ~360 GB | trénink, servery |
 | FP8 | 8 | ~180 GB | NVIDIA, větší stroje |
-| NVFP4 | ~4,25–4,5 | ~101 GB | DGX Spark, vLLM |
-| GGUF Q4 | ~4,5 | ~90–100 GB | llama.cpp, Strix Halo |
+| NVFP4 (`NVFP4-DQ6_K`) | ~4,25–4,5 | ~101 GB | Basalt (DGX Spark, RTX Spark) |
+| Halogen v2 `.hgn` | 4,16 průměrně | ~62,1 GiB váhy + ngram tabulka | Halogen (Strix/Gorgon Halo) |
+| MLX `oQ4e-mtp` | 4,785 (vč. n-gram tabulky) | 100,3 GiB | oMLX (Mac Studio, MacBook Pro) |
 
 Čím nižší přesnost, tím menší paměť a často vyšší rychlost. Zároveň ale
 roste riziko, že model začne dělat chyby v jemných úlohách. U 4bitové
@@ -54,6 +58,9 @@ kvantizace se kvalita obvykle pozná až na vašich datech, ne na marketingu.
 **Praktické pravidlo:** 4bitová kvantizace je dnes standard pro lokální
 provoz. 8bitová dává smysl tam, kde je paměti dost a záleží na každém
 procentu kvality. 16bitová je pro lokální krabici většinou nesmysl.
+Každý z referenčních enginů má vlastní balík — viz
+[Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/) a
+[oMLX](/enginy/omlx/).
 
 ## Proč se model musí vejít celý do 128 GB
 
@@ -63,9 +70,9 @@ začne se část vah odkládat do pomalejší paměti nebo na disk. Rychlost
 spadne řádově, často na jednotky tokenů za sekundu.
 
 To je důvod, proč je 128 GB magická hranice. Qwen3.8 Flash Next potřebuje
-kolem 101 GB na váhy. Zbývá zhruba 27 GB na KV cache a aktivace. Vejde se.
-Na menších strojích se nevejde vůbec. **128 GB je minimum** pro Qwen3.8
-Flash Next včetně rozumného kontextu. Menší zařízení do katalogu
+kolem 101 GB na váhy v NVFP4. Zbývá zhruba 27 GB na KV cache a aktivace.
+Vejde se. Na menších strojích se nevejde vůbec. **128 GB je minimum** pro
+Qwen3.8 Flash Next včetně rozumného kontextu. Menší zařízení do katalogu
 nezařazujeme.
 
 ## Paměť a výpočet: dvě úzká hrdla lokální AI
@@ -93,33 +100,30 @@ tok/s ≈ (propustnost paměti × efektivita) / (bajty přečtené na token)
 bajty na token ≈ aktivní parametry × bajty na parametr
 ```
 
-**Příklad: Qwen3.8 Flash Next na DGX Spark**
+**Příklad: Qwen3.8 Flash Next na DGX Spark s Basaltem**
 
 - 6 miliard aktivních parametrů, NVFP4 ≈ 4,25 bitů na parametr.
 - 6 × 4,25 / 8 = **3,19 GB na token**.
 - 273 GB/s / 3,19 GB = **85,6 tok/s teoreticky**.
-- Qwen/NVIDIA uvádí kolem **70 tok/s** pro NVFP4 + MTP, tedy ~82 %
-  roofline ([vLLM recipe](https://recipes.vllm.ai/Qwen/Qwen3.8-Flash-Next)).
-- Nezávislé měření na DGX Spark hlásí **36,8 tok/s** na próze a **45,8**
-  na kódu, tedy 43–53 % roofline
-  ([madeye](https://madeye.github.io/qwen38-flash-next-on-dgx-spark/)).
+- Doložené komunitní běhy Basaltu (`NVFP4-DQ6_K`, int8 KV) hlásí prózu
+  **58,9–62,7 tok/s** (~69–73 % roofline) a vážený decode 90,3–101,6 tok/s
+  (vážený průměr míchá JSON a konverzaci, kde MTP pomáhá víc — není to próza).
 
-Rozdíl 36,8 vs. 70 není fyzika, ale konfigurace: jiný engine, jiné MTP,
+Rozdíl mezi čísly není fyzika, ale konfigurace: jiný balík, jiné MTP,
 jiný workload a jiná délka běhu. Přesně proto u každého čísla uvádíme
-podmínky. Roofline říká, co je možné; měření říká, co z toho daný setup
-skutečně dostane.
+podmínky a verzi enginu. Roofline říká, co je možné; měření říká, co
+z toho daný setup skutečně dostane.
 
 **Příklad: dense model se 70 miliardami parametrů**
 
 - 70 miliard parametrů, 4 bity na parametr.
 - 70 × 4 / 8 = **35 GB na token**.
 - 273 GB/s / 35 GB = **7,8 tok/s teoreticky**.
-- Reálně kolem **5 tok/s**
-  ([llamaperf](https://llamaperf.com/gpu/strix-halo-128gb)).
 
 Model se do paměti vejde, ale každý token vyžaduje přečtení celých 35 GB.
 To je fyzikální limit, ne špatné nastavení. Proto jsou dnes na těchto
-zařízeních zajímavé jen řídké MoE modely.
+zařízeních zajímavé jen řídké MoE modely — a pro dense modely je
+[Qwen3.8-27B](/modely/qwen3-8-27b/) kompromis, ne náhrada za Qwen3.8 Flash Next.
 
 ## Kontext a KV cache: kolik paměti zabere
 
@@ -129,10 +133,8 @@ zbývá na další uživatele.
 
 Na DGX Spark zbývá po načtení Qwen3.8 Flash Next zhruba 27 GB. To stačí
 na krátké kontexty a několik souběžných streamů. Jeden 200k tokenový
-request ale vezme většinu paměti a ostatní vytlačí. Proto rychlost klesá
-z 70 na 40 tok/s nad 128 tisíci tokeny
-([Qwen blog](https://qwen.ai/blog?id=qwen3.8-flash-next)) — a proto je
-potřeba dlouhý kontext plánovat zvlášť, ne jen „přidat uživatele“.
+request ale vezme většinu paměti a ostatní vytlačí. Proto je potřeba
+dlouhý kontext plánovat zvlášť, ne jen „přidat uživatele“.
 
 **Maximum není doporučení.** 262 tisíc tokenů je strop modelu, ne provozní
 bod. Kvalita i rychlost jsou nejlepší na kratším kontextu. U těchto zařízení
@@ -150,7 +152,8 @@ než se objeví první smysluplná věta.
 Pro denní použití je proto důležitější **čas do dokončení úlohy**, ne
 maximální tok/s. Agentní úloha, která potřebuje 5 000 reasoning tokenů,
 je na 40 tok/s hotová za dvě minuty. Stejná úloha na 70 tok/s za minutu
-a čtvrt. Rozdíl je znát, ale obojí je použitelné.
+a čtvrt. Rozdíl je znát, ale obojí je použitelné. Referenční měření
+počítají s **thinking off**.
 
 ## Co z toho plyne pro výběr 128GB AI boxu
 
@@ -162,6 +165,8 @@ a čtvrt. Rozdíl je znát, ale obojí je použitelné.
   než pomalé generování.
 - **Kontext a souběžnost** se navzájem vytlačují. Jeden dlouhý request
   není totéž jako mnoho krátkých.
+- **Referenční engine platformy** určuje, co je doložené: Basalt,
+  Halogen, nebo oMLX.
 
 ## Slovník pojmů
 
@@ -188,14 +193,17 @@ a čtvrt. Rozdíl je znát, ale obojí je použitelné.
   svoje zařízení.
 - [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — referenční model
   a jeho skutečné nároky.
+- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
 
 ## Zdroje
 
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) —
   architektura, parametry, kontext.
-- [vLLM recipe: Qwen3.8 Flash Next](https://recipes.vllm.ai/Qwen/Qwen3.8-Flash-Next) —
-  kvantizace a konfigurace.
+- [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt) —
+  balíky a komunitní běhy.
+- [Halogen — GitHub (peonist-ai/halogen-flash-server)](https://github.com/peonist-ai/halogen-flash-server) —
+  konfigurace a měření.
+- [oMLX — GitHub (jundot/omlx)](https://github.com/jundot/omlx) —
+  oQ kvantizace a benchmarky.
 - [NVIDIA DGX Spark](https://www.nvidia.com/) — 128 GB unified paměti,
   273 GB/s.
-- [llamaperf: Strix Halo 128GB](https://llamaperf.com/gpu/strix-halo-128gb) —
-  reálná měření na 128GB APU.

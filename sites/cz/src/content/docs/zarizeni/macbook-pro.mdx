@@ -1,7 +1,7 @@
 ---
 title: "MacBook Pro 128 GB: lokální AI na cestách s MLX"
-description: "MacBook Pro M5 Max se 128 GB: cena od 197 490 Kč, výkon Qwen3.8, throttling, baterie, zkušenosti majitelů a recenze."
-last_verified: 2026-12-21
+description: "MacBook Pro M5 Max se 128 GB: cena od 197 490 Kč, výkon s oMLX, throttling, baterie, zkušenosti majitelů a recenze."
+last_verified: 2026-12-26
 sidebar:
   label: MacBook Pro
   order: 2
@@ -14,11 +14,11 @@ import AlzaCena from '../../../components/AlzaCena.astro';
 import RychlaFakta from '../../../components/RychlaFakta.astro';
 import GenerovaniNaZarizeni from '../../../components/GenerovaniNaZarizeni.astro';
 import Zkusenosti from '../../../components/Zkusenosti.astro';
-import Videa from '../../../components/Videa.astro';
 
 **Verdikt:** Nejtenčí způsob, jak mít 128 GB paměti na cestách. Model
-na něm běží přes Metal a MLX, ale dlouhý běh narazí na teplo a baterii.
-Pro práci u klienta dobré; jako stálý server drahé.
+na něm běží přes referenční [oMLX](/enginy/omlx/) 0.8.9 (MLX), ale
+dlouhý běh narazí na teplo a baterii. Pro práci u klienta dobré; jako
+stálý server drahé.
 
 <RozcestnikZarizeni navod="/navody/mac/" />
 
@@ -26,8 +26,10 @@ Pro práci u klienta dobré; jako stálý server drahé.
 
 - **Cena:** od 197 490 Kč vč. DPH za 14" s 128 GB a 2TB SSD
   (Alza, 21. 12. 2026).
-- **Rychlost:** stejný čip jako Mac Studio, tedy 24–31 tok/s podle
-  kontextu; v tenkém těle ale výkon po čase klesá.
+- **Rychlost:** stejný čip jako Mac Studio (M5 Max 40c, 128 GB), tedy
+  na 32k 87,2 tok/s decode / 2 576 prefill, na 64k 79,2 / 2 482 a na
+  128k 67,4 / 2 397 (oMLX 0.7.x, oQ4e + MTP); v tenkém těle ale výkon
+  po čase klesá.
 - **Pro koho:** práce u klienta, demo, cesty, záloha při výpadku proudu.
 - **Kde je limit:** throttling, výdrž baterie, cena a žádná CUDA.
 
@@ -41,16 +43,23 @@ Pro práci u klienta dobré; jako stálý server drahé.
   se nemusí vejít do samostatné VRAM.
 - **M5 Max a 614 GB/s.** Propustnost paměti je vyšší než u DGX Spark,
   takže [decode](/slovnik/vykon/decode/) může být překvapivě rychlý.
-- **Metal + MLX.** Dvě cesty: llama.cpp přes Metal (přenosné, GGUF),
-  nebo MLX (rychlejší, ale užší výběr modelů).
+- **Metal + MLX.** Referenční engine je [oMLX](/enginy/omlx/) postavený
+  na MLX; MLX je také preferovaná cesta Applu pro lokální modely.
 - **Neural Engine** se u velkých modelů neuplatní.
 - **Baterie jako UPS.** Při výpadku proudu model nespadne — pro práci
   v terénu praktická výhoda.
 
 ## Co na něm poběží
 
-Qwen3.8 Flash Next v GGUF kvantizaci nebo v MLX podobě. Ollama a
-LM Studio fungují nativně. CUDA ani NVFP4 ne — ty patří NVIDIA.
+Qwen3.8 Flash Next s referenčním balíkem oMLX `oQ4e-mtp` (4bit oQe +
+MTP, 4,785 bpw, 100,3 GiB) — stejně jako na Mac Studiu. Další modely
+první vlny: [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) a
+[Qwen3.8-27B](/modely/qwen3-8-27b/), oba v balíku `oQ4e-mtp`. CUDA ani
+NVFP4 ne — ty patří NVIDIA.
+
+**Jiné možnosti mimo referenční cestu:** llama.cpp, Ollama a LM Studio
+na Macu fungují, ale nejsou referenční engine a jejich čísla se do
+katalogu nebereme.
 
 ## Co na něm poběží z generativních modelů
 
@@ -58,16 +67,25 @@ LM Studio fungují nativně. CUDA ani NVFP4 ne — ty patří NVIDIA.
 
 ## Jak rychle běží Qwen3.8 Flash Next
 
-MacBook Pro s M5 Max má stejný čip jako Mac Studio, takže výchozí čísla
-jsou stejná: **30,6 tok/s** na 8k, **24,4 tok/s** na 32k a **25,8 tok/s**
-na 64k kontextu. Rozdíl je v chlazení — v tenkém těle výkon po delším
-běhu klesne, takže počítejte se spodní hranicí. Měření pochází z Mac
-Studia, viz [měření](/zdroje/mereni/).
+MacBook Pro s M5 Max má stejný čip a paměť jako Mac Studio, takže
+referenční čísla jsou stejná (M5 Max 40c, 128 GB, oMLX, balík `oQ4e-mtp`):
+
+| Model | 32k TG / PP | 64k TG / PP | 128k TG / PP | Peak paměti |
+|---|---|---:|---:|---:|
+| [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) | 87,2 / 2 576 | 79,2 / 2 482 | 67,4 / 2 397 | ~71–80 GB |
+| [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) | 178,9 / 5 126 | — | 107,7 / 4 252 | ~36–41 GB |
+| [Qwen3.8-27B](/modely/qwen3-8-27b/) | 72,7 / 651 | 50,6 / 558 | 31,4 / 808 | ~28–42 GB |
+
+TG je decode, PP je prefill; čísla jsou převzatá z omlx.ai benchmarků
+(0.7.x–0.8.5). Novější komunitní běhy 0.8.x na 128k u Qwen3.8 FN dávají
+~66–77 tok/s. Čísla platí pro stejný čip; v notebooku k nim přistupuje
+throttling a teplo.
 
 **Co to znamená v praxi:** krátký dotaz u klienta je stejně rychlý
 jako na stole. Hodinový přepis nebo dávka generování narazí na
-[throttling](/slovnik/provoz/throttling/) a rychlost klesne. Na cestu
-si vezměte nabíječku; na baterii je výkon nižší.
+[throttling](/slovnik/provoz/throttling/) a rychlost klesne; konkrétní
+čísla throttlingu a výdrže baterie data zatím nejsou. Na cestu si
+vezměte nabíječku; na baterii je výkon nižší.
 
 ## Cena a konfigurace
 
@@ -101,9 +119,13 @@ platíte za mobilitu, kterou nevyužijete.
 ## Kde je limit
 
 - **[Throttling](/slovnik/provoz/throttling/).** Tenké tělo a 128 GB
-  provozu znamenají, že po minutách výkon klesne.
+  provozu znamenají, že po minutách výkon klesne; konkrétní čísla
+  throttlingu data zatím nejsou.
 - **Baterie.** Dlouhý běh na baterii ji vybije rychle; počítejte
-  s napájením.
+  s napájením. Čísla výdrže při inferenci data zatím nejsou.
+- **Paměť.** Stejný referenční balík 100,3 GiB; peak MLX ~71–80 GB,
+  se systémem až ~110–115 GB ze 128 GB.
+- **Žádná CUDA.** Referenční engine je oMLX na MLX; NVFP4 na Macu není.
 - **Cena.** 128GB konfigurace je nejdražší varianta řady.
 - **Opravitelnost.** Paměť je připájená.
 - **Servis.** Oprava notebooku znamená delší odstávku než u boxu.
@@ -119,14 +141,12 @@ nedostupná. Cena od 197 490 Kč vč. DPH.
 
 <Zkusenosti id="macbook-pro" />
 
-## MacBook Pro na YouTube – video recenze
-
-<Videa id="macbook-pro" />
-
 ## Kudy dál
 
-- [Návod pro Mac](/navody/mac/) — MLX a llama.cpp krok za krokem.
+- [Návod pro Mac](/navody/mac/) — oMLX krok za krokem.
+- [Enginy: oMLX](/enginy/omlx/) — referenční engine pro Apple Silicon.
 - [Mac Studio](/zarizeni/mac-studio/) — stejný čip na stůl.
+- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/), [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) a [Qwen3.8-27B](/modely/qwen3-8-27b/) — modely první vlny.
 - [RTX Spark notebook](/zarizeni/rtx-spark-notebook/) — Windows varianta.
 - [Co je unified memory](/slovnik/pamet/unified-memory/) — proč to na Macu funguje.
 - [Srovnání zařízení](/zarizeni/srovnani/) — všechny 128GB stroje.
@@ -136,5 +156,7 @@ nedostupná. Cena od 197 490 Kč vč. DPH.
 
 - [Apple — MacBook Pro specifikace](https://www.apple.com/macbook-pro/specs/)
 - [MLX — dokumentace](https://ml-explore.github.io/mlx/)
-- [llama.cpp — build pro Metal](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md)
-- [oMLX — komunitní měření](https://omlx.ai/benchmarks/performance/7fpjs406)
+- [oMLX — repozitář a dokumentace](https://github.com/jundot/omlx) — licence Apache-2.0, aktuální v0.8.9.
+- [oMLX — benchmark Qwen3.8 Flash Next (oQ4e, 64k)](https://omlx.ai/benchmarks/performance/u1bkaytr)
+- [oMLX — benchmark Qwen4-35B-A3B (oQ4e, 32k)](https://omlx.ai/benchmarks/performance/egdoz225)
+- [oMLX — benchmark Qwen3.8-27B (oQ4e, 64k)](https://omlx.ai/benchmarks/performance/h40nw2do)

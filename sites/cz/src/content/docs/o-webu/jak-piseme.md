@@ -1,7 +1,7 @@
 ---
 title: "Jak píšeme"
-description: "Redakční pravidla LOCALinference: zdroj u každého čísla, žádné odhady, rozpory na světlo a čeština pro technicky zvídavé čtenáře."
-last_verified: 2026-11-04
+description: "Redakční pravidla LOCALinference: zdroj u každého čísla, vázání na referenční enginy a verze, žádné odhady, rozpory na světlo a čeština pro technicky zvídavé čtenáře."
+last_verified: 2026-12-26
 sidebar:
   order: 2
 ---
@@ -25,7 +25,7 @@ jestli se mu to vyplatí.
 ## Pravidla
 
 1. **Zdroj u každého čísla.** Cena, rychlost, paměť i kontext mají odkaz
-   a datum. Když zdroj chybí, je v textu `[DOPLNIT]`.
+   a datum. Když zdroj chybí, je v textu `[DOPLNIT]` nebo mezera v registru.
 2. **Neodhadujeme.** Vlastní odhad není číslo. Výjimka je výpočet
    z podložených vstupů, jasně označený jako `vypocet`.
 3. **Rozpory nezakrýváme.** Když se zdroje rozcházejí, ukážeme rozpětí
@@ -33,19 +33,26 @@ jestli se mu to vyplatí.
 4. **Rozlišujeme typ údaje.** `naměřeno` znamená naměřeno zdrojem, ne
    námi. `vypocet` je výpočet z podložených vstupů. `vlastni` nepoužíváme
    a neplánujeme — vlastní měření neprovádíme.
-5. **Žádný marketing.** Žádné „revoluce“, „game-changer“ ani „unikátní
+5. **Tři referenční enginy, jedno zařízení = jeden engine.** Basalt pro
+   NVIDIA, Halogen pro AMD gfx1151, oMLX pro Apple Silicon. Čísla jsou
+   vázaná na verzi enginu, modelu a balík; srovnáváme jen v rámci
+   platformy nebo jako „doporučenou sestavu platformy“. Staré enginy
+   (Ollama, LM Studio, vLLM, llama.cpp, SGLang, forky) zmiňujeme jen
+   jako výklad „co to je / proč ne“, nikdy jako doporučení.
+6. **Žádný marketing.** Žádné „revoluce“, „game-changer“ ani „unikátní
    řešení“. Píšeme, co zařízení zvládne a kde selže.
-6. **Čeština pro technicky zvídavé.** Odborný pojem vysvětlíme jednou
+7. **Čeština pro technicky zvídavé.** Odborný pojem vysvětlíme jednou
    větou, ale nepřekládáme názvy produktů a technologií.
-7. **Opravy jsou vidět.** Každá změna jde do changelogu a stránka má
+8. **Opravy jsou vidět.** Každá změna jde do changelogu a stránka má
    datum poslední kontroly.
 
 ## Co je na webu a co ne
 
-- **Ano:** hotová zařízení, současné MoE modely, rychlost, TTFT, prefill,
-  kontext, ceny, zdroje.
+- **Ano:** hotová zařízení, současné MoE modely (Qwen3.8 Flash Next,
+  Qwen4-35B-A3B, Qwen3.8-27B a další podle matice podpory), rychlost,
+  TTFT, prefill, kontext, ceny, zdroje.
 - **Ne:** stavba PC, trénink modelů, historické modely jako doporučení,
-  obecné AI novinky.
+  obecné AI novinky, návody na stavbu z komponent.
 
 ## Kdo za tím stojí
 
@@ -69,4 +76,3 @@ hardware ani modely a nejsme spojeni s jejich výrobci. Podrobnosti v
 
 - [Metodika](/o-webu/metodika/)
 - [Registr zdrojů](/zdroje/zdroje/)
-

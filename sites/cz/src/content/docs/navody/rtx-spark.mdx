@@ -1,7 +1,7 @@
 ---
-title: "RTX Spark: jak spustit Qwen3.8 Flash Next ve vLLM (návod)"
-description: "Od Windows 11 po první chat s Qwen3.8 Flash Next na RTX Spark. Model NVFP4 od NVIDIA, vLLM build pro Windows ARM64 a ověřené kroky."
-last_verified: 2026-12-15
+title: "RTX Spark: jak spustit lokální AI s Basaltem na Windows (návod)"
+description: "První spuštění Qwen3.8 Flash Next na RTX Spark mini i notebooku: Windows 11 Arm64, CUDA 13.4+, ovladač R616+, Basalt 0.11.0 windows-arm64 a připojení klienta."
+last_verified: 2026-12-26
 sidebar:
   label: RTX Spark
   order: 3
@@ -10,166 +10,175 @@ sidebar:
 import AlzaCena from '../../../components/AlzaCena.astro';
 
 Tento návod platí pro **RTX Spark mini i notebook** — mají stejný
-Windows 11 Arm64, stejný CUDA stack, stejný komunitní vLLM build a
-stejný postup. Rozdíl je jen v chlazení, napájení a ve výchozím
-dělení paměti: notebook nechte při prvním nastavení na nabíječce,
-u stolního ASUS GR1X nastavte podíl paměti v ProArt Creator Hubu.
-
-Výkon modelu je na obou stejný: rozhoduje čip a propustnost paměti,
-ne skříň. Mini drží vyšší trvalý výkon při dlouhém běhu.
-
-> **Co budete potřebovat:** Windows 11 Arm64, NVIDIA driver kompatibilní
-> s CUDA 13.4, ARM64 Python 3.13, místo na model (desítky GB) a dalších
-> 32 GB na NVMe pro PLE cache.
+Windows 11 Arm64, stejný CUDA stack a stejný postup. Rozdíl je jen
+v chlazení a napájení: notebook nechte při prvním nastavení a delším běhu
+na nabíječce.
 
 **Dvě věci narovinu, než začnete:**
 
-- **Model je od NVIDIA** — `nvidia/Qwen3.8-Flash-Next-FP4-Local` na
-  Hugging Face. To je odladěná NVFP4 varianta pro 128GB unified paměť.
-- **vLLM build je komunitní** — projekt `devjeonghwan/vllm-for-rtx-spark`
-  připravuje ARM64 kolo vLLM s MTP a CUDA grafy. Není to oficiální
-  Windows build od vLLM ani od NVIDIA. Čísla níže jsou od autora
-  projektu, ne naše.
-- **Aktuální verze portu je v0.2.2** (15. 12. 2026): kolo
-  `vllm-0.32.0+rtx_spark.0.2.2` pro Python 3.13 win_arm64, ZIP
-  `vllm-for-rtx-spark-0.2.2-win_arm64.zip` a `Install.cmd`. Verze
-  v0.2.1 přidala one-click installer a desktopový monitor a nastavila
-  **DFlash2 + MTP** jako výchozí Qwen preset; v0.2.2 opravuje teplé
-  Qwen prefixy při volbě mezi DFlash2 a MTP, CUDA graph capture pro
-  pevnou hloubku MTP a čtení b12x kernel souborů jako UTF-8.
-  ([release v0.2.2](https://github.com/devjeonghwan/vllm-for-rtx-spark/releases/tag/v0.2.2))
+- **Referenční engine je Basalt** (upstream, licence MIT, v0.11.0) pro
+  Windows 11 Arm64. Čip je Arm64, proto používáte archiv
+  `windows-arm64`. Podrobnosti na [stránce Basaltu](/enginy/basalt/).
+- **Oficiální podpora je, čísla ale chybí.** Basalt RTX Spark oficiálně
+  podporuje, ale **kvalita běhu na Windows není autory změřená** a
+  v upstream repozitáři zatím nejsou žádná měření Qwen3.8 Flash Next na
+  RTX Sparku. Čísla z forků nebo jiných enginů proto do katalogu
+  nedáváme. Až komunitní běhy přibudou, doplníme je do
+  [měření](/zdroje/mereni/).
 
-## Krok 1: Windows, ovladače a paměť
+> **Co budete potřebovat:** RTX Spark (N1X, 128 GB unified paměti), Windows
+> 11 Arm64, ovladač NVIDIA **R616+**, **CUDA 13.4+**, nástroj `uv`, knihovny
+> **cuBLAS 13** (`cublas64_13.dll` a `cublasLt64_13.dll`), internet a
+> přibližně 120 GB volného místa na balík modelu. Pro stažení z Hugging
+> Face se hodí účet a token.
+
+## Krok 1: Windows a ovladač GPU
 
 1. **Settings → Windows Update** a nainstalujte všechny aktualizace.
-2. Nainstalujte nejnovější **NVIDIA driver pro RTX Spark** z
-   [nvidia.com/drivers](https://www.nvidia.com/en-us/drivers/) a
-   restartujte.
-3. Ověřte, že Windows vidí GPU:
+2. Nainstalujte nejnovější **NVIDIA driver pro RTX Spark** (minimálně
+   **R616+**) a restartujte.
+3. Ověřte, že Windows vidí GPU (v PowerShellu):
 
 ```powershell
 nvidia-smi
 ```
 
-Musí se objevit **RTX Spark N1X** a verze driveru. Pokud ne, nepokračujte
-a zkontrolujte, že máte ARM64 driver, ne x64.
+Musí se objevit **RTX Spark** a verze ovladače R616 nebo novější. Pokud
+ne, zkontrolujte, že máte ARM64 driver, ne x64.
 
-4. **Nastavte 96 GB dedikované GPU paměti.** Ve Windows jde o podíl
-   z 128GB poolu; zbylých zhruba 32 GB zůstane systému. Podíl se
-   nastavuje v NVIDIA app; ASUS ho na GR1X nabízí i v **ProArt Creator
-   Hubu** a ve výchozím stavu nechává systému 64 GB.
+*Zdroj: [Basalt — docs/platforms.md](https://github.com/jesdga95/basalt/blob/main/docs/platforms.md)
+a [docs/arm64.md](https://github.com/jesdga95/basalt/blob/main/docs/arm64.md).*
 
-5. **Zvětšete odkládací soubor.** CUDA alokace jdou ve Windows přes
-   system commit, takže malý pagefile způsobí OOM i při volné paměti
-   na GPU. Postup: *Advanced system settings → Performance → Settings →
-   Advanced → Virtual memory → Change*, vypněte automatickou správu,
-   vyberte NVMe disk a nastavte **Initial 98304 MB**, **Maximum
-   131072 MB**. Potvrďte a restartujte.
+## Krok 2: Instalace Basaltu pro Windows Arm64
 
-## Krok 2: Nainstalujte vLLM pro Windows ARM64
-
-1. Stáhněte **Windows ARM64 ZIP** z
-   [releases projektu](https://github.com/devjeonghwan/vllm-for-rtx-spark/releases).
-2. Rozbalte ho do krátké cesty, například `C:\vllm-spark`.
-3. V PowerShellu v této složce spusťte instalaci:
+1. Na [GitHub Releases](https://github.com/jesdga95/basalt/releases) stáhněte
+   archiv **`windows-arm64`** verze **v0.11.0**.
+2. Rozbalte ho do krátké cesty, například `C:\basalt`.
+3. Ověřte, že vedle `basalt.exe` jsou knihovny **cuBLAS 13** z CUDA 13.4+:
+   `cublas64_13.dll` a `cublasLt64_13.dll`. Pokud chybí, doplňte je podle
+   [docs/arm64.md](https://github.com/jesdga95/basalt/blob/main/docs/arm64.md).
+4. V PowerShellu ve složce Basaltu spusťte:
 
 ```powershell
-.\scripts\install.ps1 -Python python
+uv sync
+.\bin\basalt.exe doctor
 ```
 
-Skript vytvoří `.venv` a nainstaluje přiložené kolo vLLM. PyTorch a
-FlashAttention stahuje z NVIDIA. Instalace trvá několik minut.
+`uv sync` připraví prostředí a závislosti; `doctor` vypíše, co na stroji
+chybí (ovladač, CUDA, cuBLAS DLL). Když něco hlásí, vyřešte to podle
+výstupu a [docs/install.md](https://github.com/jesdga95/basalt/blob/main/docs/install.md),
+než budete pokračovat.
 
-## Krok 3: Stáhněte model od NVIDIA
+*Zdroj: [Basalt — README](https://github.com/jesdga95/basalt),
+[docs/install.md](https://github.com/jesdga95/basalt/blob/main/docs/install.md).*
 
-Model je na Hugging Face jako `nvidia/Qwen3.8-Flash-Next-FP4-Local`.
-Potřebujete nástroj `hf` (součást `huggingface_hub`):
+## Krok 3: Stažení modelu
+
+Referenční balík je **`Qwen3.8-Flash-Next`** ve variantě **NVFP4-DQ6_K**
+z repozitáře `jesdga/Qwen3.8-Flash-Next-Basalt` na Hugging Face:
 
 ```powershell
-python -m pip install -U huggingface_hub
-hf download nvidia/Qwen3.8-Flash-Next-FP4-Local --local-dir C:\models\Qwen3.8-Flash-Next-FP4-Local
+$env:HF_TOKEN = "váš_token"
+hf download jesdga/Qwen3.8-Flash-Next-Basalt --local-dir C:\models\Qwen3.8-Flash-Next-Basalt
 ```
 
-Je to desítky GB. Nastavte si předem `HF_HOME` na disk, kde je místo,
-pokud ho chcete mít jinde než na systémovém.
+Je to desítky GB. Který adresář je balík NVFP4-DQ6_K, ověřte v
+[dokumentaci modelu](https://github.com/jesdga95/basalt/blob/main/docs/models/qwen38-flash-next.md)
+a v kartě repozitáře; jeho cestu vložte do konfigurace.
 
-## Krok 4: Spusťte server
+Vytvořte soubor `basalt_config.json` (schéma verze 2) v kořeni Basaltu:
+
+```json
+{
+  "version": 2,
+  "model": "C:\\models\\Qwen3.8-Flash-Next-Basalt\\Qwen3.8-Flash-Next",
+  "alias": "qwen3.8-flash-next",
+  "gpu": 0,
+  "kv": "int8",
+  "max-context": 262144,
+  "server": {
+    "port": 8080
+  }
+}
+```
+
+`max-context` 262 144 je nativní strop modelu, ne doporučený provozní bod.
+Cestu k balíku v `model` upravte podle skutečného umístění.
+
+*Zdroj: [Hugging Face — jesdga/Qwen3.8-Flash-Next-Basalt](https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt),
+[Basalt — docs/models/qwen38-flash-next.md](https://github.com/jesdga95/basalt/blob/main/docs/models/qwen38-flash-next.md).*
+
+## Krok 4: Spuštění serveru a ověření API
+
+V PowerShellu spusťte:
 
 ```powershell
-.\.venv\Scripts\vllm.exe serve C:\models\Qwen3.8-Flash-Next-FP4-Local `
-  --config configs\qwen3.8-flash-next\gpu-96gb-dflash2-mtp.yaml --monitor
+.\bin\basalt.exe serve --config basalt_config.json
 ```
 
-Konfigurace počítá s **96 GB na GPU**, **DFlash2 + MTP** (výchozí Qwen
-preset od v0.2.1), CUDA grafy, kontextem **262 144 tokenů** a až **16
-souběžnými požadavky** (KV budget 13,52 GB). Stejný příkaz a stejný profil
-použijete na mini i na notebooku; čísla z README portu v0.2.2 pocházejí
-z ASUS ProArt P14 se stejným čipem a pamětí.
-
-**Aktuální čísla portu (README v0.2.2, 15. 12. 2026):** na ProArt P14
-s profilem **DFlash2 + MTP (performance)** dal sparkDash **116,65 tok/s
-v kódu** a **72,41 tok/s v próze** při jednom proudu (medián 3 běhů);
-při pěti souběžných proudech agregát **266,05 tok/s kód / 182,88 próza**.
-Výchozí profil má 115,78 kód / 74,41 próza. Je to vlastní měření autorů
-portu, ne nezávislý test; starší číslo 70,44 tok/s z 31. 10. 2026 bylo
-jiné měření starší verze (SPEED-Bench coding).
-
-První start připravuje PLE cache a může trvat několik minut. Až server
-napíše, že poslouchá na `http://127.0.0.1:8000`, je hotovo.
-
-Podle dostupné paměti a cíle vyberte jiný profil:
-
-| Profil | Kontext | Sloty | KV budget |
-|---|---:|---:|---:|
-| `gpu-96gb-dflash2-mtp.yaml` (výchozí) | 262 144 | 16 | 13,52 GB |
-| `gpu-96gb-dflash2-mtp-performance.yaml` | 262 144 | 16 | 13,52 GB |
-| `gpu-96gb-fast-mtp.yaml` | 409 600 | 16 | 18 GB |
-
-## Krok 5: Ověřte API
-
-V druhém PowerShellu:
+První načtení modelu může trvat dlouho. Až server začne poslouchat na
+portu 8080, ověřte API v druhém PowerShellu:
 
 ```powershell
-curl.exe http://127.0.0.1:8000/v1/models
+curl.exe http://127.0.0.1:8080/v1/chat/completions `
+  -H "Content-Type: application/json" `
+  -d '{"model":"qwen3.8-flash-next","messages":[{"role":"user","content":"Ahoj, odpověz jednou větou."}]}'
 ```
 
-Odpověď musí obsahovat model `Qwen/Qwen3.8-Flash-Next`. Pak zkuste chat:
+*Zdroj: [Basalt — docs/install.md](https://github.com/jesdga95/basalt/blob/main/docs/install.md).*
+
+## Krok 5: Připojení z jiného zařízení a firewall
+
+Server ve výchozím nastavení nechte jen na localhost. Když ho chcete
+používat z jiného zařízení ve stejné síti, otevřete port **8080** ve
+Windows Firewallu jen pro důvěryhodnou síť (privátní profil) a v klientovi
+nastavte `http://adresa-stroje:8080/v1` a model `qwen3.8-flash-next`.
+Alternativa bez otevírání portu je SSH tunel:
 
 ```powershell
-'{"model":"Qwen/Qwen3.8-Flash-Next","messages":[{"role":"user","content":"Ahoj, odpověz jednou větou."}]}' `
-  | curl.exe http://127.0.0.1:8000/v1/chat/completions -H 'Content-Type: application/json' --data-binary '@-'
+ssh -N -L 8080:127.0.0.1:8080 uživatel@adresa-stroje
 ```
 
-## Krok 6: Připojení z dalšího zařízení
+**Bezpečnost:** nevystavujte port 8080 do internetu. Server patří jen do
+důvěryhodné sítě; autentizaci a přístupové klíče nastavte podle
+dokumentace Basaltu.
 
-Server ve výchozím nastavení poslouchá na `127.0.0.1`. Pro sdílení
-v kancelářské síti přidejte `--host 0.0.0.0`, otevřete port 8000 ve
-firewallu a **nezapomeňte na autentizaci** — výchozí vLLM server ji
-nemá. V klientovi použijte `http://adresa-stroje:8000/v1` a model
-`Qwen/Qwen3.8-Flash-Next`.
+## Co od toho čekat
 
-## Krok 7: Co dál
+Na RTX Sparku zatím nemáme referenční čísla pro Qwen3.8 Flash Next
+s Basaltem. Upstream repozitář nemá komunitní běh na N1X a autoři sami
+uvádějí, že kvalita běhu na Windows není změřená. Dokud čísla nepřibudou,
+berte RTX Spark jako **funkční, ale výkonově neověřenou** cestu
+s Basaltem. Notebook se při dlouhém zatížení může zahřívat a snižovat
+výkon — proto nabíječka a chlazení.
 
-- **Open WebUI** nebo **LM Studio** jako chat rozhraní přes OpenAI API.
-- **OpenCode / OpenClaw** pro agentní práci s kódem.
-- **Automatické spuštění** přes Task Scheduler.
-- **Monitoring** — `nvidia-smi`, Task Manager, teploty a příkon.
+*Aktuální stav podpory a zdroje: [Basalt](/enginy/basalt/),
+[docs/arm64.md](https://github.com/jesdga95/basalt/blob/main/docs/arm64.md).*
 
 ## Když to nefunguje
 
 | Příznak | Co zkontrolovat |
 |---|---|
-| `nvidia-smi` nic neukáže | ARM64 driver, Windows Update, restart |
-| `install.ps1` spadne | ARM64 Python 3.13, ne x64; dlouhá cesta bez mezer |
-| `vllm.exe` chybí | instalace nedoběhla; spusťte skript znovu |
-| CUDA OOM i při volné GPU | malý pagefile — 98304/131072 MB |
-| Model se dlouho načítá | normální; první start plní PLE cache |
-| Port 8000 obsazený | přidejte `--port 8001` |
-| Pomalé po minutách | notebook na nabíječce; u obou podíl GPU paměti (96 GB) a kontrola throttlingu |
+| `nvidia-smi` nic neukáže | ARM64 driver R616+, Windows Update, restart |
+| `doctor` hlásí chybějící CUDA | CUDA 13.4+ a ovladač R616+ |
+| `doctor` hlásí chybějící knihovny | `cublas64_13.dll` a `cublasLt64_13.dll` vedle `basalt.exe` |
+| `uv sync` spadne | nainstalovaný `uv` a ARM64 Python podle docs/install.md |
+| Server padá na paměť | zkontrolujte cestu k balíku, snižte `max-context`, uvolněte paměť |
+| Model se dlouho načítá | normální u 100+ GB vah; sledujte výstup serveru |
+| Z jiného zařízení to nejde | firewall (privátní síť), správná IP, port 8080 |
+| Pomalé po minutách | notebook na nabíječce, kontrola teplot a throttlingu |
 
 Když tabulka nestačí, pokračujte v
-[řešení problémů](/temata/provoz/reseni-problemu/) — společný postup
-pro všechny platformy.
+[řešení problémů](/temata/provoz/reseni-problemu/) — společný postup pro
+všechny platformy.
+
+## Co dál
+
+- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — co model zvládne.
+- [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) a
+  [Qwen3.8-27B](/modely/qwen3-8-27b/) — další modely první vlny.
+- [Basalt](/enginy/basalt/) — engine, licence a stav podpory.
+- [Měření](/zdroje/mereni/) — doložené běhy s podmínkami.
 
 <AlzaCena kategorie="notebooky" />
 
@@ -177,10 +186,10 @@ pro všechny platformy.
 
 ## Zdroje
 
-- [nvidia/Qwen3.8-Flash-Next-FP4-Local — model card](https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local)
-- [devjeonghwan/vllm-for-rtx-spark - README a konfigurace](https://github.com/devjeonghwan/vllm-for-rtx-spark)
-- [vllm-for-rtx-spark v0.2.2 - release](https://github.com/devjeonghwan/vllm-for-rtx-spark/releases/tag/v0.2.2)
-- [NVIDIA forum — Native vLLM on RTX Spark, 70,44 tok/s](https://forums.developer.nvidia.com/t/native-vllm-on-rtx-spark-windows-arm64-2x-faster-than-nvidias-llama-cpp-recipe/387530)
-- [NVIDIA forum — CUDA alokace a system commit](https://forums.developer.nvidia.com/t/rtx-spark-on-windows-cuda-allocations-consume-system-commit-even-with-96-gib-dedicated-gpu-memory/386453)
-- [NVIDIA Local AI Inference Recipes — RTX Spark (llama.cpp)](https://nvidia.github.io/local-ai-inference-recipes/hardware/rtx-spark/index.html)
-- [NVIDIA RTX Spark — Getting Started](https://forums.developer.nvidia.com/t/rtx-spark-getting-started-with-development/385976)
+- [Basalt — GitHub (README)](https://github.com/jesdga95/basalt)
+- [Basalt — docs/platforms.md](https://github.com/jesdga95/basalt/blob/main/docs/platforms.md)
+- [Basalt — docs/arm64.md](https://github.com/jesdga95/basalt/blob/main/docs/arm64.md)
+- [Basalt — docs/install.md](https://github.com/jesdga95/basalt/blob/main/docs/install.md)
+- [Basalt — model Qwen3.8 Flash Next](https://github.com/jesdga95/basalt/blob/main/docs/models/qwen38-flash-next.md)
+- [Basalt — GitHub Releases (v0.11.0)](https://github.com/jesdga95/basalt/releases)
+- [Hugging Face — jesdga/Qwen3.8-Flash-Next-Basalt](https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt)

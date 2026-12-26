@@ -1,32 +1,59 @@
 ---
-title: "First run guides: DGX Spark, Strix Halo, RTX Spark and Mac"
-description: "Step-by-step first run for each 128GB platform: drivers, GPU verification, first model and connecting from another device."
-last_verified: 2026-11-05
+title: "First run guides: DGX Spark, RTX Spark, Strix Halo and Mac"
+description: "Step-by-step first run for each 128GB platform on its reference engine: Basalt for NVIDIA, Halogen for AMD gfx1151 and oMLX for Apple Silicon."
+last_verified: 2026-12-26
 ---
 
 These guides cover the first run only: from unboxing to a working
-model and an API you can reach from another machine. They are based on
-vendor documentation and community reports; we do not claim we tested
-every step.
+model and an API you can reach from another machine. Each platform has
+one **reference engine**; the guides use only that engine. They are
+based on official engine documentation and public reports; we do not
+claim we tested every step.
 
 ## Pick your platform
 
-| Platform | Guide | OS |
-|---|---|---|
-| DGX Spark | [DGX Spark](/guides/dgx-spark/) | DGX OS |
-| Strix Halo | [Strix Halo](/guides/strix-halo/) | Windows 11 or Linux |
-| RTX Spark | [RTX Spark](/guides/rtx-spark/) | Windows 11 on Arm |
-| Mac | [Mac](/guides/mac/) | macOS |
+| Platform | Guide | Reference engine | OS |
+|---|---|---|---|
+| DGX Spark | [DGX Spark](/guides/dgx-spark/) | [Basalt](/engines/basalt/) | DGX OS (Linux Arm64) |
+| RTX Spark | [RTX Spark](/guides/rtx-spark/) | [Basalt](/engines/basalt/) | Windows 11 on Arm64 |
+| Strix Halo / Gorgon Halo | [Strix Halo](/guides/strix-halo/) | [Halogen](/engines/halogen/) | Native Linux only (no Windows, no WSL2) |
+| Mac | [Mac](/guides/mac/) | [oMLX](/engines/omlx/) | macOS 15+ |
+
+The reference engines, their licences and the supported models are
+described on the [engines overview](/engines/). Other engines such as
+vLLM, llama.cpp, Ollama or LM Studio are not the reference route on
+this site and their numbers are not used in the catalogue.
 
 ## What you need for all of them
 
-- The machine with 128 GB of unified memory.
+- The machine with 128 GB of unified memory (or more).
 - A stable internet connection for drivers and model weights.
-- A Hugging Face account for gated models.
+- Disk space for the reference pack (around 100 GB for Qwen3.8 Flash
+  Next, depending on the engine and pack).
+- A Hugging Face account where a model or pack is gated.
 - Patience: the first model load takes minutes.
+
+## What the three engines are
+
+- **Basalt** — upstream engine for NVIDIA DGX Spark and RTX Spark,
+  MIT, version 0.11.0 (23 December 2026). The reference pack for
+  Qwen3.8 Flash Next is `NVFP4-DQ6_K` with int8 KV cache and MTP.
+- **Halogen** — engine for AMD gfx1151 (Strix Halo, Gorgon Halo),
+  proprietary EULA, free to use, version 0.24.2. Native Linux only.
+  The reference pack is the default `v2` checkpoint.
+- **oMLX** — engine for Apple Silicon, Apache-2.0, version 0.8.9
+  (23 December 2026), macOS 15+. The reference pack is
+  `Qwen3.8-Flash-Next-oQ4e-mtp`.
 
 ## A note on numbers
 
-Every speed on this site is taken from a public source, with a date and
-a configuration. We do not run our own benchmarks. Where a number is
-missing, the page says so.
+Every speed on this site is taken from a public source, with a date, an
+engine version and a pack. We do not run our own benchmarks. Where a
+number is missing — for example upstream Basalt performance for RTX
+Spark as of 26 December 2026 — the page says so.
+
+## Sources
+
+- [Basalt — documentation](https://github.com/jesdga95/basalt/tree/main/docs)
+- [Halogen — documentation](https://github.com/peonist-ai/halogen-flash-server)
+- [oMLX — repository](https://github.com/jundot/omlx)

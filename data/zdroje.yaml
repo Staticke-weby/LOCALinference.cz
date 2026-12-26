@@ -1157,83 +1157,6 @@
   stav: ok
   poznamka: "Nové články a recenze k zařízení; filtr propustí jen titulky s recenzním slovem."
 
-- id: recenze-youtube-dgx-spark
-  nazev: "YouTube: DGX Spark review"
-  url: "https://www.youtube.com/results?search_query=DGX+Spark+review&hl=en&sp=EgIIBA%253D%253D"
-  typ: youtube
-  co_sledujeme: [recenze, video, zkusenosti]
-  frekvence: tydne
-  priorita: stredni
-  posledni_kontrola: 2026-11-13
-  stav: ok
-  poznamka: "Hledání seřazené od nejnovějších; hlídač ukládá ID videí a reportuje nová."
-
-- id: recenze-youtube-rtx-spark-mini
-  nazev: "YouTube: RTX Spark mini review"
-  url: "https://www.youtube.com/results?search_query=RTX+Spark+mini+review&hl=en&sp=EgIIBA%253D%253D"
-  typ: youtube
-  co_sledujeme: [recenze, video, zkusenosti]
-  frekvence: tydne
-  priorita: stredni
-  posledni_kontrola: 2026-11-13
-  stav: ok
-  poznamka: "Hledání seřazené od nejnovějších; hlídač ukládá ID videí a reportuje nová."
-
-- id: recenze-youtube-rtx-spark-notebook
-  nazev: "YouTube: RTX Spark notebook review"
-  url: "https://www.youtube.com/results?search_query=RTX+Spark+notebook+review&hl=en&sp=EgIIBA%253D%253D"
-  typ: youtube
-  co_sledujeme: [recenze, video, zkusenosti]
-  frekvence: tydne
-  priorita: stredni
-  posledni_kontrola: 2026-11-13
-  stav: ok
-  poznamka: "Hledání seřazené od nejnovějších; hlídač ukládá ID videí a reportuje nová."
-
-- id: recenze-youtube-strix-halo
-  nazev: "YouTube: Strix Halo review"
-  url: "https://www.youtube.com/results?search_query=Strix+Halo+review&hl=en&sp=EgIIBA%253D%253D"
-  typ: youtube
-  co_sledujeme: [recenze, video, zkusenosti]
-  frekvence: tydne
-  priorita: stredni
-  posledni_kontrola: 2026-11-13
-  stav: ok
-  poznamka: "Hledání seřazené od nejnovějších; hlídač ukládá ID videí a reportuje nová."
-
-- id: recenze-youtube-gorgon-halo
-  nazev: "YouTube: Gorgon Halo review"
-  url: "https://www.youtube.com/results?search_query=Gorgon+Halo+review&hl=en&sp=EgIIBA%253D%253D"
-  typ: youtube
-  co_sledujeme: [recenze, video, zkusenosti]
-  frekvence: tydne
-  priorita: stredni
-  posledni_kontrola: 2026-11-13
-  stav: ok
-  poznamka: "Hledání seřazené od nejnovějších; hlídač ukládá ID videí a reportuje nová."
-
-- id: recenze-youtube-mac-studio
-  nazev: "YouTube: Mac Studio M5 local AI"
-  url: "https://www.youtube.com/results?search_query=Mac+Studio+M5+local+AI&hl=en&sp=EgIIBA%253D%253D"
-  typ: youtube
-  co_sledujeme: [recenze, video, zkusenosti]
-  frekvence: tydne
-  priorita: stredni
-  posledni_kontrola: 2026-11-13
-  stav: ok
-  poznamka: "Hledání seřazené od nejnovějších; hlídač ukládá ID videí a reportuje nová."
-
-- id: recenze-youtube-macbook-pro
-  nazev: "YouTube: MacBook Pro M5 Max local AI"
-  url: "https://www.youtube.com/results?search_query=MacBook+Pro+M5+Max+local+AI&hl=en&sp=EgIIBA%253D%253D"
-  typ: youtube
-  co_sledujeme: [recenze, video, zkusenosti]
-  frekvence: tydne
-  priorita: stredni
-  posledni_kontrola: 2026-11-13
-  stav: ok
-  poznamka: "Hledání seřazené od nejnovějších; hlídač ukládá ID videí a reportuje nová."
-
 - id: nvidia-forum-rtx-spark-fp4-tensorfold
   nazev: NVIDIA forum - Qwen3.8 FP4 na RTX Spark přes TensorFold
   url: https://forums.developer.nvidia.com/t/99-tok-s-native-windows-arm64-inference-on-rtx-spark-qwen3-8-flash-next-fp4-recipe-one-click-release/389832
@@ -1290,3 +1213,274 @@
   posledni_kontrola: 2026-12-15
   stav: ok
   poznamka: "Jednoautorský GB10 engine; single-stream EXL3 137 tok/s na kódu. TP=2/4 mimo katalog. Hlídači vrací HTTP 403; kontrola ručně v prohlížeči."
+
+- id: basalt-web
+  nazev: "Basalt - engine"
+  url: https://basaltllm.com/
+  typ: html
+  co_sledujeme: [engine, modely, vykon]
+  frekvence: tydne
+  priorita: vysoka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: basalt-repo
+  nazev: "Basalt - GitHub"
+  url: https://github.com/jesdga95/basalt
+  typ: github
+  co_sledujeme: [vydani, changelog, modely, baliky]
+  frekvence: tydne
+  priorita: vysoka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: basalt-community
+  nazev: "Basalt - komunitni behy"
+  url: https://basaltllm.com/community/
+  typ: html
+  co_sledujeme: [mereni, vykon]
+  frekvence: tydne
+  priorita: stredni
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: basalt-models-docs
+  nazev: "Basalt - seznam modelu (docs)"
+  url: https://raw.githubusercontent.com/jesdga95/basalt/main/docs/models/index.md
+  typ: html
+  co_sledujeme: [modely, podpora]
+  frekvence: tydne
+  priorita: vysoka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: halogen-repo
+  nazev: "Halogen - GitHub"
+  url: https://github.com/peonist-ai/halogen-flash-server
+  typ: github
+  co_sledujeme: [vydani, changelog, modely]
+  frekvence: tydne
+  priorita: vysoka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: halogen-performance
+  nazev: "Halogen - mereni a performance"
+  url: https://raw.githubusercontent.com/peonist-ai/halogen-flash-server/main/docs/performance.md
+  typ: html
+  co_sledujeme: [mereni, vykon]
+  frekvence: tydne
+  priorita: vysoka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: omlx-repo
+  nazev: "oMLX - GitHub"
+  url: https://github.com/jundot/omlx
+  typ: github
+  co_sledujeme: [vydani, changelog, modely, oQ kvantizace]
+  frekvence: tydne
+  priorita: vysoka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: omlx-oq-docs
+  nazev: "oMLX - oQ kvantizace (docs)"
+  url: https://raw.githubusercontent.com/jundot/omlx/main/docs/oQ_Quantization.md
+  typ: html
+  co_sledujeme: [kvantizace, modely]
+  frekvence: tydne
+  priorita: stredni
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: omlx-benchmarks
+  nazev: "oMLX - komunitni benchmarky"
+  url: https://omlx.ai/benchmarks/performance
+  typ: html
+  co_sledujeme: [mereni, vykon]
+  frekvence: tydne
+  priorita: stredni
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: basalt-pr-1139
+  nazev: "Basalt PR 1139 - GB10 behy Qwen3.8"
+  url: https://github.com/jesdga95/basalt/pull/1139
+  typ: html
+  co_sledujeme: [mereni]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: basalt-pr-1650
+  nazev: "Basalt PR 1650 - GB10 behy Qwen3.8"
+  url: https://github.com/jesdga95/basalt/pull/1650
+  typ: html
+  co_sledujeme: [mereni]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: petronella-gorgon-halo
+  nazev: "Petronella - Gorgon Halo 192 GB benchmarky"
+  url: https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/
+  typ: html
+  co_sledujeme: [mereni, vykon]
+  frekvence: mesicne
+  priorita: stredni
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: omlx-bench-qwen38-64k
+  nazev: "oMLX benchmark - Qwen3.8 Flash Next oQ4e-mtp 64k"
+  url: https://omlx.ai/benchmarks/performance/u1bkaytr
+  typ: html
+  co_sledujeme: [mereni]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: omlx-bench-qwen4-32k
+  nazev: "oMLX benchmark - Qwen4-35B-A3B oQ4e-mtp 32k"
+  url: https://omlx.ai/benchmarks/performance/egdoz225
+  typ: html
+  co_sledujeme: [mereni]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: omlx-bench-qwen38-27b-64k
+  nazev: "oMLX benchmark - Qwen3.8-27B oQ4e-mtp 64k"
+  url: https://omlx.ai/benchmarks/performance/h40nw2do
+  typ: html
+  co_sledujeme: [mereni]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: basalt-model-qwen38
+  nazev: "Basalt - model Qwen3.8 Flash Next (docs)"
+  url: https://github.com/jesdga95/basalt/blob/main/docs/models/qwen38-flash-next.md
+  typ: html
+  co_sledujeme: [mereni, modely, zdroje]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: basalt-model-qwen4
+  nazev: "Basalt - model Qwen4-35B-A3B (docs)"
+  url: https://github.com/jesdga95/basalt/blob/main/docs/models/qwen4-35b-a3b.md
+  typ: html
+  co_sledujeme: [mereni, modely, zdroje]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: basalt-model-27b
+  nazev: "Basalt - model Qwen3.8-27B (docs)"
+  url: https://github.com/jesdga95/basalt/blob/main/docs/models/qwen38-27b.md
+  typ: html
+  co_sledujeme: [mereni, modely, zdroje]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: halogen-docs-qwen4
+  nazev: "Halogen - Qwen4-35B-A3B (docs)"
+  url: https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/qwen4-35b-a3b.md
+  typ: html
+  co_sledujeme: [mereni, modely, zdroje]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: halogen-performance-blob
+  nazev: "Halogen - performance (blob)"
+  url: https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md
+  typ: html
+  co_sledujeme: [mereni, modely, zdroje]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: omlx-oq-docs-blob
+  nazev: "oMLX - oQ kvantizace (blob)"
+  url: https://github.com/jundot/omlx/blob/main/docs/oQ_Quantization.md
+  typ: html
+  co_sledujeme: [mereni, modely, zdroje]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: hf-qwen4-35b-a3b
+  nazev: "Qwen4-35B-A3B (HF model card)"
+  url: https://huggingface.co/Qwen/Qwen4-35B-A3B
+  typ: hf
+  co_sledujeme: [mereni, modely, zdroje]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: hf-qwen38-27b
+  nazev: "Qwen3.8-27B (HF model card)"
+  url: https://huggingface.co/Qwen/Qwen3.8-27B
+  typ: hf
+  co_sledujeme: [mereni, modely, zdroje]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: basalt-run-qwen38-e1dca
+  nazev: "Basalt community run - Qwen3.8 FN GB10"
+  url: https://github.com/jesdga95/basalt/blob/main/docs/community/runs/qwen3.8-flash-next/e1dca0761868.json
+  typ: html
+  co_sledujeme: [mereni, modely, zdroje]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: basalt-run-qwen4-6b0c
+  nazev: "Basalt community run - Qwen4 GB10"
+  url: https://github.com/jesdga95/basalt/blob/main/docs/community/runs/qwen4-35b-a3b/6b0cfb6fafea.json
+  typ: html
+  co_sledujeme: [mereni, modely, zdroje]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: basalt-run-qwen38-27b-0cdf
+  nazev: "Basalt community run - Qwen3.8-27B GB10"
+  url: https://github.com/jesdga95/basalt/blob/main/docs/community/runs/qwen3.8-27b/0cdf975e4d23.json
+  typ: html
+  co_sledujeme: [mereni, modely, zdroje]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: omlx-bench-qwen38-32k
+  nazev: "oMLX benchmark - Qwen3.8 FN 32k"
+  url: https://omlx.ai/benchmarks/performance/lrer7n75
+  typ: html
+  co_sledujeme: [mereni, modely, zdroje]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+

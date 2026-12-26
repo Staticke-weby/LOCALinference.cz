@@ -1,7 +1,7 @@
 ---
 title: "Abliterované modely: co jsou a co od nich čekat"
 description: "Abliterace odstraní odmítání z modelu. Vysvětlíme, co se mění ve vahách, jaké to má následky, které buildy Qwen3.8 se vejdou na 128 GB a kde je limit."
-last_verified: 2026-11-11
+last_verified: 2026-12-26
 sidebar:
   label: Abliterace
   order: 13
@@ -88,8 +88,8 @@ Rozhoduje ale **formát a načítání n-gramů**:
 | DGX Spark | DevelopingDad FP4-Local-Abliterated | 102 GB | ano |
 | DGX Spark | DevelopingDad Uncensored DGX-Spark | 184 GB | ano, mmap |
 | DGX / RTX Spark | lflare CSF-QAD-Abliterated | 103 GB | ano |
-| Strix Halo | huihui-ai GGUF (UD-IQ4_XS) | 94 GB | ne |
-| Mac | stejné GGUF přes Metal | 94–98 GB | ne |
+| Strix Halo | `huihui-ai` GGUF (UD-IQ4_XS) | 94 GB | ne | komunitní build mimo referenční Halogen |
+| Mac | stejné GGUF přes Metal | 94–98 GB | ne | komunitní build mimo referenční oMLX balík |
 
 Podrobnosti, čísla a kritéria jsou v
 [provozu na 128 GB](/temata/abliterace/provoz-na-128-gb/).
@@ -157,9 +157,17 @@ právní rada.
 Ano, pokud má ~102 GB a n-gramy jdou na SSD. Buildy s 184 GB se
 na jeden box nevejdou, i když se jmenují NVFP4.
 
+**Najdu abliterovaný build v referenčních enginech?**
+K 26. 12. 2026 nemají Basalt, Halogen ani oMLX doloženou oficiální
+podporu abliterovaných buildů Qwen3.8 Flash Next ani pro ně referenční
+balík. Veřejné buildy spoléhají na komunitní runtime (vLLM/B12X,
+llama.cpp, MLX), které nejsou referenční engine webu — viz
+[provoz na 128 GB](/temata/abliterace/provoz-na-128-gb/).
+
 **Který build pro RTX Spark?**
-Stejný FP4-Local layout jako DevelopingDad; port vLLM umí NVMe
-PLE cache. Abliterovaný build na RTX Spark ale zatím nikdo
+Stejný FP4-Local layout jako DevelopingDad popisují komunitní buildy
+(vLLM port pro Windows ARM64 s NVMe cache pro tabulku). Není to
+referenční Basalt a abliterovaný build na RTX Spark zatím nikdo
 veřejně nezměřil.
 
 **Zlepší to češtinu?**

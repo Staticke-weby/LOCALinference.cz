@@ -1,15 +1,30 @@
 ---
 title: "What we do not know about local AI"
-description: "Open gaps in local AI data: TTFT, concurrency, long context, Czech tests, vision, noise and 3D on some devices."
-last_verified: 2026-11-05
+description: "Open gaps in local AI data: RTX Spark Basalt runs, Halogen 0.24.2 re-measurement, oMLX matrices, TTFT, concurrency, Czech tests, vision and 3D."
+last_verified: 2026-12-26
 ---
 
 A guide that admits gaps is more trustworthy than one with a number for
-everything. These are the main ones.
+everything. These are the main ones as of 26 December 2026.
 
 ## Measurement gaps
 
-- **RTX Spark mini** — no public Qwen3.8 measurement.
+- **RTX Spark (mini and notebook)** — Basalt officially supports
+  Windows 11 Arm64, but there is no upstream community run of Qwen3.8
+  Flash Next on N1X. Performance data is not available yet.
+- **Halogen on Strix Halo (0.24.2)** — the published figures are from
+  0.20.7 (with 0.22.0 confirming the same quality and speed); current
+  0.24.2 needs re-measuring.
+- **Halogen on Gorgon Halo** — only an independent Petronella test on
+  Halogen 0.20.7; no independent test on 0.24.2, and the vendor does
+  not name Gorgon Halo specifically.
+- **Basalt on DGX Spark (0.11.0)** — the community runs span
+  v0.6.1–0.10.0; the current release needs a new run.
+- **oMLX** — the reference pack is chosen (`oQ4e-mtp`), but the full
+  metric matrix (TTFT, concurrency, 128K) on an M5 Max 128 GB still
+  needs to be filled in.
+- **First-wave extra models** — Qwen4-35B-A3B and Qwen3.8-27B need
+  complete matrices across all three platforms.
 - **TTFT and prefill** — measured differently across reports.
 - **Concurrency 4+** — most reports are single-stream.
 - **128K and 262K** — speed and quality together are rare.
@@ -18,6 +33,7 @@ everything. These are the main ones.
 ## Quality gaps
 
 - **Czech tests** — no public benchmark at English level.
+- **Abliterated builds** — no reference-engine pack or measurements.
 - **Vision** — documents and screenshots vary by task.
 - **Tool calling** — benchmarks exist, operational tests are rare.
 - **3D on DGX Spark and RTX Spark** — no public number.
@@ -30,5 +46,6 @@ we add it with a source and a date.
 ## Where next
 
 - [Measurements](/sources/measurements/) — what we do have.
+- [Engines](/engines/) — Basalt, Halogen and oMLX.
 - [Methodology](/about/methodology/) — how we work.
 - [Model](/models/qwen3-8-flash-next/) — known limits.

@@ -1,7 +1,7 @@
 ---
 title: "Zdroje: odkud bereme data"
-description: "Registr zdrojů pro lokální AI: model cards, nezávislá měření, komunitní reporty a oficiální specifikace. Co sledujeme a proč."
-last_verified: 2026-11-09
+description: "Registr zdrojů pro lokální AI: referenční enginy Basalt, Halogen a oMLX, model cards, nezávislá měření a oficiální specifikace. Co sledujeme a proč."
+last_verified: 2026-12-26
 sidebar:
   order: 1
 ---
@@ -16,9 +16,9 @@ a v interním hlídači.
 
 <TabulkaZdroju limit={12} />
 
-Vybíráme primárně oficiální specifikace, model cards a nezávislá měření.
-Komunitní reporty bereme tam, kde oficiální data chybí, a vždy u nich
-uvádíme konfiguraci.
+Vybíráme primárně oficiální specifikace, model cards, dokumentaci
+referenčních enginů a nezávislá měření. Komunitní reporty bereme tam,
+kde oficiální data chybí, a vždy u nich uvádíme konfiguraci.
 
 ## Jak hodnotíme zdroje o lokální AI
 
@@ -26,29 +26,41 @@ uvádíme konfiguraci.
   a ceny, opatrně u výkonnostních tvrzení.
 - **nezávislý** — benchmark nebo laboratorní test. Nejcennější, ale bývá
   na jiném hardware, než prodáváme.
-- **komunita** — uživatelské měření. Reálné konfigurace, ale různá kvalita.
+- **komunita** — uživatelské měření (např. `basalt-bench --community`).
+  Reálné konfigurace, ale různá kvalita.
 - **výpočet** — roofline z podložených vstupů. Není to měření.
 
 ## Co u zdrojů sledujeme
 
-- nové modely a model cards,
+- nové modely a model cards (Qwen3.8 Flash Next, Qwen4-35B-A3B,
+  Qwen3.8-27B a další podle matice podpory),
 - ceny a dostupnost zařízení,
-- vydání vLLM, SGLang a llama.cpp,
-- nová měření na llamaperf a InferenceX,
+- vydání referenčních enginů: **Basalt** (GitHub releases, v0.11.0),
+  **Halogen** (tagy / `CHANGELOG.md`, v0.24.2) a **oMLX** (GitHub
+  releases, v0.8.9),
+- změny seznamů podporovaných modelů těchto enginů,
+- nová měření na veřejných benchmarcích enginů a nezávislé testy,
 - změny oficiálních specifikací.
 
 Hlídač běží týdně a nikdy nemění obsah sám. Navrhne změnu, člověk ji
 schválí a zapíše do [changelogu](/zdroje/novinky/).
 
-Nově přímo sledujeme **text licence** Qwen3.8 Flash Next, **releases
-vLLM a SGLang** a **komunitní diskuse na Hugging Face**. Diskuse jsou
-ruční, protože se mění s každým komentářem; přesto z nich pochází první
-měření Gorgon Halo.
+Staré zdroje vázané na enginy mimo strategii (recipes.vllm.ai,
+llamaperf, komunitní vLLM nightly apod.) se v katalogu nepoužívají;
+mohou zůstat jen u výkladu nebo historie.
 
 ## Které zdroje o lokální AI chybí
 
-- Přímé odkazy na konkrétní vlákna u některých komunitních měření.
-- Více nezávislých zdrojů pro RTX Spark notebook.
+- **RTX Spark (mini i notebook)** — upstream komunitní běh Qwen3.8 FN
+  v Basaltu (P0 mezera).
+- **Basalt 0.11.0 na DGX Spark** — aktuální přeměření; stávající běhy
+  jsou z v0.6.1/0.6.2.
+- **Halogen 0.24.2** — potvrzení čísel na Strix Halo, nezávislé měření
+  na Gorgon Halo.
+- **oMLX 0.8.9** — změřená matice metrik pro vybraný referenční balík
+  `oQ4e-mtp` na M5 Max 128 GB.
+- **Další modely** (Qwen4-35B-A3B, Qwen3.8-27B) — měření na všech
+  platformách.
 - Pravidelná kontrola cen v ČR a EU.
 - Vlastní české testy — zatím je nemáme.
 
@@ -58,10 +70,9 @@ Celý seznam je v [Co nevíme](/zdroje/co-nevime/).
 
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
 - [Qwen blog](https://qwen.ai/blog)
-- [vLLM Recipes](https://recipes.vllm.ai/)
-- [SGLang Cookbook](https://docs.sglang.io/cookbook/)
-- [madeye — DGX Spark](https://madeye.github.io/qwen38-flash-next-on-dgx-spark/)
-- [CORSAIR — DGX Spark](https://www.corsair.com/us/en/explorer/corsair-pro/software/qwen38-flash-next-dgx-spark-tutorial/)
-- [llamaperf — Strix Halo](https://llamaperf.com/gpu/strix-halo-128gb)
-- [NVIDIA forum — vLLM na RTX Spark](https://forums.developer.nvidia.com/t/native-vllm-on-rtx-spark-windows-arm64-2x-faster-than-nvidias-llama-cpp-recipe/387530)
+- [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt)
+- [Basalt — web](https://basaltllm.com/)
+- [Halogen — GitHub (peonist-ai/halogen-flash-server)](https://github.com/peonist-ai/halogen-flash-server)
+- [oMLX — GitHub (jundot/omlx)](https://github.com/jundot/omlx)
+- [oMLX — benchmarky](https://omlx.ai/benchmarks/performance)
 - [NVIDIA RTX Spark porting guide](https://docs.nvidia.com/rtx-spark/rtx-spark-porting-guide/latest/overview.html)

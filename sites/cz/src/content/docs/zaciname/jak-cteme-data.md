@@ -1,20 +1,36 @@
 ---
 title: "Jak čteme data a měření"
 description: "TTFT, prefill, decode, kontext a souběžnost. Jak čteme cizí měření, proč se rozcházejí a co znamenají pro denní použití."
-last_verified: 2026-11-04
+last_verified: 2026-12-26
 sidebar:
   label: Jak čteme data
   order: 3
 ---
 
 Čísla o lokální AI nejsou srovnatelná, dokud neznáte podmínky. Stejný model
-dá na stejném zařízení 27, 45 nebo 70 tok/s podle kvantizace, enginu, MTP
+dá na stejném zařízení různá čísla podle kvantizace, enginu, MTP
 a délky kontextu. Tato stránka vysvětluje, co které číslo znamená a jak
 si je ověřit.
 
 > **Nemáme laboratoř.** Data přebíráme z veřejných měření. Naše je
 > interpretace, kontrola roofline a vysvětlení rozporů. Podrobnosti v
 > [metodice](/o-webu/metodika/).
+
+## Tři referenční enginy a vázání na verze
+
+Od 26. 12. 2026 má každá platforma **jeden referenční engine** a k němu
+vázaná čísla:
+
+- **[Basalt](/enginy/basalt/)** pro NVIDIA (DGX Spark, RTX Spark),
+- **[Halogen](/enginy/halogen/)** pro AMD gfx1151 (Strix Halo, Gorgon Halo),
+- **[oMLX](/enginy/omlx/)** pro Apple Silicon (Mac Studio, MacBook Pro).
+
+Číslo bez **verze enginu, verze nebo revize modelu, balíku a nastavení**
+není v katalogu platné. Verze enginu mění výkon i o desítky procent
+(např. Basalt mezi verzemi), proto se u každého měření uvádí konfigurace.
+Srovnávat lze jen **v rámci platformy** (stejný engine a nastavení) nebo
+jako „**doporučenou sestavu platformy**“ s vysvětlením rozdílu — ne
+míchat čísla různých enginů v jedné tabulce.
 
 ## TTFT: čas do prvního tokenu u lokální AI
 
@@ -61,7 +77,7 @@ U každého modelu rozlišujeme tři čísla:
 
 - **nativní maximum** — co model zvládne na papíře (např. 262k),
 - **doporučený provozní kontext** — kde je rozumný kompromis kvality
-  a rychlosti; často `[DOPLNIT]`, dokud pro něj není podložené doporučení,
+  a rychlosti,
 - **reálný kontext na zařízení** — co se vejde do KV cache spolu
   s ostatními uživateli.
 
@@ -81,22 +97,23 @@ Pro plánování platí:
 - **batch** 1–2 tok/s,
 - **TTFT** pro interaktivní práci pod 2 s.
 
-Konkrétní čísla pro zařízení jsou `[DOPLNIT]`, dokud nejsou veřejná měření.
+Konkrétní čísla pro zařízení jsou `[DOPLNIT]`, dokud nejsou veřejná měření
+(což je evidované v [Co nevíme](/zdroje/co-nevime/)).
 
 ## Proč se čísla rozcházejí
 
 Když dva zdroje tvrdí něco jiného, obvykle nejde o chybu. Rozdíl dělá:
 
-- kvantizace (NVFP4 vs. GGUF Q4 vs. FP8),
-- engine a jeho verze (vLLM, llama.cpp, SGLang),
-- MTP a počet draft tokenů,
-- KV cache (FP8, Q8_0, F16),
+- kvantizace a balík (Basalt NVFP4-DQ6_K, Halogen v2/ht43, oMLX oQ4e/oQ4h/oQ5e),
+- engine a jeho verze (Basalt / Halogen / oMLX),
+- MTP/drafter a počet draft tokenů,
+- KV cache (int8, FP8, BF16),
 - délka kontextu a souběžnost,
 - teplota a power limit,
-- definice „tok/s“ (s TTFT, bez TTFT, po prefillu).
+- definice „tok/s“ (s TTFT, bez TTFT, po prefillu, vážený průměr).
 
-Proto u každého čísla uvádíme konfiguraci. Když chybí, je to `[DOPLNIT]`,
-ne odhad.
+Proto u každého čísla uvádíme konfiguraci. Když chybí, je to mezera
+v datech, ne odhad.
 
 ## Důvěryhodnost měření lokální AI
 
@@ -111,12 +128,12 @@ konfiguraci; komunita zase často bez jednotné metodiky.
 
 Pokud chcete vlastní číslo:
 
-1. Zvolte pevný prompt a pevnou kvantizaci.
+1. Zvolte pevný prompt a pevnou kvantizaci (referenční balík platformy).
 2. Změřte TTFT, prefill a decode zvlášť.
 3. Uveďte engine, verzi, kontext, souběžnost a MTP.
 4. Opakujte alespoň třikrát a berte medián.
 5. Pro skripty použijte Python 3.12+ a oficiální nástroje
-   (`llama-bench`, vLLM benchmark).
+   (`basalt-bench` u Basaltu, vestavěné měření Halogenu a oMLX).
 
 ## Kudy dál
 
@@ -127,9 +144,8 @@ Pokud chcete vlastní číslo:
 
 ## Zdroje
 
-- [vLLM documentation](https://docs.vllm.ai/) — měření a konfigurace.
-- [llama.cpp](https://github.com/ggml-org/llama.cpp) — `llama-bench`.
+- [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt)
+- [Halogen — výkonové parametry](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
+- [oMLX — benchmarky](https://omlx.ai/benchmarks/performance)
 - [NVIDIA DGX Spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/) —
   specifikace.
-- [llamaperf](https://llamaperf.com/gpu/strix-halo-128gb) — komunitní měření.
-

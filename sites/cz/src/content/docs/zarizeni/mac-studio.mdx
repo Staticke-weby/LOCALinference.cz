@@ -1,7 +1,7 @@
 ---
 title: "Mac Studio 128 GB: cena, výkon a Qwen3.8 Flash Next"
-description: "Mac Studio M5 Max se 128 GB unified paměti: cena 147 990 Kč, 614 GB/s, MLX, naměřené tok/s, zkušenosti a recenze."
-last_verified: 2026-12-21
+description: "Mac Studio M5 Max se 128 GB unified paměti: cena 147 990 Kč, 614 GB/s, oMLX, naměřené tok/s, zkušenosti a recenze."
+last_verified: 2026-12-26
 sidebar:
   label: Mac Studio
   order: 4
@@ -13,10 +13,10 @@ import RychlaFakta from '../../../components/RychlaFakta.astro';
 import AlzaCena from '../../../components/AlzaCena.astro';
 import GenerovaniNaZarizeni from '../../../components/GenerovaniNaZarizeni.astro';
 import Zkusenosti from '../../../components/Zkusenosti.astro';
-import Videa from '../../../components/Videa.astro';
 
 **Verdikt:** Tichý stolní stroj s 128 GB unified paměti a propustností
-614 GB/s. Qwen3.8 Flash Next na něm poběží, ale přes Apple ekosystém —
+614 GB/s. Referenční engine je [oMLX](/enginy/omlx/) 0.8.9, takže
+Qwen3.8 Flash Next na něm poběží přes MLX — ale přes Apple ekosystém,
 žádná CUDA. Kdo chce macOS a ticho, dostane dobrý stroj; kdo chce
 NVIDIA stack, musí jinam.
 
@@ -26,10 +26,12 @@ NVIDIA stack, musí jinam.
 
 - **Cena:** 147 990 Kč vč. DPH za 128 GB / 512 GB, 171 990 Kč za
   128 GB / 2 TB (Alza, 21. 12. 2026).
-- **Rychlost:** 24–31 tok/s na Qwen3.8 Flash Next podle kontextu
-  (komunitní měření, MLX oQ3).
+- **Rychlost:** na 32k 87,2 tok/s decode / 2 576 prefill, na 64k 79,2 /
+  2 482, na 128k 67,4 / 2 397 (oMLX 0.7.x, oQ4e + MTP, M5 Max 40c);
+  novější komunitní běhy 0.8.x na 128k dávají ~66–77 tok/s.
 - **Pro koho:** ticho, macOS, nízká spotřeba, jeden až čtyři lidé.
-- **Kde je limit:** žádná CUDA, žádný NVFP4, paměť je připájená.
+- **Kde je limit:** žádná CUDA, žádný NVFP4, paměť je připájená;
+  referenční balík oQ4e-mtp je velký 100,3 GiB.
 
 ## Rychlá fakta
 
@@ -42,19 +44,40 @@ NVIDIA stack, musí jinam.
 - **Propustnost 614 GB/s** u M5 Max se 40jádrovou GPU. Je to víc než
   u DGX Spark (273 GB/s) a Strix Halo (256 GB/s), takže
   [decode](/slovnik/vykon/decode/) může být rychlejší.
-- **Metal.** Grafické API Applu, přes které běží
-  [llama.cpp](/slovnik/software/llamacpp/) i další nástroje.
-- **MLX.** Framework Applu pro AI. Bývá nejrychlejší cesta na Macu,
-  ale podporuje méně modelů a kvantizací než llama.cpp.
+- **Metal.** Grafické API Applu, přes které běží MLX i oMLX.
+- **MLX.** Framework Applu pro AI. Referenční engine pro Mac je
+  [oMLX](/enginy/omlx/), postavený na MLX; standardní MLX formát funguje
+  i s mlx-lm / mlx-vlm.
 - **Neural Engine** je pro lokální velké modely málo použitelný —
   rozhoduje GPU a paměť.
 
 ## Co na něm poběží
 
-- **Qwen3.8 Flash Next** v GGUF kvantizaci přes llama.cpp nebo
-  v MLX podobě.
-- **Ollama a LM Studio** — nejjednodušší start.
-- **vLLM ne** — vyžaduje CUDA. Na Macu nemá smysl ho řešit.
+- **Referenční engine:** [oMLX](/enginy/omlx/) 0.8.9 (Apache-2.0,
+  macOS 15+).
+- **Referenční balík pro Qwen3.8 Flash Next:**
+  `Qwen3.8-Flash-Next-oQ4e-mtp` — 4bit oQe + MTP, 4,785 bpw, 100,3 GiB.
+- **Alternativy:** `oQ4h` (novější oQh trellis, jen oMLX, stejná
+  velikost, nižší KL, decode o několik % pomalejší) a `oQ5e` (vyšší
+  kvalita, ~5,5–5,7 bpw, větší) — oba jen jako alternativy, ne
+  referenční.
+- **Další modely první vlny:** Qwen4-35B-A3B a Qwen3.8-27B, oba v
+  balíku `oQ4e-mtp`.
+
+**Přehled modelů (M5 Max 40c, 128 GB, omlx.ai benchmarky):**
+
+TG je decode (generování tokenů), PP je prefill (zpracování promptu).
+Prázdné pole znamená, že veřejné měření pro tuto kombinaci zatím není.
+
+| Model | Referenční balík | Verze oMLX (měřeno) | 32k TG / PP | 64k TG / PP | 128k TG / PP | Peak paměti |
+|---|---|---|---:|---:|---:|---:|
+| [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) | `oQ4e-mtp` | 0.7.x | 87,2 / 2 576 tok/s | 79,2 / 2 482 tok/s | 67,4 / 2 397 tok/s | ~71–80 GB |
+| [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) | `oQ4e-mtp` | 0.8.5 | 178,9 / 5 126 tok/s | — | 107,7 / 4 252 tok/s | ~36–41 GB |
+| [Qwen3.8-27B](/modely/qwen3-8-27b/) | `oQ4e-mtp` | 0.7.0 | 72,7 / 651 tok/s | 50,6 / 558 tok/s | 31,4 / 808 tok/s | ~28–42 GB |
+
+**Jiné možnosti mimo referenční cestu:** llama.cpp, Ollama a LM Studio
+na Macu fungují, ale nejsou referenční engine; jejich čísla se do
+katalogu nebereme. Na Macu nedává smysl řešit vLLM (vyžaduje CUDA).
 
 ## Co na něm poběží z generativních modelů
 
@@ -62,22 +85,29 @@ NVIDIA stack, musí jinam.
 
 ## Jak rychle běží Qwen3.8 Flash Next
 
-Komunitní měření na **M5 Max, 128 GB, oQ3 MTP, oMLX 0.6.3rc3**:
+Veřejné benchmarky omlx.ai na **M5 Max, 40jádrová GPU, 128 GB,
+balík oQ4e + MTP** (starší běhy 0.7.x):
 
-| Kontext | Prefill | Decode | TTFT |
-|---|---|---|---|
-| 8k | 1 435 tok/s | 30,6 tok/s | 5,7 s |
-| 32k | 1 050 tok/s | 24,4 tok/s | ~31 s |
-| 64k | 815 tok/s | 25,8 tok/s | ~80 s |
+| Kontext | Prefill (PP) | Decode (TG) |
+|---|---:|---:|
+| 32k | 2 576 tok/s | 87,2 tok/s |
+| 64k | 2 482 tok/s | 79,2 tok/s |
+| 128k | 2 397 tok/s | 67,4 tok/s |
 
-Čísla jsou převzatá, ne naše; jedna konfigurace, jeden stream. TTFT
-u 32k a 64k je dopočten z prefillu. Podrobnosti v
-[měřeních](/zdroje/mereni/).
+Novější komunitní běhy na oMLX 0.8.x dávají na 128k **~66–77 tok/s**
+decode. Čísla jsou převzatá, ne naše; podrobnosti jsou v
+[měřeních](/zdroje/mereni/) a v odkazech na benchmarky níže.
 
-**Co z toho plyne:** na chat a dokumenty do 32k je to pohodlné.
-Na 64k už první token čekáte přes minutu, což u agenta znamená
-prodlevu v každém kroku. Pro dlouhý kontext je lepší kratší dotaz
-nebo [RAG](/temata/rag/), ne maximum kontextu.
+**Paměťový peak:** MLX během generování zabere **~71–80 GB**; se
+systémem se celkový odběr dostane až na **~110–115 GB** ze 128 GB.
+Zbývá tedy jen malá rezerva na delší kontext a další aplikace.
+
+**Co z toho plyne:** na chat a dokumenty do 32k je 87 tok/s pohodlné.
+Na 128k je decode 67,4 tok/s (0.8.x ~66–77) stále dobrý na čtení, ale
+rozhoduje prefill: čistý výpočet z prefillu (bez režie) dává první token
+řádově za **~13 s na 32k, ~26 s na 64k a ~55 s na 128k**. Pro dlouhý
+kontext je lepší kratší dotaz nebo [RAG](/temata/rag/), ne maximum
+kontextu.
 
 ## Cena
 
@@ -88,8 +118,8 @@ nebo [RAG](/temata/rag/), ne maximum kontextu.
 
 Ceny jsou z Alzy k 21. 12. 2026 a mění se. Rozdíl mezi úložišti je
 **24 000 Kč** — to je cena za místo na modely a dokumenty, ne za
-výkon. Model Qwen3.8 Flash Next zabere kolem 90–100 GB, takže
-512GB disk stačí, pokud nearchivujete videa.
+výkon. Model Qwen3.8 Flash Next v referenčním balíku `oQ4e-mtp` zabere
+100,3 GiB, takže 512GB disk stačí, pokud nearchivujete velká data.
 
 <AlzaCena kategorie="mac" />
 
@@ -114,17 +144,21 @@ dělá pořizovací cena.
 | Ticho v kanceláři | **ano** | aktivní chlazení, ale do 30 dB(A) při zátěži (HotHardware) |
 | macOS a continuity | **ano** | stejný ekosystém |
 | CUDA a NVFP4 | **ne** | patří DGX Spark nebo RTX Spark |
-| vLLM v produkci | **ne** | běží jen na CUDA |
+| Referenční oMLX | **ano** | 0.8.9, Apache-2.0, macOS 15+ |
 | Nejnižší cena za 128 GB | **ne** | Strix Halo je levnější |
 | Vysokou propustnost paměti | **ano** | 614 GB/s |
 
 ## Kde je limit
 
-- **Žádná CUDA.** NVFP4 ani oficiální vLLM.
-- **Kvantizace.** MLX a GGUF, ne NVFP4; kvalita se liší podle formátu.
+- **Žádná CUDA ani NVFP4.** Referenční engine je oMLX na MLX.
+- **Kvantizace.** MLX formáty oMLX (`oQ4e` referenční, `oQ4h`/`oQ5e`
+  alternativy); kvalita se liší podle balíku.
 - **Opravitelnost.** Paměť je připájená; co koupíte, to máte.
 - **Cena za 128 GB** je vyšší než u Strix Halo.
-- **Dlouhý kontext** zdržuje prefill — 64k znamená TTFT kolem 80 s.
+- **Dlouhý kontext** zdržuje prefill — na 128k je čistý výpočet TTFT
+  kolem 55 s.
+- **Paměť je těsná.** Peak MLX ~71–80 GB, se systémem až ~110–115 GB
+  ze 128 GB.
 
 ## Kde koupit
 
@@ -138,22 +172,22 @@ opravdu o 128GB variantu — řada se prodává i se 64 GB.
 
 <Zkusenosti id="mac-studio" />
 
-## Mac Studio na YouTube – video recenze
-
-<Videa id="mac-studio" />
-
 ## Kudy dál
 
-- [Návod pro Mac](/navody/mac/) — MLX a llama.cpp krok za krokem.
+- [Návod pro Mac](/navody/mac/) — oMLX krok za krokem.
+- [Enginy: oMLX](/enginy/omlx/) — referenční engine pro Apple Silicon.
+- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/), [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) a [Qwen3.8-27B](/modely/qwen3-8-27b/) — modely první vlny.
 - [MacBook Pro 128 GB](/zarizeni/macbook-pro/) — stejný čip na cesty.
 - [Srovnání zařízení](/zarizeni/srovnani/) — všechny 128GB stroje.
 - [Co je unified memory](/slovnik/pamet/unified-memory/) — proč to funguje.
-- [Co je llama.cpp](/slovnik/software/llamacpp/) — engine na Macu.
+- [Co je MLX](/slovnik/software/mlx/) — framework, na kterém oMLX běží.
 - [Kolik uživatelů zvládne box](/vyber/kolik-uzivatelu/) — kapacita.
 
 ## Zdroje
 
 - [Apple — Mac Studio specifikace](https://www.apple.com/mac-studio/specs/)
 - [MLX — dokumentace](https://ml-explore.github.io/mlx/)
-- [llama.cpp — build pro Metal](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md)
-- [oMLX — komunitní měření](https://omlx.ai/benchmarks/performance/7fpjs406)
+- [oMLX — repozitář a dokumentace](https://github.com/jundot/omlx) — licence Apache-2.0, aktuální v0.8.9.
+- [oMLX — benchmark Qwen3.8 Flash Next (oQ4e, 64k)](https://omlx.ai/benchmarks/performance/u1bkaytr)
+- [oMLX — benchmark Qwen4-35B-A3B (oQ4e, 32k)](https://omlx.ai/benchmarks/performance/egdoz225)
+- [oMLX — benchmark Qwen3.8-27B (oQ4e, 64k)](https://omlx.ai/benchmarks/performance/h40nw2do)

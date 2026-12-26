@@ -1,0 +1,61 @@
+---
+title: "oMLX: the reference engine for Mac Studio and MacBook Pro"
+description: "oMLX is an Apple Silicon inference server with continuous batching, tiered KV cache and its own oQ quantization. Version 0.8.9, Apache-2.0, reference oQ4e-mtp pack."
+last_verified: 2026-12-26
+---
+
+**Verdict:** **oMLX** is the reference engine for Apple Silicon — Mac Studio
+and MacBook Pro with M5 Max 128 GB (runs on M1–M5, macOS 15+). Apache-2.0,
+current version **0.8.9** (23 Dec 2026). It brings continuous batching, tiered
+KV cache (RAM + SSD), model management and benchmarks in a menu-bar app.
+
+> **Third-party data, not our own measurement.** Numbers come from public oMLX
+> benchmarks (community) and model cards, with date and version.
+
+## What oMLX runs
+
+- Models from the MLX ecosystem (mlx-lm / mlx-vlm): Qwen3.8 Flash Next,
+  Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4, GLM-5.3, DeepSeek V4.1, Muse Glimmer,
+  Mistral 5, Inkling 2 Mini, MiniMax M3 and more; vision, OCR, embeddings.
+- Its own **oQ / oQe / oQh** quantization: the reference is **oQ4e** (standard
+  MLX, 4-bit, the recommended default). `oQ4h` is oQh trellis for oMLX only
+  (same size, lower error, a few percent slower decode); `oQ5e` is higher
+  quality (~5.5–5.7 bpw, larger).
+- Reference Qwen3.8 Flash Next pack: **`Qwen3.8-Flash-Next-oQ4e-mtp`**
+  (4.785 bpw including the n-gram table, 100.275 GiB / 107.67 GB, MTP kept).
+- OpenAI and Anthropic API at `http://localhost:8000/v1`, admin `/admin`, API
+  key, memory guard, MTP/Lightning MTP, DFlash, TurboQuant KV.
+
+## Requirements
+
+- Apple Silicon M1–M5, macOS 15+; on a 128 GB Mac Studio / MacBook Pro Flash
+  Next is tight: ~100 GiB pack, peak MLX ~75–90 GB, system up to ~110–115 GB.
+  Qwen4-35B-A3B (~22–40 GB) is the safe choice for long context and other apps.
+- Install: DMG from GitHub Releases (ships compiled Metal kernels) or
+  Homebrew/source build (full Xcode + Metal toolchain for native kernels).
+
+## Speed (M5 Max 40c, 128 GB, oQ4e-mtp)
+
+| Model | Context | Decode (code) | Prefill | Version |
+|---|---:|---:|---:|---|
+| Qwen3.8 Flash Next | 64K | 79.2 tok/s | 2,482 tok/s | 0.7.0 |
+| Qwen3.8 Flash Next | 128K | 67.4 tok/s | 2,397 tok/s | 0.7.0 |
+| Qwen4-35B-A3B | 32K | 178.9 tok/s | 5,126 tok/s | 0.8.5 |
+| Qwen3.8-27B | 32K | 72.7 tok/s | 651 tok/s | 0.7.0 |
+| Qwen3.8-27B | 64K | 50.6 tok/s | 558 tok/s | 0.7.0 |
+
+Public sessions are older than 0.8.9; newer community runs (0.8.x) report
+~66–77 tok/s at 128K for Flash Next and ~91 tok/s for Qwen3.8-27B on 0.8.6rc2
+(Jacar, MTP). Current 0.8.9 numbers need a fresh measurement.
+
+## Read next
+
+- [Guide: Mac](/guides/mac/) · [Mac Studio](/devices/mac-studio/) · [MacBook Pro](/devices/macbook-pro/)
+- [Models](/models/) · [oMLX benchmarks](https://omlx.ai/benchmarks/performance)
+
+## Sources
+
+- [GitHub jundot/omlx](https://github.com/jundot/omlx) and [releases](https://github.com/jundot/omlx/releases)
+- [oQ quantization (docs)](https://github.com/jundot/omlx/blob/main/docs/oQ_Quantization.md)
+- [oMLX benchmarks](https://omlx.ai/benchmarks/performance)
+- [oQ4e-mtp model card](https://huggingface.co/Jundot/Qwen3.8-Flash-Next-oQ4e-mtp)

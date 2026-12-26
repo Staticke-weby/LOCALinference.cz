@@ -40,6 +40,8 @@ export type Zarizeni = {
   };
   cpu: string;
   gpu: string;
+  platforma: 'nvidia' | 'amd-gfx1151' | 'apple-silicon';
+  engine: 'basalt' | 'halogen' | 'omlx';
   os: string[];
   software: string[];
   prikon_w: number | null;
@@ -74,10 +76,44 @@ export type Model = {
   };
   modality: string[];
   licence: string;
-  kvantizace: { nazev: string; vahy_gb: number | null; engine: string | null }[];
+  verze: string;
+  revize?: string | null;
+  baliky: {
+    engine: 'basalt' | 'halogen' | 'omlx';
+    nazev: string;
+    format?: string;
+    vahy_gb: number | null;
+    bpw?: number | null;
+    min_ram_gb?: number | null;
+    referencni: boolean;
+    zdroj?: string;
+    poznamka?: string;
+  }[];
+  podpora: Record<'basalt' | 'halogen' | 'omlx', { ano: boolean; balik?: string | null; od_verze?: string | null; poznamka?: string }>;
   role: 'minimum' | 'vyssi' | 'special';
   stav: 'doporuceny' | 'pod-hranici' | 'jen-pro-velke' | 'referencni';
   stranka?: string;
+  zdroje: string[];
+  overeno: string | Date;
+};
+
+export type Platforma = 'nvidia' | 'amd-gfx1151' | 'apple-silicon';
+export type EngineId = 'basalt' | 'halogen' | 'omlx';
+
+export type EngineZaznam = {
+  id: EngineId;
+  nazev: string;
+  platforma: Platforma;
+  licence: string;
+  licence_url?: string;
+  verze: string;
+  verze_vydano?: string | Date | null;
+  web: string;
+  repo?: string;
+  dokumentace?: string;
+  stranka: string;
+  poznamka: string;
+  pozadavky?: string;
   zdroje: string[];
   overeno: string | Date;
 };
@@ -154,8 +190,11 @@ export type Mereni = {
   zarizeni: string;
   model: string;
   kvantizace: string;
-  engine: string;
-  engine_verze: string | null;
+  balik: string;
+  model_verze: string;
+  engine: 'basalt' | 'halogen' | 'omlx';
+  engine_verze: string;
+  fixtura: string;
   kontext: number | null;
   kontext_strop: number | null;
   ttft_ms: number | null;
@@ -275,34 +314,6 @@ export function getZkusenostiEn(id: string): ZkusenostiEn | undefined {
   return vse.find((z) => z.zarizeni === id);
 }
 
-export type VideoZaznamEn = {
-  id: string;
-  url: string;
-  nazev: string;
-  kanal?: string;
-  zarizeni: string;
-  vydano?: string | null;
-  stav: 'novy' | 'prohlednuto' | 'pouzito' | 'zamitnuto';
-  kvalita?: number | null;
-  proc?: string;
-  popis?: string;
-  nazor?: string;
-  popis_en?: string;
-  nazor_en?: string;
-};
-
-/** Vybraná videa: kvalita 4–5, nejlepší a nejnovější první, max. 8. */
-export function getVideaVybranaEn(id: string): VideoZaznamEn[] {
-  return (load<VideoZaznamEn[]>('videa.yaml') ?? [])
-    .filter((v) => v.zarizeni === id && (v.stav === 'pouzito' || (v.kvalita ?? 0) >= 4))
-    .sort(
-      (a, b) =>
-        (b.kvalita ?? 0) - (a.kvalita ?? 0) ||
-        String(b.vydano ?? '').localeCompare(String(a.vydano ?? '')),
-    )
-    .slice(0, 8);
-}
-
 export type ZarizeniEn = {
   id: string;
   verdict: string;
@@ -373,6 +384,14 @@ export function getModely(): Model[] {
 
 export function getModelById(id: string): Model | undefined {
   return getModely().find((m) => m.id === id);
+}
+
+export function getEnginy(): EngineZaznam[] {
+  return load<EngineZaznam[]>('enginy.yaml') ?? [];
+}
+
+export function getEngineById(id: string): EngineZaznam | undefined {
+  return getEnginy().find((e) => e.id === id);
 }
 
 export function getMereni(filter: { zarizeni?: string; model?: string } = {}): Mereni[] {

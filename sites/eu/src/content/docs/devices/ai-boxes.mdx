@@ -1,7 +1,7 @@
 ---
 title: "AI boxes: five desktop machines for local AI"
-description: "Desktop machines for local AI: DGX Spark, Strix Halo, Gorgon Halo 192 GB, RTX Spark mini and Mac Studio. What they run and how they differ."
-last_verified: 2026-11-06
+description: "Desktop machines for local AI: DGX Spark, Strix Halo, Gorgon Halo 192 GB, RTX Spark mini and Mac Studio, with their reference engines and limits."
+last_verified: 2026-12-26
 ---
 
 A desktop box is the default shape for local AI: it stays on, cools
@@ -9,25 +9,35 @@ better than a laptop and has room for 128 GB or more of unified memory.
 
 ## The five boxes
 
-| Device | Stack | Bandwidth | Best for |
+| Device | Reference engine | Bandwidth | Best for |
 |---|---|---|---|
-| [DGX Spark](/devices/dgx-spark/) | CUDA, DGX OS | 273 GB/s | Integrated NVIDIA stack |
-| [Strix Halo](/devices/strix-halo/) | ROCm, Windows/Linux | 256 GB/s | Lowest price |
-| [Gorgon Halo 192 GB](/devices/gorgon-halo/) | ROCm, Windows/Linux | 273 GB/s | Headroom for Q38FN |
-| [RTX Spark mini](/devices/rtx-spark-mini/) | CUDA, Windows on Arm | 300 GB/s | Windows desktop |
-| [Mac Studio](/devices/mac-studio/) | Metal, macOS | 614 GB/s | Quiet, efficient images |
+| [DGX Spark](/devices/dgx-spark/) | [Basalt](/engines/basalt/) (DGX OS, Linux Arm64) | 273 GB/s | Integrated NVIDIA stack |
+| [Strix Halo](/devices/strix-halo/) | [Halogen](/engines/halogen/) (native Linux only) | 256 GB/s | Lowest price, if you run Linux |
+| [Gorgon Halo 192 GB](/devices/gorgon-halo/) | [Halogen](/engines/halogen/) (native Linux only) | 273 GB/s | Headroom for context and concurrency |
+| [RTX Spark mini](/devices/rtx-spark-mini/) | [Basalt](/engines/basalt/) (Windows 11 Arm64) | 300 GB/s | Windows desktop; Qwen3.8 FN data not available yet |
+| [Mac Studio](/devices/mac-studio/) | [oMLX](/engines/omlx/) (macOS 15+) | 614 GB/s | Quiet, efficient images |
 
 ## What they have in common
 
-- **128 GB of unified memory or more** — Qwen3.8 Flash Next fits with a
-  useful context.
+- **128 GB of unified memory or more** — the first-wave models fit with
+  a useful context.
 - **No discrete VRAM ceiling** — the model can use the whole pool.
 - **One to four users** — more users need another box.
 
 ## What differs
 
-- **CUDA vs ROCm vs Metal.** Tool support differs more than raw speed.
-- **Memory ceiling.** 192 GB buys precision, context and concurrency for
-  Qwen3.8 Flash Next. It does not make huge models usable.
+- **Basalt vs Halogen vs oMLX.** Tool support and operating system
+  differ more than raw speed. Halogen requires native Linux; RTX Spark
+  Basalt support is documented but upstream Qwen3.8 Flash Next numbers
+  are not available yet.
+- **Memory ceiling.** 192 GB on Gorgon Halo buys precision, context and
+  concurrency. It does not make huge models usable.
 - **Cooling and noise.** A desktop stays quieter under sustained load.
 - **Price.** Strix Halo is the cheapest; DGX Spark the most integrated.
+
+## Where next
+
+- [Compare devices](/devices/compare/) — full table.
+- [Engines](/engines/) — Basalt, Halogen and oMLX.
+- [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) — baseline model.
+- [Qwen4-35B-A3B](/models/qwen4-35b-a3b/) — fast MoE.

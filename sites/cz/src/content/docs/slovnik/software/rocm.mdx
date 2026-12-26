@@ -1,7 +1,7 @@
 ---
-title: "ROCm: co to je a proč je na Strix Halo druhá liga"
-description: "ROCm je AMD platforma pro výpočty na GPU. Vysvětlíme, co zvládne na Strix Halo 128 GB, kde narazí a kdy se vyplatí oproti CUDA."
-last_verified: 2026-11-04
+title: "ROCm: co to je a proč je na Strix Halo základ referenčního Halogenu"
+description: "ROCm je AMD platforma pro výpočty na GPU. Vysvětlíme, co zvládne na Strix Halo 128 GB, kde narazí a proč je referenční engine Halogen jen nativní Linux."
+last_verified: 2026-12-26
 sidebar:
   label: ROCm
   order: 2
@@ -14,30 +14,33 @@ o kompromisu.
 
 ## K čemu to je
 
-Na Strix Halo (Ryzen AI Max+ 395) běží model přes **llama.cpp** nebo
-**vLLM s ROCm backendem**. ROCm zprostředkuje výpočet na integrovaném
+Na Strix Halo (Ryzen AI Max+ 395) je referenční engine
+[Halogen](/enginy/halogen/) 0.24.2, který běží na **nativním Linuxu**
+nad ROCm a gfx1151. ROCm zprostředkuje výpočet na integrovaném
 Radeonu 8060S, který sdílí paměť s procesorem.
 
-V praxi to funguje: Qwen3.8 Flash Next na Strix Halo běží 36–79 tok/s
-podle kvantizace a délky kontextu. Rozdíl proti CUDA je jinde než
-v decode — **prefill je slabší**, takže dlouhý dokument se načítá
-déle.
+V praxi to funguje: Qwen3.8 Flash Next na Strix Halo s Halogenem
+(výchozí v2 checkpoint) dává podle výrobce ~100 tok/s kód / ~70 tok/s
+próza a prefill 1 983 / 1 876 / 1 796 tok/s @8k/32k/131k. Rozdíl proti
+CUDA je jinde než v decode — **prefill je slabší**, takže dlouhý
+dokument se načítá déle.
 
 ## Kde ROCm narazí
 
-- **Linux první.** Na Windows je cesta přes Vulkan nebo WSL, ne přes
-  plnohodnotný ROCm.
+- **Linux první.** Halogen je jen nativní Linux — ne Windows, ne WSL2.
+  Na Windows existují jen komunitní cesty (llama.cpp/ROCm, Lemonade),
+  které nejsou referenční a dávají výrazně nižší výkon (~38 tok/s).
 - **Méně hotových receptů.** Kde pro CUDA existuje oficiální návod,
   pro ROCm se často skládá z diskusí a komunitních měření.
-- **Kvantizace.** NVFP4 je záležitost NVIDIA; na AMD se používá GGUF
-  nebo jiné formáty.
+- **Kvantizace.** NVFP4 je záležitost NVIDIA; Halogen používá vlastní
+  `.hgn` balíky (v2, `ht43` opt-in).
 - **Aktualizace.** Nová verze ovladače může změnit chování. Počítejte
   s tím, že se občas něco rozbije.
 
 ## Kdy ROCm dává smysl
 
 - Chcete **nejnižší cenu za 128 GB** a CUDA nepotřebujete.
-- Vadí vám menší ekosystém, ale nechcete platit tisíce navíc.
+- Umíte provozovat **nativní Linux** s Halogenem.
 - Provozujete jeden model pro 1–4 lidi, ne produkční cluster.
 
 Když potřebujete jistotu, že ráno nastoupí kolega a všechno funguje bez
@@ -47,12 +50,13 @@ strávíte laděním.
 ## Kudy dál
 
 - [Co je CUDA](/slovnik/software/cuda/) — varianta od NVIDIA.
-- [Co je llama.cpp](/slovnik/software/llamacpp/) — engine, který ROCm používá.
+- [Halogen](/enginy/halogen/) — referenční engine pro gfx1151.
 - [Strix Halo](/zarizeni/strix-halo/) — zařízení a jeho limity.
+- [Co je WSL2](/slovnik/software/wsl2/) — proč Halogen ve WSL2 neběží.
 - [Slovník](/slovnik/) — všechny pojmy na jednom místě.
 
 ## Zdroje
 
 - [AMD — ROCm documentation](https://rocm.docs.amd.com/)
-- [llama.cpp — build pro ROCm](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md)
-- [AMD — Ryzen AI Max+ 395](https://www.amd.com/en/products/processors/laptop/ryzen/ai-300-series/amd-ryzen-ai-max-plus-395.html)
+- [Halogen — GitHub (peonist-ai/halogen-flash-server)](https://github.com/peonist-ai/halogen-flash-server)
+- [AMD — Ryzen AI Max+ 395](https://www.amd.com/en/products/processors/laptop/ryzen/ai-max-300-series/amd-ryzen-ai-max-plus-395.html)

@@ -1,7 +1,7 @@
 ---
 title: "Co je lokální AI a kdy se vyplatí"
 description: "Lokální AI běží přímo na vašem zařízení, bez cloudu a bez poplatků za token. Vysvětlíme, co dnes zvládne, co stojí a pro koho má smysl."
-last_verified: 2026-12-21
+last_verified: 2026-12-26
 sidebar:
   label: Co je lokální AI
   order: 1
@@ -65,24 +65,24 @@ kancelářskou a vývojářskou práci:
 
 Referenční bod je **Qwen3.8 Flash Next**. Zvládne běžnou kancelářskou
 i vývojářskou práci a na 128GB boxu odpovídá rychlostí, kterou člověk
-pohodlně čte — zhruba **70 tokenů za sekundu** na začátku konverzace.
-Na dlouhém kontextu (128 tisíc tokenů) klesá na přibližně **40 tokenů
-za sekundu**. Jsou to hodnoty pro konkrétní konfiguraci; nezávislé
-reporty se liší podle enginu a nastavení.
+pohodlně čte — desítky tokenů za sekundu podle platformy a jejího
+referenčního enginu ([Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/),
+[oMLX](/enginy/omlx/)). Jsou to hodnoty vázané na balík a verzi enginu;
+nezávislé reporty se liší podle konfigurace.
 
 <details>
 <summary>Pro technické čtenáře: proč to běží na 128 GB</summary>
 
 Model má 180 miliard parametrů celkem, ale na každý token aktivuje jen
-6 miliard. Díky tomu se vejde do 128 GB paměti. Čísla pocházejí z Qwen
-blogu a vLLM recipe; jde o konkrétní konfiguraci NVFP4 s MTP, ne
-o univerzální benchmark.
+6 miliard. Díky tomu se vejde do 128 GB paměti. Čísla jsou vázaná na
+referenční balík a verzi enginu platformy; detaily jsou u
+[modelu](/modely/qwen3-8-flash-next/).
 
 </details>
 
 Pro srovnání: klasický dense model se 70 miliardami parametrů se na stejný
-stroj sice vejde, ale v 4bitové kvantizaci běží kolem **5 tokenů za sekundu**
-([llamaperf](https://llamaperf.com/gpu/strix-halo-128gb)). To není použitelné
+stroj sice vejde, ale v 4bitové kvantizaci je omezený propustností paměti
+(výpočet v [roofline](/rychlost/roofline/)). To není použitelné
 pro denní práci. Rozhoduje počet aktivních parametrů, ne celkových.
 
 ## Kolik stojí lokální AI
@@ -161,10 +161,9 @@ nevejde v použitelné kvalitě i s rozumným kontextem.
 - **Rychlost cloudu.** 70 tokenů za sekundu je dobré, ale cloudové modely
   mohou být rychlejší a hlavně běží na mnohem výkonnějším hardware.
 - **Mnoho uživatelů najednou.** Jeden 128GB stroj zvládne řádově čtyři
-  souběžné requesty; veřejné měření na DGX Spark ukazuje čtyři smíšené
-  requesty s agregátem ~100 tok/s
-  ([madeye](https://madeye.github.io/qwen38-flash-next-on-dgx-spark/)).
-  Na dvacet lidí potřebujete jinou třídu.
+  souběžné requesty; doložený je agregát ~113 tokenů za sekundu při
+  4 streamech kódu (Halogen 0.20.6 na Strix Halo) a 115 tok/s na Gorgon
+  Halo. Na dvacet lidí potřebujete jinou třídu.
 - **Nulovou správu.** Aktualizace, kvantizace, monitoring a zálohy
   jsou práce. U notebooků se přesouvá na každé zařízení.
 
@@ -196,9 +195,11 @@ nevejde v použitelné kvalitě i s rozumným kontextem.
   parametry, kontext, benchmarky.
 - [Qwen blog: Qwen3.8-Flash-Next](https://qwen.ai/blog?id=qwen3.8-flash-next) —
   architektura a naměřené hodnoty.
-- [vLLM recipe: Qwen3.8 Flash Next](https://recipes.vllm.ai/Qwen/Qwen3.8-Flash-Next) —
-  konfigurace pro DGX Spark a další zařízení.
+- [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt) —
+  referenční engine pro NVIDIA.
+- [Halogen — GitHub (peonist-ai/halogen-flash-server)](https://github.com/peonist-ai/halogen-flash-server) —
+  referenční engine pro AMD gfx1151.
+- [oMLX — GitHub (jundot/omlx)](https://github.com/jundot/omlx) —
+  referenční engine pro Apple Silicon.
 - [NVIDIA DGX Spark](https://www.nvidia.com/) — parametry a ceny.
-- [llamaperf: Strix Halo 128GB](https://llamaperf.com/gpu/strix-halo-128gb) —
-  komunitní měření na 128GB APU, včetně Qwen3.8 Flash Next.
 

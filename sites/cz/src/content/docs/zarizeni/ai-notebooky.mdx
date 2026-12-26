@@ -1,7 +1,7 @@
 ---
 title: "Co je AI notebook a kdy dává smysl"
 description: "AI notebook je přenosný stroj se 128 GB paměti pro lokální model. Vysvětlíme, jak funguje, kde ho brzdí teplo a kdy je lepší AI box."
-last_verified: 2026-11-04
+last_verified: 2026-12-26
 sidebar:
   order: 0
 ---
@@ -14,7 +14,8 @@ unified paměti**, takže se do něj model vejde celý.
 
 Princip je stejný jako u [AI boxu](/zarizeni/ai-boxy/): procesor
 a grafika sdílejí jeden pool paměti. Model se načte do 128 GB a běží
-na GPU přes Metal (Mac) nebo CUDA/Vulkan (Windows).
+na GPU přes referenční engine platformy — [Basalt](/enginy/basalt/) na
+Windows 11 Arm64 (CUDA) nebo [oMLX](/enginy/omlx/) na macOS (MLX/Metal).
 
 Rozdíl je v těle. Notebook má tenký chladič a omezený
 [power limit](/slovnik/provoz/power-limit/), takže po delším běhu
@@ -24,7 +25,8 @@ sníží výkon. Tomu se říká [throttling](/slovnik/provoz/throttling/).
 
 - **Chlazení** — jak dlouho udrží výkon bez zpomalení.
 - **Power limit** — výkon vs. hluk a výdrž baterie.
-- **Systém** — Windows 11 (RTX Spark) nebo macOS (MacBook Pro).
+- **Systém a engine** — Windows 11 Arm64 (RTX Spark, Basalt) nebo
+  macOS (MacBook Pro, oMLX).
 - **Hmotnost a výdrž** — pro práci na cestách rozhodující.
 - **Cena za 128 GB** — u notebooků vyšší než u stolních boxů.
 
@@ -47,15 +49,19 @@ paměť. Když stroj nepotřebujete nosit, kupte box.
 - **Souběžnost** — notebook není server pro tým.
 - **Opravitelnost** — paměť je připájená.
 - **Cena** — připlácíte za mobilitu.
+- **Chybějící čísla** — u RTX Sparku v referenčním Basaltu zatím není
+  upstream měření na N1X; výkon doplníme po datech.
 
 ## Které AI notebooky máme v katalogu
 
-- [RTX Spark notebook](/zarizeni/rtx-spark-notebook/) — Windows 11, CUDA.
-- [MacBook Pro](/zarizeni/macbook-pro/) — macOS, MLX, 546 GB/s.
+- [RTX Spark notebook](/zarizeni/rtx-spark-notebook/) — Windows 11
+  Arm64, Basalt (CUDA 13.4+, R616+), 300 GB/s.
+- [MacBook Pro](/zarizeni/macbook-pro/) — macOS, oMLX, 614 GB/s.
 
 ## Kudy dál
 
 - [Co je AI box](/zarizeni/ai-boxy/) — stolní varianta.
+- [Enginy](/enginy/) — Basalt, Halogen a oMLX.
 - [Srovnání zařízení](/zarizeni/srovnani/) — všechny 128GB stroje.
 - [Co je throttling](/slovnik/provoz/throttling/) — proč výkon klesá.
 - [Kolik uživatelů zvládne box](/vyber/kolik-uzivatelu/) — kapacita.
@@ -64,4 +70,6 @@ paměť. Když stroj nepotřebujete nosit, kupte box.
 
 - [NVIDIA — RTX Spark porting guide](https://docs.nvidia.com/rtx-spark/rtx-spark-porting-guide/latest/overview.html)
 - [Apple — MacBook Pro specifikace](https://www.apple.com/macbook-pro/specs/)
+- [Basalt — repozitář](https://github.com/jesdga95/basalt)
+- [oMLX — repozitář](https://github.com/jundot/omlx)
 - [Metodika](/o-webu/metodika/) — jak čteme data.

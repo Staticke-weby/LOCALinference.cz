@@ -1,7 +1,7 @@
 ---
 title: "OpenCode and OpenChamber: a harness and a workspace for local agents"
-description: "OpenCode is a terminal agent, OpenChamber is its visual workspace. How to connect them to a local model, what they do, and where the limits are."
-last_verified: 2026-11-11
+description: "OpenCode is a terminal agent, OpenChamber is its visual workspace. How to connect them to the local endpoint of Basalt, Halogen or oMLX, and where the limits are."
+last_verified: 2026-12-26
 ---
 
 **OpenCode** is an open-source coding agent for the terminal.
@@ -33,16 +33,22 @@ OpenCode.
 
 ## Connecting a local model
 
-1. Install OpenCode and set up a provider with an
-   OpenAI-compatible endpoint (Ollama, vLLM, LM Studio, llama.cpp).
-2. Verify tool calling on a simple tool.
-3. Start OpenChamber; the default desktop install ships its own
+1. Start the reference engine for your platform — [Basalt](/engines/basalt/),
+   [Halogen](/engines/halogen/) or [oMLX](/engines/omlx/) — and find
+   its OpenAI-compatible endpoint and model ID. Halogen serves on port
+   8731 with an API key; oMLX on port 8000; for Basalt use the port from
+   its configuration.
+2. Install OpenCode and set up a provider with that
+   OpenAI-compatible endpoint. Other engines (Ollama, vLLM, LM Studio,
+   llama.cpp) are **not the reference route** on this site.
+3. Verify tool calling on a simple tool.
+4. Start OpenChamber; the default desktop install ships its own
    OpenCode.
-4. In OpenChamber, pick the project and a model that OpenCode offers.
+5. In OpenChamber, pick the project and a model that OpenCode offers.
 
 The exact config is in the OpenCode documentation. The same rules
-apply as everywhere else: `--jinja` with llama.cpp, the right model
-ID, enough context.
+apply as everywhere else: the right model ID, enough context for the
+agent's system prompt and tools, and a tool-capable model.
 
 ## Install
 
@@ -82,6 +88,9 @@ isolated worktree. Then you compare the diffs and pick one.
 - **Cost:** more tokens and more runs at once.
 - **Watch out:** models may need different context; a small model
   can fail on a large repo.
+
+For a multi-model comparison on one box, the first-wave models are
+Qwen3.8 Flash Next, Qwen4-35B-A3B and Qwen3.8-27B.
 
 Fusion combines parts of the answers into a new session. It is a
 tool for experiments, not a replacement for review.
@@ -126,6 +135,7 @@ than an open port, but it is still access to the session.
 ## Where next
 
 - [Agents](/topics/agents/) — the hub for everything an agent needs.
+- [Engines](/engines/) — Basalt, Halogen and oMLX.
 - [pi](/topics/agents/tools/pi/) — the minimal alternative.
 - [omp](/topics/agents/tools/omp/) — the alternative with LSP.
 - [MausBot](/topics/agents/tools/mausbot/) — a desktop with approval cards.

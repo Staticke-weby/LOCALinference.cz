@@ -1,25 +1,31 @@
 ---
 title: "How local AI works: weights, context and tokens"
 description: "A plain explanation of model weights, quantization, KV cache, context and tokens per second, and why memory bandwidth sets the speed."
-last_verified: 2026-11-05
+last_verified: 2026-12-26
 ---
 
 A local model is a large file of **weights** plus a runtime that runs
-it. The weights are the model; the runtime is llama.cpp, vLLM, MLX or
-Ollama.
+it. The weights are the model; the runtime is the **reference engine**
+for your platform: [Basalt](/engines/basalt/) on NVIDIA,
+[Halogen](/engines/halogen/) on AMD gfx1151 or
+[oMLX](/engines/omlx/) on Apple Silicon. Other engines such as vLLM,
+llama.cpp or Ollama are not the reference route on this site.
 
 ## Weights and quantization
 
 The full model is too large for most machines. **Quantization** stores
 weights at 4 or 8 bits instead of 16. A 180B model at 4-bit fits in
-128 GB; at 16-bit it does not.
+128 GB; at 16-bit it does not. Each reference engine uses its own
+format: Basalt `NVFP4`, Halogen `.hgn`, oMLX MLX `oQe`.
 
 ## Context and KV cache
 
 The **context** is the text the model can see at once. Qwen3.8 Flash
-Next supports 262K natively. To avoid rereading the prompt, the runtime
-keeps a **KV cache**. It grows with context length and the number of
-users.
+Next supports 262K natively, Qwen4-35B-A3B 1M and Qwen3.8-27B 262K. To
+avoid rereading the prompt, the runtime keeps a **KV cache**. It grows
+with context length and the number of users. 128K is the recommended
+operating context for the first-wave models; the maximum is a ceiling,
+not a working setting.
 
 ## Tokens per second
 
@@ -31,4 +37,5 @@ time to first token (TTFT).
 
 - [Dictionary](/dictionary/) — all terms.
 - [Model](/models/qwen3-8-flash-next/) — context and memory.
+- [Engines](/engines/) — Basalt, Halogen and oMLX.
 - [Devices](/devices/compare/) — bandwidth by device.

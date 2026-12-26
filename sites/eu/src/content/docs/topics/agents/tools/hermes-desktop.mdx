@@ -1,51 +1,52 @@
 ---
-title: "Hermes Desktop: a local model in one click"
-description: "Hermes Desktop manages llama.cpp, downloads models that fit your memory and holds 64k context. What it does, where the limits are and when to use it."
-last_verified: 2026-11-11
+title: "Hermes Desktop: a desktop GUI for Hermes, not a reference engine"
+description: "Hermes Desktop manages a bundled llama.cpp runtime for the Hermes agent. It is not the reference engine on this site; for catalogue devices use Basalt, Halogen or oMLX."
+last_verified: 2026-12-26
 ---
 
 **Hermes Desktop** is a desktop application from Nous Research that
 adds local model management to the
-[Hermes](/topics/agents/tools/hermes/) agent. You do not have to
-deal with llama.cpp, quantization or the number of layers on the
-GPU: you pick a model and Hermes prepares the engine and the
-context.
+[Hermes](/topics/agents/tools/hermes/) agent. It is a GUI over the
+agent; it is **not a reference engine** on this site.
+
+> **Not the reference route.** Hermes Desktop's one-click local
+> runtime is built on llama.cpp, with a catalogue of smaller models. On
+> the 128GB devices in this catalogue the reference engines are
+> [Basalt](/engines/basalt/), [Halogen](/engines/halogen/) and
+> [oMLX](/engines/omlx/). Connect Hermes to their OpenAI-compatible
+> endpoint instead of letting the desktop app manage its own runtime.
 
 ## Short answer
 
-- **One-click llama.cpp** for macOS, Windows and Linux.
+- **A desktop GUI for Hermes**, not a new model.
+- **Bundled local runtime:** llama.cpp — **not the reference engine**
+  on this site, and its numbers are not in the catalogue.
 - **A catalogue with a fit check** — green/yellow/red by memory.
 - **Minimum [64k context](/dictionary/memory/context/)** for agentic
   work.
-- **An idle model is released after 15 minutes.**
 - **Only inference is local**; web, channels and MCP can go out.
 
 ## What it is
 
-Hermes Desktop is a GUI over the Hermes agent. It adds:
+Hermes Desktop adds to Hermes:
 
-- installing and updating llama.cpp,
+- installing and updating a bundled llama.cpp runtime,
 - a model catalogue with a choice of quantization,
 - memory and context management,
 - starting and stopping the server with the app,
 - switching back to a cloud provider in one click.
 
-It is not a new model. It is a way to get a local model running
-without manual configuration.
-
 ## How it works
 
 1. **Settings → Providers → Local Models.**
-2. **Install runtime** — downloads the official llama.cpp for your
-   hardware.
+2. **Install runtime** — downloads llama.cpp for your hardware.
 3. **Pick a model** from the catalogue; Hermes shows whether it
    fits.
 4. **Download** — the model is fetched and verified.
 5. **Use** — new chats run locally.
 
-The server starts and stops with the application and survives a
-restart. `--local` unlocks Local Models on platforms where they are
-not visible by default.
+`--local` unlocks Local Models on platforms where they are not visible
+by default.
 
 ## Model choice and memory
 
@@ -70,9 +71,11 @@ while it fits; then the history is compressed.
 | **Windows** | CUDA (NVIDIA), Vulkan (x64) or CPU |
 | **Linux** | CUDA (x64/arm64, driver 13), Vulkan, CPU; HIP optionally |
 
-If you already run your own `llama-server`, Hermes detects it on
-`:8080` and uses it. Other ports can be added to
-`local_runtime.detect_ports`.
+If you already run the reference engine for your platform, point
+Hermes at its OpenAI-compatible endpoint instead: Basalt on NVIDIA,
+Halogen on AMD gfx1151 (port 8731) or oMLX on Apple Silicon
+(port 8000). See [Hermes](/topics/agents/tools/hermes/) for the custom
+provider configuration.
 
 ## What still goes over the network
 
@@ -89,31 +92,35 @@ If you want truly offline, turn those tools off.
 
 ## Limits
 
-- **Only models that fit.** On 128 GB that is a smaller model than
-  Qwen3.8 Flash Next, unless you count on offload.
+- **Only models that fit the bundled runtime.** On 128 GB the catalogue
+  targets smaller models than Qwen3.8 Flash Next, unless you count on
+  offload.
+- **Not the reference engine.** Its numbers are not comparable with
+  the catalogue and do not appear on device or model pages.
 - **64k minimum** — Hermes refuses a smaller context.
-- **Less control** than with a hand-run llama.cpp; some knobs are
+- **Less control** than with a hand-run `llama-server`; some knobs are
   missing.
 - **Desktop only** — it is not a server for a team.
 - **Young project** — behaviour changes.
 
 ## When not to use it
 
+- When you want the reference engine for a catalogue device; use
+  [Basalt](/engines/basalt/), [Halogen](/engines/halogen/) or
+  [oMLX](/engines/omlx/) and connect Hermes to its endpoint.
 - When you need to tune quantization and KV cache precisely.
-- When you want Qwen3.8 Flash Next on 128 GB in NVFP4; that is a
-  different route.
 - When you run an agent for a team on a server.
 - When you want fully offline with no network tools.
 
 ## Where next
 
 - [Hermes](/topics/agents/tools/hermes/) — the agent and gateway.
-- [LM Studio](/topics/agents/tools/lm-studio/) — another model runner.
+- [Engines](/engines/) — Basalt, Halogen and oMLX.
 - [pi](/topics/agents/tools/pi/) — a terminal agent.
 - [OpenCode and OpenChamber](/topics/agents/tools/opencode-and-openchamber/) —
   a harness and a workspace.
 - [Agents](/topics/agents/) — the hub for everything an agent needs.
-- [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) — the model.
+- [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) — the baseline model.
 
 ## Sources
 

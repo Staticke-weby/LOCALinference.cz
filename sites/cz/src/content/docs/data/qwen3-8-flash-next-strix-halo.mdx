@@ -1,7 +1,7 @@
 ---
-title: "Qwen3.8 Flash Next na Strix Halo 128 GB: co říkají měření"
-description: "Přehled veřejných měření Qwen3.8 Flash Next na Strix Halo 128 GB: decode 41–79 tok/s, prefill 0,8–2,4 tis. tok/s a TTFT 8–34 s podle délky promptu."
-last_verified: 2026-12-15
+title: "Qwen3.8 Flash Next na Strix Halo 128 GB s Halogenem: co říkají měření"
+description: "Datová karta Halogenu na Strix Halo 128 GB: výchozí v2, kód 100 / próza 70 tok/s, prefill 1 796–1 983 tok/s, Petronella na Gorgon Halu a co z čísel plyne."
+last_verified: 2026-12-26
 typ: data
 id: qwen3-8-flash-next-strix-halo
 sidebar:
@@ -11,118 +11,129 @@ sidebar:
 
 import TabulkaMereni from '../../../components/TabulkaMereni.astro';
 
-**Souhrn:** Na krátkém kontextu se komunitní měření pohybují mezi **41 a 79
-tok/s** podle kvantizace, enginu a MTP. Pro plánování použij **spodní hranici
-41 tok/s** na krátkém a **15–32 tok/s** na dlouhém kontextu (GEEKOM na
-128K vstupu změřených 15,45 tok/s). Prefill je **0,5–2,4 tis. tok/s** a
-s délkou promptu klesá: 32k prompt znamená **16–40 s** před prvním tokenem
-(výpočet), 128k prompt **67–166 s** (výpočet). Oficiální AMD benchmark
-HIP EP v0.5.3 změřený TTFT **8,19 s / 11,42 s / 34,44 s** na 128 / 2 048 /
-16 384 tokenech s decode 31,93 / 31,16 / 30,67 tok/s.
+**Souhrn:** Referenční cestou na Strix Halo 128 GB je **Halogen 0.24.2**
+(nativní Linux, gfx1151) s výchozím checkpointem `v2`
+(`qwen38-flash-next-v2.hgn` + ngram tabulka + drafter, 62,1 GiB váhy,
+průměrně 4,16 bpw). Výrobce uvádí pro 0.20.7 (výchozí `v2`, greedy,
+thinking off) **kód 100 a prózu 70 tok/s**; v 0.22.0 potvrzuje stejnou
+kvalitu i rychlost. Prefill je **1 983 / 1 876 / 1 796 tok/s** na
+8k / 32k / 131k, agentní tah (kontext 30–96k) má medián 2,1 s a první
+token 1,2 s. Nezávislý test Petronella na Gorgon Halo 192 GB s Halogenem
+0.20.7 naměřil 89,9 kód / 69,4 próza tok/s, 4 streamy 115 tok/s celkem,
+16 streamů 163 tok/s a prefill 2 314 tok/s @9k / 2 257 @37k.
 
-> **Toto není naše měření.** Čísla pocházejí z komunitních reportů
-> na llamaperf.com, oficiálního benchmarku AMD HIP EP, vlastního měření
-> GEEKOMu a komunitního forku llama.cpp. Naše je jejich srovnání, kontrola
-> roofline a interpretace.
+> **Toto není naše měření.** Čísla pocházejí z dokumentace výrobce
+> Halogenu a z nezávislého testu Petronella Technology Group. Naše je
+> jejich srovnání, kontrola roofline a interpretace.
 
 ## Co tvrdí zdroje
 
 <TabulkaMereni zarizeni="strix-halo" model="qwen3-8-flash-next" />
 
-**Pozor:** většina reportů jsou uživatelská měření (llamaperf) s jiným
-softwarem, kvantizací a nastavením. Přibyly oficiální benchmark AMD HIP EP
-(jiný engine, ONNX/OGA) a vlastní měření výrobce mini PC GEEKOM (ROCm,
-llama.cpp). Ani jedno není nezávislý laboratorní test.
+**Podmínky:** výchozí image Halogenu, výchozí `v2` checkpoint, prompt
+cache zapnutá, greedy, thinking off, přibližně 85 W sustained. Čísla
+z různých verzí enginu (0.20.7, 0.22.0, 0.24.2) a různých strojů
+(Strix Halo 128 GB vs. Gorgon Halo 192 GB) se nepřepočítávají; uvádíme
+raw hodnotu a podmínky.
 
 ## Důvěryhodnost
 
-- **Důvěryhodnost:** střední. Více komunitních reportů, ale chybí jednotná
-  metodika.
-- **Rozpětí krátkého kontextu:** 41–79 tok/s.
-- **Rozpětí dlouhého kontextu:** ~32–42 tok/s.
-- **Prefill:** 0,8–2,4 tis. tok/s; s délkou promptu klesá.
+- **Důvěryhodnost:** střední. Pro Strix Halo jsou to měření výrobce
+  Halogenu; nezávislý test existuje jen pro Gorgon Halo 192 GB se starší
+  verzí 0.20.7.
+- **Kód / próza (Strix Halo, výrobce):** 100 / 70 tok/s (0.20.7,
+  potvrzeno beze změny v 0.22.0).
+- **Prefill (Strix Halo, výrobce):** 1 983 / 1 876 / 1 796 tok/s na
+  8k / 32k / 131k.
+- **Gorgon Halo 192 GB (Petronella, 0.20.7):** 89,9 kód / 69,4 próza
+  tok/s, prefill 2 314 @9k a 2 257 @37k.
+- **Chybí nezávislé měření na 0.24.2** jak pro Strix Halo, tak pro
+  Gorgon Halo.
 
-## Normalizace
+## Normalizace a alternativy
 
-Raw čísla se nedají srovnávat přímo: jiná kvantizace, jiný engine, jiný
-kontext. Proto je u každého řádku v tabulce výše vidět konfigurace. Kde
-nemáme stejnou konfiguraci, **neuvádíme přepočet** — jen raw hodnotu
-a podmínky.
+Raw čísla se nedají míchat s jinými enginy (llama.cpp, vLLM, Ollama,
+GGUF recepty apod.) — nejsou referenční a jejich čísla do katalogu
+nepatří. Srovnávat lze jen v rámci Halogenu se stejnou konfigurací.
 
-Pro plánování použij **spodní hranici naměřeného rozsahu**: 41 tok/s na
-krátkém a 32 tok/s na dlouhém kontextu. Není to odhad; je to nejnižší
-doložená hodnota v reportech.
+**`ht43`** je jen opt-in paměťová varianta výchozího checkpointu: zhruba
+o 8 GiB menší (~53,7 GiB) a prefill o 6–10 % pomalejší. Reference je
+`v2`; `ht43` se používá, když je potřeba ušetřit paměť, ne pro headline
+čísla. Kontext je nativně 262 144 tokenů, 1M s YaRN je jiná konfigurace
+(ne výchozí).
 
 ## Kontrola roofline
 
 Strix Halo 128 GB má propustnost paměti **256 GB/s**. Qwen3.8 Flash Next
-aktivuje 6B parametrů; při 4,25 bitů na parametr je to **3,19 GB na token**.
+aktivuje 6B parametrů; při průměrných 4,16 bitu na parametr v `v2` je to
+**~3,12 GB na token** (výpočet: 6e9 × 4,16 / 8).
 
 ```
-256 GB/s / 3,19 GB = ~80 tok/s teoreticky
-41–79 tok/s naměřeno = 51–99 % roofline
+256 GB/s / 3,12 GB = ~82 tok/s teoreticky (jeden token na průchod)
+100 / 70 tok/s naměřeno = 122 % / 85 % tohoto stropu
 ```
 
-- **41 tok/s** je hluboko pod stropem — dává smysl u llama.cpp bez plné
-  optimalizace, na dlouhém kontextu nebo s nižší efektivitou jader.
-- **79 tok/s** je naopak blízko stropu — dává smysl jen s MTP, dobrou
-  kvantizací a krátkým kontextem.
-- **~60 tok/s** naměřil jeden report (E); je to jeden setup, ne univerzální
-  střed.
+- **70 tok/s próza** je ~85 % naivní roofline — dává smysl pro běžný
+  decode jednoho tokenu na průchod pamětí.
+- **100 tok/s kód** je nad ním, protože Halogen používá drafter a
+  ngram lookupy: jeden průchod pamětí ověří a přijme víc tokenů.
+  Roofline výše počítá jen jeden token na průchod, proto ho drafting
+  přesahuje.
+- **89,9 tok/s kód na Gorgon Halu** (Petronella, starší 0.20.7) je
+  nižší než výrobcem uváděných 100 na Strix Halu; jiný stroj, jiná
+  verze, jiný test.
 
 ## Co z toho plyne pro denní použití
 
-| Prompt | Realistický prefill | TTFT jen z prefillu |
+| Prompt | Prefill (výrobce) | TTFT jen z prefillu (výpočet) |
 |---|---|---|
-| 8k | 1,2–2,4 tis. tok/s | 3–7 s |
-| 32k | 0,8–2,0 tis. tok/s | 16–40 s |
-| 128k | 0,77–1,9 tis. tok/s | 67–166 s |
-| 256k | ~1,6 tis. tok/s | ~160 s |
+| 8k | 1 983 tok/s | ~4 s |
+| 32k | 1 876 tok/s | ~17 s |
+| 128k | 1 796 tok/s | ~73 s |
 
-**Pozor:** prefill není konstanta. S délkou promptu klesá a číslo 2,4 tis.
-tok/s je z 16k promptu; na 32k a výš ho nelze použít. TTFT v tabulce je
-**výpočet z prefillu**, ne měření; skutečný TTFT navíc obsahuje frontu,
-načtení a první token.
+**Pozor:** TTFT v tabulce je **výpočet z prefillu** (`tokeny / prefill`),
+ne měření; skutečný studený TTFT navíc obsahuje načtení a frontu.
+Výrobcem uváděný agentní tah má první token 1,2 s a medián 2,1 s na
+kontextu 30–96k — to je jiný režim (prompt cache na opakovaném
+předponovém kontextu), ne studený 96k prompt.
 
-- **Chat:** 40–50 tok/s je pohodlné čtení. Bez problému.
-- **Agent:** 40 tok/s na krátkém kontextu je dobré; na 128k počítejte ~35–42.
-- **Dlouhé dokumenty:** 32k prompt znamená 16–40 s před prvním tokenem;
-  128k prompt 67–166 s. Prefix caching pomáhá, ale první dotaz je pomalý.
-- **Souběžnost:** při 3–4 konverzacích agregát roste (55–60 tok/s), ale
-  na stream klesá. Výpočet: 55–60 / 3–4 = **14–20 tok/s na stream**.
-- **Plánovací číslo:** **41 tok/s krátký, 32 tok/s dlouhý** — spodní
-  hranice naměřených reportů. Nižší číslo pro dlouhý kontext není rozpor:
-  je to jiný režim. Špičku 79 tok/s nepoužívejte pro kapacitní plánování.
+- **Chat:** 70–100 tok/s je pohodlné čtení bez problému.
+- **Agent:** 100 tok/s na krátkém kontextu je velmi dobré; na dlouhém
+  studeném promptu počítejte s desítkami sekund před prvním tokenem.
+- **Dlouhé dokumenty:** 32k prompt ~17 s, 128k prompt ~73 s jen z
+  prefillu. Prompt cache pomáhá, ale první dotaz je pomalý.
+- **Souběžnost:** 4 souběžné streamy dávaly ~113 tok/s celkem
+  (0.20.6) = ~28 tok/s na stream (výpočet); 16 streamů na Gorgon Halu
+  163 tok/s = ~10 tok/s na stream (výpočet, jiný stroj a verze).
+- **Plánovací číslo:** pro jednoho uživatele berte spodní hranici
+  výrobcem uváděného rozsahu **70 tok/s (próza)** a pro dlouhé studené
+  vstupy tabulku prefillu; 100 tok/s kódu je špička s draftingem, ne
+  univerzální hodnota pro kapacitní plánování.
 
 ## Kde je nejistota
 
-- TTFT je změřené jen pro AMD HIP EP (8–34 s podle délky promptu) a odhaduje
-  se z prefillu u komunitních reportů; chybí pro většinu konfigurací.
-- Reporty nemají jednotný prompt; „decode“ může být měřen po různém prefillu.
-- Teplota, power limit a chlazení nejsou většinou uvedené.
-- Různé verze llama.cpp/Gufo/vLLM mění výsledek i o desítky procent.
+- Chybí nezávislé měření Halogenu 0.24.2 na Strix Halu 128 GB.
+- Na Gorgon Halu 192 GB je jen nezávislý test starší 0.20.7; výrobce
+  Gorgon Halo nejmenuje.
+- TTFT studeného promptu na jednotném vstupu výrobce neudává; tabulka
+  TTFT je výpočet z prefillu.
+- Chybí měření na 128k+ kontextu a při 4+ souběžných uživatelích na
+  aktuální 0.24.2.
+- Teplota, přesný power limit a chlazení nejsou u všech čísel uvedené
+  (výrobce uvádí ~85 W sustained).
 
 ## Co by změnilo závěr
 
-- Nezávislý test se stejnou kvantizací a kontextem.
-- Měření TTFT a prefillu na stejném promptu.
-- Více reportů pro 128k+ kontext.
-- Měření při 4 souběžných uživatelích.
+- Nezávislý test Halogenu 0.24.2 na Strix Halu i Gorgon Halu se stejnou
+  konfigurací (výchozí `v2`).
+- Měření TTFT a prefillu na stejném studeném promptu.
+- Více reportů pro 128k+ kontext a pro 4 souběžné uživatele.
+- Srovnání `v2` a `ht43` na stejné úloze.
 
 ## Zdroje
 
-- [llamaperf — Strix Halo 128GB](https://llamaperf.com/gpu/strix-halo-128gb) —
-  komunitní reporty, konfigurace a čísla.
-- [AMD HIP EP — benchmarky](https://rocm.github.io/hip-ep/docs/benchmarks/) —
-  TTFT a decode Qwen3.8 Flash-Next na Strix Halo (v0.5.3).
-- [GEEKOM — Qwen benchmarky na Strix Halo](https://huggingface.co/Qwen/Qwen3.8-Flash-Next/discussions/78) —
-  32,43 tok/s na krátkém vstupu, 15,45 tok/s na 128K vstupu.
-- [llama.cpp discussion — 1M kontext na Strix Halo](https://github.com/ggml-org/llama.cpp/discussions/30282) —
-  komunitní fork vahpetr, prefill a decode podle hloubky.
-- [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) —
-  parametry a kontext.
-- [vLLM recipe](https://recipes.vllm.ai/Qwen/Qwen3.8-Flash-Next) —
-  konfigurace pro NVIDIA; pro Strix Halo se liší.
-- [llm-kube — Qwen3.8 Flash Next na Strix Halo](https://llmkube.com/docs/labs/qwen38-flash-next-gufo-on-strix-halo) —
-  konkrétní laboratorní setup.
-
+- [Halogen — měření a podmínky (docs/performance.md)](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
+- [Halogen — repozitář, README a dokumentace](https://github.com/peonist-ai/halogen-flash-server)
+- [Halogen — CHANGELOG](https://github.com/peonist-ai/halogen-flash-server/blob/main/CHANGELOG.md)
+- [Petronella Technology Group — benchmarky Ryzen AI Max+ 395 (Gorgon Halo, 21. 11. 2026, Halogen 0.20.7)](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/)
+- [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)

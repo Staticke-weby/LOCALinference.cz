@@ -1,119 +1,96 @@
 ---
-title: "RTX Spark: run Qwen3.8 Flash Next in vLLM"
-description: "From Windows 11 to the first chat on RTX Spark: NVIDIA's NVFP4 model, the Windows ARM64 vLLM build and the verified steps."
-last_verified: 2026-11-06
+title: "RTX Spark first run: Basalt on Windows 11 Arm64"
+description: "From Windows 11 on Arm to the first query on RTX Spark with Basalt: CUDA 13.4+, driver R616+, NVFP4 pack and the limits of unmeasured Windows performance."
+last_verified: 2026-12-26
 ---
 
 RTX Spark is a Windows 11 on Arm machine with 128 GB of unified memory.
-This guide runs **Qwen3.8 Flash Next** on it through **vLLM**, using
-NVIDIA's NVFP4 checkpoint.
+Its reference engine is **[Basalt](/engines/basalt/)** on Windows
+Arm64 (upstream, MIT, version 0.11.0 as of 26 December 2026).
 
-> **What you need:** Windows 11 Arm64, an NVIDIA driver compatible with
-> CUDA 13.4, ARM64 Python 3.13, space for the model (tens of GB) and
-> another 32 GB on NVMe for the PLE cache.
+> **What you need:** Windows 11 Arm64, an NVIDIA driver R616 or newer
+> with CUDA 13.4+, space for the model pack (about 100 GB for the
+> reference Qwen3.8 Flash Next pack plus overhead) and a stable power
+> connection on a notebook.
 
-**Two things up front:**
-
-- **The model is NVIDIA's** — `nvidia/Qwen3.8-Flash-Next-FP4-Local` on
-  Hugging Face, tuned for 128GB GB10 machines.
-- **The vLLM build is community** — `devjeonghwan/vllm-for-rtx-spark`
-  ships an ARM64 vLLM wheel with MTP and CUDA graphs. It is not an
-  official Windows build from vLLM or NVIDIA. The numbers below are the
-  author's, not ours.
+**Read this first:** Basalt officially supports Windows on Arm64 for
+RTX Spark (N1X, `sm_121`) from version 0.7.2. However, as of
+**26 December 2026 there is no upstream community run of Qwen3.8 Flash
+Next on RTX Spark** in the Basalt repository, and the maintainers say
+Windows quality has not been measured. **Performance data for this
+combination is therefore not yet available.** Numbers from forks or
+community builds are a different engine and are not used in this
+catalogue.
 
 ## Step 1: Windows, driver and memory
 
-Complete Windows Update, install the RTX Spark driver from
+Complete Windows Update, install the RTX Spark driver R616+ from
 [nvidia.com/drivers](https://www.nvidia.com/en-us/drivers/) and reboot.
 
 ```powershell
 nvidia-smi
 ```
 
-You should see **RTX Spark N1X** and a driver version. If not, check that
-you installed the Arm64 driver, not x64.
+You should see **RTX Spark N1X** and a driver version. If not, check
+that you installed the Arm64 driver, not x64.
 
-Then set **96 GB of dedicated GPU memory**, which leaves about 32 GB for
-Windows.
+Windows splits the 128 GB unified pool into GPU-dedicated memory and
+system memory. Set the GPU share according to the Basalt Windows
+documentation and leave enough for Windows; do not assume the full
+128 GB is available to the model.
 
-**Increase the paging file.** CUDA allocations on Windows go through
-system commit, so a small pagefile causes OOM even with free GPU memory:
-*Advanced system settings → Performance → Settings → Advanced → Virtual
-memory → Change*, turn off automatic management, pick the NVMe drive and
-set **Initial 98304 MB**, **Maximum 131072 MB**. Reboot.
+## Step 2: install Basalt for Windows Arm64
 
-## Step 2: Install vLLM for Windows ARM64
+Download the **Windows Arm64** archive (`windows-arm64`) from
+[Basalt releases](https://github.com/jesdga95/basalt/releases) and
+extract it to a short path. The Windows build needs the CUDA 13 cuBLAS
+DLLs next to `basalt.exe`; the release notes list the exact files and
+layout.
 
-1. Download the **Windows ARM64 ZIP** from
-   [releases](https://github.com/devjeonghwan/vllm-for-rtx-spark/releases).
-2. Extract it to a short path, for example `C:\vllm-spark`.
-3. In PowerShell in that folder:
-
-```powershell
-.\scripts\install.ps1 -Python python
-```
-
-The script creates `.venv` and installs the bundled vLLM wheel; PyTorch
-and FlashAttention come from NVIDIA. It takes several minutes.
-
-## Step 3: Download NVIDIA's model
-
-The checkpoint is `nvidia/Qwen3.8-Flash-Next-FP4-Local`. You need the
-`hf` tool from `huggingface_hub`:
+In PowerShell in that folder, set up the environment and run the
+check:
 
 ```powershell
-python -m pip install -U huggingface_hub
-hf download nvidia/Qwen3.8-Flash-Next-FP4-Local --local-dir C:\models\Qwen3.8-Flash-Next-FP4-Local
+uv sync
+.\basalt.exe doctor
 ```
 
-It is tens of GB. Set `HF_HOME` to another drive first if you need to.
+`basalt.exe doctor` must see the N1X GPU and CUDA 13.4+. If it reports a
+CPU fallback or an old driver, fix that before downloading weights.
 
-## Step 4: Start the server
+## Step 3: download the reference pack
 
-```powershell
-.\.venv\Scripts\vllm.exe serve C:\models\Qwen3.8-Flash-Next-FP4-Local `
-  --config configs\qwen3.8-flash-next\gpu-96gb-draft-kv-bf16.yaml
-```
+The reference pack for **Qwen3.8 Flash Next** is
+`Qwen3.8-Flash-Next` in `NVFP4-DQ6_K`, with `--kv int8`, the default
+MTP drafter and thinking off. Use the Hugging Face download reference
+and `basalt_config.json` from the Basalt documentation. The pack is
+about 101 GB; set `HF_HOME` to another drive first if you need to.
 
-The config assumes **96 GB of GPU memory**, MTP speculative decoding,
-CUDA graphs, a **409,600-token context** and up to **16 concurrent
-requests**.
+## Step 4: start the server
 
-The first start prepares the PLE cache and can take several minutes. The
-server then listens on `http://127.0.0.1:8000`.
-
-Other memory profiles:
-
-| GPU | KV budget | Profile |
-|---|---|---|
-| 90 GB | 12 GB | `gpu-90gb-draft-kv-bf16.yaml` |
-| 96 GB | 18 GB | `gpu-96gb-draft-kv-bf16.yaml` (default) |
-| 108 GB | 27 GB | `gpu-108gb-draft-kv-bf16.yaml` (experimental) |
-
-## Step 5: Check the API
+Start `.\basalt.exe serve` with your configuration file. The first start
+loads the pack and can take several minutes. Then check the
+OpenAI-compatible API:
 
 ```powershell
 curl.exe http://127.0.0.1:8000/v1/models
 ```
 
-The response must list `Qwen/Qwen3.8-Flash-Next`. Then try a chat:
+If your configuration uses another port, replace it. Try a chat
+completion and confirm the model answers before connecting a client.
 
-```powershell
-'{"model":"Qwen/Qwen3.8-Flash-Next","messages":[{"role":"user","content":"Answer in one sentence."}]}' `
-  | curl.exe http://127.0.0.1:8000/v1/chat/completions -H 'Content-Type: application/json' --data-binary '@-'
-```
+## Step 5: share it on the network
 
-## Step 6: Share it on the network
+Bind the server to localhost by default. To share it, allow the port
+through Windows Firewall and **add authentication** — a raw engine
+endpoint should not be open on the LAN. Point clients at
+`http://machine-address:<port>/v1`.
 
-The server listens on `127.0.0.1` by default. To share it, add
-`--host 0.0.0.0`, open port 8000 and **add authentication** — the default
-vLLM server has none. Point clients at `http://machine-address:8000/v1`
-with model `Qwen/Qwen3.8-Flash-Next`.
+## Step 6: what next
 
-## Step 7: What next
-
-- **Open WebUI** or **LM Studio** as a chat front end over the OpenAI API.
-- **OpenCode / OpenClaw** for agentic coding.
+- **Open WebUI** or another OpenAI-compatible chat front end over the
+  API.
+- **OpenCode / pi / omp** for agentic coding.
 - **Task Scheduler** to start the server at login.
 - **Monitoring** — `nvidia-smi`, Task Manager, temperatures, power.
 
@@ -122,24 +99,23 @@ with model `Qwen/Qwen3.8-Flash-Next`.
 | Symptom | Check |
 |---|---|
 | `nvidia-smi` shows nothing | Arm64 driver, Windows Update, reboot |
-| `install.ps1` fails | Arm64 Python 3.13, not x64; short path without spaces |
-| `vllm.exe` missing | install did not finish; run the script again |
-| CUDA OOM with free GPU | pagefile too small — 98304/131072 MB |
-| Model load is slow | normal; the first start fills the PLE cache |
-| Port 8000 in use | add `--port 8001` |
-| Slow on a laptop | plug in, check the 96 GB allocation and throttling |
+| `basalt.exe doctor` does not see CUDA | driver R616+, CUDA 13.4+, Windows Arm64 build |
+| CUDA out of memory with free GPU | Windows pagefile / commit limit and GPU memory split |
+| Model load is slow | normal; first load reads the full pack from disk |
+| Port in use | change the port in the configuration |
+| Slow on a laptop | plug in, check power mode, memory split and throttling |
 
 ## Where next
 
 - [RTX Spark notebook](/devices/rtx-spark-notebook/) — specs and price.
 - [RTX Spark mini](/devices/rtx-spark-mini/) — desktop variant.
+- [Basalt](/engines/basalt/) — engine, licence and supported models.
 - [Model](/models/qwen3-8-flash-next/) — context and limits.
 
 ## Sources
 
-- [nvidia/Qwen3.8-Flash-Next-FP4-Local — model card](https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local)
-- [devjeonghwan/vllm-for-rtx-spark — README and configs](https://github.com/devjeonghwan/vllm-for-rtx-spark)
-- [NVIDIA forum — native vLLM on RTX Spark, 70.44 tok/s](https://forums.developer.nvidia.com/t/native-vllm-on-rtx-spark-windows-arm64-2x-faster-than-nvidias-llama-cpp-recipe/387530)
-- [NVIDIA forum — CUDA allocations and system commit](https://forums.developer.nvidia.com/t/rtx-spark-on-windows-cuda-allocations-consume-system-commit-even-with-96-gib-dedicated-gpu-memory/386453)
-- [NVIDIA Local AI Inference Recipes — RTX Spark (llama.cpp)](https://nvidia.github.io/local-ai-inference-recipes/hardware/rtx-spark/index.html)
+- [Basalt — repository and documentation](https://github.com/jesdga95/basalt)
+- [Basalt — releases](https://github.com/jesdga95/basalt/releases)
+- [Basalt — Arm64 documentation](https://github.com/jesdga95/basalt/blob/main/docs/arm64.md)
+- [Basalt — platforms](https://github.com/jesdga95/basalt/blob/main/docs/platforms.md)
 - [NVIDIA RTX Spark — Getting Started](https://forums.developer.nvidia.com/t/rtx-spark-getting-started-with-development/385976)

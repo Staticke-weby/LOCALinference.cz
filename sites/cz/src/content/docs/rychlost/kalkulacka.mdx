@@ -1,7 +1,7 @@
 ---
 title: "Kalkulačka: jak dlouho počkáte na odpověď"
-description: "Kolik sekund trvá přečtení dokumentu a generování odpovědi na 128GB boxu. Tabulka scénářů vychází z veřejných měření, ne z odhadu."
-last_verified: 2026-11-04
+description: "Kolik sekund trvá přečtení dokumentu a generování odpovědi na 128GB boxu. Tabulka scénářů vychází z měření Halogenu, ne z odhadu."
+last_verified: 2026-12-26
 sidebar:
   label: Kalkulačka
   order: 2
@@ -10,46 +10,52 @@ sidebar:
 Kolik budete čekat, závisí na dvou věcech: jak dlouhé je zadání
 ([prefill](/slovnik/vykon/prefill/)) a jak dlouhá je odpověď
 ([decode](/slovnik/vykon/decode/)). Následující tabulka je **výpočet**
-z veřejně naměřených rozsahů na Strix Halo 128 GB, ne naše měření.
+z výrobcem publikovaných měření Halogenu na Strix Halo 128 GB (0.20.7),
+ne naše měření.
 
 ## Jak číst tabulku
 
 - **TTFT** je čekání na první token.
 - **Celkem** je TTFT plus generování odpovědi o 300 tokenech.
-- Počítáno s prefill 0,8–2,4 tis. tok/s a decode 32–42 tok/s
-  (dlouhý kontext).
+- Počítáno s prefill 1 983 / 1 876 / 1 796 tok/s na 8k / 32k / 131k
+  (cold, `sweep`) a decode 70 tok/s pro prózu (100 kód) na výchozím
+  `v2` checkpointu. Pro dlouhý kontext 131k je doporučený provozní bod
+  128k, ne maximum 262k.
 
 ## Scénáře
 
 | Zadání | Odpověď | TTFT | Celkem |
 |---|---|---|---|
-| 1 000 tokenů (e-mail) | 300 tokenů | 0,4–1,3 s | 8–11 s |
-| 8 000 tokenů (článek) | 300 tokenů | 3–10 s | 11–18 s |
-| 32 000 tokenů (smlouva) | 300 tokenů | 13–40 s | 21–48 s |
-| 128 000 tokenů (kniha) | 300 tokenů | 53–160 s | 61–168 s |
+| 1 000 tokenů (e-mail) | 300 tokenů | ~0,5 s | ~5 s |
+| 8 000 tokenů (článek) | 300 tokenů | ~4 s | ~8 s |
+| 32 000 tokenů (smlouva) | 300 tokenů | ~17 s | ~21 s |
+| 128 000 tokenů (kniha) | 300 tokenů | ~71 s | ~75 s |
 
-Čísla jsou orientační. Skutečnost ovlivní kvantizace, engine,
-[MTP](/slovnik/software/mtp/) a to, jestli model zrovna něco nepočítá
-pro někoho jiného.
+Čísla jsou orientační **výpočet** pro dospělou prózu na referenční
+sestavě platformy. Skutečnost ovlivní balík, [MTP](/slovnik/software/mtp/),
+teplota a to, jestli model zrovna něco nepočítá pro někoho jiného.
 
 ## Co z tabulky plyne
 
 - **Do 8k kontextu** je práce plynulá.
-- **32k** už znamená půl minuty čekání — načíst jednou, ne opakovaně.
+- **32k** už znamená desítky sekund čekání — načíst jednou, ne opakovaně.
 - **128k** je dávková úloha, ne interaktivní chat.
 - **Delší odpověď** prodlužuje hlavně decode, ne TTFT.
 
-Pro jiná zařízení veřejná měření nemáme — bez nich by tabulka
-byla odhad, a ten na web nepatří.
+Čísla platí pro Halogen na Strix Halo; pro jiná zařízení a enginy
+(Basalt na DGX Spark, oMLX na Macu) se dívejte na jejich stránky a
+[měření](/zdroje/mereni/). Čísla různých enginů se nemíchají.
 
 ## Kudy dál
 
 - [Co je TTFT](/slovnik/vykon/ttft/) — co čekání znamená.
 - [Co je prefill](/slovnik/vykon/prefill/) — proč roste s délkou.
 - [Co je kontext](/slovnik/pamet/kontext/) — maximum není cíl.
-- [Datová karta](/data/qwen3-8-flash-next-strix-halo/) — zdroj čísel.
+- [Halogen](/enginy/halogen/) — referenční engine a jeho měření.
+- [Všechna měření](/zdroje/mereni/) — zdroj čísel.
 
 ## Zdroje
 
-- [Datová karta: Qwen3.8 Flash Next na Strix Halo](/data/qwen3-8-flash-next-strix-halo/)
+- [Halogen — výkonové parametry](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
+- [Strix Halo — zařízení](/zarizeni/strix-halo/)
 - [Roofline](/rychlost/roofline/) — výpočet stropu.

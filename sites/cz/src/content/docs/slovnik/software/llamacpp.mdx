@@ -1,7 +1,7 @@
 ---
-title: "llama.cpp: co to je a proč stačí na jednoho uživatele"
-description: "llama.cpp je nejjednodušší cesta k lokálnímu modelu. Vysvětlíme, co umí, jak souvisí s GGUF, kdy ho vyměnit za vLLM a jaké má limity na 128 GB."
-last_verified: 2026-11-04
+title: "llama.cpp: co to je a proč není referenční engine webu"
+description: "llama.cpp je program, který načte GGUF model a odpovídá na dotazy. Vysvětlíme, co umí, jak souvisí s GGUF a proč od 26. 12. 2026 není referenční engine katalogu."
+last_verified: 2026-12-26
 sidebar:
   label: llama.cpp
   order: 4
@@ -10,6 +10,13 @@ sidebar:
 **llama.cpp** je program, který načte model a odpovídá na dotazy.
 Vznikl proto, aby šel model spustit i na běžném počítači bez datacentrové
 grafiky — a právě proto je nejčastější první zkušenost s lokální AI.
+
+> **Není referenční engine webu.** Od 26. 12. 2026 mají platformy
+> katalogu vlastní referenční enginy: [Basalt](/enginy/basalt/) pro
+> NVIDIA, [Halogen](/enginy/halogen/) pro AMD gfx1151 a
+> [oMLX](/enginy/omlx/) pro Apple Silicon. llama.cpp je jiná cesta
+> (a pro Windows na Strix Halo jen komunitní, nererfenční možnost);
+> jeho čísla se do katalogu nepřenášejí.
 
 ## K čemu to je
 
@@ -24,32 +31,34 @@ Výhody:
 - **GGUF kvantizace** dovolí stlačit model tak, aby se vešel do 128 GB.
 - **Vision** přes samostatný `mmproj` soubor.
 
-## Kde ho v katalogu potkáte
+## Kde se s ním setkáte
 
-- **Strix Halo** — llama.cpp je hlavní cesta (Vulkan na Windows,
-  ROCm na Linuxu).
-- **RTX Spark** — CUDA backend na Windows.
-- **DGX Spark** — funguje, ale na produkční provoz se používá vLLM.
+- **Starší návody a komunitní měření** — většina historických čísel
+  na webu pocházela z llama.cpp.
+- **Komunitní cesty mimo referenční enginy** — např. Windows na Strix
+  Halo (Vulkan/ROCm) nebo experimenty s jinými modely.
+- **Pro platformy katalogu ale platí:** DGX Spark a RTX Spark →
+  Basalt, Strix/Gorgon Halo → Halogen (nativní Linux), Mac → oMLX.
 
 ## Kde má strop
 
-- **Jeden uživatel.** llama.cpp nemá frontu jako vLLM; při víc lidech
-  se dotazy řadí za sebou.
+- **Jeden uživatel.** llama.cpp nemá frontu jako serverové enginy; při
+  víc lidech se dotazy řadí za sebou.
 - **Méně nástrojů** pro správu, logování a monitoring.
-- **Výkon závisí na backendu.** Vulkan na Steamu je jiná liga než CUDA.
-
-Pro 1–4 lidi, kteří si občas napíšou, je to správná volba. Pro tým,
-který používá model celý den, je lepší server.
+- **Výkon závisí na backendu** a na patchích pro konkrétní čip.
+- **Balíky nejsou referenční:** GGUF kvantizace nejsou to, co používá
+  Basalt (NVFP4-DQ6_K), Halogen (`.hgn` v2) ani oMLX (oQ4e-mtp).
 
 ## Kudy dál
 
-- [Co je vLLM](/slovnik/software/vllm/) — server pro víc uživatelů.
+- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
+- [Co je GGUF](/slovnik/software/gguf/) — formát, který llama.cpp čte.
 - [Co je CUDA](/slovnik/software/cuda/) — proč záleží na backendu.
-- [Návod pro Strix Halo](/navody/strix-halo/) — llama.cpp krok za krokem.
+- [Metodika](/o-webu/metodika/) — proč čísla vážeme na engine a verzi.
 - [Slovník](/slovnik/) — všechny pojmy na jednom místě.
 
 ## Zdroje
 
 - [GitHub — llama.cpp](https://github.com/ggml-org/llama.cpp)
 - [llama.cpp — build dokumentace](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md)
-- [llamaperf — měření na 128GB strojích](https://llamaperf.com/gpu/strix-halo-128gb)
+- [Metodika](/o-webu/metodika/)

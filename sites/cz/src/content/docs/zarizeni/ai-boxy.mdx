@@ -1,7 +1,7 @@
 ---
 title: "Co je AI box a kdy se vyplatí"
 description: "AI box je hotový stolní počítač s velkou unified pamětí pro lokální model. Vysvětlíme, jak funguje, co u něj rozhoduje a kdy stačí notebook."
-last_verified: 2026-11-04
+last_verified: 2026-12-26
 sidebar:
   order: 0
 ---
@@ -27,8 +27,12 @@ běžnou grafiku nevešel.
 - **[Propustnost paměti](/slovnik/vykon/propustnost-pameti/)** —
   určuje [decode](/slovnik/vykon/decode/), tedy tok/s.
 - **Chlazení** — rozhoduje o tom, jestli výkon drží i po hodině.
-- **Systém a software** — Windows 11, Linux, DGX OS; podle toho, co
-  na stroji chcete provozovat.
+- **Systém a software** — Windows 11, Linux, DGX OS nebo macOS; podle
+  toho, co na stroji chcete provozovat.
+- **Referenční engine platformy** — [Basalt](/enginy/basalt/) na NVIDIA,
+  [Halogen](/enginy/halogen/) na AMD gfx1151 (jen nativní Linux),
+  [oMLX](/enginy/omlx/) na Apple Silicon. Čísla v katalogu jsou jen
+  z něj.
 - **[Power limit](/slovnik/provoz/power-limit/)** — nižší příkon
   znamená méně hluku, ale i méně tok/s.
 
@@ -52,18 +56,24 @@ přenášet, box je lepší volba. Rozdíly jsou v
 - **Souběžnost.** Jeden box obslouží jednotky uživatelů, ne desítky.
 - **Prefill.** Dlouhý dokument se načítá déle než u velkých GPU.
 - **Upgrady.** Paměť je připájená; co koupíte, to máte.
+- **Windows u AMD.** Halogen je jen nativní Linux (ne WSL2); Strix Halo
+  a Gorgon Halo na Windows referenční cestu nemají.
 
 ## Které AI boxy máme v katalogu
 
-- [DGX Spark](/zarizeni/dgx-spark/) — CUDA, DGX OS, 273 GB/s.
-- [Strix Halo](/zarizeni/strix-halo/) — nejlevnější cesta, Windows nebo Linux.
-- [Gorgon Halo 192 GB](/zarizeni/gorgon-halo/) — prostor pro Q38FN, ne pro obří modely.
-- [RTX Spark mini](/zarizeni/rtx-spark-mini/) — Windows 11 a CUDA.
-- [Mac Studio](/zarizeni/mac-studio/) — macOS, MLX, 546 GB/s.
+- [DGX Spark](/zarizeni/dgx-spark/) — Basalt, CUDA, DGX OS, 273 GB/s.
+- [RTX Spark mini](/zarizeni/rtx-spark-mini/) — Basalt na Windows 11
+  Arm64, CUDA, 300 GB/s.
+- [Strix Halo](/zarizeni/strix-halo/) — Halogen, nativní Linux,
+  nejlevnější cesta (Windows mimo referenční cestu).
+- [Gorgon Halo 192 GB](/zarizeni/gorgon-halo/) — Halogen, 192 GB pro
+  delší kontext a víc souběžných požadavků, ne pro obří modely.
+- [Mac Studio](/zarizeni/mac-studio/) — oMLX, macOS, 614 GB/s.
 
 ## Kudy dál
 
 - [Srovnání zařízení](/zarizeni/srovnani/) — všechny 128GB stroje.
+- [Enginy](/enginy/) — Basalt, Halogen a oMLX.
 - [Co je AI notebook](/zarizeni/ai-notebooky/) — přenosná varianta.
 - [Co je unified memory](/slovnik/pamet/unified-memory/) — proč to funguje.
 - [Kolik uživatelů zvládne box](/vyber/kolik-uzivatelu/) — kapacita.
@@ -72,5 +82,7 @@ přenášet, box je lepší volba. Rozdíly jsou v
 
 - [NVIDIA — DGX Spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/)
 - [AMD — Ryzen AI Max+ 395](https://www.amd.com/en/products/processors/laptop/ryzen/ai-300-series/amd-ryzen-ai-max-plus-395.html)
+- [Basalt — repozitář](https://github.com/jesdga95/basalt)
+- [Halogen — repozitář](https://github.com/peonist-ai/halogen-flash-server)
+- [oMLX — repozitář](https://github.com/jundot/omlx)
 - [Metodika](/o-webu/metodika/) — jak čteme data.
-

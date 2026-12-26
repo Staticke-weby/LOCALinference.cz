@@ -1,23 +1,24 @@
 ---
 title: "MLX: jak běží lokální AI na Apple Silicon"
-description: "MLX je Apple framework pro modely na M čipech. Vysvětlíme, jak funguje, kolik paměti potřebuje Qwen3.8 a kde je limit."
-last_verified: 2026-11-10
+description: "MLX je Apple framework pro modely na M čipech. Vysvětlíme, jak funguje, kolik paměti potřebuje Qwen3.8 a že referenčním enginem webu na Macu je oMLX."
+last_verified: 2026-12-26
 sidebar:
   label: MLX
   order: 30
 ---
 
 **MLX** je framework Applu pro strojové učení na Apple Silicon.
-Na Macu je to nativní cesta k lokálnímu modelu: využívá unified
+Na Macu je to nativní základ k lokálnímu modelu: využívá unified
 memory, Metal a optimalizace pro čipy M. Pro Qwen3.8 Flash Next
 znamená hlavně možnost běžet na Mac Studio nebo MacBook Pro
 s 128 GB.
 
 ## Rychlá odpověď
 
-- **MLX = Apple runtime**, ne model.
+- **MLX = Apple runtime**, ne model ani hotový server.
+- **Referenční engine webu pro Apple Silicon je [oMLX](/enginy/omlx/)**
+  (0.8.9, Apache-2.0, macOS 15+), postavený na MLX.
 - **Využívá unified memory** a Metal.
-- **Qwen3.8 v MLX 4bit** má zhruba 88 GB.
 - **Je jen pro Apple Silicon**; na NVIDIA/AMD neběží.
 
 ## Jak funguje
@@ -28,22 +29,25 @@ Výhoda je unified memory: model nemusí kopírovat mezi CPU a GPU.
 
 ## Na 128 GB Macu
 
-| Model | Paměť | Zařízení |
-|---|---:|---|
-| Qwen3.8 Flash Next MLX 4bit | ~88 GB | Mac Studio, MacBook Pro |
-| Menší modely | jednotky GB | i méně paměti |
+Referenční balík oMLX je **`Qwen3.8-Flash-Next-oQ4e-mtp`** —
+4bit, 4,785 bpw včetně n-gram tabulky, 100,275 GiB (107,67 GB).
+`oQ4h` (trellis, jen oMLX, mírně pomalejší decode) a `oQ5e` (vyšší
+kvalita a nároky) jsou jen alternativy.
 
-Po načtení zbyde místo na kontext a systém. U 128 GB je to použitelné
-pro jednoho uživatele; u delšího kontextu sledujte KV cache.
+Po načtení zbyde místo na kontext a systém. U 128 GB je to těsné:
+systémový peak dosahuje až ~115 GB z 128 GB. Sledujte KV cache a délku
+kontextu.
 
 ## Software
 
 - **MLX** — základní framework.
-- **mlx-lm** — inference a server.
-- **oMLX** — komunitní benchmarky a nástroje.
-- **llama.cpp s Metalem** — alternativa.
+- **oMLX** — referenční engine platformy (server a API na `:8000`,
+  správce paměti, MTP).
+- **mlx-lm / mlx-vlm** — knihovny, které oMLX a ekosystém používají.
+- **Starší/alternativní cesty** (llama.cpp s Metalem, Ollama) — nejsou
+  referenční engine webu.
 
-## Kdy MLX
+## Kdy MLX (a oMLX)
 
 - Máte Mac Studio nebo MacBook Pro.
 - Chcete ticho a nízkou spotřebu.
@@ -53,9 +57,8 @@ pro jednoho uživatele; u delšího kontextu sledujte KV cache.
 ## Kdy ne
 
 - Potřebujete CUDA.
-- Chcete vLLM a OpenAI API.
 - Provozujete tým 20 lidí.
-- Potřebujete NVFP4.
+- Potřebujete NVFP4 (Mac má vlastní oQ/MLX kvantizace).
 
 ## Kde je limit
 
@@ -67,16 +70,18 @@ pro jednoho uživatele; u delšího kontextu sledujte KV cache.
 
 ## Kudy dál
 
+- [oMLX](/enginy/omlx/) — referenční engine pro Mac.
 - [Mac Studio](/zarizeni/mac-studio/) — box.
 - [MacBook Pro](/zarizeni/macbook-pro/) — notebook.
 - [Unified memory](/slovnik/pamet/unified-memory/) — paměť.
 - [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — model.
-- [Ollama](/slovnik/software/ollama/) — alternativa.
 - [Kontext](/slovnik/pamet/kontext/) — dlouhý text.
 
 ## Zdroje
 
+- [oMLX — GitHub (jundot/omlx)](https://github.com/jundot/omlx)
+- [oMLX — oQ kvantizace](https://github.com/jundot/omlx/blob/main/docs/oQ_Quantization.md)
+- [oMLX — benchmarky](https://omlx.ai/benchmarks/performance)
 - [Apple — MLX dokumentace](https://ml-explore.github.io/mlx/)
 - [MLX — GitHub](https://github.com/ml-explore/mlx)
-- [mlx-lm — GitHub](https://github.com/ml-explore/mlx-lm)
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)

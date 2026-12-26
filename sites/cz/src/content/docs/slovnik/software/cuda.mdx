@@ -1,7 +1,7 @@
 ---
 title: "CUDA: co to je a proč na ní u lokální AI záleží"
-description: "CUDA je NVIDIA platforma pro výpočty na GPU. Vysvětlíme, co znamená pro Qwen3.8 Flash Next, kde ji potkáte a kdy se bez ní obejdete."
-last_verified: 2026-11-10
+description: "CUDA je NVIDIA platforma pro výpočty na GPU. Vysvětlíme, co znamená pro Qwen3.8 Flash Next, kde ji potkáte a proč je na ní postavený referenční Basalt."
+last_verified: 2026-12-26
 sidebar:
   label: CUDA
   order: 1
@@ -16,10 +16,11 @@ a open-source projektů. Když se řekne „ten stroj má CUDA“, znamená to,
 
 - **CUDA = ekosystém NVIDIA.** Zahrnuje ovladače, toolkit a knihovny
   pro výpočty na GPU.
-- **Pro lokální AI je důležitá proto**, že na ní běží vLLM, llama.cpp,
-  FlashAttention i NVFP4.
+- **Pro lokální AI je důležitá proto**, že na ní stojí referenční
+  [Basalt](/enginy/basalt/), NVFP4 a FlashAttention.
 - **Není to záruka rychlosti.** O tok/s rozhoduje propustnost paměti
-  a software, ne logo. Na Strix Halo běží model bez CUDA.
+  a software, ne logo. Na Strix Halo je referenční Halogen nad ROCm,
+  na Macu oMLX nad Metal.
 
 ## K čemu to je
 
@@ -29,12 +30,13 @@ cuBLAS nebo FlashAttention ho spustí na GPU.
 
 Pro lokální AI to znamená tři věci:
 
-- **vLLM** a **llama.cpp** mají CUDA backend, takže model běží na GPU,
-  ne na procesoru.
-- **Kvantizace NVFP4** je na CUDA strojích nativní — Qwen3.8 Flash Next
-  se na DGX Spark vejde do 128 GB i s rezervou na kontext.
+- **Basalt** má CUDA backend, takže model běží na GPU, ne na procesoru.
+- **Kvantizace NVFP4** (`NVFP4-DQ6_K`) je na CUDA strojích nativní —
+  Qwen3.8 Flash Next se na DGX Spark vejde do 128 GB i s rezervou
+  na kontext.
 - **Nové nástroje** vycházejí nejdřív pro CUDA. Podpora AMD nebo Applu
-  přichází později a bývá méně úplná.
+  přichází později a bývá méně úplná (na AMD je referenční Halogen,
+  na Macu oMLX).
 
 ## CUDA, ROCm, Metal a Vulkan
 
@@ -42,29 +44,28 @@ Pro lokální AI to znamená tři věci:
 |---|---|---|---|
 | **CUDA** | NVIDIA | nejvyšší | Windows ARM64 je novinka |
 | **ROCm** | AMD | střední | prefill, knihovny, verze |
-| **Metal** | Apple | střední | MLX, méně nástrojů |
+| **Metal** | Apple | střední | MLX / oMLX, méně nástrojů |
 | **Vulkan** | AMD, Intel, NVIDIA | nižší | méně optimalizací |
 
 Rozdíl není v tom, že by CUDA byla „rychlejší“. Rozdíl je v tom, že na
 CUDA stroji je hotový recept, který funguje, a při problému najdete
-odpověď. Na Strix Halo je potřeba počítat s tím, že některé věci
-půjdou přes Vulkan a některé vůbec.
+odpověď. Na Strix Halo je potřeba nativní Linux s Halogenem; starší
+cesty přes Vulkan nejsou referenční.
 
 ## Kde ji v katalogu potkáte
 
-- **DGX Spark** — GB10 Grace Blackwell, CUDA, DGX OS.
-- **RTX Spark mini a notebook** — Blackwell RTX, CUDA na Windows.
-- **Strix Halo** — CUDA nemá, používá [ROCm](/slovnik/software/rocm/)
-  a Vulkan.
-- **Mac** — CUDA nemá, používá Metal a MLX.
+- **DGX Spark** — GB10 Grace Blackwell, CUDA, DGX OS, referenční Basalt.
+- **RTX Spark mini a notebook** — Blackwell RTX, CUDA na Windows Arm64,
+  referenční Basalt (CUDA 13.4+ / R616).
+- **Strix Halo** — CUDA nemá, referenční je [Halogen](/enginy/halogen/)
+  nad [ROCm](/slovnik/software/rocm/).
+- **Mac** — CUDA nemá, referenční je [oMLX](/enginy/omlx/) nad MLX/Metal.
 
 ## Windows on Arm
 
-RTX Spark notebook je Windows on Arm, ne klasický x86. CUDA na Windows
-Arm je v roce 2026 stále **developer preview**: část Python stacku
-potřebuje Arm64 kola a některé nástroje se spouštějí přes komunitní
-porty. Pro vLLM existuje komunitní build, ale není to oficiální
-Windows CUDA jako na x86.
+RTX Spark notebook je Windows on Arm, ne klasický x86. Basalt pro
+Windows Arm64 vyžaduje **CUDA 13.4+ a ovladač R616+** (sm_121) a cuBLAS
+13 DLL; část Python stacku potřebuje Arm64 kola.
 
 To neznamená, že to nefunguje. Znamená to, že počítejte s delším
 nastavením a méně ověřenou cestou. Pro produkci je dnes bezpečnější
@@ -75,15 +76,15 @@ DGX Spark s Linuxem.
 - **CUDA není záruka rychlosti.** O tok/s rozhoduje propustnost paměti
   a počet aktivních parametrů, ne logo na krabici.
 - **CUDA není podmínka pro lokální AI.** Qwen3.8 Flash Next běží
-  i na Strix Halo přes llama.cpp.
+  i na Strix Halo s Halogenem nebo na Macu s oMLX.
 - **CUDA neznamená uzamčení navždy.** Model i váhy jsou přenositelné;
-  mění se jen engine, kterým je spustíte.
+  mění se jen engine a balík, kterým je spustíte.
 - **CUDA není totéž co Tensor Cores.** Tensor Cores jsou hardware;
   CUDA je software, který je používá.
 
 ## Kdy je CUDA rozhodující
 
-- **Produkční vLLM** s OpenAI API a souběžností.
+- **Referenční Basalt** s OpenAI API a souběžností.
 - **NVFP4** a nízká přesnost na Blackwellu.
 - **Více uživatelů** a dávkové zpracování.
 - **Nástroje, které existují jen pro CUDA** — některé knihovny pro
@@ -91,16 +92,15 @@ DGX Spark s Linuxem.
 
 ## Kdy se bez ní obejdete
 
-- **Jeden uživatel** a chat na Strix Halo přes llama.cpp.
-- **Nejnižší cena** — Strix Halo je levnější než CUDA stroje.
-- **Mac** — pokud vám stačí MLX a ekosystém Apple.
+- **Strix Halo s Halogenem** — nejnižší cena za 128 GB.
+- **Mac s oMLX** — pokud vám stačí Apple ekosystém.
 - **Jednoduché generování obrázků** — ComfyUI funguje i na ROCm
   a Vulkanu, i když s většími kompromisy.
 
 ## Kudy dál
 
 - [Co je ROCm](/slovnik/software/rocm/) — alternativa od AMD.
-- [Co je vLLM](/slovnik/software/vllm/) — server, který CUDA používá.
+- [Basalt](/enginy/basalt/) — referenční engine, který CUDA používá.
 - [Co je NVFP4](/slovnik/software/nvfp4/) — formát pro Blackwell.
 - [DGX Spark](/zarizeni/dgx-spark/) — CUDA stroj v katalogu.
 - [Lokální AI na Windows 11](/temata/lokalni-ai-na-windows-11/) — co
@@ -110,5 +110,5 @@ DGX Spark s Linuxem.
 
 - [NVIDIA — CUDA Toolkit documentation](https://docs.nvidia.com/cuda/)
 - [NVIDIA — Windows on Arm porting guide](https://docs.nvidia.com/rtx-spark/rtx-spark-porting-guide/latest/overview.html)
-- [vLLM — CUDA installation](https://docs.vllm.ai/en/latest/getting_started/installation/gpu.html)
-- [llama.cpp — CUDA backend](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md)
+- [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt)
+- [Metodika](/o-webu/metodika/)

@@ -1,7 +1,7 @@
 ---
 title: "Shrnutí českého dokumentu lokálně: postup a limity"
 description: "Jak shrnout českou smlouvu, zprávu nebo zápis lokálním modelem. Postup, prompt, kontrola faktů a volba kontextu na 128 GB."
-last_verified: 2026-11-10
+last_verified: 2026-12-26
 sidebar:
   label: Shrnutí dokumentu
   order: 2
@@ -149,7 +149,9 @@ a projděte je proti dokumentu.
 ## Co k tomu potřebujete
 
 - **Model:** Qwen3.8 Flash Next na 128GB boxu.
-- **Engine:** vLLM na DGX/RTX, llama.cpp na Strix/Mac.
+- **Engine:** referenční engine platformy — [Basalt](/enginy/basalt/)
+  na DGX/RTX Spark, [Halogen](/enginy/halogen/) na Strix/Gorgon Halo,
+  [oMLX](/enginy/omlx/) na Macu.
 - **Kontext:** 32k pro běžné dokumenty, 128k pro delší.
 - **Kontrolu:** člověk, který zná dokument.
 
@@ -175,5 +177,5 @@ a projděte je proti dokumentu.
 
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
 - [Lost in the Middle — arXiv](https://arxiv.org/abs/2307.03172)
-- [vLLM — dokumentace](https://docs.vllm.ai/)
+- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy
 - [Metodika](/o-webu/metodika/)

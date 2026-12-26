@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
 import { z } from 'zod';
-import { dgxSparkOem, generativniModel, historieCen, kurz, mereni, model, rtxMiniOem, rtxNotebookOem, strixHaloOem, tema, zdroj, zarizeni, zmena } from './schema.mjs';
+import { dgxSparkOem, engineZaznam, generativniModel, historieCen, kurz, mereni, model, rtxMiniOem, rtxNotebookOem, strixHaloOem, tema, zdroj, zarizeni, zmena } from './schema.mjs';
 
 const root = process.cwd();
 const dataDir = path.join(root, 'data');
@@ -87,6 +87,7 @@ const strixHaloOemData = readYaml('strix-halo-oem.yaml');
 const temataData = readYaml('temata.yaml');
 const historieData = readYaml('historie-cen.yaml');
 const generativniData = readYaml('generativni-modely.yaml');
+const enginyData = readYaml('enginy.yaml');
 const modelyData = readYaml('modely.yaml');
 const mereniData = readYaml('mereni.yaml');
 const zdrojeData = readYaml('zdroje.yaml');
@@ -94,6 +95,7 @@ const kurzyData = readYaml('kurzy.yaml');
 const zmenyData = readYaml('zmeny.yaml');
 
 const zarizeniList = validate('data/zarizeni.yaml', zarizeni, zarizeniData);
+const enginyList = validate('data/enginy.yaml', engineZaznam, enginyData);
 const dgxSparkOemList = validate('data/dgx-spark-oem.yaml', dgxSparkOem, dgxSparkOemData);
 const rtxNotebookOemList = validate('data/rtx-spark-notebook-oem.yaml', rtxNotebookOem, rtxNotebookOemData);
 const rtxMiniOemList = validate('data/rtx-spark-mini-oem.yaml', rtxMiniOem, rtxMiniOemData);
@@ -107,6 +109,7 @@ const zdrojeList = validate('data/zdroje.yaml', zdroj, zdrojeData);
 const kurzyList = validate('data/kurzy.yaml', kurz, kurzyData);
 const zmenyList = validate('data/zmeny.yaml', zmena, zmenyData);
 
+checkDuplicates('data/enginy.yaml', enginyList);
 checkDuplicates('data/zarizeni.yaml', zarizeniList);
 checkDuplicates('data/dgx-spark-oem.yaml', dgxSparkOemList);
 checkDuplicates('data/rtx-spark-notebook-oem.yaml', rtxNotebookOemList);
@@ -122,6 +125,25 @@ checkDuplicates('data/zmeny.yaml', zmenyList);
 
 const zarizeniIds = new Set(zarizeniList.map((x) => x.id));
 const modelIds = new Set(modelyList.map((x) => x.id));
+const engineIds = new Set(enginyList.map((x) => x.id));
+const zarizeniMap = new Map(zarizeniList.map((x) => [x.id, x]));
+const modelMap = new Map(modelyList.map((x) => [x.id, x]));
+const platformaEngine = { nvidia: 'basalt', 'amd-gfx1151': 'halogen', 'apple-silicon': 'omlx' };
+
+for (const z of zarizeniList) {
+  const ocekavany = platformaEngine[z.platforma];
+  if (!ocekavany) fail(`data/zarizeni.yaml / ${z.id}: neznámá platforma ${z.platforma}`);
+  else if (z.engine !== ocekavany) fail(`data/zarizeni.yaml / ${z.id}: platforma ${z.platforma} musí mít referenční engine ${ocekavany}, má ${z.engine}`);
+  if (!engineIds.has(z.engine)) fail(`data/zarizeni.yaml / ${z.id}: engine ${z.engine} není v data/enginy.yaml`);
+}
+
+for (const e of enginyList) {
+  if (e.platforma && !Object.values(platformaEngine).includes(e.id)) fail(`data/enginy.yaml / ${e.id}: neznámý engine`);
+  for (const z of zarizeniList.filter((x) => x.engine === e.id)) {
+    const ocekavanyPlatforma = Object.entries(platformaEngine).find(([, eng]) => eng === e.id)?.[0];
+    if (ocekavanyPlatforma && z.platforma !== ocekavanyPlatforma) fail(`data/zarizeni.yaml / ${z.id}: platforma neodpovídá enginu ${e.id}`);
+  }
+}
 
 for (const o of dgxSparkOemList) {
   if (o.pamet_gb !== 128) warn(`data/dgx-spark-oem.yaml / ${o.id}: GB10 stroj má obvykle 128 GB`);
@@ -228,6 +250,17 @@ for (const z of zarizeniList) {
 for (const m of mereniList) {
   if (!zarizeniIds.has(m.zarizeni)) fail(`data/mereni.yaml / ${m.id}: neznámé zařízení ${m.zarizeni}`);
   if (!modelIds.has(m.model)) fail(`data/mereni.yaml / ${m.id}: neznámý model ${m.model}`);
+  if (!engineIds.has(m.engine)) fail(`data/mereni.yaml / ${m.id}: neznámý engine ${m.engine}`);
+  const z = zarizeniMap.get(m.zarizeni);
+  if (z && m.engine !== z.engine) {
+    fail(`data/mereni.yaml / ${m.id}: engine ${m.engine} neodpovídá referenčnímu enginu zařízení ${z.id} (${z.engine})`);
+  }
+  const modelZaznam = modelMap.get(m.model);
+  if (modelZaznam) {
+    const maBalik = modelZaznam.baliky.some((b) => b.engine === m.engine);
+    if (!maBalik) fail(`data/mereni.yaml / ${m.id}: model ${m.model} nemá balík pro engine ${m.engine}`);
+    if (modelZaznam.podpora?.[m.engine]?.ano !== true) fail(`data/mereni.yaml / ${m.id}: model ${m.model} nemá podporu engine ${m.engine}`);
+  }
   if (m.typ === 'namereno' && (!m.zdroj || !m.mereno_kym)) {
     fail(`data/mereni.yaml / ${m.id}: naměřené číslo musí mít zdroj a mereno_kym`);
   }
@@ -236,6 +269,15 @@ for (const m of mereniList) {
   }
   if (m.typ === 'vypocet' && !m.normalizace) {
     warn(`data/mereni.yaml / ${m.id}: výpočet by měl mít poznámku, z čeho vychází`);
+  }
+}
+
+for (const z of zarizeniList) {
+  for (const modelZaznam of modelyList) {
+    if (modelZaznam.podpora?.[z.engine]?.ano !== true) continue;
+    if (!mereniList.some((m) => m.zarizeni === z.id && m.model === modelZaznam.id)) {
+      warn(`data/mereni.yaml: chybí měření pro ${z.id} × ${modelZaznam.id} (engine ${z.engine})`);
+    }
   }
 }
 
@@ -290,7 +332,7 @@ for (const u of referenced) {
 }
 
 console.log('');
-console.log(`Data: ${zarizeniList.length} zařízení, ${dgxSparkOemList.length} GB10 OEM SKU, ${rtxNotebookOemList.length} RTX notebook OEM SKU, ${rtxMiniOemList.length} RTX mini OEM SKU, ${strixHaloOemList.length} Strix Halo OEM SKU, ${modelyList.length} modelů, ${mereniList.length} měření, ${zdrojeList.length} zdrojů, ${temataList.length} témat, ${historieList.length} historií cen, ${generativniList.length} generativních modelů, ${zmenyList.length} změn.`);
+console.log(`Data: ${zarizeniList.length} zařízení, ${enginyList.length} referenčních enginů, ${dgxSparkOemList.length} GB10 OEM SKU, ${rtxNotebookOemList.length} RTX notebook OEM SKU, ${rtxMiniOemList.length} RTX mini OEM SKU, ${strixHaloOemList.length} Strix Halo OEM SKU, ${modelyList.length} modelů, ${mereniList.length} měření, ${zdrojeList.length} zdrojů, ${temataList.length} témat, ${historieList.length} historií cen, ${generativniList.length} generativních modelů, ${zmenyList.length} změn.`);
 if (errors === 0) console.log(`✓ Data jsou v pořádku (${warnings} varování).`);
 else console.error(`✗ ${errors} chyb, ${warnings} varování.`);
 

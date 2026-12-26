@@ -1,7 +1,7 @@
 ---
 title: "Co nevíme: mezery v datech o lokální AI"
-description: "Veřejný seznam toho, co u lokálních modelů a zařízení chybí: TTFT, prefill, dlouhý kontext, souběžnost a české testy."
-last_verified: 2026-11-05
+description: "Veřejný seznam toho, co u lokálních modelů a referenčních enginů chybí: Basalt 0.11 na DGX Spark, RTX Spark bez měření, Halogen 0.24.2, oMLX referenční balík."
+last_verified: 2026-12-26
 sidebar:
   order: 2
 ---
@@ -14,15 +14,27 @@ zařízení a chuť měřit, tady je přesně vidět, co by pomohlo.
 > web, který má na všechno jedno číslo. A čtenář vidí, kde je závěr pevný
 > a kde stojí na výpočtu.
 
+## Mezery referenčních enginů (26. 12. 2026)
+
+Od přechodu na tři referenční enginy (Basalt / Halogen / oMLX) jsou
+největší mezery tyto:
+
+| Oblast | Co chybí | Proč to vadí | Priorita |
+|---|---|---|---|
+| **Basalt 0.11.0 na DGX Spark** | aktuální měření Qwen3.8 Flash Next | stávající komunitní běhy jsou z v0.6.1/0.6.2, verze mění výkon | vysoká |
+| **Basalt na RTX Spark mini/notebook** | upstream komunitní běh Qwen3.8 FN | čísla forků nejsou referenční data | vysoká |
+| **Halogen 0.24.2 na Strix Halo** | potvrzení výrobních čísel | publikovaná čísla jsou z 0.20.7 | vysoká |
+| **Halogen 0.24.2 na Gorgon Halo** | nezávislé měření | dostupný je jen test 0.20.7 (Petronella) | střední |
+| **oMLX referenční balík `oQ4e-mtp`** | změřená matice metrik na M5 Max 128 GB | bez zvoleného balíku se čísla hýbou 60–113 tok/s | vysoká |
+| **Další modely** | Qwen4-35B-A3B, Qwen3.8-27B na všech platformách | katalog je multi-modelový | střední |
+| **TTFT / souběžnost / 128k** | jednotná matice pro Basalt, Halogen, oMLX | chybí decode @128k a agregát při 4 streamech | střední |
+
 ## Hlavní mezery v datech o lokální AI
 
 | Oblast | Co chybí | Proč to vadí | Priorita |
 |---|---|---|---|
-| **DGX Spark** | TTFT a prefill pro Qwen3.8 Flash Next | bez nich nelze hodnotit interaktivní kvalitu | vysoká |
-| **Strix Halo** | TTFT na jednotném promptu | prefill se v reportech měří různě | vysoká |
-| **RTX Spark mini/notebook** | nezávislá měření | výrobcem udávaná čísla nestačí | střední |
 | **Souběžnost 4+** | agregát a tok/s na stream | většina reportů je single-stream | vysoká |
-| **Dlouhý kontext** | 128k, 262k | maximum v datasheetu nic neříká o praxi | vysoká |
+| **Dlouhý kontext** | 128k, 262k v jednotné matici | maximum v datasheetu nic neříká o praxi | vysoká |
 | **Kvalita na 128k** | české a retrieval testy pro Qwen3.8 | benchmarky jsou anglické a značně závisí na úloze | vysoká |
 | **Čeština** | srovnávací testy na českých úlohách | benchmarky v angličtině neřeknou vše | vysoká |
 | **Vision** | reálné testy dokumentů a screenshotů | vision je výchozí, ale kvalita se liší | střední |
@@ -33,9 +45,7 @@ zařízení a chuť měřit, tady je přesně vidět, co by pomohlo.
 
 ## Co by změnilo závěr o lokální AI
 
-U každé datové karty je sekce „Co by změnilo závěr“. Obecně platí:
-
-- **Druhý nezávislý zdroj** se stejnou kvantizací a kontextem.
+- **Druhý nezávislý zdroj** se stejným balíkem, verzí enginu a kontextem.
 - **TTFT a prefill** na stejném promptu jako decode.
 - **Měření při 4 souběžných** uživatelích, ne jen single-stream.
 - **128k+ kontext** se stejnou kvantizací.
@@ -45,11 +55,12 @@ U každé datové karty je sekce „Co by změnilo závěr“. Obecně platí:
 
 Pokud máte zařízení a chcete přispět měřením, pošlete:
 
-- zařízení, model, kvantizaci,
-- engine a verzi,
-- kontext a souběžnost,
+- zařízení, model (+ verzi/revizi),
+- referenční engine a verzi (Basalt / Halogen / oMLX),
+- balík, kontext a souběžnost,
+- fixturu (kód / próza / JSON / konverzace),
 - TTFT, prefill, decode,
-- nastavení (MTP, KV cache, flash attention),
+- nastavení (MTP/drafter, KV cache, prompt cache, thinking off),
 - odkaz nebo raw log.
 
 Bez těchto údajů měření nepřijmeme — nejsou to „drobnosti“, ale podmínka
@@ -60,8 +71,7 @@ srovnatelnosti. Podrobnosti jsou v [metodice](/o-webu/metodika/).
 - [Metodika](/o-webu/metodika/) — jak data čteme a proč přiznáváme mezery.
 - [Zdroje](/zdroje/zdroje/) — co sledujeme.
 - [Jak čteme data](/zaciname/jak-cteme-data/) — TTFT, prefill a rozpětí.
-- [Qwen3.8 Flash Next na Strix Halo](/data/qwen3-8-flash-next-strix-halo/) —
-  příklad datové karty i s tím, co chybí.
+- [Všechna měření](/zdroje/mereni/) — co je v datech.
 
 ## Zdroje
 

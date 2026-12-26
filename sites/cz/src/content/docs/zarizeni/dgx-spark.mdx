@@ -1,7 +1,7 @@
 ---
 title: "DGX Spark 128 GB skladem: cena a kde koupit"
-description: "128 GB unified, 273 GB/s a CUDA. Co na DGX Spark běží, česká cena od 179 990 Kč, zkušenosti majitelů a recenze."
-last_verified: 2026-12-21
+description: "128 GB unified, 273 GB/s a CUDA. Co na DGX Spark běží s Basaltem, česká cena od 179 990 Kč, zkušenosti majitelů a recenze."
+last_verified: 2026-12-26
 sidebar:
   label: DGX Spark
   order: 2
@@ -16,10 +16,9 @@ import RychlaFakta from '../../../components/RychlaFakta.astro';
 import TabulkaMereni from '../../../components/TabulkaMereni.astro';
 import GenerovaniNaZarizeni from '../../../components/GenerovaniNaZarizeni.astro';
 import Zkusenosti from '../../../components/Zkusenosti.astro';
-import Videa from '../../../components/Videa.astro';
 
 **Verdikt:** Nejintegrovanější 128GB krabice s [CUDA](/slovnik/software/cuda/) a enterprise
-managementem. Za 159 tis. Kč (6 950 USD, odhad) už není nejlevnější - ale pokud
+managementem. Referenční engine je [Basalt](/enginy/basalt/) 0.11.0. Za 159 tis. Kč (6 950 USD, odhad) už není nejlevnější - ale pokud
 chcete NVIDIA stack, clustering a správu flotily, je to nejjednodušší
 cesta.
 
@@ -34,7 +33,7 @@ vybalení po první chat s modelem.
 
 > **Toto jsou převzatá data, ne naše měření.** Specifikace a ceny pocházejí
 > z oficiálních zdrojů, rychlosti z veřejných měření. Kde měření chybí,
-> je `[DOPLNIT]`. Podrobnosti v [metodice](/o-webu/metodika/).
+> je to v textu řečeno. Podrobnosti v [metodice](/o-webu/metodika/).
 
 <RozcestnikZarizeni navod="/navody/dgx-spark/" />
 
@@ -87,18 +86,44 @@ mají stejný čip GB10, 128 GB paměti a DGX OS. Liší se výrobce,
 
 <TabulkaMereni zarizeni="dgx-spark" />
 
-**Konflikt, který je potřeba číst:** NVIDIA a optimalizované komunitní
-recepty uvádějí 67–70 tok/s (NVFP4 + MTP + patche), výchozí konfigurace
-a nezávislé měření 36,8–45,8 tok/s. Rozdíl je engine, MTP, počet patchů
-a workload, ne fyzika. Pro plánování berte **spodní hranici 36,8 tok/s**;
-70 je strop optimalizovaného receptu, ne výchozí stav.
+**Referenční engine:** [Basalt](/enginy/basalt/) 0.11.0 (licence MIT, jen
+upstream). Referenční balík pro Qwen3.8 Flash Next je `NVFP4-DQ6_K`
+s `--kv int8`, výchozím drafterem (MTP) a thinking off.
 
-**Extrémní komunitní číslo:** engine veloGB10 v0.7.0 dal na jednom GB10
-boxu s EXL3 3.05 bpw a kódovým workloadem **137 tok/s** single-stream
-(decode). Je to preview jeden autora, nižší kvantizace a není srovnatelné
-s vLLM ani llama.cpp; TP=2 (186 tok/s) je mimo katalog, protože používá
-dva boxy
-([NVIDIA forum](https://forums.developer.nvidia.com/t/velogb10-v0-7-0-release-qwen3-8-flash-next-tp-2-186-tok-sec-single-at-137-tok-sec-on-code/384765), 30. 9. 2026).
+**Upstream komunitní běhy:** pět běhů `basalt-bench --community`
+(preset `community-1`) na DGX Spark GB10 (122 GiB unified, 140 W SoC,
+Linux) z 2.–23. 12. 2026, většina na v0.7.3–0.10.0 a starší běh na
+v0.6.2 (2 433 / 2 551 tok/s prefill):
+
+- **Decode vážený:** 90,3–101,6 tok/s. Je to vážený průměr konverzace,
+  JSON a prózy — **není to próza**.
+- **Decode próza:** 58,9–62,7 tok/s.
+- **Decode konverzace:** 62,3–69,5 tok/s.
+- **Decode JSON:** 107,6–123,9 tok/s.
+- **Prefill:** 16k 2 433–2 663 tok/s; 64k 2 552–2 900 tok/s.
+
+Čísla platí pro uvedené verze Basaltu a balík `NVFP4-DQ6_K`; aktuální
+0.11.0 čeká na přeměření. Pro plánování berte spodní hranici měřeného
+rozsahu (próza 58,9 tok/s, prefill 2 433 tok/s na 16k) — horní hodnoty
+jsou špička, ne provozní cíl.
+
+**Další modely první vlny (Basalt, DGX Spark GB10):**
+
+| Model | Balík | Decode vážený / próza | Prefill 16k / 64k |
+|---|---|---:|---:|
+| [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) | `NVFP4-DQ6_K` | 90,3–101,6 / 58,9–62,7 tok/s | 2 433–2 663 / 2 552–2 900 tok/s |
+| [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) | NVFP4 | 158,8–216,8 / 77,6–105,6 tok/s | 4 355–7 363 / 4 444–7 182 tok/s |
+| [Qwen3.8-27B](/modely/qwen3-8-27b/) | NVFP4 (v0.6.2) | 69,4 / 27,1 tok/s | 3 169,9 / 2 388 tok/s |
+
+Všechna čísla jsou převzatá z upstream komunitních běhů na stejném
+hardwaru (DGX Spark GB10, 122 GiB unified, 140 W SoC, Linux), různé
+verze Basaltu; u Qwen3.8-27B je jen jedna hodnota. Podrobnosti a JSON
+běhy jsou v [komunitních bězích Basaltu](https://github.com/jesdga95/basalt/tree/main/docs/community/runs/qwen3.8-flash-next)
+a na [basaltllm.com/community](https://basaltllm.com/community/).
+
+**Jiné možnosti mimo referenční cestu:** vLLM, llama.cpp, Ollama ani forky
+nejsou referenční engine; jejich čísla se do katalogu nepromítají a na
+stejném železe dávají jiné hodnoty podle kvantizace a nastavení.
 
 ## Co na něm poběží z generativních modelů
 
@@ -106,24 +131,34 @@ dva boxy
 
 ## Jak rychle běží Qwen3.8 Flash Next na DGX Spark
 
-**Konfigurace madeye:** vLLM nightly 8a728663, NVFP4, MTP3, FP8 KV,
-262 144 tokenů, 4 096tokené prefill chunky, 6 slotů. Nejsou to univerzální
-čísla; jsou to čísla pro tento setup.
+Na chat a delší text rozhoduje **próza** (58,9–62,7 tok/s), ne vážený
+průměr. Na strukturovaný výstup (JSON) dává Basalt 107,6–123,9 tok/s —
+MTP se nejvíc projeví na předvídatelném textu. Prefill drží 2 433–2 663
+tok/s na 16k a 2 552–2 900 tok/s na 64k, takže dlouhý vstup není jen
+otázka decode.
+
+Čísla jsou vázaná na verzi enginu a balík: uvedené běhy vznikly na
+Basaltu 0.6.2–0.10.0 s `NVFP4-DQ6_K` a int8 KV; u aktuální 0.11.0 je třeba
+čísla potvrdit novým během. Pro plánování počítejte se spodní hranicí
+rozsahu, ne s maximem.
 
 ## Kontext a souběžnost na DGX Spark
 
-| Kontext | Co se stane | Souběžnost |
-|---|---|---|
-| 32k | bezpečný provoz, nejlepší rychlost | 4 souběžné prompty: 100,2 tok/s agregát (krátké prompty, ne 32k) |
-| 128k | dlouhé dokumenty, KV cache roste | [DOPLNIT: souběžnost na 128k] |
-| 262k | maximum modelu, KV cache na hraně | v praxi 0–1: KV cache 7,44 GiB unese 507 810 tokenů, ne 6× 262k |
-| 1M | s YaRN, na tomto zařízení nepraktické | 0–1 |
+Qwen3.8 Flash Next má nativní maximum 262 144 tokenů. Na 128 GB je to
+strop, ne doporučený provozní bod: KV cache roste s kontextem a ubírá
+místo souběžnosti.
 
-Maximum není doporučení. Jeden 200k request může vytlačit ostatní
-z KV cache. Na čerstvém 32 791tokovém dokumentu dal prefill 1 825 tok/s
-a první token za 17,97 s (madeye, 10. 9. 2026); při 6 streamech je
-agregát 91,9 tok/s, ale na krátkých promptech. Chování na 128k
-`[DOPLNIT: chování na 128k]`.
+| Kontext | Co o něm víme u Basaltu |
+|---|---|
+| 16k | prefill 2 433–2 663 tok/s; běžný bod pro RAG a dokumenty |
+| 64k | prefill 2 552–2 900 tok/s; KV cache se zvětšuje |
+| 128k | dlouhé dokumenty; prefill a chování souběžnosti pro Basalt zatím nejsou změřené |
+| 262k | nativní maximum modelu; na 128 GB jen s velkou KV cache, data zatím nejsou |
+| 1M | s YaRN nad nativní maximum; na tomto zařízení nepraktické |
+
+**Maximum není doporučení.** Jeden dlouhý request může vytlačit ostatní
+z KV cache. Konkrétní počet souběžných streamů, který Basalt 0.11.0 na
+128 GB udrží, zatím nemáme změřený.
 
 ## Co od DGX Spark čekat
 
@@ -139,7 +174,8 @@ agregát 91,9 tok/s, ale na krátkých promptech. Chování na 128k
   vyhraje jen tam, kde je podmínkou Windows.
 - **Uzavřený stack:** CUDA a NVIDIA playbooky jsou výhoda pro start,
   ale horší pro vyměnitelnost.
-- **Souběžnost:** 16 slotů v KV cache není 16 spokojených uživatelů.
+- **Souběžnost:** 128 GB je těsné pro dlouhý kontext a víc streamů;
+  čísla souběžnosti pro Basalt 0.11.0 zatím nejsou.
 - **Napájení a hluk:** v zátěži modelu 60–90 W ze zásuvky
   ([ServeTheHome](https://www.servethehome.com/nvidia-dgx-spark-review-the-gb10-machine-is-so-freaking-cool/4/)),
   při plné GPU zátěži ~160 W
@@ -169,25 +205,20 @@ Skladem na Alza.cz k 21. 12. 2026 (ASUS GX10 1TB a 2TB, GIGABYTE ATOM, Lenovo PG
 
 <Zkusenosti id="dgx-spark" />
 
-## DGX Spark na YouTube – video recenze
-
-<Videa id="dgx-spark" />
-
 ## Kudy dál
 
 - [DGX Spark OEM a české ceny](/zarizeni/dgx-spark/) — 14 variant.
+- [Enginy: Basalt](/enginy/basalt/) — referenční engine pro DGX Spark.
+- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/), [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) a [Qwen3.8-27B](/modely/qwen3-8-27b/) — modely první vlny.
 - [RTX Spark notebook](/zarizeni/rtx-spark-notebook/) — mobilní alternativa.
 - [Srovnání zařízení](/zarizeni/srovnani/) — co se vejde na 128 GB.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — referenční model.
-- [Roofline](/rychlost/roofline/) — proč je 70 tok/s strop, ne cíl.
-- [Co nevíme](/zdroje/co-nevime/) — chybějící TTFT a souběžnost.
+- [Roofline](/rychlost/roofline/) — proč decode brzdí propustnost paměti.
+- [Co nevíme](/zdroje/co-nevime/) — chybějící data o souběžnosti.
 
 ## Zdroje
 
 - [NVIDIA DGX Spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/)
-- [vLLM recipe — Qwen3.8 Flash Next](https://recipes.vllm.ai/Qwen/Qwen3.8-Flash-Next)
-- [madeye — DGX Spark measurement](https://madeye.github.io/qwen38-flash-next-on-dgx-spark/)
-- [CORSAIR — DGX Spark llama.cpp](https://www.corsair.com/us/en/explorer/corsair-pro/software/qwen38-flash-next-dgx-spark-tutorial/)
+- [Basalt — repozitář a dokumentace](https://github.com/jesdga95/basalt) — licence MIT, aktuální v0.11.0.
+- [Basalt — komunitní běhy Qwen3.8 Flash Next](https://github.com/jesdga95/basalt/tree/main/docs/community/runs/qwen3.8-flash-next) — NVFP4-DQ6_K, int8 KV, běhy 2.–23. 12. 2026.
+- [Basalt — komunitní měření](https://basaltllm.com/community/)
 - [BetterClaw — RTX Spark vs DGX Spark](https://www.betterclaw.io/blog/rtx-spark-vs-dgx-spark)
-- [NVIDIA forum — veloGB10 v0.7.0 Qwen3.8](https://forums.developer.nvidia.com/t/velogb10-v0-7-0-release-qwen3-8-flash-next-tp-2-186-tok-sec-single-at-137-tok-sec-on-code/384765) —
-  137 tok/s single na kódu, preview engine (30. 9. 2026).

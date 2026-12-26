@@ -1,0 +1,46 @@
+---
+title: "Engines: Basalt, Halogen and oMLX"
+description: "One reference inference engine per platform: Basalt for NVIDIA, Halogen for AMD Strix and Gorgon Halo, oMLX for Apple Silicon."
+last_verified: 2026-12-26
+---
+
+**Verdict:** this site compares devices with **one reference engine per
+platform**: **Basalt** for NVIDIA (DGX Spark, RTX Spark), **Halogen** for AMD
+gfx1151 (Strix Halo, Gorgon Halo) and **oMLX** for Apple Silicon (Mac Studio,
+MacBook Pro). Every number in the catalogue comes from that engine and is tied
+to its version, the model version and the pack. Other engines (Ollama, LM
+Studio, vLLM, llama.cpp, TensorFold, forks) are not recommended and are not a
+source of catalogue numbers.
+
+> **This is third-party data, not our own measurement.** Engine data is
+> cited with version and date; details in the [methodology](/about/methodology/).
+
+## Which engine belongs where
+
+| Platform | Catalogue devices | Reference engine | Licence | Default Qwen3.8 Flash Next pack |
+|---|---|---|---|---|
+| NVIDIA | DGX Spark, RTX Spark mini, RTX Spark laptop | [Basalt](/engines/basalt/) | MIT | `NVFP4-DQ6_K` + `--kv int8` |
+| AMD gfx1151 | Strix Halo, Gorgon Halo | [Halogen](/engines/halogen/) | proprietary EULA (free) | v2 `.hgn` checkpoint (4.16 bpw) |
+| Apple Silicon | Mac Studio, MacBook Pro | [oMLX](/engines/omlx/) | Apache-2.0 | `Qwen3.8-Flash-Next-oQ4e-mtp` |
+
+## How we read the numbers
+
+- Every measurement lists **engine + version**, **model + version/revision**,
+  **pack**, **fixture** (code, prose, JSON, conversation, prefill, aggregate),
+  context, concurrency, date and source.
+- Weighted decode is not prose; fixtures are kept separate.
+- Compare numbers within one platform and one configuration; across platforms
+  it is the "recommended setup of that platform", not one engine on different
+  hardware. Quantization differs (NVFP4, .hgn, MLX oQ4e).
+
+## Read next
+
+- [Basalt](/engines/basalt/) · [Halogen](/engines/halogen/) · [oMLX](/engines/omlx/)
+- [Models](/models/) — Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B
+- [Devices](/devices/compare/) · [Guides](/guides/) · [Data](/data/)
+
+## Sources
+
+- [Basalt](https://basaltllm.com/) and [GitHub](https://github.com/jesdga95/basalt)
+- [Halogen](https://github.com/peonist-ai/halogen-flash-server)
+- [oMLX](https://github.com/jundot/omlx) and [oQ quantization](https://github.com/jundot/omlx/blob/main/docs/oQ_Quantization.md)

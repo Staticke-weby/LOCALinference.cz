@@ -1,7 +1,7 @@
 ---
 title: "Roofline: proč má lokální AI strop v tok/s"
-description: "Jediný vzorec, který vysvětlí, proč Qwen3.8 Flash Next dá 40–70 tok/s a dense 70B jen 5. Včetně příkladů a mezí výpočtu."
-last_verified: 2026-11-04
+description: "Jediný vzorec, který vysvětlí, proč Qwen3.8 Flash Next dá desítky tok/s a dense 70B jen jednotky. Včetně příkladů a mezí výpočtu."
+last_verified: 2026-12-26
 sidebar:
   label: Roofline
   order: 1
@@ -51,28 +51,27 @@ bajty na token ≈ aktivní parametry × bajty na parametr
 - `6 × 4,25 / 8 = 3,19 GB` na token,
 - `273 / 3,19 = 85,6 tok/s` teoreticky.
 
-Naměřená realita:
+Doložené komunitní běhy [Basaltu](/enginy/basalt/) (`NVFP4-DQ6_K`,
+int8 KV, MTP, thinking off):
 
-- Qwen/NVIDIA uvádí kolem **70 tok/s** (~82 % stropu)
-  ([vLLM recipe](https://recipes.vllm.ai/Qwen/Qwen3.8-Flash-Next)).
-- Nezávislé měření hlásí **36,8 tok/s** na próze a **45,8** na kódu
-  (~43–53 % stropu), protože jiný engine, MTP a workload
-  ([madeye](https://madeye.github.io/qwen38-flash-next-on-dgx-spark/)).
+- **próza 58,9–62,7 tok/s** (~69–73 % stropu, komunitní běhy z 2.–23. 12.
+  2026, část z v0.6.1/0.6.2),
+- **vážený decode 90,3–101,6 tok/s** (headline enginu, není to próza),
+- **JSON 107,6–123,9 tok/s** (MTP pomáhá na předvídatelném textu).
 
-Rozdíl není fyzika. Je to konfigurace. Roofline říká, co je možné; měření
-říká, co daný setup skutečně dostane.
+Rozdíl není fyzika. Je to konfigurace, balík a workload. Roofline říká,
+co je možné; měření říká, co daný setup skutečně dostane.
 
 ## Příklad: dense 70B na Strix Halo
 
 - 70 miliard aktivních parametrů,
 - 4 bity na parametr,
 - `70 × 4 / 8 = 35 GB` na token,
-- `256 / 35 = 7,3 tok/s` teoreticky,
-- reálně kolem **5 tok/s**
-  ([llamaperf](https://llamaperf.com/gpu/strix-halo-128gb)).
+- `256 / 35 = 7,3 tok/s` teoreticky.
 
 Model se do 128 GB vejde. Provozovat se nedá. To je celý důvod, proč se
-u těchto zařízení bavíme o MoE.
+u těchto zařízení bavíme o MoE — a proč je [Qwen3.8-27B](/modely/qwen3-8-27b/)
+kompromis s nižší souběžností.
 
 ## Jak roofline používat při výběru AI boxu
 
@@ -91,6 +90,8 @@ u těchto zařízení bavíme o MoE.
 - **Režie jader** a podpora modelu v enginu mohou strop výrazně snížit.
 - **Teplota, power limit a throttling** nejsou ve vzorci.
 - **Dlouhý kontext** snižuje rychlost kvůli KV cache a attention.
+- **Srovnání napříč enginy:** Basalt, Halogen a oMLX mají jiné balíky
+  a jiné fixtury; roofline je jen hrubá kontrola, ne srovnávací metrika.
 
 ## Kudy dál
 
@@ -102,8 +103,6 @@ u těchto zařízení bavíme o MoE.
 ## Zdroje
 
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
-- [vLLM recipe](https://recipes.vllm.ai/Qwen/Qwen3.8-Flash-Next)
-- [madeye — DGX Spark measurement](https://madeye.github.io/qwen38-flash-next-on-dgx-spark/)
-- [llamaperf — Strix Halo 128GB](https://llamaperf.com/gpu/strix-halo-128gb)
+- [Basalt — komunitní běhy Qwen3.8 Flash Next](https://github.com/jesdga95/basalt/tree/main/docs/community/runs/qwen3.8-flash-next)
+- [Halogen — výkonové parametry](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
 - [NVIDIA DGX Spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/)
-

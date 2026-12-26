@@ -1,7 +1,7 @@
 ---
 title: "FAQ: local AI on 128 GB"
-description: "Answers to common questions about local AI on 128GB devices: 64 GB, device choice, speed, Czech, licenses and operation."
-last_verified: 2026-11-09
+description: "Answers to common questions about local AI on 128GB devices: 64 GB, device choice, speed, models, Czech, licenses and operation."
+last_verified: 2026-12-26
 ---
 
 ## Is 64 GB enough?
@@ -18,7 +18,25 @@ not fit on one card.
 ## Which device is cheapest?
 
 Strix Halo is the cheapest route to 128 GB. See [devices](/devices/).
-Prices are US list prices, excluding tax and shipping.
+Prices are US list prices, excluding tax and shipping. Its reference
+engine, Halogen, is native Linux only — if you need Windows, consider a
+different machine.
+
+## Which engines does the site recommend?
+
+One reference engine per platform: [Basalt](/engines/basalt/) for
+NVIDIA (DGX Spark, RTX Spark), [Halogen](/engines/halogen/) for AMD
+gfx1151 (Strix Halo, Gorgon Halo) and [oMLX](/engines/omlx/) for Apple
+Silicon. Other engines such as vLLM, llama.cpp, Ollama or LM Studio are
+not the reference route on this site.
+
+## Which models run?
+
+The first wave has three models: **Qwen3.8 Flash Next** (baseline
+180B MoE), **Qwen4-35B-A3B** (fast MoE, 35B total) and
+**Qwen3.8-27B** (dense compromise). All three are supported by Basalt,
+Halogen and oMLX. See the
+[model page](/models/qwen3-8-flash-next/).
 
 ## Is it as fast as ChatGPT?
 
@@ -42,5 +60,6 @@ assistant needs a separate license. See
 ## Where next
 
 - [What is local AI](/getting-started/what-is-local-ai/)
+- [Engines](/engines/)
 - [Devices](/devices/)
 - [Licensing](/generation/licensing/)

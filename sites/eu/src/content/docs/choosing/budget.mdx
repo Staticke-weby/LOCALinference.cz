@@ -1,7 +1,7 @@
 ---
 title: "Budget: what a 128GB device costs"
 description: "US list prices for 128GB and 192GB devices, from the cheapest Strix Halo to DGX Spark, and what the price does and does not include."
-last_verified: 2026-11-05
+last_verified: 2026-12-26
 ---
 
 At US list prices, turnkey 128GB devices start around **$3,500** and go
@@ -9,20 +9,21 @@ up to about **$7,000**. The model is free; the hardware is the cost.
 
 ## The range
 
-| Device | US list price |
-|---|---|
-| Strix Halo | from about $3,500 |
-| RTX Spark mini | about $5,999 |
-| RTX Spark notebook | $5,900–$6,999 |
-| DGX Spark | $6,950 |
-| Mac Studio / MacBook Pro | not published in USD for 128 GB |
+| Device | US list price | Reference engine |
+|---|---|---:|
+| Strix Halo | from about $3,500 | Halogen (native Linux only) |
+| RTX Spark mini | about $5,999 | Basalt (Windows 11 Arm64) |
+| RTX Spark notebook | $5,900–$6,999 | Basalt (Windows 11 Arm64) |
+| DGX Spark | $6,950 | Basalt (Linux Arm64) |
+| Mac Studio / MacBook Pro | not published in USD for 128 GB | oMLX |
 
 Prices exclude tax and shipping. This edition does not link to retailers.
 
 ## What the price includes
 
 - The machine, memory and storage.
-- The software stack: CUDA, ROCm or Metal.
+- The reference engine for the platform, itself free to use (Halogen
+  uses a free proprietary EULA).
 - No per-token fees. Electricity and administration are extra.
 
 ## What it does not include
@@ -34,5 +35,6 @@ Prices exclude tax and shipping. This edition does not link to retailers.
 ## Where next
 
 - [Devices](/devices/compare/) — full comparison.
+- [Engines](/engines/) — Basalt, Halogen and oMLX.
 - [Desktop vs laptop](/choosing/desktop-vs-laptop/) — form factor.
 - [How many users](/choosing/how-many-users/) — sizing.

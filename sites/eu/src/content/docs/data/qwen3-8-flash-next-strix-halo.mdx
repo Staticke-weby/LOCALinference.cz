@@ -1,33 +1,66 @@
 ---
-title: "Qwen3.8 Flash Next on Strix Halo: measured data"
-description: "Qwen3.8 Flash Next on Strix Halo 128 GB: decode 36–63 tok/s, prefill 0.5–2.4k tok/s and long-context behaviour, with sources."
-last_verified: 2026-11-05
+title: "Qwen3.8 Flash Next on Strix Halo: Halogen data"
+description: "Qwen3.8 Flash Next on Strix Halo 128 GB with Halogen: code 100 / prose 70 tok/s, prefill 1,983–1,796 tok/s and the conditions behind the numbers."
+last_verified: 2026-12-26
 ---
 
-Strix Halo is the cheapest 128GB box. These are public community
-measurements, not our tests.
+Strix Halo is the cheapest 128GB box. Its reference engine is
+**[Halogen](/engines/halogen/)**, version 0.24.2 as of 26 December
+2026 (proprietary EULA, free to use). Halogen is native Linux only on
+AMD gfx1151.
 
-## What the reports show
+These are borrowed vendor and public measurements, not our tests.
 
-- **Decode:** roughly **36–63 tok/s** depending on engine, quantization
-  and MTP.
-- **Prefill:** **0.5–2.4k tok/s**, falling with prompt length.
-- **TTFT:** at a 32K prompt, roughly **16–40 s** before the first token.
-- **Long context:** 256K works, but decode drops and memory pressure
-  rises.
+## What the published reports show
+
+Halogen's published figures for the default configuration (default
+image, `v2` checkpoint, prompt cache on, greedy, thinking off, about
+85 W sustained) are from version 0.20.7; version 0.22.0 confirmed the
+same quality and speed:
+
+| Metric | Value |
+|---|---:|
+| Decode, code / prose | 100 / 70 tok/s |
+| Prefill 8k / 32k / 131k | 1,983 / 1,876 / 1,796 tok/s |
+| Agentic turn (30–96k context) | median 2.1 s, first token 1.2 s |
+| 4 concurrent streams, code | ~113 tok/s total (0.20.6) |
+| Context | 262,144 native, 1M opt-in (YaRN) |
+
+Independent testing on **Gorgon Halo 192 GB** (Petronella, Halogen
+0.20.7, 21 November 2026, one stream) measured **89.9 tok/s code /
+69.4 tok/s prose**, 4 streams at 115 tok/s total, 16 streams at
+163 tok/s and prefill 2,314 tok/s at 9k / 2,257 tok/s at 37k.
+
+The current **0.24.2** still needs re-measuring; the vendor does not
+name Gorgon Halo specifically. Treat the figures as tied to the engine
+version, the `v2` pack and the stated context.
 
 ## Configuration matters
 
-Reports differ by engine (llama.cpp, Gufo, vLLM), quantization
-(UD-Q4_K_XL, AWQ, EXL3), KV cache and MTP. A single number without that
-context is not comparable.
+The reference pack is the default `v2` checkpoint
+(`qwen38-flash-next-v2.hgn` plus n-gram table and drafter r2; 4.16 bpw
+average trunk, about 62.1 GiB weights, 47.7 GiB paged n-gram table and
+1.39 GiB drafter). `ht43` is an opt-in memory variant (~8 GiB less,
+prefill 6–10 % slower), not the reference. A single number without
+engine version, pack, context and concurrency is not comparable.
+
+## Windows is not the reference path
+
+Halogen is native Linux only (no Windows, no WSL2). On Windows,
+community llama.cpp/ROCm or Lemonade reach roughly **38 tok/s** decode
+for Qwen3.8 Flash Next, against about 100 / 70 tok/s on Halogen, and
+need patches. Those numbers are not used in this catalogue; if you need
+Windows, consider a different machine.
 
 ## Where next
 
 - [Strix Halo](/devices/strix-halo/) — specs and price.
+- [Halogen](/engines/halogen/) — engine, licence and sources.
 - [Measurements](/sources/measurements/) — the data table.
 - [Model](/models/qwen3-8-flash-next/) — context and limits.
 
 ## Sources
 
-- [llamaperf — Strix Halo 128GB](https://llamaperf.com/gpu/strix-halo-128gb)
+- [Halogen — performance](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
+- [Halogen — repository](https://github.com/peonist-ai/halogen-flash-server)
+- [Petronella — Ryzen AI Max+ 395 benchmarks](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/)

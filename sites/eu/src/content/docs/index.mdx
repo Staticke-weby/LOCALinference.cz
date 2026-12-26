@@ -1,11 +1,11 @@
 ---
 title: "Local AI on 128 GB: what runs and what it costs"
-description: "AI-ready laptops and 128GB+ machines for Qwen3.8 Flash Next: what runs, how fast, what it costs and where the limits are. Public sources, dated."
+description: "AI-ready laptops and 128GB+ machines: three reference engines, a multi-model catalogue including Qwen3.8 Flash Next, what it costs and where the limits are. Public sources, dated."
 template: splash
-last_verified: 2026-11-05
+last_verified: 2026-12-26
 hero:
   title: Local AI you can rely on
-  tagline: AI-ready laptops with 128 GB of memory for Qwen3.8 Flash Next. Portable, battery-powered, all in one — the model runs on localhost, with no server and no network to configure.
+  tagline: AI-ready laptops with 128 GB of memory. The model runs on localhost, with no server and no network to configure.
   actions:
     - text: See the devices
       link: /devices/
@@ -40,12 +40,22 @@ import rtxspark from '../../assets/rtx-spark.jpg';
   <LinkCard
     title="Devices and prices"
     href="/devices/compare/"
-    description="Seven turnkey machines with 128GB or more, US list prices and what runs on them."
+    description="Seven turnkey machines with 128GB or more, US list prices and their reference engine."
+  />
+  <LinkCard
+    title="Reference engines"
+    href="/engines/"
+    description="Basalt for NVIDIA, Halogen for AMD gfx1151 and oMLX for Apple Silicon."
   />
   <LinkCard
     title="Qwen3.8 Flash Next"
     href="/models/qwen3-8-flash-next/"
-    description="The only model in the catalogue: what it can do, how much memory it needs and where the limit is."
+    description="The baseline model: what it can do, how much memory it needs and where the limit is."
+  />
+  <LinkCard
+    title="Qwen4-35B-A3B and Qwen3.8-27B"
+    href="/models/qwen4-35b-a3b/"
+    description="A fast MoE with 1M context and a dense compromise, both on all three engines."
   />
   <LinkCard
     title="Generation"
@@ -55,7 +65,7 @@ import rtxspark from '../../assets/rtx-spark.jpg';
   <LinkCard
     title="Step-by-step guides"
     href="/guides/"
-    description="From unboxing to the first chat. DGX Spark, RTX Spark, Strix Halo and Mac."
+    description="From unboxing to the first chat on Basalt, Halogen or oMLX."
   />
   <LinkCard
     title="Choosing and budget"
@@ -102,10 +112,17 @@ import rtxspark from '../../assets/rtx-spark.jpg';
 ## Where to start with local AI
 
 <Aside type="tip" title="The minimum for daily work">
-  **128 GB of unified memory** and **Qwen3.8 Flash Next**. Smaller
-  machines are not in the catalogue — the model does not fit on them in
-  usable quality with a sensible context. What does run on 128 GB is in
-  the [device comparison](/devices/compare/).
+  **128 GB of unified memory** and the first-wave models: Qwen3.8 Flash
+  Next, Qwen4-35B-A3B or Qwen3.8-27B. Smaller machines are not in the
+  catalogue — the baseline model does not fit on them in usable quality
+  with a sensible context. What does run on 128 GB is in the
+  [device comparison](/devices/compare/).
+</Aside>
+
+<Aside type="note" title="One reference engine per platform">
+  Basalt on NVIDIA (DGX Spark, RTX Spark), Halogen on AMD gfx1151
+  (Strix Halo, Gorgon Halo, native Linux only) and oMLX on Apple
+  Silicon. Other engines are not the reference route on this site.
 </Aside>
 
 <Aside type="note" title="The site is still growing">
@@ -122,7 +139,9 @@ explains CUDA, TTFT, quantization and throttling — one term per page.
 Qwen3.8 Flash Next has 180 billion parameters (125B main, 51B N-gram,
 4B MTP) and needs room for KV cache. On 128 GB of unified memory it
 fits with a useful context; on 64 GB it does not fit in usable quality.
-That is why this site does not cover smaller machines.
+That is why this site does not cover smaller machines. The other
+first-wave models are smaller: Qwen4-35B-A3B is a 35B MoE and
+Qwen3.8-27B is a dense 27B model.
 
 The trade-off is real: a 128GB box is not as fast as a data-centre GPU,
 and not every model fits. What it buys is a machine on your desk, with

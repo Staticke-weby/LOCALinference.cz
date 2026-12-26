@@ -1,0 +1,23 @@
+---
+title: "oMLX"
+description: "oMLX je inference server pro Apple Silicon s continuous batching, tiered KV cache a vlastní oQ kvantizací. Apache-2.0, referenční engine webu pro Mac."
+last_verified: 2026-12-26
+---
+
+**oMLX** je lokální inference server pro Apple Silicon (macOS 15+, M1–M5),
+licence Apache-2.0. Je to **referenční engine webu pro Mac Studio a MacBook
+Pro**: přináší continuous batching, tiered KV cache (RAM + SSD), správu modelů
+a admin panel. Umí modely z MLX ekosystému (mlx-lm/mlx-vlm) a vlastní
+kvantizaci oQ/oQe/oQh; referenční je standardní 4bit **oQ4e** (zde balík
+`Qwen3.8-Flash-Next-oQ4e-mtp`). Alternativy `oQ4h` (trellis jen pro oMLX,
+mírně pomalejší decode) a `oQ5e` (vyšší kvalita, větší).
+
+- Stránka enginu: [oMLX](/enginy/omlx/)
+- Návod: [Mac](/navody/mac/)
+- Zdroj: [GitHub jundot/omlx](https://github.com/jundot/omlx)
+
+## Zdroje
+
+- [oMLX na GitHubu](https://github.com/jundot/omlx)
+- [oQ kvantizace](https://github.com/jundot/omlx/blob/main/docs/oQ_Quantization.md)
+- [Benchmarky oMLX](https://omlx.ai/benchmarks/performance)

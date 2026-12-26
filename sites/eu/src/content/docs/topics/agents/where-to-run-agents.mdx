@@ -1,7 +1,7 @@
 ---
 title: "Where to run agents: harnesses, workspaces and gateways"
 description: "An overview of independent tools for running local agents: pi, omp, OpenCode, OpenChamber, MausBot, OpenClaw, Hermes and Herdr. Without the big providers."
-last_verified: 2026-11-11
+last_verified: 2026-12-26
 ---
 
 An agent is not just a model. It is a **model + tools + loop +
@@ -26,7 +26,7 @@ tools of the large providers.
 | Layer | What it does | Example |
 |---|---|---|
 | **Model** | generates tokens | Qwen3.8 Flash Next |
-| **Engine** | serves the model and the API | vLLM, llama.cpp |
+| **Engine** | serves the model and the API | Basalt, Halogen, oMLX |
 | **Harness** | drives the loop and calls tools | pi, omp, OpenCode |
 | **Workspace** | shows sessions and diffs | OpenChamber |
 | **Tool** | reads a file, runs a test | a function or an MCP server |
@@ -102,38 +102,26 @@ in this article.
 ## A local endpoint in practice
 
 Most harnesses speak the OpenAI protocol. All they need is a base URL,
-a key and a model ID:
-
-**Ollama:**
-
-```text
-base URL: http://localhost:11434/v1
-model: qwen3.5:27b
-key: leave empty
-```
-
-**vLLM:**
-
-```bash
-vllm serve Qwen/Qwen3.8-Flash-Next \
-  --port 8000 --max-model-len 32768
-```
+a key and a model ID. Start the **reference engine for your platform**
+— [Basalt](/engines/basalt/) on NVIDIA, [Halogen](/engines/halogen/)
+on AMD gfx1151 (native Linux only) or [oMLX](/engines/omlx/) on Apple
+Silicon — and use its endpoint:
 
 ```text
-base URL: http://127.0.0.1:8000/v1
-model: Qwen/Qwen3.8-Flash-Next
+base URL: http://127.0.0.1:<port>/v1
+model: qwen3.8-flash-next       # or qwen4-35b-a3b / qwen3.8-27b
+key: <engine API key if required>
 ```
 
-**llama.cpp:**
+Halogen serves on port **8731** and uses an API key; oMLX serves on
+port **8000**; for Basalt use the port from its configuration. The
+model ID must match what the engine serves; the guide for each engine
+shows how to check `/v1/models`.
 
-```bash
-llama-server -m model.gguf --jinja \
-  --host 127.0.0.1 --port 8080 -ngl 999 -c 32768
-```
-
-`--jinja` matters: without it the model does not get the correct chat
-template and tool calling falls apart. In all three cases the model has
-to actually support tool calling; not every GGUF does.
+Other engines (Ollama, vLLM, llama.cpp, LM Studio, SGLang) are **not
+the reference route** on this site. They can be connected to a harness
+if you use them, but they are not the engines used for catalogue
+devices or numbers.
 
 ## What the loop looks like
 
@@ -154,10 +142,11 @@ useful sentence.
 A local model inside a harness fails in three places most often:
 
 **1. The chat template.** The model receives text without the right
-markers and does not know where the system message is. In llama.cpp
-`--jinja` fixes this; in vLLM the template is read from the model. When
-the model answers outside the format or ignores instructions, start
-here.
+markers and does not know where the system message is. Check that the
+engine reads the model's chat template correctly (the reference packs
+include it) and that the template in the engine configuration is the
+one from the model card. When the model answers outside the format or
+ignores instructions, start here.
 
 **2. The tool parser.** The model returns JSON in the text, but the
 harness expects a structured call. The result: the agent "answers"
@@ -187,9 +176,10 @@ reliably, it will handle the loop.
 ### pi
 
 A minimalist agent in the terminal, MIT, from Earendil Works. It speaks
-to the llama.cpp router, Ollama, LM Studio, vLLM and SGLang through
-`models.json`. Its strength is simplicity: it is easy to extend and
-works as an SDK too. Details on the [pi page](/topics/agents/tools/pi/).
+to any OpenAI-compatible endpoint — including Basalt, Halogen and oMLX
+— through `models.json`. Its strength is simplicity: it is easy to
+extend and works as an SDK too. Details on the
+[pi page](/topics/agents/tools/pi/).
 
 ### omp
 
@@ -204,19 +194,23 @@ An open-source terminal coding agent; OpenChamber is built on it. It
 supports providers, including local endpoints. Details on the
 [OpenCode and OpenChamber page](/topics/agents/tools/opencode-and-openchamber/).
 
-## Model runners
+## Model runners (not the reference engines)
 
 Not every tool is a harness. **LM Studio** and **Hermes Desktop** give
 you a model and an OpenAI server, but they do not drive the loop
-themselves.
+themselves — and **neither is a reference engine** on this site. For
+catalogue devices the model server is Basalt, Halogen or oMLX; connect
+a harness to its endpoint.
 
 - [LM Studio](/topics/agents/tools/lm-studio/) — a GUI, a server on
-  `:1234`, tool use and MCP; an agent connects to it.
-- [Hermes Desktop](/topics/agents/tools/hermes-desktop/) — one-click
-  llama.cpp, a model catalogue and a 64k minimum.
+  `:1234`, tool use and MCP; not the reference engine.
+- [Hermes Desktop](/topics/agents/tools/hermes-desktop/) — a desktop
+  GUI for Hermes built around a bundled llama.cpp runtime, with a model
+  catalogue and a 64k minimum; not the reference engine.
 
 When you want an agent, you still need a harness. When you only want a
-local API for your own code, a runner is enough.
+local API for your own code, the reference engine's own server is
+enough.
 
 ## Desktop workspaces
 
@@ -240,17 +234,18 @@ Xorg, not Wayland. Details on the
 
 ### OpenClaw
 
-A gateway that exposes the agent to chat apps. It supports local Ollama
-and OpenAI endpoints. The default shell setting is permissive; the
+A gateway that exposes the agent to chat apps. It supports local
+OpenAI-compatible endpoints, including the reference engines Basalt,
+Halogen and oMLX. The default shell setting is permissive; the
 documentation disagrees on the licence (MIT vs. Apache-2.0). Details on
 the [OpenClaw page](/topics/agents/tools/openclaw/).
 
 ### Hermes
 
 A self-hosted assistant and gateway from Nous Research. It connects any
-OpenAI-compatible endpoint, including Ollama, vLLM and llama.cpp. For
-agent work it requires at least a 64k context. It has a desktop preview,
-channels and command approvals. Details on the
+OpenAI-compatible endpoint, including the reference engines Basalt,
+Halogen and oMLX. For agent work it requires at least a 64k context. It
+has a desktop preview, channels and command approvals. Details on the
 [Hermes page](/topics/agents/tools/hermes/).
 
 ## Orchestration
@@ -306,7 +301,7 @@ badly, a sandbox will not repair it.
 | [OpenClaw](/topics/agents/tools/openclaw/) | gateway | MIT (GitHub) / Apache-2.0 (vendor) | macOS, Linux, Windows | control UI | optional | yes | port | yes |
 | [Hermes Agent](/topics/agents/tools/hermes/) | gateway | MIT | Linux, macOS, WSL2, Windows | desktop preview | optional | yes | port | yes |
 | [Hermes Desktop](/topics/agents/tools/hermes-desktop/) | desktop | MIT | macOS, Windows, Linux | yes | optional | yes | localhost | yes |
-| [LM Studio](/topics/agents/tools/lm-studio/) | runtime | proprietary (free) | macOS, Windows, Linux | yes | no | yes | localhost | yes |
+| [LM Studio](/topics/agents/tools/lm-studio/) | runtime (not reference) | proprietary (free) | macOS, Windows, Linux | yes | no | yes | localhost | yes |
 | [Herdr](/topics/agents/tools/herdr/) | orchestration | Apache-2.0 | macOS, Linux, Windows | yes | depends on the agent | depends on the agent | localhost | no |
 
 - **Approval** = whether the tool shows an action before performing it.
@@ -348,7 +343,8 @@ can compete for CPU and disk.
 A company wants an agent for invoice extraction. The sequence:
 
 1. **Harness:** OpenCode or pi in a container without a network.
-2. **Model:** Qwen3.8 Flash Next through vLLM on a 128 GB box.
+2. **Model:** Qwen3.8 Flash Next through the platform's reference
+   engine (Basalt, Halogen or oMLX) on a 128 GB box.
 3. **Tools:** read PDF, OCR, write JSON.
 4. **Permissions:** read-only input, output into a single directory.
 5. **Approval:** posting into the accounting system needs a card.
@@ -454,6 +450,7 @@ them.
 ## Where next
 
 - [Agents](/topics/agents/) — what an agent is.
+- [Engines](/engines/) — Basalt, Halogen and oMLX.
 - [pi](/topics/agents/tools/pi/) — a minimal harness.
 - [omp](/topics/agents/tools/omp/) — a harness with LSP and subagents.
 - [OpenCode and OpenChamber](/topics/agents/tools/opencode-and-openchamber/) —

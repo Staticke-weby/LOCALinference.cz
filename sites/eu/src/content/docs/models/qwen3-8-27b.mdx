@@ -1,0 +1,111 @@
+---
+title: "Qwen3.8-27B on 128 GB: the dense compromise"
+description: "Qwen3.8-27B: a 27B dense model with vision and 262K context. Supported by Basalt, Halogen and oMLX, with lower concurrency and a small memory footprint."
+last_verified: 2026-12-26
+---
+
+**Qwen3.8-27B** is the dense compromise in the first wave of the
+catalogue. Every token uses all **27 billion parameters**, so it is
+simpler to run and much smaller in memory than the 180B MoE baseline,
+but it serves fewer concurrent users at speed.
+
+> **These are borrowed data, not our measurements.** Specifications
+> come from the model card and engine documentation; speeds come from
+> public engine and community measurements. See the
+> [methodology](/about/methodology/).
+
+## Specifications
+
+| Parameter | Value |
+|---|---|
+| Architecture | dense |
+| Total parameters | 27B |
+| Active parameters | 27B per token |
+| Native context | 262,144 tokens |
+| Recommended operating context | 131,072 (128K) |
+| Vision | yes (text and images) |
+| License | Qwen Community License 1.0 |
+| Checkpoint | `Qwen/Qwen3.8-27B`, checked 26 December 2026 |
+
+The native maximum is 262,144 tokens; 128K is the recommended working
+context. A dense model has lower concurrency than a MoE on the same
+box.
+
+## Memory, packs and support matrix
+
+Every platform has one reference engine. Other engines (vLLM,
+llama.cpp, Ollama, LM Studio, SGLang, TensorFold and forks) are not the
+reference route on this site.
+
+| Engine | Platform | Support | Pack | Weights / memory | Minimum version |
+|---|---|---|---|---|---|
+| [Basalt](/engines/basalt/) | NVIDIA | yes | `Qwen3.8-27B QUASAR-NVFP4` | size per Basalt pack card | 0.4.0 (verified 0.11.0) |
+| [Halogen](/engines/halogen/) | AMD gfx1151, native Linux | yes | `qwen38-27b-ht4.hgn` (4-bit) | 12.8 GiB | 0.21.0 (verified 0.24.2) |
+| [oMLX](/engines/omlx/) | Apple Silicon, macOS 15+ | yes | `Qwen3.8-27B-oQ4e-mtp` | about 16 GB | 0.6.2 (verified 0.8.9) |
+
+All three engines support it. Basalt uses a QUASAR-NVFP4 pack with a
+DFlash 2 drafter, vision and 262K context. Halogen uses the 12.8 GiB
+`ht4` checkpoint with drafting on by default (37.9 tok/s versus 15.1
+without) and 262K context. oMLX uses `oQ4e-mtp` with Lightning MTP and
+vision; `oQ5e` is a higher-quality alternative.
+
+## What it can do
+
+- **Focused single-user tasks** where a small memory footprint matters.
+- **Vision:** text and images.
+- **Long context:** up to 262K natively; use 128K as the working
+  setting.
+- **Tool calling and agents:** depends on the chat template and engine
+  configuration; test it on your own tasks.
+
+We do not have an independent quality benchmark for this model; the
+engine documentation and model card are the place to check current
+benchmarks and licence terms.
+
+## How fast it runs
+
+- **Basalt / DGX Spark (QUASAR-NVFP4, int8 KV, MTP, v0.6.2):**
+  **27.1 tok/s prose** at 16k, prefill **3,170 tok/s** at 16k and
+  **2,388 tok/s** at 64k. The dense model is much slower in prose than
+  the MoE models, but fits with a large memory reserve; suitable for a
+  single user.
+- **Halogen on gfx1151 (ht4, v0.21.0):** drafting on by default gives
+  **37.9 tok/s** versus **15.1 tok/s** without drafting.
+- **oMLX on M5 Max 40c, 128 GB (oQ4e-mtp, v0.7.0):** **72.7 tok/s** at
+  32k and **50.6 tok/s** at 64k; roughly **50–73 tok/s** one stream
+  across the sessions. Prefill is much slower than for MoE models —
+  about **651 tok/s** at 32k and **558 tok/s** at 64k, with TTFT around
+  two minutes at 64k. A newer 0.8.6rc2 session reached 91.2 tok/s; the
+  reference engine is now 0.8.9, so the numbers need re-measuring.
+
+These are public engine or community numbers, not our tests. Speeds
+are tied to the engine version and pack.
+
+## Where it pays off, and where it does not
+
+- **Best for:** one person doing interactive work with a modest memory
+  footprint (peak MLX about 28 GB on Mac), and users who want a small
+  dense model rather than the 180B MoE.
+- **Not for:** a team of many concurrent users; a dense model uses all
+  parameters for every token, so aggregate throughput is lower than a
+  MoE. On Mac it is also much weaker on prefill — long documents are
+  better handled by a MoE model.
+- **Context:** 262K is the ceiling, not a working setting.
+
+## Where next
+
+- [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) — the baseline
+  model.
+- [Qwen4-35B-A3B](/models/qwen4-35b-a3b/) — the fast MoE.
+- [Engines: Basalt, Halogen, oMLX](/engines/) — reference engines.
+- [Devices](/devices/) — what runs it and what it costs.
+- [Methodology](/about/methodology/) — how we read the numbers.
+
+## Sources
+
+- [Qwen3.8-27B — model card](https://huggingface.co/Qwen/Qwen3.8-27B)
+- [Basalt — Qwen3.8-27B docs](https://github.com/jesdga95/basalt/blob/main/docs/models/qwen38-27b.md)
+- [Basalt — Qwen3.8-27B pack](https://huggingface.co/jesdga/Qwen3.8-27B-Basalt)
+- [Halogen — repository and performance](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
+- [oMLX — Qwen3.8-27B benchmark](https://omlx.ai/benchmarks/performance/h40nw2do)
+- [oMLX — repository](https://github.com/jundot/omlx)

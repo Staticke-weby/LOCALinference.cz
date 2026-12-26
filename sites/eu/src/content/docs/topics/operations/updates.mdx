@@ -1,18 +1,18 @@
 ---
 title: "Updating local AI: versions, testing and rollback"
-description: "How to update the model, the engine and the drivers without an outage. Pinned versions, a staging environment, backups and rollback."
-last_verified: 2026-11-11
+description: "How to update the model, the reference engine and the drivers without an outage. Pinned versions, a staging environment, backups and rollback."
+last_verified: 2026-12-26
 ---
 
-Local AI keeps moving: new versions of vLLM, llama.cpp, drivers and
-models. An update can improve speed, but it can also break the API or
-change behaviour. Without pinned versions and a rollback, running the
-service turns into an experiment.
+Local AI keeps moving: new versions of Basalt, Halogen, oMLX, drivers
+and models. An update can improve speed, but it can also break the API
+or change behaviour. Without pinned versions and a rollback, running
+the service turns into an experiment.
 
 ## Short answer
 
-- **Pin versions** of the model, the engine, the drivers and the
-  configuration.
+- **Pin versions** of the model, the reference engine and its version,
+  the drivers and the configuration.
 - **Test on staging**, not in production.
 - **Keep a rollback** and a backup of the configuration.
 - **Record changes** and the reason for them.
@@ -22,10 +22,10 @@ service turns into an experiment.
 | Item | Why |
 |---|---|
 | **Model** | a different revision can behave differently |
-| **Quantization** | NVFP4 / FP8 / GGUF differ |
-| **Engine** | the vLLM / llama.cpp version changes the API |
+| **Pack / quantization** | Basalt `NVFP4-DQ6_K`, Halogen `.hgn` v2, oMLX `oQ4e-mtp` behave differently |
+| **Engine** | a new Basalt, Halogen or oMLX version changes performance and can change the API |
 | **Drivers** | CUDA / ROCm affect performance |
-| **OS** | DGX OS, Ubuntu, Windows |
+| **OS** | DGX OS, Linux, Windows 11 Arm64, macOS |
 | **Configuration** | temperature, context, MTP, KV cache |
 
 Pin a specific revision or tag, not "latest".
@@ -72,11 +72,11 @@ A rollback must be fast. When it takes hours, it is not a rollback.
 
 ## Example: a rollback
 
-A new vLLM version degrades tool calling. The tests pass on staging, but
-in production the agent stops calling the tool. A rollback to the
-previous image and configuration returns the service to its state before
-the update. Without a pinned version you would not know where to return
-to.
+A new Basalt release degrades tool calling on your configuration. The
+tests pass on staging, but in production the agent stops calling the
+tool. A rollback to the previous Basalt version and configuration
+returns the service to its state before the update. Without a pinned
+version you would not know where to return to.
 
 ## Risk matrix
 
@@ -85,8 +85,8 @@ Not every update is equally dangerous. Decide by what changes:
 | What you update | Risk | Test | Rollback |
 |---|---|---|---|
 | Model (new revision) | high | quality and tool calling | the previous revision |
-| Engine (vLLM, llama.cpp) | high | API, performance, memory | the previous image |
-| CUDA / ROCm driver | medium | performance, stability | the previous driver |
+| Engine (Basalt, Halogen, oMLX) | high | API, performance, memory | the previous image or archive |
+| CUDA / ROCm / macOS driver | medium | performance, stability | the previous driver |
 | OS | high | everything | snapshot |
 | Prompt configuration | low | 20 tasks | git |
 | Vector index | medium | Recall@5 | regeneration |
@@ -128,13 +128,14 @@ works has no reason to be changed on a Friday afternoon.
 - [API server](/topics/operations/api-server/) — access.
 - [Monitoring](/topics/operations/monitoring/) — metrics.
 - [Operational security](/topics/operations/security/) — defence.
-- [vLLM](/dictionary/software/vllm/) — the engine.
-- [llama.cpp](/dictionary/software/llamacpp/) — the engine.
-- [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) — the model.
+- [Basalt](/engines/basalt/), [Halogen](/engines/halogen/) and
+  [oMLX](/engines/omlx/) — release sources and versions.
+- [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) — the baseline model.
 
 ## Sources
 
-- [vLLM — releases](https://github.com/vllm-project/vllm/releases)
-- [llama.cpp — releases](https://github.com/ggml-org/llama.cpp/releases)
+- [Basalt — releases](https://github.com/jesdga95/basalt/releases)
+- [Halogen — repository and changes](https://github.com/peonist-ai/halogen-flash-server)
+- [oMLX — releases](https://github.com/jundot/omlx/releases)
 - [NVIDIA — DGX Spark documentation](https://docs.nvidia.com/dgx/dgx-spark/)
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)

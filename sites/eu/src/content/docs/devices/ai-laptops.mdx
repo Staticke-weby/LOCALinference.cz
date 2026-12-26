@@ -1,7 +1,7 @@
 ---
 title: "AI laptops: 128GB in a portable machine"
-description: "Two turnkey 128GB laptops for local AI: RTX Spark notebook with CUDA and MacBook Pro with Metal. Portability, heat and what runs."
-last_verified: 2026-11-05
+description: "Two turnkey 128GB laptops for local AI: RTX Spark notebook with Basalt and MacBook Pro with oMLX. Portability, heat and what runs."
+last_verified: 2026-12-26
 ---
 
 A 128GB laptop puts the whole model in a bag. The trade-off is heat,
@@ -9,10 +9,10 @@ battery life and a smaller thermal envelope than a desktop.
 
 ## The two laptops
 
-| Device | Stack | Bandwidth | Best for |
+| Device | Reference engine | Bandwidth | Best for |
 |---|---|---|---|
-| [RTX Spark notebook](/devices/rtx-spark-notebook/) | CUDA, Windows on Arm | 300 GB/s | CUDA on the road |
-| [MacBook Pro](/devices/macbook-pro/) | Metal, macOS | 614 GB/s | Silent images and audio |
+| [RTX Spark notebook](/devices/rtx-spark-notebook/) | [Basalt](/engines/basalt/) (Windows 11 Arm64) | 300 GB/s | CUDA on the road; upstream Qwen3.8 FN data not available yet |
+| [MacBook Pro](/devices/macbook-pro/) | [oMLX](/engines/omlx/) (macOS 15+) | 614 GB/s | Silent images and audio |
 
 ## What to expect
 
@@ -20,11 +20,20 @@ battery life and a smaller thermal envelope than a desktop.
   generation.
 - **Long runs throttle.** Video and sustained agents are better on a
   desktop.
-- **Windows on Arm is still a beta path** for some ComfyUI nodes.
+- **Windows on Arm is still a beta path** for some ComfyUI nodes; as of
+  26 December 2026 Basalt has no upstream community run of Qwen3.8
+  Flash Next on RTX Spark, so performance data is not yet available.
 - **Battery life suffers** under load; plan on mains power for serious
   work.
 
 ## What runs
 
-Qwen3.8 Flash Next fits on both, with 128K tokens as the recommended
-operating context. See the [model page](/models/qwen3-8-flash-next/).
+The first-wave models fit on both: Qwen3.8 Flash Next, Qwen4-35B-A3B
+and Qwen3.8-27B, with 128K tokens as the recommended operating context.
+See the [model page](/models/qwen3-8-flash-next/).
+
+## Where next
+
+- [Compare devices](/devices/compare/)
+- [Engines](/engines/) — Basalt, Halogen and oMLX.
+- [Desktop or laptop](/choosing/desktop-vs-laptop/)

@@ -1,7 +1,7 @@
 ---
 title: "Summarising a Czech document locally: procedure and limits"
 description: "How to summarise a Czech contract, report or minutes with a local model. Procedure, prompt, fact checking and context choice on 128 GB."
-last_verified: 2026-11-11
+last_verified: 2026-12-26
 ---
 
 Summarising is the most common task people want to solve locally. It is
@@ -157,7 +157,7 @@ go through them against the document.
 ## What you need
 
 - **Model:** Qwen3.8 Flash Next on a 128GB box.
-- **Engine:** vLLM on DGX/RTX, llama.cpp on Strix/Mac.
+- **Engine:** the reference engine for your platform — Basalt on NVIDIA (DGX Spark, RTX Spark), Halogen on Strix/Gorgon Halo (native Linux only) or oMLX on Mac.
 - **Context:** 32k for ordinary documents, 128k for longer ones.
 - **A check:** a person who knows the document.
 
@@ -183,5 +183,5 @@ go through them against the document.
 
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
 - [Lost in the Middle — arXiv](https://arxiv.org/abs/2307.03172)
-- [vLLM — documentation](https://docs.vllm.ai/)
+- [Engines](/engines/) — Basalt, Halogen and oMLX.
 - [Methodology](/about/methodology/)

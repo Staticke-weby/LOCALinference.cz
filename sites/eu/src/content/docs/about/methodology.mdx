@@ -1,11 +1,29 @@
 ---
 title: "Methodology: how we read local AI data"
-description: "Our method: public sources with dates, measured versus calculated values, ranges, confidence and roofline checks."
-last_verified: 2026-11-06
+description: "Our method: three reference engines, public sources with dates, measured versus calculated values, ranges, confidence and roofline checks."
+last_verified: 2026-12-26
 ---
 
 We interpret public data. We do not run a lab. This page explains the
 rules behind every number.
+
+## Three reference engines
+
+Every platform has **one reference engine**: **Basalt** for NVIDIA
+(DGX Spark, RTX Spark), **Halogen** for AMD gfx1151 (Strix Halo,
+Gorgon Halo) and **oMLX** for Apple Silicon (Mac Studio, MacBook Pro).
+Numbers in the catalogue come only from the reference engine of the
+device, with its version, model version, pack and settings.
+
+Other engines (vLLM, llama.cpp, Ollama, LM Studio, SGLang, TensorFold,
+forks) are not a recommendation for catalogue devices and their numbers
+are not in the catalogue. They can appear only as an explanation of
+what is different or why the reference route was chosen.
+
+Each platform uses its own weight format and quantization — Basalt
+`NVFP4-DQ6_K`, Halogen `.hgn` v2, oMLX MLX `oQ4e-mtp`. Comparing them
+is therefore “what the device gives with its recommended engine”, not a
+laboratory comparison of the same software on different hardware.
 
 ## The 50 tok/s threshold
 
@@ -36,7 +54,7 @@ appear.
 ## Measured and calculated
 
 - **Measured** — taken from a source, with device, model, quantization,
-  engine, context and concurrency.
+  reference engine and its version, context and concurrency.
 - **Calculated** — derived from documented inputs, with the formula
   shown. Never presented as a measurement.
 
@@ -60,5 +78,6 @@ different quantization).
 ## Where next
 
 - [How we write](/about/how-we-write/) — editorial rules.
+- [Engines](/engines/) — Basalt, Halogen and oMLX.
 - [What we do not know](/sources/what-we-dont-know/) — gaps.
 - [Measurements](/sources/measurements/) — the data.

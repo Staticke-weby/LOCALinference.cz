@@ -1,15 +1,15 @@
 ---
 title: "OEM configurations: 25 turnkey 128GB variants"
 description: "All OEM configurations of DGX Spark, Strix Halo and RTX Spark notebook with 128GB unified memory. Storage and vendor differences, no retailer links."
-last_verified: 2026-11-05
+last_verified: 2026-12-26
 ---
 
 import TabulkaKonfiguraciEn from '../../../../components/TabulkaKonfiguraciEn.astro';
 
 The catalogue has seven device families; **25 OEM configurations** come
 from three of them (DGX Spark, Strix Halo and RTX Spark notebook). They
-share the same chip, memory and software and differ in storage, chassis
-and vendor. This page lists every variant.
+share the same chip, memory and reference engine within a family and
+differ in storage, chassis and vendor. This page lists every variant.
 
 <TabulkaKonfiguraciEn />
 
@@ -20,13 +20,16 @@ and vendor. This page lists every variant.
   difference.
 - **The chip is the same** within a family: GB10 for DGX Spark, Ryzen AI
   Max+ 395 for Strix Halo, N1X for RTX Spark notebook.
+- **The reference engine is the same** within a family: Basalt on DGX
+  Spark and RTX Spark, Halogen on Strix Halo (native Linux only).
 - **US list prices are not published per SKU.** This edition does not
   invent them or link to retailers.
 
 ## Which family?
 
-- [DGX Spark](/devices/dgx-spark/) — CUDA, DGX OS, the most integrated
-  stack.
-- [Strix Halo](/devices/strix-halo/) — the cheapest route to 128 GB.
-- [RTX Spark notebook](/devices/rtx-spark-notebook/) — 128 GB and CUDA
-  in a laptop.
+- [DGX Spark](/devices/dgx-spark/) — Basalt, Linux Arm64, the most
+  integrated stack.
+- [Strix Halo](/devices/strix-halo/) — Halogen, native Linux only, the
+  cheapest route to 128 GB.
+- [RTX Spark notebook](/devices/rtx-spark-notebook/) — Basalt on
+  Windows 11 Arm64; upstream Qwen3.8 Flash Next data not available yet.

@@ -1,7 +1,7 @@
 ---
 title: "Herdr: orchestrating several local agents in the terminal"
 description: "Herdr is an AI-first multiplexer and orchestrator. It holds workspaces, panes and agents, and supports worktrees and a CLI. It picks no model; it runs pi, omp or OpenCode."
-last_verified: 2026-11-11
+last_verified: 2026-12-26
 ---
 
 **Herdr** is a terminal multiplexer and orchestrator for coding
@@ -38,13 +38,16 @@ Three primitives:
 Herdr does not pick a model itself. You start an agent in it that
 can use a local model:
 
-- [pi](/topics/agents/tools/pi/) with a llama.cpp router,
-- [omp](/topics/agents/tools/omp/) with Ollama or vLLM,
+- [pi](/topics/agents/tools/pi/) with the OpenAI-compatible endpoint
+  of the reference engine for your platform,
+- [omp](/topics/agents/tools/omp/) with the same endpoint,
 - [OpenCode](/topics/agents/tools/opencode-and-openchamber/) with an
   OpenAI-compatible endpoint.
 
-That makes Herdr an orchestration of local agents, not another
-model.
+The reference engines are [Basalt](/engines/basalt/),
+[Halogen](/engines/halogen/) and [oMLX](/engines/omlx/). Other engines
+are not the reference route on this site. That makes Herdr an
+orchestration of local agents, not another model.
 
 ## Install
 
@@ -123,12 +126,13 @@ to the socket can control the running agents.
 ## Where next
 
 - [Agents](/topics/agents/) — the hub for everything an agent needs.
+- [Engines](/engines/) — Basalt, Halogen and oMLX.
 - [pi](/topics/agents/tools/pi/) — an agent for Herdr.
 - [omp](/topics/agents/tools/omp/) — the agent with LSP.
 - [OpenCode and OpenChamber](/topics/agents/tools/opencode-and-openchamber/) —
   an agent and a workspace.
 - [Agent security](/topics/agents/agent-security/) — why panes are not a boundary.
-- [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) — the model.
+- [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) — the baseline model.
 
 ## Sources
 

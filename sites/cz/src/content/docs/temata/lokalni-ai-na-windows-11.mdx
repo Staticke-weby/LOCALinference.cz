@@ -1,74 +1,88 @@
 ---
 title: "Lokální AI na Windows 11: která zařízení to zvládnou"
-description: "Tři ze čtyř 128GB boxů běží na Windows 11 a dají se použít jako běžný počítač. Přehled zařízení, software a limitů Windows pro lokální AI."
-last_verified: 2026-11-04
+description: "Windows 11 a lokální AI v roce 2026: RTX Spark s Basaltem, Mac mimo hru, DGX Spark na Linuxu a Strix Halo, kde referenční Halogen běží jen na nativním Linuxu."
+last_verified: 2026-12-26
 sidebar:
   order: 8
 ---
 
-Na **Windows 11** běží tři ze čtyř zařízení v katalogu. To je pro
-mnoho firem rozhodující: stroj nemusí být jen AI server v rohu, ale
-dá se použít jako normální počítač — s monitorem, klávesnicí a všemi
-aplikacemi, které už máte.
+Na **Windows 11** běží z katalogu dva stroje: **RTX Spark** (mini a
+notebook, Windows on Arm) a **Strix Halo** (x86). Ale referenční cesta
+k výkonu je u každého jiná — a u Strix Halo vede přes nativní Linux.
 
 ## Která zařízení běží na Windows 11
 
-| Zařízení | Systém | Poznámka |
-|---|---|---|
-| **Strix Halo 128 GB** | Windows 11 Pro nebo Linux | Windows je připravený od výrobce |
-| **RTX Spark mini 128 GB** | Windows 11 | Arm64, CUDA |
-| **RTX Spark notebook 128 GB** | Windows 11 | Arm64, CUDA, na cesty |
-| **DGX Spark 128 GB** | DGX OS / Ubuntu | Windows nenabízí |
+| Zařízení | Systém | Referenční engine | Poznámka |
+|---|---|---|---|
+| **RTX Spark mini / notebook 128 GB** | Windows 11 Arm64 | [Basalt](/enginy/basalt/) (Windows ARM64, CUDA 13.4+ / R616) | referenční cesta je Windows |
+| **Strix Halo 128 GB** | Windows 11 Pro nebo Linux | [Halogen](/enginy/halogen/) — **jen nativní Linux** | na Windows výrazně nižší výkon, není referenční |
+| **DGX Spark 128 GB** | DGX OS / Ubuntu | [Basalt](/enginy/basalt/) (Linux Arm64) | Windows nenabízí |
+| **Mac Studio / MacBook Pro** | macOS 15+ | [oMLX](/enginy/omlx/) | Windows nejde |
 
-DGX Spark je linuxový stroj. Pokud Windows potřebujete, není to volba
-pro vás — a naopak, kdo chce DGX OS a CUDA stack, Windows nepotřebuje.
+DGX Spark je linuxový stroj a Mac je macOS. Na Windows zůstávají
+RTX Spark a Strix Halo — s tím rozdílem, že u RTX Sparku je Windows
+referenční a u Strix Halo je referenční cesta nativní Linux.
 
 ## Co na Windows funguje
 
-- **[llama.cpp](/slovnik/software/llamacpp/)** — nativní build pro CUDA
-  (RTX Spark) i Vulkan (Strix Halo).
-- **Ollama a LM Studio** — nejjednodušší cesta k prvnímu dotazu.
-- **[vLLM](/slovnik/software/vllm/)** — na RTX Spark existuje komunitní
-  port pro Windows ARM64; není to oficiální cesta NVIDIA.
-- **Qwen3.8 Flash Next** — běží ve [GGUF](/slovnik/software/gguf/)
-  kvantizaci, na Strix Halo i na RTX Spark.
+- **[Basalt](/enginy/basalt/) 0.11.0 pro Windows Arm64** na RTX Spark —
+  jediný referenční engine pro Windows. Vyžaduje CUDA 13.4+, ovladač
+  R616+ a cuBLAS 13 DLL; kvalita na Windows je zatím neměřená.
+- **Strix Halo na Windows** — provozovatelné (komunitní llama.cpp/ROCm
+  nebo Lemonade), ale není to referenční cesta. Kdo chce referenční
+  Halogen, potřebuje nativní Linux (ne WSL2).
+- **Qwen3.8 Flash Next** na RTX Sparku v balíku Basaltu
+  `NVFP4-DQ6_K` + int8 KV cache. Na Strix Halo ve Windows mimo
+  referenční balíky.
+- **Modely katalogu** — [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/),
+  [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/), [Qwen3.8-27B](/modely/qwen3-8-27b/).
+
+Staré enginy (Ollama, LM Studio, vLLM port pro Windows, llama.cpp) jsou
+jiná cesta a nejsou referenční. Vysvětlení, co to je, je ve
+[slovníku](/slovnik/software/ollama/).
 
 ## Kde Windows komplikují
 
 - **Arm64.** RTX Spark není x86, takže ne všechny nástroje mají build.
   Ověřte si, že váš software existuje pro Arm64.
+- **Windows Update.** Může změnit ovladače; u produkčního stroje se
+  vyplatí aktualizace odkládat a verze pinovat.
 - **Výkon baterie a chlazení.** Notebook na Windows se při dlouhém
   běhu dostane na [throttling](/slovnik/provoz/throttling/) dřív než
   stolní box.
-- **Aktualizace.** Windows Update může změnit ovladače; u produkčního
-  stroje se vyplatí aktualizace odkládat.
 - **Bezpečnost.** Stroj je v firemní síti jako každý jiný počítač —
   potřebuje správu, zálohy a pravidla.
+- **Strix Halo.** Windows není referenční cesta pro Halogen; výkon je
+  výrazně nižší než na nativním Linuxu.
 
 ## Kdy je Windows výhoda
 
 - Chcete **jeden stroj na AI i na běžnou práci**.
 - Máte **firemní software pro Windows** a nechcete druhé zařízení.
-- Potřebujete **notebook na cesty** s modelem uvnitř.
+- Potřebujete **notebook na cesty** s modelem uvnitř (RTX Spark notebook).
+- Provozujete **RTX Spark s Basaltem** pro Windows Arm64.
 
 ## Kdy je lepší Linux
 
+- Chcete **Strix Halo s referenčním Halogenem** — jinak neběží.
 - Provozujete model jako **službu pro víc lidí** — DGX OS nebo Ubuntu
   jsou pro to stavěné.
-- Chcete **oficiální vLLM** a NVIDIA stack bez komunitních portů.
+- Chcete **Basalt na DGX Sparku** s ověřenými komunitními běhy.
 - Nechcete řešit Arm64 buildy.
 
 ## Kudy dál
 
 - [Srovnání zařízení](/zarizeni/srovnani/) — systém u každého stroje.
 - [RTX Spark notebook](/zarizeni/rtx-spark-notebook/) — Windows na cestách.
-- [Strix Halo](/zarizeni/strix-halo/) — Windows a Linux na jednom boxu.
+- [Strix Halo](/zarizeni/strix-halo/) — referenční cesta je nativní Linux.
 - [Návod pro RTX Spark](/navody/rtx-spark/) — první spuštění na Windows.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — model, který na Windows testujeme.
-- [WSL2](/slovnik/software/wsl2/) — kdy se bez Linuxu neobejdete.
+- [Návod pro Strix Halo](/navody/strix-halo/) — nativní Linux + Halogen.
+- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — model katalogu.
+- [WSL2](/slovnik/software/wsl2/) — proč Halogen ve WSL2 neběží.
 
 ## Zdroje
 
 - [Microsoft — Windows 11 Arm64](https://learn.microsoft.com/en-us/windows/arm/)
 - [NVIDIA — RTX Spark porting guide](https://docs.nvidia.com/rtx-spark/rtx-spark-porting-guide/latest/overview.html)
-- [llama.cpp — build dokumentace](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md)
+- [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt)
+- [Halogen — GitHub (peonist-ai/halogen-flash-server)](https://github.com/peonist-ai/halogen-flash-server)

@@ -1,7 +1,7 @@
 ---
-title: "DGX Spark: jak spustit lokální AI (návod krok za krokem)"
-description: "Od vybalení po první chat s Qwen3.8 Flash Next na DGX Spark: aktualizace DGX OS, ověření GPU, oficiální vLLM recept a připojení klienta."
-last_verified: 2026-11-04
+title: "DGX Spark: jak spustit lokální AI s Basaltem (návod)"
+description: "Od vybalení po první chat s Qwen3.8 Flash Next na DGX Spark: DGX OS, Basalt 0.11.0 na Linuxu Arm64, balík NVFP4-DQ6_K, konfigurace a připojení klienta."
+last_verified: 2026-12-26
 sidebar:
   label: DGX Spark
   order: 1
@@ -11,150 +11,192 @@ import AlzaCena from '../../../components/AlzaCena.astro';
 
 Tohle je návod pro člověka, který právě vybalil DGX Spark a chce co
 nejdřív chatovat s modelem. Nepotřebujete ML tým ani vlastní cluster.
-Postup je **podle oficiální dokumentace NVIDIA**; kde je potřeba
-komunitní krok, je to označené. Menší model stáhnete během chvíle,
-plný 180B model může trvat hodiny podle rychlosti připojení.
+Postup vychází z **oficiální dokumentace Basaltu** — referenčního enginu
+pro NVIDIA zařízení. Kde je potřeba komunitní nebo obecný krok, je to
+označené.
 
-> **Co budete potřebovat:** monitor a klávesnici (nebo síť a druhý počítač),
-> napájení, internet a přibližně 100 GB volného místa na model. Pro plný
-> Qwen3.8 Flash Next se hodí účet na Hugging Face a token.
+> **Co budete potřebovat:** DGX Spark (GB10, 128 GB unified paměti), DGX OS
+> (Ubuntu na Arm64), ovladač NVIDIA **R580+** a **CUDA 13**, nástroj `uv`,
+> internet a přibližně 120 GB volného místa na balík modelu. Pro stažení
+> z Hugging Face se hodí účet a token.
 
 ## Krok 1: První spuštění DGX Spark
 
-1. Připojte napájení, monitor a klávesnici. Pokud chcete headless provoz,
-   připojte síťový kabel a postupujte podle obrazovky.
-2. Zapněte stroj. Naběhne **DGX OS** (Ubuntu 24.04 s NVIDIA stackem).
+1. Připojte napájení, monitor a klávesnici. Pro headless provoz připojte
+   síťový kabel a pokračujte podle obrazovky.
+2. Zapněte stroj. Naběhne **DGX OS** (Ubuntu s NVIDIA stackem).
 3. Projděte průvodcem: jazyk, časové pásmo, podmínky, uživatel a síť.
-4. Nechte stroj dokončit aktualizace. Může to trvat až 10 minut;
-   **nevypínejte ho** během aktualizace.
+4. Nechte stroj dokončit aktualizace a poté jej restartujte, pokud to
+   průvodce vyžádá.
 
 *Zdroj: [NVIDIA DGX Spark — First Boot](https://docs.nvidia.com/dgx/dgx-spark/first-boot.html).*
 
-## Krok 2: Aktualizace DGX OS a ověření GPU
+## Krok 2: Ověření GPU a ovladače
 
 Otevřete terminál a spusťte:
 
 ```bash
-sudo apt update && sudo apt full-upgrade -y
 nvidia-smi
 ```
 
-`nvidia-smi` musí ukázat **GB10** a verzi driveru. Tím je ověřené, že
-CUDA stack je v pořádku. Pokud ne, nepokračujte a zkontrolujte
-aktualizace a napájení.
+Výstup musí ukázat **GB10** a verzi ovladače. Basalt v0.11.0 vyžaduje
+ovladač **R580+** a **CUDA 13**; pokud je ovladač starší, aktualizujte DGX
+OS a ovladač podle dokumentace NVIDIA a teprve pak pokračujte.
 
-*Zdroj: [komunitní setup guide](https://gpuwerk.com/dgx-spark/guides/setup-guide) — krok s aktualizací; `nvidia-smi` je standardní NVIDIA nástroj.*
+*Zdroj: [Basalt — docs/platforms.md](https://github.com/jesdga95/basalt/blob/main/docs/platforms.md).*
 
-## Krok 3: Spuštění Qwen3.8 Flash Next na DGX Spark
+## Krok 3: Instalace Basaltu
 
-Referenční a jediný model webu je **Qwen3.8 Flash Next** s 180B parametry.
-Na DGX Spark 128 GB běží přes vLLM s NVFP4. NVIDIA k tomu nabízí hotový
-recept; je delší, ale je to nejspolehlivější cesta.
+Basalt je upstream engine (licence MIT), aktuální verze k 26. 12. 2026 je
+**v0.11.0**. Podrobnosti o enginu a jeho omezeních jsou na stránce
+[Basalt](/enginy/basalt/).
 
-Nejdřív si nastavte token a připravte cache:
+1. Na [GitHub Releases](https://github.com/jesdga95/basalt/releases) stáhněte
+   archiv **`linux-arm64`** pro DGX Spark (ne `linux-x64`).
+2. Rozbalte ho do vhodné složky, například `~/basalt`.
+3. V této složce spusťte:
+
+```bash
+uv sync
+bin/basalt doctor
+```
+
+Příkaz `uv sync` připraví prostředí a závislosti; `bin/basalt
+doctor` ověří, co na stroji chybí (ovladač, CUDA, knihovny). Když `doctor`
+něco nahlásí, vyřešte to podle jeho výstupu a
+[dokumentace instalace](https://github.com/jesdga95/basalt/blob/main/docs/install.md),
+než budete pokračovat.
+
+*Zdroj: [Basalt — README](https://github.com/jesdga95/basalt) a
+[docs/install.md](https://github.com/jesdga95/basalt/blob/main/docs/install.md).*
+
+## Krok 4: Stažení modelu a spuštění serveru
+
+Referenční balík pro DGX Spark je **`Qwen3.8-Flash-Next`** ve variantě
+**NVFP4-DQ6_K** z repozitáře `jesdga/Qwen3.8-Flash-Next-Basalt` na
+Hugging Face. Je to desítky GB; s NVFP4 a KV cache v `int8` se vejde na
+128 GB.
 
 ```bash
 export HF_TOKEN="váš_token"
-mkdir -p $HOME/.cache/huggingface $HOME/.cache/vllm $HOME/.cache/flashinfer $HOME/.triton $HOME/.cache/b12x
+hf download jesdga/Qwen3.8-Flash-Next-Basalt \
+  --local-dir ~/models/Qwen3.8-Flash-Next-Basalt
 ```
 
-Spusťte oficiální kontejner:
+Rozložení balíků v repozitáři se může měnit; který adresář je balík
+**NVFP4-DQ6_K**, ověřte v
+[dokumentaci modelu](https://github.com/jesdga95/basalt/blob/main/docs/models/qwen38-flash-next.md)
+a v kartě repozitáře. Cestu k němu vložte do konfigurace.
+
+Vytvořte soubor `basalt_config.json` (schéma verze 2) v kořeni Basaltu:
+
+```json
+{
+  "version": 2,
+  "model": "/home/uživatel/models/Qwen3.8-Flash-Next-Basalt/Qwen3.8-Flash-Next",
+  "alias": "qwen3.8-flash-next",
+  "gpu": 0,
+  "kv": "int8",
+  "max-context": 262144,
+  "server": {
+    "port": 8080
+  }
+}
+```
+
+Cestu v `model` upravte podle toho, kam jste balík stáhli. `max-context`
+262 144 je nativní maximum modelu — je to strop, ne doporučený provozní
+bod (viz [kontext a jeho limity](/modely/qwen3-8-flash-next/)).
+
+Spusťte server:
 
 ```bash
-docker run --rm -it \
-  --gpus all \
-  --ipc host \
-  --network host \
-  --shm-size=16g \
-  --ulimit memlock=-1 \
-  --ulimit stack=67108864 \
-  --security-opt seccomp=unconfined \
-  --security-opt apparmor=unconfined \
-  -e HF_TOKEN=$HF_TOKEN \
-  -v ~/.cache/huggingface:/root/.cache/huggingface \
-  -v $HOME/.cache/vllm:/root/.cache/vllm \
-  -v $HOME/.cache/flashinfer:/root/.cache/flashinfer \
-  -v $HOME/.triton:/root/.triton \
-  -v $HOME/.cache/b12x:/root/.cache/b12x \
-  --entrypoint /bin/bash \
-  eugr/spark-vllm-b12x:nightly-20261015
+bin/basalt serve --config basalt_config.json
 ```
 
-V kontejneru spusťte server:
+První načtení může trvat dlouho a server při něm načítá desítky GB vah.
+Až začne poslouchat na portu 8080, ověřte API v druhém terminálu:
 
 ```bash
-vllm serve nvidia/Qwen3.8-Flash-Next-FP4-Local \
-  --host 0.0.0.0 --port 8000 \
-  --tensor-parallel-size 1 --pipeline-parallel-size 1 \
-  --mamba-cache-mode align \
-  --enable-prefix-caching --enable-chunked-prefill \
-  --dtype bfloat16 --kv-cache-dtype fp8 \
-  --quantization modelopt_mixed --block-size 16 \
-  --load-format b12x \
-  --max-model-len 262144 --max-num-seqs 8 \
-  --max-num-batched-tokens 4096 \
-  --speculative-config '{"method":"mtp","num_speculative_tokens":4}' \
-  --gdn-decode-kernel b12x --linear-backend b12x --moe-backend b12x \
-  --no-enable-flashinfer-autotune \
-  --mm-encoder-tp-mode data \
-  --reasoning-parser qwen3 --tool-call-parser qwen3_xml \
-  --enable-auto-tool-choice \
-  --compilation-config '{"pass_config":{"fuse_act_quant":true}}' \
-  --gpu-memory-utilization 0.8
+curl http://127.0.0.1:8080/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model":"qwen3.8-flash-next","messages":[{"role":"user","content":"Ahoj, odpověz jednou větou."}]}'
 ```
 
-První načtení může trvat 10–15 minut a stahuje desítky GB. Když server
-napíše, že poslouchá na portu 8000, ověřte ho:
+*Zdroj: [Basalt — docs/install.md a docs/models/qwen38-flash-next.md](https://github.com/jesdga95/basalt),
+[Hugging Face — jesdga/Qwen3.8-Flash-Next-Basalt](https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt).*
+
+## Krok 5: Připojení z jiného zařízení
+
+Server ve výchozím nastavení poslouchá lokálně. Z laptopu ve stejné síti
+si port přetáhněte přes SSH:
 
 ```bash
-curl http://localhost:8000/v1/models
+ssh -N -L 8080:127.0.0.1:8080 uživatel@adresa-sparku
 ```
 
-*Zdroj: [NVIDIA Local AI Inference Recipes — DGX Spark](https://nvidia.github.io/local-ai-inference-recipes/hardware/dgx-spark/index.html).*
+Pak v klientovi (Open WebUI, OpenCode, `curl`) použijte základ URL
+`http://127.0.0.1:8080/v1` a `model` podle `alias` v konfiguraci, tedy
+`qwen3.8-flash-next`.
 
-## Krok 4: Připojení k DGX Spark z laptopu
+**Bezpečnost:** nevystavujte port 8080 do internetu. Server patří jen do
+důvěryhodné sítě; autentizaci a přístupové klíče nastavte podle
+dokumentace Basaltu.
 
-Server běží na `0.0.0.0:8000`. Z laptopu ve stejné síti otevřete
-`http://adresa-sparku:8000/v1/models`, nebo si port přetáhněte přes SSH:
+## Jak rychle to poběží (orientačně)
 
-```bash
-ssh -N -L 8000:127.0.0.1:8000 uživatel@adresa-sparku
-```
+Upstream Basalt eviduje komunitní běhy Qwen3.8 Flash Next na DGX Sparku
+s balíkem NVFP4 a KV cache `int8` z prosince 2026 (verze enginu v rozsahu
+v0.7–v0.10, fixtura community-1):
 
-Pak v klientovi (Open WebUI, OpenCode, curl) použijte
-`http://localhost:8000/v1` a model
-`nvidia/Qwen3.8-Flash-Next-FP4-Local`.
+- vážený decode **90–102 tok/s**, próza **59–63 tok/s**, strukturovaný
+  výstup (JSON) **108–124 tok/s**,
+- prefill **2,4–2,9 tis. tok/s** (16k a 64k prompt).
 
-**Bezpečnost:** nevystavujte port 8000 do internetu. API je bez
-autentizace a patří jen do důvěryhodné sítě.
+Vážený decode je průměr několika úloh, ne próza; pro denní práci se dívejte
+na prózu a kód zvlášť. Čísla platí pro danou verzi enginu, balík a
+nastavení. **Aktuální v0.11.0 je třeba přeměřit** — Basalt mezi verzemi
+měnil výkon i o desítky procent. Nová měření doplníme do
+[měření](/zdroje/mereni/), až budou k dispozici.
 
-*Zdroj: [NVIDIA playbook — vLLM](https://build.nvidia.com/playbooks/vllm/advanced.md).*
-
-## Krok 5: Co dál s lokální AI na DGX Spark
-
-- **Open WebUI** — webové chat rozhraní nad Ollamou nebo vLLM.
-- **OpenCode / OpenClaw** — agentní klienti, kteří používají OpenAI API.
-- **Systemd nebo Docker restart policy** — aby server naběhl po restartu.
-- **Monitoring** — `nvidia-smi`, `docker stats`, teploty a příkon.
+*Zdroj: [Basalt — komunitní běhy](https://github.com/jesdga95/basalt/tree/main/docs/community)
+a [basaltllm.com/community](https://basaltllm.com/community).*
 
 ## Když to nefunguje
 
 | Příznak | Co zkontrolovat |
 |---|---|
-| `nvidia-smi` nic neukáže | aktualizace DGX OS, napájení, `dmesg` |
-| vLLM padá na paměť | snižte `--gpu-memory-utilization` nebo `--max-model-len` |
-| Model se dlouho načítá | normální u 100+ GB; sledujte `docker logs` |
-| Z laptopu to nejde | firewall, stejná síť, SSH tunel |
+| `nvidia-smi` nic neukáže | napájení, aktualizace DGX OS, ovladač R580+, CUDA 13 |
+| `doctor` hlásí chybějící CUDA/knihovny | aktualizujte ovladač a CUDA na požadované verze; řiďte se výstupem `doctor` a docs/install.md |
+| `uv sync` spadne | je nainstalovaný `uv` a Python podle docs/install.md? |
+| Server padá na paměť | zkontrolujte cestu k balíku, snižte `max-context`, ponechte `kv: int8` a uvolněte paměť |
+| Model se dlouho načítá | normální u 100+ GB vah; sledujte výstup serveru |
+| `curl` nic nevrátí | server neběží nebo poslouchá na jiném portu; ověřte `server.port` |
+| Z laptopu to nejde | firewall, stejná síť, funkční SSH tunel |
 
 Když tabulka nestačí, pokračujte v
-[řešení problémů](/temata/provoz/reseni-problemu/) — společný postup
-pro všechny platformy.
+[řešení problémů](/temata/provoz/reseni-problemu/) — společný postup pro
+všechny platformy.
+
+## Co dál
+
+- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — co model zvládne a
+  kolik potřebuje paměti.
+- [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) a
+  [Qwen3.8-27B](/modely/qwen3-8-27b/) — další modely první vlny.
+- [Basalt](/enginy/basalt/) — engine, licence, balíky a verze.
+- [Měření](/zdroje/mereni/) — všechny doložené běhy s podmínkami.
 
 <AlzaCena kategorie="boxy" />
 
 ## Zdroje
 
+- [Basalt — GitHub (README)](https://github.com/jesdga95/basalt)
+- [Basalt — docs/install.md](https://github.com/jesdga95/basalt/blob/main/docs/install.md)
+- [Basalt — docs/platforms.md](https://github.com/jesdga95/basalt/blob/main/docs/platforms.md)
+- [Basalt — docs/arm64.md](https://github.com/jesdga95/basalt/blob/main/docs/arm64.md)
+- [Basalt — model Qwen3.8 Flash Next](https://github.com/jesdga95/basalt/blob/main/docs/models/qwen38-flash-next.md)
+- [Basalt — GitHub Releases (v0.11.0)](https://github.com/jesdga95/basalt/releases)
+- [Hugging Face — jesdga/Qwen3.8-Flash-Next-Basalt](https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt)
+- [Basalt — komunitní běhy](https://github.com/jesdga95/basalt/tree/main/docs/community)
 - [NVIDIA DGX Spark — First Boot](https://docs.nvidia.com/dgx/dgx-spark/first-boot.html)
-- [NVIDIA Local AI Inference Recipes — DGX Spark](https://nvidia.github.io/local-ai-inference-recipes/hardware/dgx-spark/index.html)
-- [NVIDIA playbook — Serve LLMs with vLLM](https://build.nvidia.com/playbooks/vllm/advanced.md)
-- [komunitní DGX Spark setup guide](https://gpuwerk.com/dgx-spark/guides/setup-guide)

@@ -68,6 +68,9 @@ function rehypeAffiliate() {
  */
 function rehypeSlovnik() {
   const TERMS = [
+    { re: /\bBasalt\b/g, url: '/slovnik/software/basalt/', slug: 'software/basalt' },
+    { re: /\bHalogen\b/g, url: '/slovnik/software/halogen/', slug: 'software/halogen' },
+    { re: /\boMLX\b/g, url: '/slovnik/software/omlx/', slug: 'software/omlx' },
     { re: /\bCUDA\b/g, url: '/slovnik/software/cuda/', slug: 'software/cuda' },
     { re: /\bROCm\b/g, url: '/slovnik/software/rocm/', slug: 'software/rocm' },
     { re: /\bvLLM\b/g, url: '/slovnik/software/vllm/', slug: 'software/vllm' },
@@ -239,7 +242,7 @@ export default defineConfig({
     starlight({
       title: 'LOCALinference',
       description:
-        'Lokální AI na hotových 128GB zařízeních. Ceny v Kč, Qwen3.8 Flash Next a návody krok za krokem.',
+        'Lokální AI na hotových 128GB zařízeních. Tři referenční enginy (Basalt, Halogen, oMLX), modely Qwen a návody krok za krokem.',
       favicon: '/favicon.svg',
       defaultLocale: 'root',
       locales: {
@@ -336,6 +339,15 @@ export default defineConfig({
         {
           label: 'Kde koupit',
           items: [{ label: 'Kde koupit zařízení pro lokální AI', link: '/kde-koupit/' }],
+        },
+        {
+          label: 'Enginy',
+          items: [
+            { label: 'Přehled', link: '/enginy/' },
+            { label: 'Basalt (NVIDIA)', link: '/enginy/basalt/' },
+            { label: 'Halogen (AMD)', link: '/enginy/halogen/' },
+            { label: 'oMLX (Mac)', link: '/enginy/omlx/' },
+          ],
         },
         {
           label: 'Model',

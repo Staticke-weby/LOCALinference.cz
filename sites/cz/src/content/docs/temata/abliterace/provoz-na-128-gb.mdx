@@ -1,7 +1,7 @@
 ---
 title: "Abliterovaný Qwen3.8 na 128 GB: buildy, SSD a parita"
-description: "Které abliterované buildy Qwen3.8 Flash Next se vejdou na 128 GB, jak fungují n-gramy z SSD, jak měřit paritu a kde je limit."
-last_verified: 2026-11-11
+description: "Které abliterované buildy Qwen3.8 Flash Next se vejdou na 128 GB, jak fungují n-gramy z SSD, jak měřit paritu a kde je limit. Podpora referenčních enginů není doložená."
+last_verified: 2026-12-26
 sidebar:
   label: Provoz na 128 GB
   order: 3
@@ -9,6 +9,13 @@ sidebar:
 
 > **Toto jsou převzatá měření a tvrzení vydavatelů, ne náš test.**
 > Konfigurace je u každého čísla; kde chybí, je to uvedené.
+
+> **Stav k 26. 12. 2026:** referenční enginy webu ([Basalt](/enginy/basalt/),
+> [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/)) nemají pro
+> abliterované buildy Qwen3.8 Flash Next doloženou oficiální podporu
+> ani referenční balík. Tato stránka proto popisuje jen veřejně
+> popsané komunitní buildy a jejich nejistoty — **není to doporučená
+> cesta katalogu** a čísla z nich se do katalogu nepřenášejí.
 
 Abliterace nemění počet parametrů, takže platí stejná paměťová
 matematika jako u základu. Rozdíl je v tom, jestli build umí držet
@@ -19,9 +26,10 @@ matematika jako u základu. Rozdíl je v tom, jestli build umí držet
 
 - **Model má 125B hlavních parametrů, 6B aktivních, 51B n-gramů
   a 4B MTP.** Abliterace to nemění.
-- **NVIDIA FP4-Local má ~96 GiB vah** a na DGX Spark umí s PLE
-  offloadem obsloužit až 1M tokenů FP8 KV cache (tvrzení NVIDIA).
-- **Pro 128 GB rozhoduje PLE z SSD**, ne jen velikost souboru.
+- **Podpora referenčních enginů není doložená.** Veřejné buildy
+  spoléhají na vLLM/B12X kontejnery, llama.cpp nebo MLX — to nejsou
+  referenční enginy webu.
+- **Pro 128 GB rozhoduje n-gramová tabulka**, ne jen velikost souboru.
 - **Parita není automatická.** Musí se měřit stejný formát, engine
   a konfigurace.
 
@@ -39,33 +47,30 @@ cache, aktivace, systém a režii kontejneru. Když se n-gramy
 odloží na disk, uvolní se místo pro delší kontext nebo víc
 souběžných požadavků.
 
-## Co znamená PLE z SSD
+## Co znamená tabulka na SSD
 
-NVIDIA používá proměnné:
+Komunitní buildy odkazují na NVIDIA FP4-Local a používají proměnné
+jako `VLLM_PLE_TABLE_MEMORY="disk"`, `B12X_DISK_BACKEND="io_uring"`
+a `CUTE_DSL_ARCH="sm_121a"`. To je cesta **starého enginu vLLM**
+s vlastními B12X jádry, ne referenční Basalt. Princip je obecný:
+[n-gramová tabulka](/slovnik/pamet/ngram-embeddings/) se drží na
+disku a mapuje do paměti, `io_uring` zajišťuje asynchronní čtení.
 
-```bash
-export VLLM_PLE_TABLE_MEMORY="disk"
-export B12X_DISK_BACKEND="io_uring"
-export CUTE_DSL_ARCH="sm_121a"
-```
-
-`VLLM_PLE_TABLE_MEMORY=disk` drží [n-gramovou tabulku](/slovnik/pamet/ngram-embeddings/)
-na disku a mapuje ji do paměti. `io_uring` zajišťuje asynchronní čtení.
-Výsledek: váhy zůstanou v paměti, n-gramy se čtou z NVMe.
-
-**Co to vyžaduje:**
+**Co to vyžaduje (u komunitních buildů):**
 
 - NVMe SSD, ne SATA a ne síťový disk.
 - Dost page cache; opakované n-gramy se drží v RAM.
-- Pinovaný kontejner s B12X jádry; stock vLLM tento checkpoint
+- Pinovaný kontejner s B12X jádry — stock vLLM tento checkpoint
   nenačte.
 - Měření TTFT a stability decode, ne jen průměru.
 
-## Konkrétní spuštění
+## Konkrétní spuštění (komunitní, mimo referenční enginy)
 
-Každý build má vlastní cestu. Dvě, které jsou veřejně popsané:
+Každý build má vlastní cestu. Příklady veřejně popsaných cest
+**nejsou referenční návod webu** a slouží jen k pochopení, co buildy
+vyžadují:
 
-**NVIDIA FP4-Local a odvozeniny (B12X kontejner):**
+**NVIDIA FP4-Local a odvozeniny (B12X kontejner, starý engine vLLM):**
 
 ```bash
 export VLLM_PLE_TABLE_MEMORY="disk"
@@ -85,18 +90,14 @@ hf download DevelopingDad/Qwen3.8-Flash-Next-FP4-Local-Abliterated \
 bash ./qwen-abliterated/serve-spark.sh ./qwen-abliterated
 ```
 
-Launcher sám nastaví kontejner, PLE z SSD a limity. Nespouštějte
-model přes stock vLLM nebo Transformers; tento checkpoint vyžaduje
-B12X jádra.
-
-Příkazy jsou **zkrácené**. Úplný seznam flagů je v model cardu
-konkrétního buildu; vynechaný flag může znamenat jiné chování nebo
-pád.
+Příkazy jsou **zkrácené** a vážou se na konkrétní build a jeho
+kontejner. Úplný seznam flagů je v model cardu konkrétního buildu;
+vynechaný flag může znamenat jiné chování nebo pád.
 
 ## První běh a co čekat
 
 - **Stažení** je velké (102–184 GB) a závisí na lince.
-- **První start** kompiluje jádra a načítá PLE; může trvat déle
+- **První start** kompiluje jádra a načítá tabulku; může trvat déle
   než další běhy.
 - **TTFT** je první, co disk ovlivní. Měřte ho zvlášť.
 - **Page cache** se zahřívá; po pár dotazech se stejnými prefixy
@@ -108,47 +109,47 @@ pád.
 
 | Problém | Příčina | Řešení |
 |---|---|---|
-| OOM při startu | PLE v RAM, velký kontext | `VLLM_PLE_TABLE_MEMORY=disk` |
+| OOM při startu | tabulka v RAM, velký kontext | build s disk-backed tabulkou |
 | Pomalý první token | disk nebo studená cache | NVMe, zahřátí, menší prompt |
 | Model odmítá dál | abliterace na BF16, ne na NVFP4 | jiný build, měřit na finálním formátu |
 | Rozbité tool calling | agresivní edit | jiný build, test nástrojů |
-| Container padá | jiný než B12X image | pinovaný image z karty |
-| Disk se zahřívá | dlouhé čtení PLE | chlazení, jiný filesystém |
+| Kontejner padá | jiný než B12X image | pinovaný image z karty |
+| Disk se zahřívá | dlouhé čtení tabulky | chlazení, jiný filesystém |
 
-## Které buildy použít
+## Které buildy jsou veřejně popsané
 
-| Zařízení | Build | Disk | PLE z SSD | Poznámka |
+| Zařízení | Build | Disk | Tabulka na SSD | Poznámka |
 |---|---|---:|---|---|
 | DGX Spark | `DevelopingDad/...-FP4-Local-Abliterated` | 102 GB | ano | 104 GiB cap, MTP 4 drafty, FP8 KV |
-| DGX Spark | `DevelopingDad/...-Uncensored-DGX-Spark` | 184 GB | ano, mmap | BF16 PLE na disku, 100 GiB container |
+| DGX Spark | `DevelopingDad/...-Uncensored-DGX-Spark` | 184 GB | ano, mmap | BF16 tabulka na disku, 100 GiB container |
 | DGX / RTX Spark | `lflare/...-CSF-QAD-Abliterated` | 103 GB | ano | Qwen licence, měřená shoda schopností |
-| RTX Spark (základ) | základ NVIDIA FP4-Local + port vLLM | 102 GB | ano, NVMe cache | 96/32 split, 32 GB volného NVMe |
-| Strix Halo | `huihui-ai/...-v2-GGUF` (UD-IQ4_XS) | 94 GB | ne | llama.cpp, Q8 KV |
-| Mac | stejné GGUF přes Metal | 94–98 GB | ne | MLX 4bit je těsné |
+| RTX Spark (základ) | základ NVIDIA FP4-Local + komunitní vLLM port | 102 GB | ano, NVMe cache | 96/32 split, 32 GB volného NVMe |
+| Strix Halo | `huihui-ai/...-v2-GGUF` (UD-IQ4_XS) | 94 GB | ne | llama.cpp, Q8 KV (mimo referenční Halogen) |
+| Mac | stejné GGUF přes Metal | 94–98 GB | ne | MLX 4bit je těsné (mimo referenční oMLX balík) |
 
 **Nevhodné pro jeden 128GB box:** `orcarouter/...-NVFP4`
-(184 GB, bez veřejného launcheru s PLE), `mazinb/...`
+(184 GB, bez veřejného launcheru s disk-backed tabulkou), `mazinb/...`
 (186 GB, rozdělené experty), `huihui-ai/...-abliterated`
 (360 GB BF16).
 
-**RTX Spark:** komunitní port vLLM pro Windows ARM64 umí NVMe
-cache pro PLE. Nastavte 96 GB dedikované GPU paměti (32 GB pro
-Windows), pagefile 98 304/131 072 MB a nechte aspoň 32 GB volného
-NVMe. Na fóru NVIDIA vydavatel uvádí 53,2 tok/s v SPEED-Bench
-coding testu na RTX Spark (komunita, ne náš test). Abliterovaný
-build na tomto portu zatím nikdo veřejně nezměřil.
+**RTX Spark:** komunitní buildy popisují NVMe cache pro tabulku na
+Windows ARM64. Nastavuje se 96 GB dedikované GPU paměti (32 GB pro
+Windows), pagefile 98 304/131 072 MB a aspoň 32 GB volného NVMe.
+Čísla jsou od vydavatelů komunitních buildů, ne náš test a ne
+referenční Basalt.
 
 ## Formáty a enginy
 
 | Formát | Kde běží | Výhoda | Nevýhoda |
 |---|---|---|---|
-| **NVFP4 + MXFP8** | DGX, RTX Spark, vLLM | nejrychlejší na Blackwellu | jen NVIDIA |
+| **NVFP4 + MXFP8** | DGX, RTX Spark, vLLM/B12X | nejrychlejší na Blackwellu | jen NVIDIA, mimo referenční Basalt |
 | **NVFP4-CSF** | DGX, vLLM | menší váhy, stejný layout | potřebuje CSF reader |
-| **GGUF Q4/Q5** | Strix, Mac, CPU | přenosné | pomalejší, bez MTP |
-| **MLX 4bit** | Apple Silicon | nativní Metal | málo místa na kontext |
+| **GGUF Q4/Q5** | Strix, Mac, CPU | přenosné | pomalejší, bez MTP, mimo referenční enginy |
+| **MLX 4bit** | Apple Silicon | nativní Metal | málo místa na kontext, mimo referenční balík |
 
-Na Strix Halo a Macu NVFP4 neřešte. ROCm ani Metal ho nespustí;
-cesta je GGUF a llama.cpp, případně MLX.
+Žádný z těchto formátů není referenční balík fabriky: Basalt vydává
+vlastní NVFP4 balíky, Halogen `.hgn`, oMLX `oQ4e-mtp`. Abliterované
+buildy v těchto balících nejsou doložené.
 
 ## Parita: jak ji měřit
 
@@ -172,7 +173,8 @@ cesta je GGUF a llama.cpp, případně MLX.
   **59,5 %** proti **61,0 %**, odmítnutí 0/200 v protokolu A.
 
 Nezávislé měření chybí. Proto jsou to kandidáti, ne potvrzené
-náhrady.
+náhrady — a čísla jsou z komunitních runtime, ne z referenčních
+enginů.
 
 ## Co ukazují komunitní buildy (11. 11. 2026)
 
@@ -183,41 +185,40 @@ srovnatelná, protože používají jiný runtime a protokol:
 |---|---|---|
 | **DevelopingDad FP4-Local-Abliterated** | 38,0 próza / 54,3 kód; 0/100 a 6/100 odmítnutí | 1× DGX Spark, B12X, MTP4, FP8 KV |
 | **Chompa1422 NVFP4-Abliterated** | 42,13 próza / 72,45 kód; TTFT 0,105/0,134 s | 1× DGX Spark, TensorFold, bez srovnání se základem |
-| **tonyd2wild (základ NVIDIA)** | 43,9 tok/s median ze 40 promptů; PLE z NVMe | 1× DGX Spark, ~76 GiB resident, 262k |
+| **tonyd2wild (základ NVIDIA)** | 43,9 tok/s median ze 40 promptů; tabulka z NVMe | 1× DGX Spark, ~76 GiB resident, 262k |
 | **gorbatjovy (abliterated, PLE FP8)** | 42,8–54,9 tok/s; KV 2,2M tokenů | 2× DGX Spark, TP2, 125,9 GiB checkpoint |
 
 **Co z toho plyne:**
 
-- **PLE z SSD funguje.** tonyd2wild drží 47,68 GiB FP8 n-gramovou
-  tabulku na NVMe a zbytek (~76 GiB) v paměti; na jeden Spark se
-  tak vejde 262k kontext.
-- **FP8 PLE místo BF16 ušetří ~48 GiB** (173,6 → 125,9 GiB) a
+- **Tabulka na SSD funguje.** tonyd2wild drží 47,68 GiB FP8
+  n-gramovou tabulku na NVMe a zbytek (~76 GiB) v paměti; na jeden
+  Spark se tak vejde 262k kontext.
+- **FP8 tabulka místo BF16 ušetří ~48 GiB** (173,6 → 125,9 GiB) a
   kvalitu to podle vydavatele nezmění (KL 0,0018, shoda prvního
   tokenu 100 % na 80 promptech).
 - **Čísla nejsou parita.** Chompa1422 nemá srovnání se základem;
   tonyd2wild měří základ, ne abliterovanou verzi. DevelopingDad
   měří obojí, ale na své sadě a svém launcheru.
-- **Dva Sparky nejsou jeden box.** dealignai a Jiunsong staví na
+- **Dva Sparky nejsou jeden box.** Některé buildy staví na
   2× DGX Spark; na 128 GB se to nepočítá jako jedno zařízení.
 
-Všechna čísla jsou **měření vydavatelů**, ne nezávislý test. Proto
-zůstává A01 otevřené.
+Všechna čísla jsou **měření vydavatelů**, ne nezávislý test.
 
-## Kolik stojí PLE z disku
+## Kolik stojí tabulka z disku
 
-Disk není RAM. Veřejný benchmark k PR na disk-backed PLE (jeden
+Disk není RAM. Veřejný benchmark k disk-backed PLE (jeden
 RTX PRO 6000, NVMe, 8k vstup / 512 výstup) ukazuje cenu:
 
 | Konfigurace | Tok/s @1 | Tok/s @32 | TTFT @1 |
 |---|---:|---:|---:|
-| PLE v RAM (baseline) | 84,5 | 517 | 569 ms |
-| PLE na disku, capped 48 GB | 79,4 | 427 | 571 ms |
-| PLE na disku, cold cache | 40,8 | 134 | 4 611 ms |
+| Tabulka v RAM (baseline) | 84,5 | 517 | 569 ms |
+| Tabulka na disku, capped 48 GB | 79,4 | 427 | 571 ms |
+| Tabulka na disku, cold cache | 40,8 | 134 | 4 611 ms |
 
 Z toho plyne: **teplá cache je skoro zdarma** (−8 % při jednom
 streamu, TTFT stejné), **studená cache bolí** (poloviční rychlost
 a TTFT v sekundách). Proto se vyplatí:
-- mít PLE na NVMe,
+- mít tabulku na NVMe,
 - nechat cache zahřát prvními dotazy,
 - nemíchat velké stahování modelu s provozem.
 
@@ -234,13 +235,15 @@ a TTFT v sekundách). Proto se vyplatí:
 
 ## Kde je limit
 
+- **Žádný referenční balík.** Abliterované buildy nejsou v Basaltu,
+  Halogenu ani oMLX doložené.
 - **Disk není RAM.** Pomalé NVMe poznáte na TTFT a u dlouhých
   promptů.
 - **Page cache se zaplní** a chování se může změnit.
 - **Kontejnerový cap** (100–104 GiB) je součást konfigurace;
   nevypínejte ho bez měření.
-- **Windows ARM** dělí paměť jinak než Linux; PLE z SSD tam zatím
-  není doložené.
+- **Windows ARM** dělí paměť jinak než Linux; tabulka z SSD tam zatím
+  není doložená.
 - **Licence** se liší build od buildu; viz
   [rizika a právo](/temata/abliterace/rizika-a-pravo/).
 
@@ -252,9 +255,8 @@ a TTFT v sekundách). Proto se vyplatí:
   doložené.
 - [NVFP4](/slovnik/software/nvfp4/) — formát.
 - [KV cache](/slovnik/pamet/kv-cache/) — co bere paměť.
-- [vLLM](/slovnik/software/vllm/) — engine.
+- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
 - [DGX Spark](/zarizeni/dgx-spark/) — hardware.
-- [RTX Spark mini](/zarizeni/rtx-spark-mini/) — hardware.
 
 ## Zdroje
 
@@ -267,4 +269,3 @@ a TTFT v sekundách). Proto se vyplatí:
 - [gorbatjovy — PLE FP8](https://huggingface.co/gorbatjovy/qwen3.8-flash-next-abliterated-NVFP4-plefp8) — 11. 11. 2026
 - [vLLM — disk-backed PLE benchmark](https://github.com/vllm-project/vllm/pull/54070) — 11. 11. 2026
 - [vLLM pro RTX Spark (Windows ARM64)](https://github.com/devjeonghwan/vllm-for-rtx-spark) — 11. 11. 2026
-- [llama.cpp — dokumentace](https://github.com/ggml-org/llama.cpp)

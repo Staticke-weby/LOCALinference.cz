@@ -1,7 +1,7 @@
 ---
 title: "Extracting data from Czech invoices and contracts locally"
 description: "How to turn Czech invoices and contracts into structured data with a local model. JSON schema, validation, checking and risks."
-last_verified: 2026-11-11
+last_verified: 2026-12-26
 ---
 
 Extraction is a task where the model does not write text, it **fills
@@ -180,8 +180,8 @@ exceptions.
 
 ## What you need
 
-- **Model:** Qwen3.8 Flash Next with tool calling or structured output.
-- **Engine:** vLLM with guided decoding, or llama.cpp with a grammar.
+- **Model:** Qwen3.8 Flash Next (or Qwen4-35B-A3B) with tool calling or structured output.
+- **Engine:** the reference engine for your platform — Basalt on NVIDIA, Halogen on AMD gfx1151 or oMLX on Apple Silicon — with JSON schema validation in your application.
 - **Validation:** a JSON schema and a checking script.
 - **A person:** for approval and corrections.
 
@@ -197,6 +197,6 @@ exceptions.
 ## Sources
 
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
-- [vLLM — structured outputs](https://docs.vllm.ai/en/latest/features/structured_outputs.html)
+- [Engines](/engines/) — Basalt, Halogen and oMLX.
 - [OWASP — LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 - [Methodology](/about/methodology/)

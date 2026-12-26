@@ -1,0 +1,179 @@
+---
+title: "Qwen4-35B-A3B: rychlý MoE s 1M kontextem na 128 GB"
+description: "MoE model s 35B celkem a ~3B aktivními parametry, 1 048 576 kontextem a vision. Balíky, matice podpory Basalt / Halogen / oMLX, rychlost a limity."
+last_verified: 2026-12-26
+sidebar:
+  label: Qwen4-35B-A3B
+  order: 2
+---
+
+import TabulkaMereni from '../../../components/TabulkaMereni.astro';
+
+**Verdikt:** Nejrychlejší model první vlny na 128GB zařízeních. Malý počet
+aktivních parametrů (~3B) z něj dělá vhodnou volbu pro chat, kód a agentní
+smyčky s velkou rezervou paměti; za cenu menší kapacity, než má Qwen3.8
+Flash Next se 180B celkových parametrů.
+
+> **Toto jsou převzatá data, ne naše měření.** Specifikace pocházejí
+> z model cardu a dokumentace enginů, rychlosti z veřejných měření výrobců
+> enginů a komunity. Podrobnosti v [metodice](/o-webu/metodika/).
+
+## Co to znamená v praxi
+
+- **K čemu je:** rychlý chat, kód, agentní smyčky, dlouhé vstupy do 1M
+  kontextu a úlohy, kde rozhoduje čas do prvního tokenu a propustnost.
+- **Kolik lidí obslouží:** díky malým aktivním parametrům zvládne víc
+  souběžných streamů než Qwen3.8 Flash Next; u Halogenu 8 streamů
+  ~238–243 tok/s celkem a 64 streamů 436–449 tok/s (0.22.0).
+- **Co od něj čekat:** velmi rychlé odpovědi a rezervu paměti na KV cache;
+  kvalitu na úrovni menšího modelu, ne 180B modelu.
+- **Kde nestačí:** nejsložitější reasoning a úlohy, kde je potřeba
+  maximální kvalita — tam je lepší Qwen3.8 Flash Next nebo cloud.
+
+## Qwen4-35B-A3B: specifikace a kontext
+
+| Parametr | Hodnota | Zdroj |
+|---|---|---|
+| Architektura | `qwen4exp`, MoE, 40 vrstev (30 GDN + 10 QSA) | [model card](https://huggingface.co/Qwen/Qwen4-35B-A3B), [Basalt](https://github.com/jesdga95/basalt/blob/main/docs/models/qwen4-35b-a3b.md) |
+| Experti | 256 expertů na vrstvu, top-8 routed + 1 shared | Basalt, Halogen |
+| Celkové parametry | 35B | model card |
+| Aktivní parametry | ~3B na token | model card |
+| Nativní maximum kontextu | 1 048 576 (Basalt, Halogen) | Basalt, Halogen |
+| Kontext v oMLX | `max_context_window` 1 048 576 | oMLX |
+| Vision | ano (Basalt `--vision dynamic`, Halogen od 0.22.2, oMLX vision) | dokumentace enginů |
+| Licence | Qwen Community License 1.0 | [model card](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
+
+**Verze a revize modelu:** údaje platí pro checkpoint `Qwen/Qwen4-35B-A3B`
+zkontrolovaný k 26. 12. 2026 a pro uvedené verze enginů. Čísla rychlosti
+jsou vázaná na verzi modelu, verzi enginu a balík.
+
+**Pozor k licenci:** základní model Qwen4-35B-A3B je pod **Qwen Community
+License 1.0**. Halogen ve své dokumentaci u svých odvozených `.hgn` vah
+uvádí Apache-2.0 a odkazuje na `LICENSE` v repozitáři vah. Zdrojové texty
+se v tom rozcházejí; kdo model nasazuje komerčně, musí si licenci ověřit
+sám. Nevybíráme „lepší“ variantu.
+
+**Kontext:** 1M tokenů je nativní strop, ne doporučený provozní bod.
+Delší kontext znamená větší KV cache a nižší rychlost; na 128 GB se
+rozumný provozní bod pohybuje podle enginu a souběžnosti výrazně níž
+(např. Halogen s 64 sloty a pool 393 216 tokenů udrží 6 144 tokenů na
+session, pool 1 048 576 tokenů 16 384 na session).
+
+## Co umí Qwen4-35B-A3B
+
+- **Architektura:** hybridní MoE s 30 vrstvami GDN a 10 vrstvami QSA,
+  256 experty na vrstvu a top-8 routed routingem; aktivních je ~3B
+  parametrů na token.
+- **Dlouhý kontext:** nativně až 1 048 576 tokenů ve všech třech
+  referenčních enginech.
+- **Vision:** obrázky podporuje Basalt (`--vision dynamic`), Halogen
+  (samostatný `qwen4-35b-a3b-vision.hgn` od 0.22.2) i oMLX.
+- **Nástroje a režimy:** tool calling; thinking i non-thinking, šablona
+  bere reasoning effort `low`, `high`, `xhigh` a `off` (Halogen).
+- **Kvalita:** veřejné nezávislé srovnání kvality k 26. 12. 2026 nemáme
+  doložené. Benchmarky z model cardu jsou měření výrobce; berte je jako
+  orientaci, nezávislý test to není.
+
+## Software pro Qwen4-35B-A3B: tři referenční enginy
+
+Ostatní enginy (vLLM, llama.cpp, Ollama, LM Studio, SGLang, TensorFold
+a forky) nejsou referenční cesta ani zdroj čísel v katalogu.
+
+| Platforma | Referenční engine | Referenční balík |
+|---|---|---|
+| NVIDIA (DGX Spark, RTX Spark) | [Basalt](/enginy/basalt/) | `Qwen4-35B-A3B-NVFP4` |
+| AMD gfx1151 (Strix Halo, Gorgon Halo) | [Halogen](/enginy/halogen/) | `qwen4-35b-a3b-ht4.hgn` (4bit); `ht5` od 0.24.0 |
+| Apple Silicon (Mac Studio, MacBook Pro) | [oMLX](/enginy/omlx/) | `oQ4e-mtp` |
+
+### Matice podpory
+
+| Engine | Platforma | Podpora | Balík | Minimální verze / ověřeno |
+|---|---|---|---|---|
+| [Basalt](/enginy/basalt/) | NVIDIA | ano | `Qwen4-35B-A3B-NVFP4` | ověřeno 0.7.3–0.11.0 |
+| [Halogen](/enginy/halogen/) | AMD gfx1151, nativní Linux | ano | `ht4` (od 0.22.0), `ht5` (od 0.24.0), vision od 0.22.2 | 0.22.0 / ht5 0.24.0 |
+| [oMLX](/enginy/omlx/) | Apple Silicon, macOS 15+ | ano | `oQ4e-mtp` | ověřeno 0.8.5, aktuální 0.8.9 |
+
+## Kolik paměti potřebuje Qwen4-35B-A3B
+
+| Engine | Balík | Váhy a paměť | Minimální zařízení | Poznámka |
+|---|---|---|---|---|
+| [Basalt](/enginy/basalt/) | `Qwen4-35B-A3B-NVFP4` | velikost podle karty balíku | 128 GB | referenční; příp. STQ varianta pro 12/16 GB karty |
+| [Halogen](/enginy/halogen/) | `qwen4-35b-a3b-ht4.hgn` | 18,4 GB (4bit) + ngram tabulka 20,5 GB (z disku) + drafter v2 510 MB | 128 GB | referenční 4bit; v defaultu ~17 GiB vah a ~25 GiB KV pool |
+| [Halogen](/enginy/halogen/) | `qwen4-35b-a3b-ht5.hgn` | 23,4 GB (5bit) + ngram tabulka 20,5 GB (z disku) | 128 GB | od 0.24.0; bližší originálu (KL 0,035 / top-1 92,3 %) |
+| [oMLX](/enginy/omlx/) | `oQ4e-mtp` | ~22–40 GB podle kontextu | 128 GB | referenční; standardní MLX formát |
+
+**Vision:** Halogen vyžaduje samostatný soubor `qwen4-35b-a3b-vision.hgn`
+(893 MB) a zapnutí `HALOGEN_VISION_TOWER=1`; bez něj server obrázky
+odmítne. Basalt používá `--vision dynamic` (příp. GPU/CPU).
+
+**Alternativy:** STQ balíky Basaltu pro 12/16 GB karty nejsou referenční
+cesta pro 128GB zařízení katalogu. U Halogenu je `ht4` referenční 4bitový
+balík a `ht5` kvalitnější 5bitová varianta; oba se vejdou na 128 GB,
+`ht5` ale spotřebuje zhruba o 5 GB víc paměti na váhy.
+
+## Jak rychle běží Qwen4-35B-A3B
+
+<TabulkaMereni model="qwen4-35b-a3b" />
+
+**Co z čísel plyne pro denní použití:**
+
+- **Basalt / DGX Spark (GB10), komunitní NVFP4 běhy** z v0.7.3–0.10.0:
+  vážený decode 158,8–216,8 tok/s, próza 77,6–105,6, JSON 178,8–290,1;
+  prefill 16k 4 355–7 363 a 64k 4 444–7 182 tok/s. Vážený decode není
+  próza; pro plánování berte spodní hranici prózy.
+- **Halogen / Strix Halo (0.22.0):** greedy jednoho streamu
+  161–163 tok/s, 8 streamů 238–243 tok/s celkem, 64 streamů 436–449
+  tok/s; prefill 3 417–3 856 tok/s na 8k a 3 353–3 601 na 32k.
+  Drafting je zapnutý, čísla jsou bez HTTP fronty.
+- **oMLX / M5 Max 40c, 128 GB, `oQ4e-mtp` (0.8.5):** decode 144,6 tok/s
+  na 4k, 178,9 na 32k a 107,7 na 128k; prefill 3 860 / 5 126 / 4 252
+  tok/s na 4k / 32k / 128k; peak paměti 36,3 GB na 32k; batch 8×
+  333,5 tok/s celkem.
+- **RTX Spark:** v upstream Basaltu není žádný komunitní běh tohoto
+  modelu na N1X. Podpora je dokumentovaná, čísla chybí — je to otevřená
+  mezera.
+
+## Kontext: maximum není doporučení
+
+- **Nativní strop:** 1 048 576 tokenů ve všech třech referenčních enginech.
+- **Provozní bod:** záleží na KV cache a počtu session. Halogen počítá
+  KV pool podle vzorce `pool >= sessions × (prompt + max_tokens)`;
+  pozice na tomto modelu stojí ~24,7 KiB (s `HALOGEN_KV8=1` ~14,1 KiB).
+- **Paměť:** oMLX se vejde do ~22–40 GB podle kontextu, Halogen drží
+  váhy ~17 GiB (ht4) / ~22 GiB (ht5) + ~25 GiB KV pool, Basalt má
+  NVFP4 balík a KV cache podle `--kv`.
+- **Kvalita na dlouhém kontextu:** veřejné nezávislé měření kvality na
+  128k–1M nemáme doložené; ověřte vlastní sadou.
+
+## Kde Qwen4-35B-A3B dává smysl
+
+- **Rychlý chat a kód:** ano, nejrychlejší volba z první vlny.
+- **Agentní smyčky a víc souběžných uživatelů:** ano, díky ~3B aktivním
+  parametrům a malé paměti na váhy.
+- **Dlouhé vstupy do 1M:** ano, nativní kontext 1 048 576 tokenů, ale
+  s rostoucí délkou klesá rychlost a roste KV cache.
+- **Vision:** ano na všech třech enginech (u Halogenu od 0.22.2).
+- **Nejvyšší kvalita u složitých úloh:** ne, tam je vhodnější
+  Qwen3.8 Flash Next.
+- **Menší zařízení než 128 GB:** mimo katalog.
+
+## Kudy dál
+
+- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — základní model katalogu.
+- [Qwen3.8-27B](/modely/qwen3-8-27b/) — dense kompromis.
+- [Enginy: Basalt, Halogen, oMLX](/enginy/) — referenční enginy.
+- [Proč MoE](/modely/proc-moe/) — proč rozhodují aktivní parametry.
+- [Jak čteme data](/zaciname/jak-cteme-data/) — TTFT, prefill a rozpětí.
+- [Metodika](/o-webu/metodika/) — proč neodhadujeme.
+
+## Zdroje
+
+- [Qwen4-35B-A3B — model card](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+- [Basalt — Qwen4-35B-A3B (dokumentace)](https://github.com/jesdga95/basalt/blob/main/docs/models/qwen4-35b-a3b.md)
+- [Basalt — seznam modelů](https://github.com/jesdga95/basalt/blob/main/docs/models/index.md)
+- [Basalt — komunitní běhy](https://github.com/jesdga95/basalt/tree/main/docs/community/runs)
+- [Halogen — Qwen4-35B-A3B (dokumentace balíků)](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/qwen4-35b-a3b.md)
+- [Halogen — README](https://github.com/peonist-ai/halogen-flash-server)
+- [Halogen — CHANGELOG](https://github.com/peonist-ai/halogen-flash-server/blob/main/CHANGELOG.md)
+- [oMLX — benchmarky Qwen4-35B-A3B (egdoz225)](https://omlx.ai/benchmarks/performance/egdoz225)
+- [oMLX — benchmarky Qwen4-35B-A3B (vy02hnmq)](https://omlx.ai/benchmarks/performance/vy02hnmq)
