@@ -2,7 +2,7 @@
 
 *Vygenerováno z `data/chybi.yaml`. Neupravuj ručně — měň YAML a spusť `npm run chybi:zapis`.*
 
-**64 položek** · 15 otevreno · 2 hleda-se · 1 ceka-na-vas · 19 prubezne · 27 hotovo · 6 markerů [DOPLNIT] na 5 stránkách.
+**64 položek** · 15 otevreno · 2 hleda-se · 19 prubezne · 28 hotovo · 6 markerů [DOPLNIT] na 5 stránkách.
 
 ## Souhrn podle dávek
 
@@ -13,7 +13,7 @@
 | 3 | Kvalita, čeština a provoz | 2 |
 | 4 | Ceny a dostupnost | 5 |
 | 5 | Obsah a propojení | 1 |
-| 6 | Infrastruktura a publikace | 2 |
+| 6 | Infrastruktura a publikace | 1 |
 | 7 | Průběžná údržba | 9 |
 | 8 | Abliterace a bezpečnost | 3 |
 | 9 | Zkušenosti a recenze | 1 |
@@ -116,13 +116,12 @@
 | ID | Co chybí | Priorita | Stav | Stránky |
 |---|---|---|---|---|
 | I01 | Přepnout DNS u Vedos | P0 | hotovo | — |
-| I02 | EN Pages a workflow v .eu | P0 | ceka-na-vas | — |
+| I02 | EN Pages a workflow v .eu | P0 | hotovo | — |
 | I06 | Kontaktní e-mail pro veřejnost | P0 | hotovo | /o-webu/pravni/ |
 | I03 | EN mutace sites/eu | P1 | hotovo | — |
 | I04 | Umami se posílá i z localhostu | P2 | hotovo | — |
 | I05 | Deploy občas visí | P2 | prubezne | — |
 
-- **I02** — Workflow deploy.yml v .eu repu je hotový. Zbývá zapnout Pages (GitHub Actions) a nastavit custom domain www.localinference.eu včetně DNS. *Hledat:* GitHub .eu repo → Settings → Pages; DNS u registrátora
 - **I05** — GitHub Pages deployment občas zůstane viset nebo se zruší. *Hledat:* GitHub Actions
 
 ## Dávka 7 — Průběžná údržba
@@ -194,7 +193,7 @@
 - **B10-02** — Qwen3.8 Flash Next má veřejný běh Basaltu 0.11.0 na DGX Sparku, ale v kvantizaci IQ2_XS (není referenční NVFP4-DQ6_K). Chybí běh 0.11.0 v referenčním balíku a běhy 0.11.0 pro Qwen4-35B-A3B a Qwen3.8-27B. *Hledat:* basalt community runs GB10 0.11.0
 - **B10-03** — Chybí čísla přímo image Halogenu 0.24.2 na Strix Halo; v datech jsou hodnoty z 0.20.7–0.22.0 a nezávislý test Pondhouse z 0.23.4 (22. 12. 2026). *Hledat:* halogen-flash-server 0.24.2 performance, benchmark
 - **B10-04** — Chybí nezávislé nebo výrobcem potvrzené měření Halogenu 0.24.2 na Gorgon Halo 192 GB; k dispozici je jen Petronella s 0.20.7. *Hledat:* Gorgon Halo 495 halogen 0.24, Minisforum MS-S1 MAX
-- **B10-06** — Přidány jsou Gemma 4 26B A4B, Mistral 5 Nano, Muse Glimmer 1.5 30B a Inkling 2 Mini. Zbývají další modely podporované referenčními enginy: GLM-5.3-Flash, DeepSeek V4.1 Flash, MiniMax M3 a případné varianty (Gemma 4 31B/12B, Mistral 5 NemoChonk Flash). *Hledat:* Basalt docs/models, oMLX releases, Halogen README
+- **B10-06** — Přidány jsou Gemma 4 26B A4B, Mistral 5 Nano, Muse Glimmer 1.5 30B a Inkling 2 Mini. Kandidati na dalsi modely jsou v data/objevy.yaml (O-008 Hy4-flash, O-009 Hy4.1-flash, O-010 ERNIE-5.5-Flash, O-011 GLM-5.3-Flash, O-012 DeepSeek-V4.1-Flash, O-013 MiniMax M3) a varianty (Gemma 4 31B/12B, Mistral 5 NemoChonk Flash). U kazdeho se sleduje podpora v Basaltu/Halogenu/oMLX a rychlosti na 64/128GB zarizenich. *Hledat:* Basalt docs/models, oMLX releases, Halogen README
 - **B10-07** — Chybí Basalt GB10 komunitní běh pro Gemma 4 26B A4B na DGX Sparku a novější měření Gemma 4 na oMLX 0.8.9 (na 128 GB je jen starší 12-08 session). Mistral 5 Nano už má RTX Spark notebook běh Basaltu 0.9.0; Muse Glimmer a Inkling 2 Mini mají nové oMLX 0.8.9 session. Chybí 0.11 běhy na RTX Sparku pro ostatní nové modely. *Hledat:* basalt docs/community/runs, omlx.ai/benchmarks/performance, jacar.es
 
 ## Dávka 11 — 64 GB tier

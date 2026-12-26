@@ -607,15 +607,15 @@ polozky:
   - id: I02
     oblast: infrastruktura
     titulek: "EN Pages a workflow v .eu"
-    co_chybi: "Workflow deploy.yml v .eu repu je hotový. Zbývá zapnout Pages (GitHub Actions) a nastavit custom domain www.localinference.eu včetně DNS."
+    co_chybi: "Hotovo: EN mutace běží na https://www.localinference.eu (HTTP 200); GitHub Pages (GitHub Actions) a custom domain www.localinference.eu jsou v .eu repu zapnuté, DNS funguje."
     kde: []
     priorita: P0
-    stav: ceka-na-vas
+    stav: hotovo
     davka: 6
     hledat: "GitHub .eu repo → Settings → Pages; DNS u registrátora"
-    poznamka: "Pull model: .eu čte veřejný .cz, žádný PAT ani deploy key. Build je denně a ručně."
-    zdroj: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
-    overeno: null
+    poznamka: "Pull model: .eu čte veřejný .cz, žádný PAT ani deploy key. Build je denně a ručně. Ověřeno 26. 12. 2026."
+    zdroj: https://www.localinference.eu
+    overeno: 2026-12-26
 
   - id: I03
     oblast: infrastruktura
