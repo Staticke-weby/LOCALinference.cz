@@ -67,9 +67,10 @@ a co od nich čtenář může čekat.
 - Historické a jiné modely jako doporučení.
 - Obecné AI novinky, které se netýkají lokálního provozu.
 - YouTube videa a jejich fronta (pipeline zrušena 26. 12. 2026) — žádná přidaná hodnota.
-- Externí recenze zařízení (recenzní weby o noteboocích a mini PC) — bývají
-  zastaralé vůči referenčním enginům; zařízení popisujeme z oficiálních
-  specifikací, referenčních enginů a doložených měření.
+- Externí recenze zařízení (recenzní weby o noteboocích a mini PC) —
+  nevyhledáváme, nesledujeme ani necitujeme: bývají zastaralé vůči referenčním
+  enginům. Zařízení popisujeme z oficiálních specifikací, referenčních enginů
+  a doložených měření.
 - Marketingové fráze, affiláty bez označení, „revoluce“ a „game-changer“.
 
 ---

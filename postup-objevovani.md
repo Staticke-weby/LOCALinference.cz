@@ -27,9 +27,16 @@ A když je zařazený, ale chybí mu data, založí se položka v **registru mez
 | GitHub trending a releases | nástroje, ComfyUI a generativní ekosystém | týdně |
 | NVIDIA, AMD, OEM stránky | nová zařízení se 128 GB+ | měsíčně |
 | Alza, CZC, Mironet | české ceny a dostupnost | týdně |
-| [InferenceX](https://inferencex.semianalysis.com/), [LocalAgentBoard](https://localagentboard.com/), nezávislé recenze | nezávislá měření | měsíčně |
+| [InferenceX](https://inferencex.semianalysis.com/), [LocalAgentBoard](https://localagentboard.com/) | nezávislé inference benchmarky | měsíčně |
 | Google Search Console | dotazy, na které web neodpovídá | měsíčně |
 | Diskuze, e-maily, dotazy čtenářů | témata a nejasnosti | průběžně |
+
+**Externí recenze zařízení nevyhledáváme ani nesledujeme** — recenzní weby
+a recenzní Google News feedy se do tabulky ani do `data/zdroje.yaml`
+nepřidávají. Bývají zastaralé vůči současným referenčním enginům. Pro nová
+data o zařízeních bereme oficiální dokumentaci výrobců a OEM, releases
+a benchmarky referenčních enginů, InferenceX / LocalAgentBoard a komunitní
+měření s uvedenou konfigurací.
 
 Nový zdroj se do této tabulky přidá jen tehdy, když je jasné, **co z něj
 na web teče**. Zároveň se zapíše do `data/zdroje.yaml`.
@@ -107,6 +114,9 @@ Tvrdá pravidla z `AGENTS.md`:
 - **Ostatní enginy (Ollama, LM Studio, vLLM, llama.cpp, TensorFold, forky…)
   nejsou referenční.** Web je může vysvětlit ve slovníku, ale nedoporučuje je
   a nedává z nich čísla do katalogu.
+- **Externí recenze zařízení nehledáme.** Odkazy na recenzní weby nejsou
+  zdrojem ani inspirací pro nová data; fyzikální parametry bereme z oficiální
+  dokumentace a měření výrobců nebo referenčních enginů.
 - **Generativní modely** mají vlastní databázi a vlastní pravidla (licence,
   nároky, rychlost).
 - **Musí se vejít na jedno zařízení** včetně KV cache a rozumného kontextu.

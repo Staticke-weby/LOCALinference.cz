@@ -7,7 +7,7 @@ last_verified: 2026-12-26
 Every figure on this site has a source and a date. This page explains
 what we track and how often. The full registry is in
 [`data/zdroje.yaml`](https://github.com/Staticke-weby/LOCALinference.cz/blob/main/data/zdroje.yaml)
-(165 sources; each has `co_sledujeme`, `frekvence`, `priorita`,
+(172 sources; each has `co_sledujeme`, `frekvence`, `priorita`,
 `posledni_kontrola` and `stav`). A weekly internal watcher checks GitHub
 releases/tags, Hugging Face model cards, RSS feeds and HTML page
 changes; Alza.cz sources are marked `kontrola: manual` and checked by
@@ -31,6 +31,11 @@ hand in a browser. The watcher only reports, never edits content.
   engines and platforms, and security page.
 - Engine benchmark pages and lists of supported models.
 - ComfyUI releases for the generation section.
+
+We do **not search for or monitor external device reviews** from review
+sites or Google News — they are often outdated against the current
+reference engines. Physical specs and measurements come from official
+documentation, reference engines and independent inference benchmarks.
 
 ## 64 GB tier coverage
 

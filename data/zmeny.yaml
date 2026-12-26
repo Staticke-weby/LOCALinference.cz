@@ -935,7 +935,7 @@
 - datum: 2026-12-26
   typ: obsah
   titulek: "Odstranění externích recenzí zařízení"
-  co_se_zmenilo: "Ze webu byla odstraněna sekce Zkušenosti a recenze u všech zařízení včetně dat, komponent a napojených EN stránek. Externí recenze zařízení už necitujeme ani nesledujeme a odebrali jsme na ně napojené zdroje z registru; fyzikální údaje bez oficiálního nebo referenčního zdroje jsou uvedené jako chybějící data. Upraveny popisy, titulky a texty u RTX Spark mini a notebooku a registr mezer."
+  co_se_zmenilo: "Ze webu byla odstraněna sekce Zkušenosti a recenze u všech zařízení včetně dat, komponent a napojených EN stránek. Externí recenze zařízení už necitujeme, nesledujeme a ani je aktivně nevyhledáváme a odebrali jsme na ně napojené zdroje z registru; fyzikální údaje bez oficiálního nebo referenčního zdroje jsou uvedené jako chybějící data. Upraveny popisy, titulky a texty u RTX Spark mini a notebooku a registr mezer."
   dotcene_stranky:
     - index
     - zarizeni/dgx-spark

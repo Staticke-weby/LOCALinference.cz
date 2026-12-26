@@ -11,7 +11,7 @@ import TabulkaZdroju from '../../../components/TabulkaZdroju.astro';
 Web stojí na veřejných datech. Tato stránka ukazuje, odkud je bereme, jakou
 mají váhu a co z nich na web teče. Úplný registr zdrojů je v
 [`data/zdroje.yaml`](https://github.com/Staticke-weby/LOCALinference.cz/blob/main/data/zdroje.yaml)
-(165 zdrojů; u každého `co_sledujeme`, `frekvence`, `priorita`,
+(172 zdrojů; u každého `co_sledujeme`, `frekvence`, `priorita`,
 `posledni_kontrola` a `stav`). Automatické zdroje týdně kontroluje interní
 hlídač (GitHub releases/tagy, Hugging Face model cards, RSS a změny HTML
 stránek); Alza.cz je označená `kontrola: manual` a ověřuje se ručně v
@@ -48,6 +48,11 @@ kde oficiální data chybí, a vždy u nich uvádíme konfiguraci.
 - změny seznamů podporovaných modelů těchto enginů,
 - nová měření na veřejných benchmarcích enginů a nezávislé testy,
 - změny oficiálních specifikací.
+
+Externí recenze zařízení z recenzních webů ani Google News **nehledáme
+ani nesledujeme** — bývají zastaralé vůči současným referenčním enginům.
+Fyzikální parametry a měření bereme z oficiální dokumentace, referenčních
+enginů a nezávislých inference benchmarků.
 
 Hlídač běží týdně a nikdy nemění obsah sám. Navrhne změnu, člověk ji
 schválí a zapíše do [changelogu](/zdroje/novinky/).
