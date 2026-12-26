@@ -17,7 +17,9 @@ formal style on top of that.
   what it must contain.
 - **Check facts, numbers and names** against the source.
 - **64 GB or 128 GB is enough** for document work on the five smaller
-  models; legacy Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB. The
+  models (with Basalt or oMLX; on the 64 GB Halogen machine only
+  Qwen4-35B-A3B and Qwen3.8-27B fit); legacy Qwen3.8 Flash Next and
+  Mistral 5 Nano need 128 GB. The
   limit is context and quality.
 
 ## Procedure
@@ -158,7 +160,9 @@ go through them against the document.
 ## What you need
 
 - **Model:** any catalogue model that fits your device: five smaller
-  models on 64 GB, legacy Qwen3.8 Flash Next or Mistral 5 Nano on 128 GB.
+  models on 64 GB with Basalt or oMLX (Qwen4-35B-A3B and Qwen3.8-27B on
+  the 64 GB Halogen machine), legacy Qwen3.8 Flash Next or Mistral 5 Nano
+  on 128 GB (Mistral has no Halogen support).
   See [models](/models/).
 - **Engine:** the reference engine for your platform — Basalt on NVIDIA (DGX Spark, RTX Spark), Halogen on Strix/Gorgon Halo (native Linux only) or oMLX on Mac.
 - **Context:** 32k for ordinary documents, 128k for longer ones.

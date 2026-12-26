@@ -6,8 +6,8 @@ last_verified: 2026-12-26
 
 **An agent** is not just a chat that answers. It is a model that gets a
 goal, decides on the steps and calls tools: it reads a file, runs a
-test, sends an email or writes to a spreadsheet. On a 128 GB box this
-works, but security and permissions matter more than the model itself.
+test, sends an email or writes to a spreadsheet. On a 64 GB or 128 GB
+box this works, but security and permissions matter more than the model itself.
 
 ## Short answer
 
@@ -45,7 +45,7 @@ for an agent; it is a layer underneath it.
 
 ## What you need
 
-- **Model:** a catalogue model with tool calling. Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B and Qwen3.8-27B are supported by all three reference engines; the other four by Basalt and oMLX only. Five smaller models fit 64 GB, legacy Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB; see [models](/models/).
+- **Model:** a catalogue model with tool calling. Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B and Qwen3.8-27B are supported by all three reference engines; the other four by Basalt and oMLX only. On Basalt and oMLX five smaller models fit 64 GB (on the 64 GB Halogen machine only Qwen4-35B-A3B and Qwen3.8-27B); legacy Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB. See [models](/models/).
 - **Engine:** the reference engine for your platform — Basalt, Halogen or oMLX — with tool support.
 - **Tools:** files, git, databases, email, APIs.
 - **Permissions:** what the agent may and may not do.

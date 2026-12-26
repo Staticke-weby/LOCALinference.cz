@@ -19,9 +19,10 @@ Není to náhrada cloudu za každou cenu — je to jiný nástroj pro jiné
 
 - **Začněte jedním procesem**, ne „AI pro celou firmu“.
 - **128GB box za 119 990 Kč** (Strix Halo s Halogenem) zvládne Qwen3.8
-  Flash Next, Qwen4-35B-A3B a Qwen3.8-27B pro 1–4 lidi. Na 64 GB běží
-  pět menších modelů s oMLX nebo Basaltem; Qwen3.8 Flash Next a Mistral
-  5 Nano potřebují 128 GB (Halogen na 64 GB čeká na měření).
+  Flash Next (legacy), Qwen4-35B-A3B a Qwen3.8-27B pro 1–4 lidi. Na 64 GB
+  běží pět menších modelů s oMLX nebo Basaltem; GMKtec EVO-X2 64 GB
+  s Halogenem zvládne jen Qwen4-35B-A3B a Qwen3.8-27B a na měření čeká.
+  Qwen3.8 Flash Next a Mistral 5 Nano potřebují 128 GB.
 - **Pilot za 4 týdny** rozhodne víc než půl roku prezentací.
 - **Lokální neznamená automaticky bezpečné.** Oprávnění, logy a
   lidská kontrola zůstávají na vás.
@@ -91,9 +92,11 @@ a rutinní úlohy, cloud na nejtěžší reasoning a špičky.
 
 ## Kolik to stojí
 
-České ceny 128GB boxů začínají na **119 990 Kč vč. DPH** (Strix Halo)
-a pokračují k **179 990 Kč** (DGX Spark OEM). Notebooky začínají na
-**144 989 Kč**. K tomu připočítejte elektřinu, správu, zálohy a záruku.
+České ceny začínají na **108 990 Kč vč. DPH** za Mac Studio 64 GB (pět
+menších modelů katalogu); 128GB boxy začínají na **119 990 Kč**
+(Strix Halo) a pokračují k **179 990 Kč** (DGX Spark OEM). Notebooky
+začínají na **144 989 Kč**. K tomu připočítejte elektřinu, správu,
+zálohy a záruku.
 
 Podrobný rozklad je v [ceně lokální AI](/temata/cena-lokalni-ai/).
 Pro hrubý ROI použijte:
@@ -107,7 +110,8 @@ Pro hrubý ROI použijte:
 
 | Potřeba | Zařízení | Proč |
 |---|---|---|
-| nejnižší cena | [Strix Halo](/zarizeni/strix-halo/) | 119 990 Kč, Windows/Linux |
+| 64 GB na pět menších | [Mac Studio 64 GB](/zarizeni/64gb/#mac-studio-64) | 108 990 Kč, oMLX, tiché studio |
+| nejnižší cena 128 GB | [Strix Halo](/zarizeni/strix-halo/) | 119 990 Kč, nativní Linux, Halogen |
 | CUDA a Linux | [DGX Spark](/zarizeni/dgx-spark/) | Basalt, NVFP4, DGX OS |
 | Windows a mobilita | [RTX Spark notebook](/zarizeni/rtx-spark-notebook/) | CUDA na Windows ARM64 |
 | Apple a oMLX | [Mac Studio](/zarizeni/mac-studio/) | tiché studio, 614 GB/s |

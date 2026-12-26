@@ -23,9 +23,12 @@ nebo pro víc lidí naráz — na nativním Linuxu s Halogenem.
 **Pro koho ne:** kdo hledá „nějaký velký model“ (na ten je potřeba
 server, ne stolní box) nebo kdo potřebuje Windows.
 **Modely:** Halogen podporuje tři modely katalogu (Qwen3.8 Flash Next (legacy),
-Qwen4-35B-A3B, Qwen3.8-27B); ostatní modely katalogu vyžadují jiný engine.
-Pět menších modelů se vejde i na 64 GB, Qwen3.8 Flash Next a Mistral 5 Nano
-potřebují 128 GB.
+Qwen4-35B-A3B, Qwen3.8-27B); ostatní modely katalogu vyžadují jiný engine
+(Gemma 4 26B A4B, Mistral 5 Nano, Muse Glimmer 1.5 30B a Inkling 2 Mini
+Halogen nepodporuje). Pět menších modelů se vejde na 64 GB s oMLX/Basaltem,
+ne s Halogenem: na 64GB GMKtec EVO-X2 (Strix Halo) se s Halogenem vejdou
+jen Qwen4-35B-A3B a Qwen3.8-27B; Qwen3.8 Flash Next (legacy) a Mistral
+5 Nano potřebují 128 GB (Mistral Halogen vůbec nepodporuje).
 </aside>
 
 > **Toto jsou převzatá data, ne naše měření.** Specifikace jsou
@@ -64,8 +67,8 @@ checkpoint (`qwen38-flash-next-v2.hgn` + ngram tabulka + drafter r2,
 cca 4,16 bpw), prompt cache on, thinking off. `ht43` je jen opt-in
 paměťová varianta, ne referenční.
 
-**Qwen3.8 Flash Next** se vejde i na 128 GB. Rozdíl je v tom, co
-s pamětí navíc uděláte:
+**Qwen3.8 Flash Next (legacy)** se vejde i na 128 GB. Rozdíl je v tom,
+co s pamětí navíc uděláte:
 
 | Provoz | Co získáte | Co to stojí |
 |---|---|---|
@@ -164,9 +167,14 @@ souběžných požadavků.
 
 <TabulkaZarizeni filtr={["strix-halo", "gorgon-halo"]} />
 
+Pro 64GB variantu GMKtec EVO-X2 64 GB (Strix Halo) platí, že Halogen na ni
+zvládne jen Qwen4-35B-A3B a Qwen3.8-27B; Gemma 4 26B A4B, Muse Glimmer
+1.5 30B, Inkling 2 Mini ani Mistral 5 Nano na Halogenu nejdou. Detaily a
+cenu najdete na [64 GB zařízeních](/zarizeni/64gb/#strix-halo-64).
+
 ## Kudy dál
 
-- [Strix Halo](/zarizeni/strix-halo/) — 128 GB, stejný engine, nižší cena.
+- [Strix Halo](/zarizeni/strix-halo/) — 128 GB, stejný engine, nižší cena; 64GB GMKtec EVO-X2 v [64 GB tieru](/zarizeni/64gb/#strix-halo-64) (Halogen jen Qwen4-35B-A3B a Qwen3.8-27B).
 - [Enginy: Halogen](/enginy/halogen/) — referenční engine pro gfx1151.
 - [Modely katalogu](/modely/) — všech sedm modelů; Halogen podporuje Qwen3.8 Flash Next, Qwen4-35B-A3B a Qwen3.8-27B.
 - [Srovnání zařízení](/zarizeni/srovnani/) — všechny stroje v katalogu.

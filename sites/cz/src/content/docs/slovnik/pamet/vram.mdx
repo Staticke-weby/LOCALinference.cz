@@ -1,5 +1,5 @@
 ---
-title: "VRAM: co to je a proč u 128GB boxů rozhoduje jinak"
+title: "VRAM: co to je a proč u 64 a 128GB boxů rozhoduje jinak"
 description: "VRAM je paměť grafického čipu. Vysvětlíme, proč u karty rozhoduje o modelu a proč je u DGX Spark, Strix Halo a Macu společná s procesorem."
 last_verified: 2026-12-26
 sidebar:
@@ -10,14 +10,14 @@ sidebar:
 **VRAM** je paměť grafického čipu. Česky se jí říká **paměť grafické
 karty**. U klasické karty je oddělená od systémové RAM: karta má 16
 nebo 24 GB a víc nedostane. Model se musí vejít tam, jinak se část
-přesune do pomalejší paměti nebo se nespustí. U 128GB boxů se ale
+přesune do pomalejší paměti nebo se nespustí. U 64 a 128GB boxů se ale
 pravidla mění, protože grafika a procesor sdílejí jeden pool.
 
 ## Rychlá odpověď
 
 - **VRAM = paměť pro grafiku.** U karty je pevně daná a nedá se
   rozšířit.
-- **U 128GB boxů je to unified memory** — jeden pool pro CPU i GPU.
+- **U 64 a 128GB boxů je to unified memory** — jeden pool pro CPU i GPU.
   Model tedy neprochází přes 16GB kartu, ale může využít desítky GB.
 - **Víc VRAM neznamená automaticky víc tok/s.** Rozhoduje propustnost
   paměti, kvantizace a software.
@@ -35,7 +35,7 @@ paměti a rychlost spadne, nebo se model vůbec nespustí.
 
 ## VRAM vs. unified memory
 
-| Co | Klasická karta | 128GB box (DGX, RTX, Strix, Mac) |
+| Co | Klasická karta | 64/128GB box (DGX, RTX, Strix, Mac) |
 |---|---|---|
 | Paměť | oddělená VRAM | jeden pool pro CPU i GPU |
 | Rozšíření | většinou ne | ne (připájená) |

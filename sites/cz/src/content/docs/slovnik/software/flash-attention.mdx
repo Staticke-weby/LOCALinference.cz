@@ -1,6 +1,6 @@
 ---
 title: "Flash attention: jak zrychlit dlouhý kontext"
-description: "Flash attention počítá pozornost po blocích a šetří paměť. Vysvětlíme, co zrychlí, co ne a kdy se na 128 GB vyplatí."
+description: "Flash attention počítá pozornost po blocích a šetří paměť. Vysvětlíme, co zrychlí, co ne a kdy se na 64 či 128 GB vyplatí."
 last_verified: 2026-12-26
 sidebar:
   label: Flash attention
@@ -9,7 +9,7 @@ sidebar:
 
 **Flash attention** je efektivnější výpočet pozornosti. Nezrychluje
 model jako takový, ale snižuje počet čtení z paměti při práci
-s dlouhým kontextem. Na 128GB boxu se proto hodí hlavně tam, kde
+s dlouhým kontextem. Na 64 či 128GB boxu se proto hodí hlavně tam, kde
 posíláte dlouhé dokumenty nebo držíte dlouhou historii.
 
 ## Rychlá odpověď

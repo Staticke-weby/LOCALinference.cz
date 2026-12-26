@@ -1,7 +1,7 @@
 ---
 title: "Vektorová databáze: co to je a kdy ji potřebujete"
-description: "Vektorová databáze ukládá embeddingy a hledá nejbližší význam. Vysvětlíme, kdy ji použít, jaké jsou možnosti a co hlídat na 128GB boxu."
-last_verified: 2026-11-10
+description: "Vektorová databáze ukládá embeddingy a hledá nejbližší význam. Vysvětlíme, kdy ji použít, jaké jsou možnosti a co hlídat na 64 a 128GB boxu."
+last_verified: 2026-12-26
 sidebar:
   label: Vektorová databáze
   order: 26
@@ -18,7 +18,7 @@ se hledá relevantní část, která se pošle modelu.
   pro vektory a metadata.
 - **Vyplatí se od stovek dokumentů výš**, kdy už nestačí posílat celý
   text do kontextu.
-- **Na 128GB boxu** zvládnete menší až střední kolekci i na CPU;
+- **Na 64 či 128GB boxu** zvládnete menší až střední kolekci i na CPU;
   záleží na počtu chunků, dimenzi a tom, jak často se mění.
 
 ## Co v ní je
@@ -52,7 +52,7 @@ ale mohou minout některé výsledky.
 Tabulka není žebříček. Volba závisí na tom, jestli chcete knihovnu,
 nebo službu, kdo bude data spravovat a jak řešíte zálohy.
 
-## Na 128GB boxu
+## Na 64 a 128GB boxu
 
 - **Vektory v RAM** — menší kolekce se vejdou do paměti; u velkých
   archivů počítejte s místem na index.

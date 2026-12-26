@@ -4,16 +4,20 @@ description: "Mac first run on oMLX 0.8.9: macOS 15+, the oQ4e-mtp pack, API on 
 last_verified: 2026-12-26
 ---
 
-Apple Silicon is the quietest and most efficient way to run a 128GB
-model. Its reference engine is **[oMLX](/engines/omlx/)** (Apache-2.0,
-version 0.8.9 as of 23 December 2026). The stack is MLX and Metal; no
-CUDA.
+Apple Silicon is the quietest and most efficient way to run local models
+on unified memory, on 64 GB or 128 GB Macs. Its reference engine is
+**[oMLX](/engines/omlx/)** (Apache-2.0, version 0.8.9 as of 23 December
+2026). The stack is MLX and Metal; no CUDA. oMLX supports all seven
+catalogue models: the five smaller ones fit 64 GB, while Qwen3.8 Flash
+Next (legacy) and Mistral 5 Nano need 128 GB.
 
 ## What you need
 
 - Apple Silicon Mac with 64 GB or 128 GB unified memory (Mac Studio or
-  MacBook Pro), M1-M5. 64 GB fits the five smaller catalogue models;
-  Qwen3.8 Flash Next (legacy) and Mistral 5 Nano need 128 GB.
+  MacBook Pro), M1-M5. oMLX supports all seven catalogue models: 64 GB
+  fits the five smaller ones (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B,
+  Muse Glimmer 1.5 30B and Inkling 2 Mini); Qwen3.8 Flash Next (legacy)
+  and Mistral 5 Nano need 128 GB.
 - **macOS 15 or newer.**
 - Free disk for the Qwen3.8 Flash Next legacy reference pack: about
   **107.7 GB** (100.275 GiB); smaller models need less. See
@@ -54,13 +58,18 @@ port.
 
 ## Step 4: memory and context
 
-128 GB is shared between CPU and GPU. The reference pack alone is
-100.275 GiB, so the fit is **tight**: public runs show MLX peak memory
-of roughly 73–91 GB and system peaks up to about 115 GB of 128 GB.
-Close memory-hungry apps before a long run, choose the KV cache and
-MTP settings in oMLX deliberately (turboquant KV options are in the
-oMLX documentation) and keep the operating context at 128K rather than
-the 262K ceiling.
+On 128 GB, memory is shared between CPU and GPU. The Flash Next
+reference pack alone is 100.275 GiB, so the fit is **tight**: public runs
+show MLX peak memory of roughly 73–91 GB and system peaks up to about
+115 GB of 128 GB. Close memory-hungry apps before a long run, choose the
+KV cache and MTP settings in oMLX deliberately (turboquant KV options are
+in the oMLX documentation) and keep the operating context at 128K rather
+than the 262K ceiling.
+
+On a **64 GB** Mac, the five smaller catalogue models fit; use their
+reference packs from [models](/models/) and expect less headroom for long
+context or several concurrent sessions. Qwen3.8 Flash Next (legacy) and
+Mistral 5 Nano do not fit on 64 GB.
 
 ## What to expect
 

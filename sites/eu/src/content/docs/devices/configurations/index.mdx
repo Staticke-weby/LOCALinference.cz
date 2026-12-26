@@ -1,6 +1,6 @@
 ---
-title: "OEM configurations: 25 turnkey 128GB variants"
-description: "The 25 OEM configurations of DGX Spark, Strix Halo and RTX Spark notebook with 128 GB unified memory; the catalogue also has a 64 GB tier. Storage and vendor differences, no retailer links."
+title: "OEM configurations: 26 turnkey 128 GB variants"
+description: "The 26 OEM configurations of DGX Spark, Strix Halo, RTX Spark notebook and RTX Spark mini with 128 GB unified memory; the catalogue also has a 64 GB tier. Storage and vendor differences, no retailer links."
 last_verified: 2026-12-26
 ---
 
@@ -11,16 +11,17 @@ five smaller models; **Qwen3.8 Flash Next (legacy)** and **Mistral 5
 Nano** still need 128 GB. The five 64 GB configurations are listed separately on the
 [64 GB devices page](/devices/64gb/).
 
-**25 OEM configurations** come from three of the families (DGX Spark,
-Strix Halo and RTX Spark notebook) in 128 GB variants. They share the
-same chip, memory and reference engine within a family and differ in
-storage, chassis and vendor. This page lists every 128 GB OEM variant.
+**26 OEM configurations** come from four of the families (DGX Spark,
+Strix Halo, RTX Spark notebook and RTX Spark mini) in 128 GB variants.
+They share the same chip, memory and reference engine within a family and
+differ in storage, chassis and vendor. This page lists every 128 GB OEM
+variant. The 64 GB configurations have their own [64 GB devices page](/devices/64gb/).
 
 <TabulkaKonfiguraciEn />
 
 ## How to read the variants
 
-- **Memory is always 128 GB unified on these 25 OEM variants.** The
+- **Memory is always 128 GB unified on these 26 OEM variants.** The
   catalogue's 64 GB tier uses separate configurations (see the
   [64 GB page](/devices/64gb/)).
 - **Storage differs** between 1 TB and 4 TB. That is the main practical
@@ -28,7 +29,13 @@ storage, chassis and vendor. This page lists every 128 GB OEM variant.
 - **The chip is the same** within a family: GB10 for DGX Spark, Ryzen AI
   Max+ 395 for Strix Halo, N1X for RTX Spark notebook.
 - **The reference engine is the same** within a family: Basalt on DGX
-  Spark and RTX Spark, Halogen on Strix Halo (native Linux only).
+  Spark and RTX Spark, Halogen on Strix Halo (native Linux only). Halogen
+  supports only Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B and Qwen3.8-27B,
+  so the 128 GB Strix Halo configurations run those three models;
+  Qwen4-35B-A3B and Qwen3.8-27B also fit the 64 GB GMKtec EVO-X2. Gemma 4
+  26B A4B, Mistral 5 Nano, Muse Glimmer 1.5 30B and Inkling 2 Mini have no
+  Halogen support. Image, video and 3D generation uses ComfyUI/diffusion
+  on ROCm or Vulkan, not Halogen.
 - **US list prices are not published per SKU.** This edition does not
   invent them or link to retailers.
 
@@ -40,6 +47,14 @@ storage, chassis and vendor. This page lists every 128 GB OEM variant.
   cheapest route to 128 GB.
 - [RTX Spark notebook](/devices/rtx-spark-notebook/) — Basalt on
   Windows 11 Arm64; upstream Basalt community runs not available yet.
+- [RTX Spark mini](/devices/rtx-spark-mini/) — Basalt on Windows 11 Arm64;
+  the 64 GB mini configuration has its own page.
+
+These 128 GB NVIDIA variants run all seven catalogue models with Basalt:
+Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B,
+Inkling 2 Mini, Qwen3.8 Flash Next (legacy) and Mistral 5 Nano.
+The 128 GB Strix Halo variants run the three Halogen-supported models:
+Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B and Qwen3.8-27B.
 
 ## Sources
 

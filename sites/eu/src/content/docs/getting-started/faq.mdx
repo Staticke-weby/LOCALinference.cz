@@ -6,12 +6,14 @@ last_verified: 2026-12-26
 
 ## Is 64 GB enough?
 
-It depends on the model. The five smaller catalogue models —
-Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B and
-Inkling 2 Mini — fit on 64 GB with their reference packs. Qwen3.8 Flash
-Next (legacy) needs about 101 GB for its reference weights on Basalt,
-and Mistral 5 Nano about 55–58 GB; both need 128 GB with room for KV
-cache. See the [64 GB tier](/devices/64gb/) and [models](/models/).
+It depends on the model and engine. On Basalt and oMLX, the five smaller
+catalogue models — Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse
+Glimmer 1.5 30B and Inkling 2 Mini — fit on 64 GB with their reference
+packs. On the 64 GB Halogen machine (GMKtec EVO-X2), only Qwen4-35B-A3B
+and Qwen3.8-27B fit. Qwen3.8 Flash Next (legacy) needs about 101 GB for
+its reference weights on Basalt, and Mistral 5 Nano about 55–58 GB; both
+need 128 GB with room for KV cache. See the [64 GB tier](/devices/64gb/)
+and [models](/models/).
 
 ## Can I use my own PC or a whitebox?
 
@@ -23,9 +25,12 @@ catalogue: the model does not fit on one card. See
 
 ## Which device is cheapest?
 
-Strix Halo is the cheapest route to 128 GB. See [devices](/devices/).
-Prices are US list prices, excluding tax and shipping. Its reference
-engine, Halogen, is native Linux only — if you need Windows, consider a
+The GMKtec EVO-X2 64 GB (Strix Halo) is the cheapest entry overall;
+Strix Halo 128 GB is the cheapest route to 128 GB. See
+[devices](/devices/). Prices are US list prices, excluding tax and
+shipping. Its reference engine, Halogen, is native Linux only and
+supports only Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B and Qwen3.8-27B
+— if you need Windows or one of the other four models, consider a
 different machine.
 
 ## Which engines does the site recommend?
@@ -38,12 +43,16 @@ not the reference route on this site.
 
 ## Which models run?
 
-There are **seven models** in the catalogue. On 64 GB: **Qwen4-35B-A3B**,
-**Qwen3.8-27B**, **Gemma 4 26B A4B**, **Muse Glimmer 1.5 30B** and
-**Inkling 2 Mini**. On 128 GB: **Qwen3.8 Flash Next (legacy)** and
-**Mistral 5 Nano**. Qwen3.8 Flash Next, Qwen4-35B-A3B and Qwen3.8-27B
-are supported by Basalt, Halogen and oMLX; the other four by Basalt and
-oMLX only. See [models](/models/) for the support matrix and packs.
+There are **seven models** in the catalogue. On 64 GB with Basalt or
+oMLX: **Qwen4-35B-A3B**, **Qwen3.8-27B**, **Gemma 4 26B A4B**, **Muse
+Glimmer 1.5 30B** and **Inkling 2 Mini**; on the 64 GB Halogen machine
+only **Qwen4-35B-A3B** and **Qwen3.8-27B**. On 128 GB: all seven,
+including **Qwen3.8 Flash Next (legacy)** and **Mistral 5 Nano** on
+Basalt and oMLX; Halogen supports only Qwen3.8 Flash Next (legacy),
+Qwen4-35B-A3B and Qwen3.8-27B on any memory tier. Qwen3.8 Flash Next,
+Qwen4-35B-A3B and Qwen3.8-27B are supported by Basalt, Halogen and
+oMLX; the other four by Basalt and oMLX only. See [models](/models/)
+for the support matrix and packs.
 
 ## Is it as fast as ChatGPT?
 

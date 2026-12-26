@@ -6,16 +6,20 @@ last_verified: 2026-12-26
 
 If you want the least risk, choose **128 GB, the reference engine for
 your platform and the reference pack for the model**. Everything else
-is a trade-off. For the five smaller models, a [64 GB device](/devices/64gb/)
-is enough; **Qwen3.8 Flash Next (legacy)** and **Mistral 5 Nano** still
-need 128 GB.
+is a trade-off. On Basalt and oMLX, a [64 GB device](/devices/64gb/) is
+enough for the five smaller models; on Halogen (AMD gfx1151) only
+Qwen4-35B-A3B and Qwen3.8-27B fit 64 GB, and **Qwen3.8 Flash Next
+(legacy)** needs 128 GB. **Mistral 5 Nano** needs 128 GB and has no
+Halogen support at all.
 
 ## The safe starting point
 
 - **128 GB unified memory** — all seven catalogue models fit with 128K
-  context. **64 GB** fits Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B,
-  Muse Glimmer 1.5 30B and Inkling 2 Mini, but not legacy Qwen3.8 Flash
-  Next or Mistral 5 Nano. See [models](/models/).
+  context on Basalt and oMLX; Halogen supports only Qwen3.8 Flash Next
+  (legacy), Qwen4-35B-A3B and Qwen3.8-27B. **64 GB** fits Qwen4-35B-A3B,
+  Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B and Inkling 2 Mini
+  on Basalt and oMLX (on Halogen 64 GB only Qwen4-35B-A3B and Qwen3.8-27B).
+  Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB. See [models](/models/).
 - **At least 50 tok/s at usable quality** — below that, work stops feeling
   fluid. See the [methodology](/about/methodology/).
 - **Basalt if you want NVIDIA/CUDA** — DGX Spark (Linux) or RTX Spark
@@ -34,9 +38,9 @@ the reference engine you can run.
 |---|---|---|---|
 | Windows and one machine for work and AI | **RTX Spark 128 GB** | Basalt | full Windows, CUDA and drivers; upstream Basalt performance data on RTX Spark not available yet |
 | Linux and the fewest surprises | **DGX Spark** | Basalt | DGX OS and official engine; but you maintain a second system |
-| The lowest price for 128 GB | **Strix Halo** | Halogen | chat, RAG and code; native Linux only, weaker prefill and no NPU path |
-| The lowest price overall, five smaller models only | **GMKtec EVO-X2 64 GB** | Halogen | from $2,199.99; legacy Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB; native Linux only |
-| Silence and efficiency | **Mac Studio / MacBook Pro** | oMLX | quiet, 614 GB/s, but 128 GB is tight for the reference pack |
+| The lowest price for 128 GB | **Strix Halo** | Halogen | chat, RAG and code on Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B and Qwen3.8-27B; native Linux only, weaker prefill and no NPU path; four catalogue models unsupported |
+| The lowest price overall, three Halogen models | **GMKtec EVO-X2 64 GB** | Halogen | from $2,199.99; only Qwen4-35B-A3B and Qwen3.8-27B fit; Qwen3.8 Flash Next needs 128 GB, Mistral 5 Nano and the other three smaller models are unsupported; native Linux only |
+| Silence and efficiency | **Mac Studio / MacBook Pro** | oMLX | quiet, 614 GB/s, all seven models supported (five fit 64 GB); on 128 GB the Flash Next pack is tight |
 
 Two caveats so this is not naive advice:
 
@@ -51,9 +55,12 @@ Two caveats so this is not naive advice:
 
 ## What to avoid
 
-- **64 GB for legacy Qwen3.8 Flash Next or Mistral 5 Nano** — those two need
-  128 GB. A 64 GB device is a valid budget tier for the five smaller
-  models; see the [64 GB devices](/devices/64gb/).
+- **64 GB for legacy Qwen3.8 Flash Next or Mistral 5 Nano** — those two
+  need 128 GB. A 64 GB device is a valid budget tier for the five smaller
+  models on Basalt and oMLX (on the 64 GB Halogen machine only Qwen4 and
+  Qwen3.8-27B fit); see the [64 GB devices](/devices/64gb/).
+- **Halogen for Gemma 4 26B A4B, Mistral 5 Nano, Muse Glimmer 1.5 30B or
+  Inkling 2 Mini** — those have no Halogen support.
 - **24GB graphics cards** — a different class; not covered here.
 - **Whiteboxes** — no support and no validated stack.
 - **Models that need a pool** — outside the catalogue.

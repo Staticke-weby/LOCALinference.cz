@@ -1,21 +1,22 @@
 ---
-title: "Lokální AI na obrázky: co zvládne 128 GB"
-description: "Generování obrázků na 128GB zařízeních: Z-Image, FLUX a Qwen-Image, reálné časy na DGX Spark, RTX Spark, Strix Halo a Macu, licence a limity."
-last_verified: 2026-11-10
+title: "Lokální AI na obrázky: co zvládne 64 a 128 GB"
+description: "Generování obrázků na 64 a 128GB zařízeních: Z-Image, FLUX a Qwen-Image, reálné časy na DGX Spark, RTX Spark, Strix Halo a Macu, licence a limity."
+last_verified: 2026-12-26
 sidebar:
   order: 9
 ---
 
-Obrázky jsou nejzralejší část lokální generativní AI. Na 128GB stroji
+Obrázky jsou nejzralejší část lokální generativní AI. Na 64 či 128GB stroji
 dnes vznikne fotorealistická scéna za sekundy až desítky sekund a
-plakát s textem za pár desítek sekund.
+plakát s textem za pár desítek sekund. Menší modely (Z-Image-Turbo,
+FLUX.2 klein 4B) se vejdou i na 64 GB, větší modely chtějí 128 GB.
 
 ## Rychlá odpověď
 
 - **Nejrychlejší start:** FLUX.2 klein 4B nebo Z-Image-Turbo.
 - **Kvalita a text:** Qwen-Image 2.1, ale licence je nekomerční.
 - **Licence pro firmu:** Z-Image-Turbo a FLUX.2 klein (Apache-2.0).
-- **128 GB stačí**; rozhoduje čas, licence a kvalita textu.
+- **64 či 128 GB stačí** podle modelu; rozhoduje čas, licence a kvalita textu.
 
 ## Co dnes jde
 
@@ -60,7 +61,7 @@ Princip vysvětluje [difuze](/slovnik/software/difuze/).
 - **VAE** převede latent na pixely.
 - **Turbo a klein varianty** potřebují 4–8 kroků, klasické 20–30.
 
-Na 128 GB je celý model v paměti i s text encoderem a VAE. Nedochází
+Na 64 či 128 GB je celý model v paměti i s text encoderem a VAE. Nedochází
 k přepínání mezi pamětí a diskem, což je u menších karet běžné a
 výrazně to zpomaluje.
 

@@ -346,7 +346,9 @@ A company wants an agent for invoice extraction. The sequence:
 2. **Model:** a catalogue model from [models](/models/) - for example
    Qwen4-35B-A3B on 64 GB, or Mistral 5 Nano or legacy Qwen3.8 Flash
    Next on 128 GB - through the platform's reference engine (Basalt,
-   Halogen or oMLX).
+   Halogen or oMLX). Halogen supports only Qwen3.8 Flash Next (legacy),
+   Qwen4-35B-A3B and Qwen3.8-27B (the two smaller Qwen models also fit
+   64 GB).
 3. **Tools:** read PDF, OCR, write JSON.
 4. **Permissions:** read-only input, output into a single directory.
 5. **Approval:** posting into the accounting system needs a card.

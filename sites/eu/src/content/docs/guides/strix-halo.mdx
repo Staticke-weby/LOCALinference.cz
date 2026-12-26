@@ -4,10 +4,21 @@ description: "Strix Halo and Gorgon Halo first run on Halogen: native Linux only
 last_verified: 2026-12-26
 ---
 
-Strix Halo is an AMD APU with 128 GB of unified memory (Gorgon Halo has
-192 GB with the same gfx1151 GPU). Its reference engine is
+Strix Halo is an AMD APU available in the catalogue with 128 GB of
+unified memory (64 GB in the GMKtec EVO-X2; Gorgon Halo has 192 GB with
+the same gfx1151 GPU). Its reference engine is
 **[Halogen](/engines/halogen/)** (proprietary EULA, free to use,
-version 0.24.2 as of 26 December 2026).
+version 0.24.2 as of 26 December 2026). Halogen supports **three of the
+seven catalogue models**: Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B and
+Qwen3.8-27B. Gemma 4 26B A4B, Mistral 5 Nano, Muse Glimmer 1.5 30B and
+Inkling 2 Mini have no Halogen support. On 64 GB, Qwen4-35B-A3B and
+Qwen3.8-27B fit; Qwen3.8 Flash Next needs 128 GB.
+
+Image, video and 3D generation does not run through Halogen: those
+models use ComfyUI and diffusion pipelines on ROCm or Vulkan, separate
+from the LLM reference engine. See the [Linux ComfyUI
+recipe](/generation/recipes/linux/) and [video](/generation/video/) or
+[3D](/generation/3d/) pages.
 
 > **Halogen is native Linux only on AMD gfx1151.** It does not run on
 > Windows, and WSL2 is not supported. The reference path is a native
@@ -20,13 +31,16 @@ version 0.24.2 as of 26 December 2026).
 
 ## What you need
 
-- Strix Halo (128 GB) or Gorgon Halo (192 GB), AMD gfx1151.
+- Strix Halo (128 GB or 64 GB) or Gorgon Halo (192 GB), AMD gfx1151.
 - **Native Linux** with a kernel that includes the AMD gfx1151 KFD
   fixes and `CONFIG_HSA_AMD_SVM` enabled.
 - BIOS dedicated graphics memory (UMA carve-out) set to the minimum,
   so the GPU can use the unified pool through GTT.
 - Podman or Docker for the Halogen image.
-- About **113 GiB** free for the weights on first start, on NVMe.
+- About **113 GiB** free for the Qwen3.8 Flash Next (legacy) weights on
+  first start, on NVMe (128 GB devices only). Qwen4-35B-A3B and
+  Qwen3.8-27B need much less disk and also fit 64 GB; see
+  [models](/models/) for their Halogen packs.
 
 ## Step 1: BIOS and kernel
 
@@ -51,7 +65,10 @@ checkpoint for Qwen3.8 Flash Next (legacy):
 `qwen38-flash-next-v2.hgn` plus the n-gram table and drafter r2
 (about 62.1 GiB weights, 47.7 GiB paged n-gram table and 1.39 GiB
 drafter; average 4.16 bpw). The `ht43` variant is an opt-in memory
-option, not the reference pack.
+option, not the reference pack. For Qwen4-35B-A3B and Qwen3.8-27B, use
+their own Halogen reference packs from [models](/models/): Qwen4-35B-A3B
+`ht4` is 18.4 GB and fits 64 GB; Qwen3.8-27B `ht4` is 12.8 GiB and fits
+64 GB. Qwen3.8 Flash Next needs 128 GB and does not fit 64 GB.
 
 ## Step 3: API, port and key
 
@@ -63,11 +80,12 @@ or a reverse proxy with authentication.
 ## Step 4: concurrency and context
 
 The KV pool and slots control how many requests share the box. Size
-the context to your workload: the model supports **262,144 tokens
-natively**, with 1M as an opt-in YaRN configuration — not the default
-and not the recommended operating point. 128K is the recommended
-operating context. More concurrent long contexts mean less room per
-session.
+the context to your workload. For Qwen3.8 Flash Next (legacy), the
+model supports **262,144 tokens natively**, with 1M as an opt-in YaRN
+configuration — not the default and not the recommended operating point.
+Qwen4-35B-A3B reaches 1M natively and Qwen3.8-27B 262K; see their model
+pages. 128K is the recommended operating context for all three. More
+concurrent long contexts mean less room per session.
 
 ## What to expect
 
@@ -94,7 +112,11 @@ prose, 4 users **107.1 tok/s total** (29.1 per stream) and 131k tokens of
 prefill at 1,658 tok/s (TTFT 79.1 s). The current 0.24.2 still needs
 re-measuring; the vendor does not name Gorgon Halo specifically. Note
 that Halogen supports only Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B and
-Qwen3.8-27B in the catalogue; see [models](/models/).
+Qwen3.8-27B in the catalogue; the other four models have no Halogen
+support. Halogen figures for Qwen4-35B-A3B (older 0.22.0) and Qwen3.8-27B
+(older 0.21.0) are on the [Halogen engine page](/engines/halogen/) and the
+[model pages](/models/); image, video and 3D generation uses
+ComfyUI/diffusion instead of Halogen.
 
 ## When it does not work
 
@@ -109,9 +131,10 @@ Qwen3.8-27B in the catalogue; see [models](/models/).
 ## Where next
 
 - [Strix Halo](/devices/strix-halo/) — specs and price.
+- [GMKtec EVO-X2 64 GB](/devices/strix-halo-64/) — the 64 GB Strix Halo variant.
 - [Gorgon Halo 192 GB](/devices/gorgon-halo/) — the 192 GB variant.
 - [Halogen](/engines/halogen/) — engine, licence and supported models.
-- [Models](/models/) — context and limits.
+- [Models](/models/) — context and limits. Qwen4-35B-A3B and Qwen3.8-27B also run here.
 
 ## Sources
 

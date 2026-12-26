@@ -23,7 +23,7 @@ security**. This cluster sums up the minimum that any deployment on a
 
 | Layer | Minimum |
 |---|---|
-| **Model** | Any of the seven catalogue models: five smaller models fit 64 GB; legacy Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB (see [models](/models/)) |
+| **Model** | Any catalogue model your engine and memory support: on Basalt and oMLX five smaller models fit 64 GB; on the 64 GB Halogen machine only Qwen4-35B-A3B and Qwen3.8-27B. Legacy Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB; Halogen supports only Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B and Qwen3.8-27B (see [models](/models/)) |
 | **Engine** | [Basalt](/engines/basalt/), [Halogen](/engines/halogen/) or [oMLX](/engines/omlx/) — the reference engine for your platform |
 | **Access** | reverse proxy, TLS, sign-in |
 | **Monitoring** | metrics and logs |

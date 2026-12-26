@@ -54,8 +54,11 @@ scales, embeddings and KV cache.
 
 Qwen3.8 Flash Next (legacy) has 180 billion parameters in total and
 6 billion active per token (MoE). The reference packs for the catalogue
-size it as follows; the five smaller models fit on 64 GB and their
-packs are on [models](/models/):
+size it as follows; on Basalt and oMLX the five smaller models fit on
+64 GB and their packs are on [models](/models/). On the 64 GB Halogen
+machine only Qwen4-35B-A3B and Qwen3.8-27B fit, and Halogen supports
+only Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B and Qwen3.8-27B; image,
+video and 3D generation uses ComfyUI/diffusion, not Halogen.
 
 | Engine and pack | Weight size | Fits in 128 GB? |
 |---|---:|---|
@@ -66,7 +69,7 @@ packs are on [models](/models/):
 | Halogen `ht43` (opt-in) | about 53.7 GiB | yes, with ~8 GiB less than v2 and prefill 6–10 % slower |
 
 The remaining memory is not free: part goes to the system, the rest
-to the KV cache for context. That is why a 128GB machine is paired
+to the KV cache for context. That is why a 128 GB machine is paired
 with the 4-bit reference packs, not FP8. The figures come from the
 engine and model documentation in the catalogue, not from our own
 measurements.
@@ -151,7 +154,7 @@ reference route in this catalogue.
 - [Quantization](/dictionary/software/quantization/) — the term.
 - [NVFP4](/dictionary/software/nvfp4/) — NVIDIA's format.
 - [Engines](/engines/) — Basalt, Halogen and oMLX.
-- [Models](/models/) — what runs on 128 GB.
+- [Models](/models/) - what runs on 64 GB and 128 GB, and engine support.
 - [Roofline](/speed/roofline/) — the speed ceiling.
 
 ## Sources

@@ -389,7 +389,9 @@ prompt, model or permissions. One pass is not enough.
 | **reserve** | **~12** |
 
 The numbers are a **calculation** with sample inputs, not a measurement.
-The five smaller catalogue models use much less memory and fit on 64 GB;
+The five smaller catalogue models use much less memory and fit on 64 GB
+with Basalt or oMLX (on the 64 GB Halogen machine only Qwen4-35B-A3B and
+Qwen3.8-27B fit);
 see [models](/models/). A sandbox does not take memory from the model;
 the container runtime and the tools do. When the reserve is small, you
 limit the context or the concurrency, not the sandbox.

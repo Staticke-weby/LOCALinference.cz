@@ -1,6 +1,6 @@
 ---
 title: "Batch size: jak dávkování mění rychlost a latenci"
-description: "Batch size určuje, kolik požadavků model zpracuje najednou. Vysvětlíme vliv na tok/s, TTFT a souběžnost na 128 GB."
+description: "Batch size určuje, kolik požadavků model zpracuje najednou. Vysvětlíme vliv na tok/s, TTFT a souběžnost na 64 a 128 GB."
 last_verified: 2026-12-26
 sidebar:
   label: Batch size
@@ -15,7 +15,7 @@ ale může zhoršit čekání jednotlivce.
 ## Rychlá odpověď
 
 - **Větší batch = vyšší agregát**, ale často horší TTFT.
-- **Na 128 GB** je limitem KV cache, ne výpočet.
+- **Na 64 a 128 GB** je limitem KV cache, ne výpočet.
 - **Continuous batching** přidává požadavky průběžně.
 - **Ladění** je o kompromisu, ne o maximu.
 
@@ -37,7 +37,7 @@ Když přijdou čtyři požadavky, server je může zpracovat:
 | **Paměť** | může dojít |
 | **Fairness** | kratší požadavky mohou čekat |
 
-## Na 128 GB
+## Na 64 a 128 GB
 
 Na 128GB boxu zabírá legacy Qwen3.8 Flash Next v NVFP4 ~101 GB; zbytek
 je na KV cache. Na 64 GB stačí menší modely (např. Qwen4-35B-A3B

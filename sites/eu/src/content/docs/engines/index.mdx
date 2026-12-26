@@ -9,21 +9,24 @@ platform**: **Basalt** for NVIDIA (DGX Spark, RTX Spark), **Halogen** for AMD
 gfx1151 (Strix Halo, Gorgon Halo) and **oMLX** for Apple Silicon (Mac Studio,
 MacBook Pro). Every number in the catalogue comes from that engine and is tied
 to its version, the model version and the pack. The catalogue has seven
-models: five smaller models fit 64 GB, while Qwen3.8 Flash Next (legacy)
-and Mistral 5 Nano need 128 GB. Other engines (Ollama, LM Studio, vLLM,
-llama.cpp, TensorFold, forks) are not recommended and are not a source of
-catalogue numbers.
+models: on Basalt and oMLX, five smaller models fit 64 GB while Qwen3.8
+Flash Next (legacy) and Mistral 5 Nano need 128 GB; Halogen on AMD gfx1151
+supports only Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B and Qwen3.8-27B
+(the two smaller Qwen models fit 64 GB, Flash Next needs 128 GB). Other
+engines (Ollama, LM Studio, vLLM, llama.cpp, TensorFold, forks) are not
+recommended and are not a source of catalogue numbers. Image, video and
+3D generation uses ComfyUI and diffusion models, not Halogen.
 
 > **This is third-party data, not our own measurement.** Engine data is
 > cited with version and date; details in the [methodology](/about/methodology/).
 
 ## Which engine belongs where
 
-| Platform | Catalogue devices | Reference engine | Licence | Reference pack for Qwen3.8 Flash Next (legacy) |
-|---|---|---|---|---|
-| NVIDIA | DGX Spark, RTX Spark mini, RTX Spark laptop | [Basalt](/engines/basalt/) | MIT | `NVFP4-DQ6_K` + `--kv int8` |
-| AMD gfx1151 | Strix Halo, Gorgon Halo | [Halogen](/engines/halogen/) | proprietary EULA (free) | v2 `.hgn` checkpoint (4.16 bpw) |
-| Apple Silicon | Mac Studio, MacBook Pro | [oMLX](/engines/omlx/) | Apache-2.0 | `Qwen3.8-Flash-Next-oQ4e-mtp` |
+| Platform | Catalogue devices | Reference engine | Licence | Catalogue models supported | Reference pack for Qwen3.8 Flash Next (legacy) |
+|---|---|---|---|---|---|
+| NVIDIA | DGX Spark, RTX Spark mini, RTX Spark notebook (64 GB and 128 GB) | [Basalt](/engines/basalt/) | MIT | all 7 (5 fit 64 GB) | `NVFP4-DQ6_K` + `--kv int8` |
+| AMD gfx1151 | Strix Halo (64 GB and 128 GB), Gorgon Halo | [Halogen](/engines/halogen/) | proprietary EULA (free) | only 3: Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B (2 fit 64 GB) | v2 `.hgn` checkpoint (4.16 bpw) |
+| Apple Silicon | Mac Studio, MacBook Pro (64 GB and 128 GB) | [oMLX](/engines/omlx/) | Apache-2.0 | all 7 (5 fit 64 GB) | `Qwen3.8-Flash-Next-oQ4e-mtp` |
 
 ## How we read the numbers
 

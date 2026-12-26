@@ -1,7 +1,7 @@
 ---
 title: "Prompt injection: co to je a jak se bránit"
-description: "Prompt injection je skrytý pokyn v textu nebo nástroji, který změní chování modelu. Vysvětlíme rizika a obranu na lokálním 128GB boxu."
-last_verified: 2026-11-10
+description: "Prompt injection je skrytý pokyn v textu nebo nástroji, který změní chování modelu. Vysvětlíme rizika a obranu na lokálním 64/128GB boxu."
+last_verified: 2026-12-26
 sidebar:
   label: Prompt injection
   order: 3
@@ -40,7 +40,7 @@ obsahovat text, který vypadá jako další instrukce. Model nemá
 zaručený mechanismus, jak rozlišit důvěryhodnost zdroje. Čím víc
 nástrojů a dat model má, tím větší je dopad.
 
-## Kde je riziko na 128GB boxu
+## Kde je riziko na 64 či 128GB boxu
 
 - **Chat** — nízké, pokud model jen odpovídá a nic nevolá.
 - **RAG** — střední; útočník může podstrčit dokument.

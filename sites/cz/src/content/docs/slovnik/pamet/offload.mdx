@@ -1,6 +1,6 @@
 ---
 title: "Offload: proč se model vejde, ale běží pomalu"
-description: "Offload přesouvá část modelu z VRAM do systémové paměti. Vysvětlíme, proč to na malé kartě pomůže a na 128GB boxu nemá smysl."
+description: "Offload přesouvá část modelu z VRAM do systémové paměti. Vysvětlíme, proč to na malé kartě pomůže a na 64 či 128GB boxu nemá smysl."
 last_verified: 2026-12-26
 sidebar:
   label: Offload
@@ -9,7 +9,7 @@ sidebar:
 
 **Offload** znamená, že se část modelu nevejde do grafické paměti
 a odkládá se do systémové. Model pak běží, ale výrazně pomaleji,
-protože data putují přes sběrnici. Na 128GB boxu s unified pamětí
+protože data putují přes sběrnici. Na 64 či 128GB boxu s unified pamětí
 offload nepotřebujete — a to je hlavní důvod, proč takový stroj
 existuje.
 
@@ -18,7 +18,7 @@ existuje.
 - **Offload = část modelu v pomalejší paměti.**
 - **Běží to, ale rychlost padá** řádově podle toho, kolik se odloží.
 - **Na 16–24GB kartě** je to jediná cesta k velkému modelu.
-- **Na 128GB boxu** je offload zbytečný; model se vejde celý.
+- **Na 64 či 128GB boxu** je offload zbytečný; model se vejde celý.
 
 ## Jak to funguje
 
@@ -45,7 +45,7 @@ Přesná čísla závisí na sběrnici a modelu. Obecně platí: **jakmile
 se odkládá víc než malá část, ztrácí smysl model zvětšovat**.
 Radši menší model celý v paměti než velký rozkouskovaný.
 
-## Proč na 128 GB ne
+## Proč na 64 ani 128 GB ne
 
 U [unified memory](/slovnik/pamet/unified-memory/) sedí model i GPU
 ve stejné paměti. Není co odkládat — a hlavně není kam: není rychlá

@@ -47,7 +47,7 @@ import DropcordHero from '../../components/DropcordHero.astro';
   <LinkCard
     title="Generation"
     href="/generation/"
-    description="Images, video, audio and 3D. What runs on 128 GB and how long it takes."
+    description="Images, video, audio and 3D. What runs on 64 GB and 128 GB devices and how long it takes."
   />
   <LinkCard
     title="Step-by-step guides"
@@ -99,12 +99,16 @@ import DropcordHero from '../../components/DropcordHero.astro';
 ## Where to start with local AI
 
 <Aside type="tip" title="64 GB or 128 GB?">
-  The catalogue has **seven models**. **64 GB** fits five smaller models:
-  Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B and
-  Inkling 2 Mini - see the [64 GB devices](/devices/64gb/).
-  **Qwen3.8 Flash Next (legacy)** and **Mistral 5 Nano** need **128 GB**.
-  All seven are on the [models page](/models/); what runs on which machine
-  is in the [device comparison](/devices/compare/).
+  The catalogue has **seven models**. On Basalt and oMLX, **64 GB** fits
+  five smaller models: Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse
+  Glimmer 1.5 30B and Inkling 2 Mini — see the
+  [64 GB devices](/devices/64gb/). On the 64 GB Halogen machine (GMKtec
+  EVO-X2) only Qwen4-35B-A3B and Qwen3.8-27B fit.
+  **Qwen3.8 Flash Next (legacy)** and **Mistral 5 Nano** need **128 GB**;
+  Halogen on AMD gfx1151 supports only Qwen3.8 Flash Next (legacy),
+  Qwen4-35B-A3B and Qwen3.8-27B on any memory tier. All seven are on the
+  [models page](/models/); what runs on which machine is in the
+  [device comparison](/devices/compare/).
 </Aside>
 
 <Aside type="note" title="One reference engine per platform">
@@ -127,14 +131,17 @@ explains CUDA, TTFT, quantization and throttling — one term per page.
 The catalogue has **seven models** and two memory tiers. Five smaller
 models - Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5
 30B and Inkling 2 Mini - fit on a **64 GB** machine with their reference
-packs. Two need **128 GB**: **Qwen3.8 Flash Next (legacy)** has 180
-billion parameters (125B main, 51B N-gram, 4B MTP) and Mistral 5 Nano
-has 95B; both need room for their weights and KV cache. See the
+packs (all five with Basalt or oMLX; on the 64 GB Halogen machine only
+Qwen4-35B-A3B and Qwen3.8-27B). Two need **128 GB**: **Qwen3.8 Flash
+Next (legacy)** has 180 billion parameters (125B main, 51B N-gram, 4B
+MTP) and Mistral 5 Nano has 95B; both need room for their weights and KV
+cache. Halogen supports only Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B
+and Qwen3.8-27B; the other four models use Basalt or oMLX. See the
 [64 GB tier](/devices/64gb/) and the [models page](/models/).
 
-The trade-off is real: a 128GB box is not as fast as a data-centre GPU,
-and not every model fits. What it buys is a machine on your desk, with
-your data, and a predictable bill.
+The trade-off is real: a 64 GB or 128 GB box is not as fast as a
+data-centre GPU, and not every model fits. What it buys is a machine on
+your desk, with your data, and a predictable bill.
 
 ## An independent guide
 

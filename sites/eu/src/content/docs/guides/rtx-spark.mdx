@@ -4,14 +4,18 @@ description: "From Windows 11 on Arm to the first query on RTX Spark with Basalt
 last_verified: 2026-12-26
 ---
 
-RTX Spark is a Windows 11 on Arm machine with 128 GB of unified memory.
-Its reference engine is **[Basalt](/engines/basalt/)** on Windows
-Arm64 (upstream, MIT, version 0.11.0 as of 26 December 2026).
+RTX Spark is a Windows 11 on Arm machine available with **64 GB or
+128 GB** of unified memory. Its reference engine is
+**[Basalt](/engines/basalt/)** on Windows Arm64 (upstream, MIT, version
+0.11.0 as of 26 December 2026). Basalt supports all seven catalogue
+models: the five smaller ones fit 64 GB, while Qwen3.8 Flash Next
+(legacy) and Mistral 5 Nano need 128 GB.
 
 > **What you need:** Windows 11 Arm64, an NVIDIA driver R616 or newer
 > with CUDA 13.4+, space for the model pack (about 100 GB for the legacy
-> Qwen3.8 Flash Next reference pack plus overhead; smaller models use
-> less) and a stable power connection on a notebook.
+> Qwen3.8 Flash Next reference pack on 128 GB; the five smaller models
+> use less on 64 GB or 128 GB) and a stable power connection on a
+> notebook.
 
 **Read this first:** Basalt officially supports Windows on Arm64 for
 RTX Spark (N1X, `sm_121`) from version 0.7.2. However, as of
@@ -34,10 +38,12 @@ nvidia-smi
 You should see **RTX Spark N1X** and a driver version. If not, check
 that you installed the Arm64 driver, not x64.
 
-Windows splits the 128 GB unified pool into GPU-dedicated memory and
-system memory. Set the GPU share according to the Basalt Windows
-documentation and leave enough for Windows; do not assume the full
-128 GB is available to the model.
+Windows splits the 64 GB or 128 GB unified pool into GPU-dedicated
+memory and system memory. Set the GPU share according to the Basalt
+Windows documentation and leave enough for Windows; do not assume the
+full 64 GB or 128 GB is available to the model. On 64 GB only the five
+smaller models fit; Qwen3.8 Flash Next (legacy) and Mistral 5 Nano need
+128 GB.
 
 ## Step 2: install Basalt for Windows Arm64
 
@@ -62,10 +68,12 @@ CPU fallback or an old driver, fix that before downloading weights.
 
 The reference pack for **Qwen3.8 Flash Next (legacy)** is
 `Qwen3.8-Flash-Next` in `NVFP4-DQ6_K`, with `--kv int8`, the default
-MTP drafter and thinking off. Other catalogue models have their own
-packs on [models](/models/). Use the Hugging Face download reference
-and `basalt_config.json` from the Basalt documentation. The pack is
-about 101 GB; set `HF_HOME` to another drive first if you need to.
+MTP drafter and thinking off; it needs a 128 GB machine. On 64 GB use
+the reference packs of the five smaller catalogue models instead; all
+seven packs are on [models](/models/). Use the Hugging Face download
+reference and `basalt_config.json` from the Basalt documentation. The
+Flash Next pack is about 101 GB; set `HF_HOME` to another drive first if
+you need to.
 
 ## Step 4: start the server
 

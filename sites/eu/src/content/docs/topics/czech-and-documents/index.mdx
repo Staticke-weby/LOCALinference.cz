@@ -85,9 +85,11 @@ pays for itself in the first month.
 
 ## What you need
 
-- **A catalogue model that fits your device** — five smaller models on
-  64 GB, or legacy Qwen3.8 Flash Next / Mistral 5 Nano on 128 GB; see
-  [models](/models/). Pick one that handles documents and tool calling.
+- **A catalogue model that fits your device** - on Basalt and oMLX, five
+  smaller models fit 64 GB (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B,
+  Muse Glimmer 1.5 30B, Inkling 2 Mini); on the 64 GB Halogen machine
+  only Qwen4-35B-A3B and Qwen3.8-27B fit. Legacy Qwen3.8 Flash Next and
+  Mistral 5 Nano need 128 GB; see [models](/models/). Pick one that handles documents and tool calling.
 - **Enough context** — 32k for ordinary documents, 128k for longer ones.
 - **RAG** — when documents accumulate and you do not want to send
   everything at once.

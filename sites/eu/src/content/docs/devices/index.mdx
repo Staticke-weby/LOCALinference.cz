@@ -31,10 +31,14 @@ price; the [64 GB overview](/devices/64gb/) compares them in detail:
 - **GMKtec EVO-X2 64 GB** (Strix Halo) — $2,199.99 official (Halogen
   0.24.2, native Linux).
 
-The five smaller models fit by pack size on every platform. The only
-published 64 GB measurements are oMLX sessions on M5 Max 40c / 64 GB;
-Basalt on RTX Spark 64 GB and Halogen on Strix Halo 64 GB have no public
-runs yet. Qwen3.8 Flash Next (legacy) and Mistral 5 Nano stay on 128 GB.
+The five smaller models fit by pack size on Basalt (NVIDIA) and oMLX
+(Apple Silicon). On the GMKtec EVO-X2 64 GB, Halogen supports only
+Qwen4-35B-A3B and Qwen3.8-27B; Gemma 4 26B A4B, Muse Glimmer 1.5 30B and
+Inkling 2 Mini have no Halogen support. The only published 64 GB
+measurements are oMLX sessions on M5 Max 40c / 64 GB; Basalt on RTX Spark
+64 GB and Halogen on Strix Halo 64 GB have no public runs yet. Qwen3.8
+Flash Next (legacy) and Mistral 5 Nano stay on 128 GB (Mistral 5 Nano has
+no Halogen support at all).
 
 ## What the numbers mean
 
@@ -58,9 +62,9 @@ Each platform has **one reference engine**:
 
 | Platform | Devices | Reference engine |
 |---|---|---|
-| NVIDIA | DGX Spark, RTX Spark mini, RTX Spark notebook | [Basalt](/engines/basalt/) |
-| AMD gfx1151 | Strix Halo, Gorgon Halo 192 GB | [Halogen](/engines/halogen/) — native Linux only |
-| Apple Silicon | Mac Studio, MacBook Pro | [oMLX](/engines/omlx/) |
+| NVIDIA | DGX Spark, RTX Spark mini, RTX Spark notebook (64 GB and 128 GB) | [Basalt](/engines/basalt/) — all 7 models |
+| AMD gfx1151 | Strix Halo (64 GB and 128 GB), Gorgon Halo 192 GB | [Halogen](/engines/halogen/) — native Linux only; only 3 of 7 models |
+| Apple Silicon | Mac Studio, MacBook Pro (64 GB and 128 GB) | [oMLX](/engines/omlx/) — all 7 models |
 
 Other engines (vLLM, llama.cpp, Ollama, LM Studio, TensorFold and
 forks) are not the reference route on this site. The
@@ -70,10 +74,11 @@ lists the reference engine and the measured numbers we have.
 ## Where the limits are
 
 - **Long context** costs memory and speed. 128K is the working point
-  for all seven models. Native ceilings are 262K for Qwen3.8 Flash Next
-  (legacy), Qwen3.8-27B and Gemma 4 26B A4B, and 1M for Qwen4-35B-A3B,
-  Mistral 5 Nano, Muse Glimmer 1.5 30B and Inkling 2 Mini. On 64 GB, 4K
-  is the measured context; treat 32K–64K as the practical range to test.
+  for all seven models (where the platform engine supports them). Native
+  ceilings are 262K for Qwen3.8 Flash Next (legacy), Qwen3.8-27B and
+  Gemma 4 26B A4B, and 1M for Qwen4-35B-A3B, Mistral 5 Nano, Muse
+  Glimmer 1.5 30B and Inkling 2 Mini. On 64 GB, 4K is the measured
+  context; treat 32K–64K as the practical range to test.
 - **Concurrency** is limited by memory bandwidth. One box is for one to
   four users, not a department.
 - **Availability** differs by country. This edition does not link to

@@ -5,9 +5,11 @@ last_verified: 2026-12-26
 ---
 
 **Verdict:** **Halogen** is the reference engine for AMD gfx1151 devices —
-Strix Halo (128 GB) and Gorgon Halo (192 GB). It is **native Linux only** (no
-Windows, no WSL2); current version **0.24.2**. Where it supports a model it is
-by far the fastest path on this silicon, which is why it is the reference.
+Strix Halo (64 GB and 128 GB) and Gorgon Halo (192 GB). It is **native
+Linux only** (no Windows, no WSL2); current version **0.24.2**. Where it
+supports a model it is by far the fastest path on this silicon, which is
+why it is the reference. It supports only **three of the seven catalogue
+models**: Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B and Qwen3.8-27B.
 
 > **Third-party data, not our own measurement.** Numbers are from the vendor's
 > `docs/performance.md` and independent tests. All published figures below
@@ -23,6 +25,13 @@ by far the fastest path on this silicon, which is why it is the reference.
   Halogen has no reference support for Gemma 4 26B A4B, Mistral 5 Nano,
   Muse Glimmer 1.5 30B or Inkling 2 Mini; Flint and Inkling 2 Mini
   previews are not reference.
+- **64 GB vs 128 GB:** Qwen4-35B-A3B (`ht4` 18.4 GB) and Qwen3.8-27B
+  (`ht4` 12.8 GiB) fit on 64 GB, including the GMKtec EVO-X2 Strix Halo
+  64 GB. Qwen3.8 Flash Next (legacy) needs 128 GB and does not fit 64 GB.
+- **Image, video and 3D generation does not run through Halogen.** Those
+  workloads use ComfyUI and diffusion pipelines on ROCm or Vulkan,
+  separate from the LLM reference engine; see the
+  [Linux ComfyUI recipe](/generation/recipes/linux/).
 - OpenAI and Anthropic compatible API on port 8731, prompt cache, KV pool,
   parallel slots.
 - Licence is a **proprietary EULA** (Peonist, LLC): free to use including
@@ -33,7 +42,9 @@ by far the fastest path on this silicon, which is why it is the reference.
 
 - AMD Ryzen AI Max+ (gfx1151); BIOS **UMA carve-out to explicit minimum** (not
   Auto); native Linux with AMD gfx1151 KFD fixes and `CONFIG_HSA_AMD_SVM`.
-- Podman/Docker; first start downloads ~113 GiB of weights. Image
+- Podman/Docker; first start for the Qwen3.8 Flash Next (legacy) pack
+  downloads ~113 GiB of weights on 128 GB. Qwen4-35B-A3B and Qwen3.8-27B
+  use smaller packs and also fit 64 GB. Image
   `ghcr.io/peonist-ai/halogen-flash-server:0.24.2`.
 - **Windows is not supported:** community llama.cpp/Lemonade deliver about
   38 tok/s decode for Qwen3.8 Flash Next (legacy) on Strix Halo (non-reference) versus

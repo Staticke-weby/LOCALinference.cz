@@ -1,7 +1,7 @@
 ---
-title: "Co je souběžnost a kolik lidí zvládne 128GB box"
+title: "Co je souběžnost a kolik lidí zvládne 64 a 128GB box"
 description: "Souběžnost znamená víc dotazů najednou. Vysvětlíme, jak souvisí s KV cache, proč ubývá paměť a proč jeden box obslouží 1–4 lidi."
-last_verified: 2026-11-04
+last_verified: 2026-12-26
 sidebar:
   label: Souběžnost
   order: 3
@@ -15,7 +15,7 @@ a pomalý pro pět, protože se dělí o paměť a výpočet.
 
 Každý běžící dotaz si drží svůj kontext v paměti — takzvanou
 [KV cache](/zaciname/jak-to-funguje/). Čím delší kontext a čím víc
-dotazů, tím víc paměti je obsazeno. Na 128GB boxu je proto souběžnost
+dotazů, tím víc paměti je obsazeno. Na 64 či 128GB boxu je proto souběžnost
 omezená pamětí, ne procesorem.
 
 Když je paměť plná, model musí čekat nebo část kontextu zahodit. To se
@@ -55,5 +55,5 @@ první — model se musí vejít na jedno zařízení.
 
 - [vLLM — continuous batching](https://docs.vllm.ai/en/latest/design/inference_serving.html)
 - [Datová karta: Qwen3.8 Flash Next na Strix Halo](/data/qwen3-8-flash-next-strix-halo/)
-- [Kolik uživatelů zvládne 128GB box](/vyber/kolik-uzivatelu/)
+- [Kolik uživatelů zvládne 64 a 128GB box](/vyber/kolik-uzivatelu/)
 

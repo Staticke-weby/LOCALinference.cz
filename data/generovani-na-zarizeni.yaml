@@ -1,9 +1,13 @@
 # Co z generativních modelů poběží na konkrétním zařízení.
 # `cas` je převzaté měření s konfigurací; "—" znamená, že veřejné číslo není.
 # `odkaz` míří na stránku s modelem a podrobnostmi.
+# Generativní modely (obrázky, video, 3D) běží přes ComfyUI a difuzní nástroje,
+# NE přes referenční LLM enginy Basalt, Halogen ani oMLX. Časy jsou převzatá
+# měření zdrojů na měřených strojích, ne naše testy; konfigurace paměti zdroje
+# často neuvádějí, takže čísla neberte automaticky jako měření 64GB variant.
 
 - zarizeni: dgx-spark
-  poznamka: "Obrázky jsou veřejně naměřené. U videa a 3D zatím konkrétní číslo nemáme; postup je v oficiálním NVIDIA playbooku."
+  poznamka: "Obrázky jsou veřejně naměřené přes ComfyUI (CUDA), ne přes Basalt. U videa a 3D zatím konkrétní číslo nemáme; postup je v oficiálním NVIDIA playbooku. Platí pro DGX Spark 128 GB; 64GB varianta není v katalogu."
   polozky:
     - uloha: Obrázky
       model: Z-Image-Turbo
@@ -32,7 +36,7 @@
       odkaz: /generovani/3d/
 
 - zarizeni: rtx-spark-mini
-  poznamka: "Veřejné měření pro mini chybí. Čip je stejný jako v notebooku, ale výkon a chlazení se liší, proto čísla nepřenášíme."
+  poznamka: "Veřejné měření pro mini chybí. Čip je stejný jako v notebooku, ale výkon a chlazení se liší, proto čísla nepřenášíme. Generativní modely běží přes ComfyUI/difuzní nástroje (Windows, CUDA), ne přes Basalt; uvedené modely nejsou měřením 64GB varianty."
   polozky:
     - uloha: Obrázky
       model: Z-Image-Turbo
@@ -56,7 +60,7 @@
       odkaz: /generovani/3d/
 
 - zarizeni: rtx-spark-notebook
-  poznamka: "FLUX a video jsou nezávislé měření na předprodukčních strojích. Pro 3D zatím veřejné číslo není."
+  poznamka: "FLUX a video jsou nezávislé měření na předprodukčních strojích přes ComfyUI/difuzní nástroje (ne Basalt); pro 3D zatím veřejné číslo není. Zdroj neuvádí konkrétní konfiguraci paměti, proto čísla neberte jako měření 64GB varianty."
   polozky:
     - uloha: Obrázky
       model: FLUX.2 klein 4B
@@ -80,7 +84,7 @@
       odkaz: /generovani/3d/
 
 - zarizeni: strix-halo
-  poznamka: "Video je měřené na Linuxu s ComfyUI a 4krokovou LoRA, 3D na Windows s ROCm. První běh bývá pomalejší."
+  poznamka: "Obrázky, video a 3D běží přes ComfyUI/difuzní nástroje (video na Linuxu s 4krokovou LoRA, 3D na Windows s ROCm), ne přes Halogen. Halogen je jen LLM engine pro Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B a Qwen3.8-27B. Zdroj neuvádí konkrétní konfiguraci paměti; nejde o měření GMKtec EVO-X2 64 GB."
   polozky:
     - uloha: Obrázky
       model: Z-Image-Turbo
@@ -104,7 +108,7 @@
       odkaz: /generovani/3d/
 
 - zarizeni: mac-studio
-  poznamka: "Měřeno na MacBook Pro se stejným čipem M5 Max, resp. M4 Pro. Mac Studio může být díky chlazení rychlejší; vlastní číslo pro M5 Ultra nemáme."
+  poznamka: "Měřeno na MacBook Pro se stejným čipem M5 Max, resp. M4 Pro (3D na M4 Pro 24 GB, což není katalogová konfigurace). Mac Studio může být díky chlazení rychlejší; vlastní číslo pro M5 Ultra nemáme. Generativní modely běží přes ComfyUI/MLX/MPS, ne přes oMLX (LLM engine); čísla nejsou měřením 64GB varianty Mac Studia."
   polozky:
     - uloha: Obrázky
       model: Z-Image-Turbo
@@ -123,7 +127,7 @@
       odkaz: /generovani/3d/
 
 - zarizeni: macbook-pro
-  poznamka: "Obrázky a video jsou měřené na M5 Pro a M5 Max, 3D na M4 Pro 24 GB. Silnější čip je rychlejší; čísla nejsou zárukou pro každou konfiguraci."
+  poznamka: "Obrázky a video jsou měřené na M5 Pro a M5 Max, 3D na M4 Pro 24 GB (není katalogová konfigurace). Silnější čip je rychlejší; čísla nejsou zárukou pro každou konfiguraci ani pro 64GB variantu. Generativní modely běží přes ComfyUI/MLX/MPS, ne přes oMLX (LLM engine)."
   polozky:
     - uloha: Obrázky
       model: Z-Image-Turbo

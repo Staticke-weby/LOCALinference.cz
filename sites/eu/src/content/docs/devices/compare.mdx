@@ -23,8 +23,11 @@ to run huge models.
 Five 64 GB configurations are in the catalogue: Mac Studio M5 Max 64 GB,
 MacBook Pro 16" M5 Max 64 GB, RTX Spark mini 64 GB (ASUS ProArt GR1X),
 RTX Spark notebook 64 GB (Surface Laptop Ultra) and GMKtec EVO-X2 64 GB
-(Strix Halo). They run Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B,
-Muse Glimmer 1.5 30B and Inkling 2 Mini. Measured 64 GB sessions exist
+(Strix Halo). The Macs and RTX Spark machines run Qwen4-35B-A3B,
+Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B and Inkling 2 Mini. The
+GMKtec EVO-X2 64 GB runs Halogen, which supports only Qwen4-35B-A3B and
+Qwen3.8-27B of those five; Gemma 4 26B A4B, Muse Glimmer 1.5 30B and
+Inkling 2 Mini have no Halogen support. Measured 64 GB sessions exist
 only for oMLX on M5 Max 40c; Basalt on RTX Spark 64 GB and Halogen on
 Strix Halo 64 GB have no public runs yet. Details and prices are on the
 [64 GB devices page](/devices/64gb/).
@@ -39,9 +42,9 @@ each engine uses its own weight format and quantization.
 | Device | Reference engine | Platform note |
 |---|---|---|
 | DGX Spark | [Basalt](/engines/basalt/) 0.11.0 | Linux Arm64, DGX OS |
-| RTX Spark mini / notebook | [Basalt](/engines/basalt/) 0.11.0 | Windows 11 Arm64, CUDA 13.4+, driver R616+; upstream Basalt community runs not available yet |
-| Strix Halo / Gorgon Halo | [Halogen](/engines/halogen/) 0.24.2 | Native Linux only; no Windows, no WSL2 |
-| Mac Studio / MacBook Pro | [oMLX](/engines/omlx/) 0.8.9 | macOS 15+ |
+| RTX Spark mini / notebook | [Basalt](/engines/basalt/) 0.11.0 | Windows 11 Arm64, CUDA 13.4+, driver R616+; 64 GB and 128 GB; upstream Basalt community runs not available yet |
+| Strix Halo / Gorgon Halo | [Halogen](/engines/halogen/) 0.24.2 | Native Linux only; no Windows, no WSL2; supports only Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B and Qwen3.8-27B (two fit 64 GB) |
+| Mac Studio / MacBook Pro | [oMLX](/engines/omlx/) 0.8.9 | macOS 15+; 64 GB and 128 GB configurations |
 
 ## What matters most
 
@@ -52,22 +55,25 @@ each engine uses its own weight format and quantization.
    is the range here.
 3. **Form.** A box stays cool and quiet; a laptop travels but throttles.
 4. **Price.** The cheapest 64 GB path is GMKtec EVO-X2 64 GB (Strix
-   Halo, $2,199.99); the cheapest 128 GB path is Strix Halo; the most
+   Halo, $2,199.99), though Halogen there supports only Qwen4-35B-A3B and
+   Qwen3.8-27B; the cheapest 128 GB path is Strix Halo; the most
    integrated is DGX Spark.
 
 ## What runs on all of them
 
 The catalogue has **seven models**. On **64 GB**, five smaller models
-fit: **Qwen4-35B-A3B** (fast MoE, 35B total, ~3B active, 1M context
-ceiling), **Qwen3.8-27B** (dense, 27B, lower concurrency), **Gemma 4
-26B A4B** (compact MoE, 262K), **Muse Glimmer 1.5 30B** (dense
-multimodal, 1M) and **Inkling 2 Mini** (looped MoE, 1M). **Qwen3.8
-Flash Next (legacy, 180B MoE, 6B active)** and **Mistral 5 Nano** (95B
-MoE, 1M) need **128 GB**; all seven fit on 128 GB or more. Qwen3.8
-Flash Next, Qwen4-35B-A3B and Qwen3.8-27B are supported by Basalt,
-Halogen and oMLX; the other four by Basalt and oMLX only. Use 128K
-tokens as the recommended operating context. See [models](/models/)
-for every model and its support matrix.
+fit with Basalt or oMLX: **Qwen4-35B-A3B** (fast MoE, 35B total, ~3B active,
+1M context ceiling), **Qwen3.8-27B** (dense, 27B, lower concurrency), **Gemma
+4 26B A4B** (compact MoE, 262K), **Muse Glimmer 1.5 30B** (dense
+multimodal, 1M) and **Inkling 2 Mini** (looped MoE, 1M). On the 64 GB
+Halogen machine (GMKtec EVO-X2) only Qwen4-35B-A3B and Qwen3.8-27B fit.
+**Qwen3.8 Flash Next (legacy, 180B MoE, 6B active)** and **Mistral 5
+Nano** (95B MoE, 1M) need **128 GB**; all seven fit on 128 GB or more with
+Basalt or oMLX, while Halogen supports only Qwen3.8 Flash Next, Qwen4-35B-A3B
+and Qwen3.8-27B on any memory tier. Qwen3.8 Flash Next, Qwen4-35B-A3B and
+Qwen3.8-27B are supported by Basalt, Halogen and oMLX; the other four by
+Basalt and oMLX only. Use 128K tokens as the recommended operating context.
+See [models](/models/) for every model and its support matrix.
 
 ## Sources
 

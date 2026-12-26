@@ -61,7 +61,7 @@
   slug: rocm
   title: "ROCm"
   description: "ROCm is AMD's open compute platform. It is not the reference route for local models on this site."
-  text: "ROCm can run some non-reference inference tools on AMD GPUs, including gfx1151. It is not the reference engine here: Halogen is the reference route for AMD gfx1151 devices (Strix Halo, Gorgon Halo) and runs only on native Linux. ROCm is useful as background for how AMD GPU compute works, not as the catalogue path."
+  text: "ROCm can run some non-reference inference tools on AMD GPUs, including gfx1151. It is not the reference engine here: Halogen is the reference route for AMD gfx1151 devices (Strix Halo, Gorgon Halo) and runs only on native Linux. For generative image, video and 3D workloads, ComfyUI with ROCm (or Vulkan) handles diffusion models; those do not run through Halogen. ROCm is useful as background for how AMD GPU compute works, not as the catalogue path for LLMs."
 - group: software
   slug: vllm
   title: "vLLM"
@@ -106,7 +106,7 @@
   slug: vulkan
   title: "Vulkan"
   description: "Vulkan is a graphics API used by some non-reference inference tools."
-  text: "Vulkan can be used by non-reference tools such as llama.cpp on AMD GPUs and Windows. It is not the catalogue route for AMD gfx1151 devices: Halogen is the reference engine for Strix Halo and Gorgon Halo, runs only on native Linux and does not support Windows or WSL2."
+  text: "Vulkan can be used by non-reference tools such as llama.cpp on AMD GPUs and Windows. It is not the catalogue route for AMD gfx1151 LLMs: Halogen is the reference engine for Strix Halo and Gorgon Halo, runs only on native Linux and does not support Windows or WSL2. For generative image, video and 3D workloads, ComfyUI with ROCm or Vulkan runs diffusion models, separate from Halogen."
 - group: software
   slug: wsl2
   title: "WSL2"
@@ -380,7 +380,7 @@
   text: |
     A graphics card normally has its own memory. On AMD's Strix Halo there is no separate VRAM: the GPU shares the system pool, and the GTT (Graphics Translation Table) is the map that tells it which pages it may address. Set the window too small in the BIOS and the model will not load, even when the box has memory free — and the error will say out of memory, not name the GTT.
 
-    The usual options are called shared graphics memory, iGPU memory or UMA frame buffer. On Strix Halo the reference engine is Halogen, which runs only on native Linux. For Qwen3.8 Flash Next (legacy) the Halogen v2 checkpoint has 62.1 GiB of weights, plus a 47.7 GiB paged n-gram table and a 1.39 GiB drafter, so it needs a 128 GB machine; the smaller Qwen models Qwen4-35B-A3B and Qwen3.8-27B fit on 64 GB. The GPU must be allowed to see enough of the pool. GTT does not make anything faster — it is memory management, not compute.
+    The usual options are called shared graphics memory, iGPU memory or UMA frame buffer. On Strix Halo the reference engine is Halogen, which runs only on native Linux and supports only Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B and Qwen3.8-27B in the catalogue. For Qwen3.8 Flash Next (legacy) the Halogen v2 checkpoint has 62.1 GiB of weights, plus a 47.7 GiB paged n-gram table and a 1.39 GiB drafter, so it needs a 128 GB machine; Qwen4-35B-A3B and Qwen3.8-27B fit on 64 GB. The other four catalogue models have no Halogen support; image, video and 3D generation uses ComfyUI/diffusion, not Halogen. The GPU must be allowed to see enough of the pool. GTT does not make anything faster — it is memory management, not compute.
 
     Check the engine log at startup, rocminfo or dmesg on Linux. A BIOS update can reset the value. DGX Spark and Macs also share one memory pool, but they manage it differently and do not have this setting.
 - group: memory
@@ -464,7 +464,7 @@
   slug: halogen
   title: "Halogen"
   description: "Halogen is the reference inference engine for AMD gfx1151: Strix Halo and Gorgon Halo."
-  text: "Halogen is a proprietary but free-to-use inference engine (EULA) for AMD Ryzen AI Max+ / gfx1151, native Linux only (no Windows or WSL2). It is the reference engine of this site for AMD devices and serves the Qwen models in the catalogue: Qwen3.8 Flash Next (legacy, default v2 checkpoint), Qwen4-35B-A3B and Qwen3.8-27B. Gemma 4, Mistral 5 Nano and Muse Glimmer are not supported; Inkling 2 Mini has only a non-reference preview. Current version: 0.24.2. See the Halogen engine page for details."
+  text: "Halogen is a proprietary but free-to-use inference engine (EULA) for AMD Ryzen AI Max+ / gfx1151, native Linux only (no Windows or WSL2). It is the reference engine of this site for AMD devices and serves only three of the seven catalogue models: Qwen3.8 Flash Next (legacy, default v2 checkpoint), Qwen4-35B-A3B and Qwen3.8-27B. Qwen4-35B-A3B and Qwen3.8-27B fit 64 GB (including the GMKtec EVO-X2 Strix Halo 64 GB); Qwen3.8 Flash Next needs 128 GB. Gemma 4 26B A4B, Mistral 5 Nano and Muse Glimmer 1.5 30B are not supported; Inkling 2 Mini has only a non-reference preview. Image, video and 3D generation uses ComfyUI and diffusion models on ROCm or Vulkan, not Halogen. Current version: 0.24.2. See the Halogen engine page for details."
 - group: software
   slug: omlx
   title: "oMLX"

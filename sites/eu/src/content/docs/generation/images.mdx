@@ -1,14 +1,16 @@
 ---
 title: "Local AI for images: photorealism and posters"
-description: "Which models generate photoreal images and posters locally, how fast they run on 128GB devices, and which licenses allow commercial use."
+description: "Which models generate photoreal images and posters locally, how fast they run on 64 GB and 128 GB devices, and which licenses allow commercial use."
 last_verified: 2026-12-26
 ---
 
 import TabulkaGenerativnichEn from '../../../components/TabulkaGenerativnichEn.astro';
 
-Images are the most mature part of generative AI. On a 128GB machine
-you get a photoreal scene in seconds to tens of seconds and a poster
-with text in a few tens of seconds.
+Images are the most mature part of generative AI. On a 64 GB or 128 GB
+machine you get a photoreal scene in seconds to tens of seconds and a
+poster with text in a few tens of seconds. They run in ComfyUI with
+diffusion models, not through the LLM reference engine (on Strix Halo
+that means ComfyUI with ROCm or Vulkan, not Halogen).
 
 ## Models
 

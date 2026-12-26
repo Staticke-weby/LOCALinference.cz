@@ -158,7 +158,7 @@ je na 40 tok/s hotová za dvě minuty. Stejná úloha na 70 tok/s za minutu
 a čtvrt. Rozdíl je znát, ale obojí je použitelné. Referenční měření
 počítají s **thinking off**.
 
-## Co z toho plyne pro výběr 128GB AI boxu
+## Co z toho plyne pro výběr 64 nebo 128GB AI boxu
 
 - **64 GB** stačí na pět menších modelů katalogu (Qwen4-35B-A3B,
   Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B, Inkling 2 Mini).

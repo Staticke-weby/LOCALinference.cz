@@ -14,9 +14,12 @@ Every platform has **one reference engine**: **Basalt** for NVIDIA
 Gorgon Halo) and **oMLX** for Apple Silicon (Mac Studio, MacBook Pro).
 Numbers in the catalogue come only from the reference engine of the
 device, with its version, model version, pack and settings. The
-catalogue is multi-model: seven models in total, five smaller models
-that fit 64 GB and two models that need 128 GB (legacy Qwen3.8 Flash
-Next and Mistral 5 Nano).
+catalogue is multi-model: seven models in total. On Basalt and oMLX,
+five smaller models fit 64 GB and two models need 128 GB (legacy
+Qwen3.8 Flash Next and Mistral 5 Nano); Halogen on AMD gfx1151 supports
+only Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B and Qwen3.8-27B, of
+which Qwen4-35B-A3B and Qwen3.8-27B fit 64 GB. Image, video and 3D
+generation uses ComfyUI and diffusion models, not Halogen.
 
 Other engines (vLLM, llama.cpp, Ollama, LM Studio, SGLang, TensorFold,
 forks) are not a recommendation for catalogue devices and their numbers

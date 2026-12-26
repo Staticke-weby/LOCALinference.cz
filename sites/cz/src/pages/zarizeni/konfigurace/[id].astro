@@ -96,6 +96,17 @@ const datum = formatDatum(sku.overeno);
 const sklad = /skladem/i.test(sku.dostupnost);
 const title = sku.titulek ?? `${sku.nazev}: cena a kde koupit`;
 const historie = getHistorieCen(sku.id);
+const jeHalogen = rodina.id === 'strix-halo';
+const ma128 = sku.pamet_gb >= 128;
+const engineNazev = jeHalogen ? 'Halogen' : 'Basalt';
+const engineStranka = jeHalogen ? '/enginy/halogen/' : '/enginy/basalt/';
+const modelyPopis = jeHalogen
+  ? (ma128
+      ? 'Na 128 GB unified paměti poběží tři modely, které Halogen podporuje: Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B a Qwen3.8-27B. Ostatní modely katalogu Halogen nepodporuje.'
+      : 'Na 64 GB unified paměti poběží dva modely, které Halogen podporuje a vejdou se: Qwen4-35B-A3B a Qwen3.8-27B. Qwen3.8 Flash Next (legacy) vyžaduje 128 GB a ostatní modely katalogu Halogen nepodporuje.')
+  : ma128
+      ? 'Na 128 GB unified paměti poběží všech sedm modelů katalogu: pět menších — Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B a Inkling 2 Mini — a navíc Qwen3.8 Flash Next (legacy) a Mistral 5 Nano.'
+      : 'Na 64 GB unified paměti poběží pět menších modelů katalogu: Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B a Inkling 2 Mini. Qwen3.8 Flash Next (legacy) a Mistral 5 Nano vyžadují 128 GB.';
 ---
 
 <StarlightPage
@@ -205,12 +216,10 @@ const historie = getHistorieCen(sku.id);
   <h2>Co na stroji poběží</h2>
 
   <p>
-    Na {sku.pamet_gb} GB unified paměti poběží {sku.pamet_gb >= 128 ? 'všech sedm modelů katalogu' : 'pět menších modelů katalogu'} —
-    na 64 GB Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B
-    a Inkling 2 Mini, na 128 GB navíc Qwen3.8 Flash Next (legacy) a Mistral 5
-    Nano. Rychlost a limity jsou u stejného čipu a paměti stejné jako u ostatních
-    variant rodiny. Podrobnosti najdete na stránce
-    <a href={rodina.stranka}>{rodina.nazev}</a> a v
+    {modelyPopis} Rychlost a limity jsou u stejného čipu a paměti stejné jako
+    u ostatních variant rodiny. Podrobnosti najdete na stránce
+    <a href={rodina.stranka}>{rodina.nazev}</a>, u referenčního enginu
+    <a href={engineStranka}>{engineNazev}</a> a v
     <a href="/modely/">přehledu modelů</a>.
   </p>
 

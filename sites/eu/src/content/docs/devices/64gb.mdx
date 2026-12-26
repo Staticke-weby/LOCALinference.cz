@@ -44,9 +44,12 @@ shipping.
 | [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) (legacy) | Basalt 101 GB; Halogen 62.1 GiB weights + 47.7 GiB table; oMLX 100.275 GiB | no | no (62.1 GiB weights) | no (100.275 GiB pack) | — |
 | [Mistral 5 Nano](/models/mistral-5-nano/) | Basalt 55.15 GiB; oMLX 58.4 GB, peak ~58–60 GB | no (no room for KV cache) | not supported | no (no room for KV cache and system) | — |
 
-**What this means:** 64 GB fits five smaller models with headroom
-(measured MLX peak 17–24 GB) for one or two users. Qwen3.8 Flash Next
-(legacy) and Mistral 5 Nano remain 128 GB models. 64 GB measurements
+**What this means:** on Basalt and oMLX, 64 GB fits five smaller models with
+headroom (measured MLX peak 17–24 GB) for one or two users. On the 64 GB
+GMKtec EVO-X2 with Halogen, only Qwen4-35B-A3B and Qwen3.8-27B are supported
+and fit; Gemma 4 26B A4B, Muse Glimmer 1.5 30B and Inkling 2 Mini have no
+Halogen support. Qwen3.8 Flash Next (legacy) and Mistral 5 Nano remain
+128 GB models (and Mistral has no Halogen support at all). 64 GB measurements
 currently exist only for oMLX; Basalt on RTX Spark 64 GB and Halogen on Strix
 Halo 64 GB are open gaps. Measured sessions run at 4K context; treat
 32K–64K as the practical range to test, not a promise of 128K.
@@ -92,7 +95,9 @@ as current. Basalt and Halogen runs on 64 GB are listed in
 - **The 64 GB MacBook Pro listing has 8 TB SSD**, so it costs much more
   than the 64 GB Mac Studio.
 - **GMKtec EVO-X2 64 GB** has no verified Czech price; the CZK figure is
-  a conversion estimate, and native Linux with Halogen is required.
+  a conversion estimate, and native Linux with Halogen is required. Image,
+  video and 3D generation uses ComfyUI/diffusion on ROCm or Vulkan, not
+  Halogen.
 
 ## Where next
 

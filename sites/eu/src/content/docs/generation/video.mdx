@@ -1,14 +1,16 @@
 ---
 title: "Local video generation: Wan, HunyuanVideo and LTX"
-description: "Which models generate video locally, how long clips take on 128GB devices, and which licenses allow commercial use in the EU."
+description: "Which models generate video locally, how long clips take on 64 GB and 128 GB devices, and which licenses allow commercial use in the EU."
 last_verified: 2026-12-26
 ---
 
 import TabulkaGenerativnichEn from '../../../components/TabulkaGenerativnichEn.astro';
 
 Video is the heaviest workload. Expect **minutes per clip**, not
-seconds. A 128GB machine can do it, but it is batch work, not
-interactive play.
+seconds. A 64 GB or 128 GB machine can do it, but it is batch work, not
+interactive play. Video models run in ComfyUI with diffusion pipelines,
+not through the LLM reference engine (on Strix Halo that means ComfyUI
+with ROCm or Vulkan, not Halogen).
 
 ## Models
 

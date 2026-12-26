@@ -123,10 +123,13 @@ tím, že KV cache ubírá z menší rezervy: měřené session jsou při 4K,
   přepočet ČNB 15. 12. 2026 je **≈ 50 193 Kč odhad** bez DPH. Alza.cz
   tento model v 64GB verzi k 26. 12. 2026 neuvádí.
 - **Engine:** [Halogen](/enginy/halogen/) 0.24.2 jen na nativním Linuxu
-  (gfx1151). Na 64 GB se podle velikosti balíků vejdou Qwen4-35B-A3B
+  (gfx1151). Halogen podporuje jen tři modely katalogu (Qwen3.8 Flash
+  Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B); Gemma 4 26B A4B, Mistral
+  5 Nano, Muse Glimmer 1.5 30B ani Inkling 2 Mini na něm neběží. Na
+  64 GB se z nich podle velikosti balíků vejdou jen Qwen4-35B-A3B
   (ht4 18,4 GB + paged ngram tabulka) a Qwen3.8-27B (ht4 12,8 GiB);
-  Halogen na 64 GB ale nemá veřejné měření a výrobce ho testoval na
-  128GB strojích. Qwen3.8 Flash Next (62,1 GiB váhy) se nevejde.
+  Qwen3.8 Flash Next (legacy) (62,1 GiB váhy) se nevejde. Halogen na
+  64 GB nemá veřejné měření a výrobce ho testoval na 128GB strojích.
 - **Rodina:** [Strix Halo 128 GB](/zarizeni/strix-halo/).
 
 ## Stejný čip, podobné výsledky

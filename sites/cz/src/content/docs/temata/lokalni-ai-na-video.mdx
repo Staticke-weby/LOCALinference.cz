@@ -1,14 +1,15 @@
 ---
-title: "Lokální AI na video: co zvládne 128 GB"
-description: "Generování videa na 128GB zařízeních: Wan 2.2, LTX-2.5 a HunyuanVideo, reálné časy na Strix Halo, RTX Spark a Macu, licence a limity."
-last_verified: 2026-11-10
+title: "Lokální AI na video: co zvládne 64 a 128 GB"
+description: "Generování videa na 64 a 128GB zařízeních: Wan 2.2, LTX-2.5 a HunyuanVideo, reálné časy na Strix Halo, RTX Spark a Macu, licence a limity."
+last_verified: 2026-12-26
 sidebar:
   order: 10
 ---
 
 Video je nejnáročnější část lokální generativní AI. Počítejte
-s **minutami na klip**, ne sekundami. Na 128GB stroji to jde, ale je
-to dávková práce, ne interaktivní hraní.
+s **minutami na klip**, ne sekundami. Na 64 či 128GB stroji to jde, ale je
+to dávková práce, ne interaktivní hraní: menší modely a kratší klipy
+zvládne i 64 GB, větší modely a delší klipy chtějí 128 GB.
 
 ## Rychlá odpověď
 
@@ -16,7 +17,7 @@ to dávková práce, ne interaktivní hraní.
 - **Wan 2.2** je bezpečná licence; **LTX-2.5** umí zvuk; **Hunyuan**
   v ČR nepoužijte.
 - **Krátký klip** (3–5 s) je základ; dlouhé video se skládá.
-- **128 GB stačí**, ale teplota a čas jsou limit.
+- **64 či 128 GB stačí** podle modelu, ale teplota a čas jsou limit.
 
 ## Co dnes jde
 
@@ -76,7 +77,7 @@ v 360p, protože kvalita po přeškálování nevznikne.
 | LTX-2.5 | desítky GB | umí zvuk |
 | HunyuanVideo 1.5 | desítky GB | mimo EU |
 
-Na 128 GB se vejde i s rezervou pro KV cache a text encoder, což je
+Na 64 či 128 GB se vejde i s rezervou pro KV cache a text encoder, což je
 hlavní rozdíl proti 16–24GB kartě: tam se část modelu odkládá do
 systémové paměti a čas roste násobně. Zároveň ale platí, že paměť
 není jediný limit — u videa rozhoduje výpočetní výkon, protože se

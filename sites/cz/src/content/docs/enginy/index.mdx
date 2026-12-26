@@ -26,9 +26,10 @@ TensorFold, forky…) se nedoporučují a jejich čísla v katalogu nejsou.
 - **Basalt** je nejširší kurátorovaný seznam modelů mezi třemi enginy; nová
   vydání ale mění výkon modelů i o desítky procent, proto je u každého čísla
   verze enginu.
-- **Halogen** je jen nativní Linux na gfx1151 (žádné Windows ani WSL2); kde
-  model podporuje, je nejrychlejší. Hlavní modely jsou Qwen3.8 Flash Next,
-  Qwen4-35B-A3B a Qwen3.8-27B.
+- **Halogen** je jen nativní Linux na gfx1151 (žádné Windows ani WSL2);
+  kde model podporuje, je nejrychlejší. Podporuje tři modely katalogu:
+  Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B a Qwen3.8-27B; ostatní
+  čtyři modely katalogu ne (Basalt a oMLX podporují všech sedm).
 - **oMLX** zvládne modely z MLX ekosystému (mlx-lm/mlx-vlm) a vlastní
   kvantizaci oQ/oQe/oQh; referenční je standardní oQe 4bit (`oQ4e-mtp`),
   protože je v oMLX výchozí a doporučený.
@@ -47,7 +48,7 @@ TensorFold, forky…) se nedoporučují a jejich čísla v katalogu nejsou.
 ## Kudy dál
 
 - [Basalt](/enginy/basalt/) · [Halogen](/enginy/halogen/) · [oMLX](/enginy/omlx/)
-- [Modely](/modely/) — Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B
+- [Modely katalogu](/modely/) — všech sedm modelů a jejich balíky
 - [Zařízení](/zarizeni/srovnani/) · [Návody](/navody/) · [Data](/data/)
 
 ## Zdroje

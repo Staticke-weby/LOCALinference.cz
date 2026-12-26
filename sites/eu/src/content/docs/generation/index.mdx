@@ -1,6 +1,6 @@
 ---
-title: "Local AI for images, video, audio and 3D on 128 GB"
-description: "What local generative AI can do on 128GB devices: images, editing, video, audio, translation and 3D, with real times, licenses and limits."
+title: "Local AI for images, video, audio and 3D on 64 GB and 128 GB"
+description: "What local generative AI can do on 64 GB and 128 GB devices: images, editing, video, audio, translation and 3D, with real times, licenses and limits."
 last_verified: 2026-12-26
 ---
 
@@ -8,8 +8,12 @@ Beyond text, a local machine can generate **images, video, voice and 3D**.
 It is not the same league as paid cloud services, but for drafts,
 posters, illustrations, dubbing and game assets it is enough today.
 
-This section answers one question: **what runs on a 128GB device, and
-how long does it take.**
+This section answers one question: **what runs on a 64 GB or 128 GB
+device, and how long does it take.** Generative models run in **ComfyUI
+with diffusion pipelines** on CUDA, Metal or ROCm/Vulkan; they are
+separate from the LLM reference engines (Basalt, Halogen, oMLX).
+Halogen does not run image, video or 3D generation — on Strix Halo use
+ComfyUI with ROCm or Vulkan instead.
 
 ## What works locally
 
@@ -27,7 +31,8 @@ how long does it take.**
    commercial use or exclude the EU. The tables have a Commercial column.
 2. **Speed is not text speed.** An image is seconds; video is minutes.
    We never publish a number without device, resolution and steps.
-3. **128 GB is enough for most, not all.** Models with 80 billion
+3. **Memory decides what fits.** 64 GB covers the smaller models and
+   images; video and 3D can be heavier. Models with 80 billion
    parameters are beyond a single box.
 
 ## Start here

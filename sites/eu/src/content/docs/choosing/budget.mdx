@@ -4,22 +4,26 @@ description: "US list prices for 64 GB, 128 GB and 192 GB devices, from the chea
 last_verified: 2026-12-26
 ---
 
-The catalogue starts at **64 GB** for five smaller models: GMKtec
-EVO-X2 64 GB is **$2,199.99** and RTX Spark mini 64 GB (ASUS ProArt
-GR1X) **$4,499**. **Qwen3.8 Flash Next (legacy)** and **Mistral 5 Nano**
-need 128 GB, where US list prices start around **$3,500** and go up to
-about **$7,000**. The model is free; the hardware is the cost. The
+The catalogue starts at **64 GB** for five smaller models on Basalt
+and oMLX: GMKtec EVO-X2 64 GB is **$2,199.99** and RTX Spark mini 64 GB
+(ASUS ProArt GR1X) **$4,499**. The GMKtec EVO-X2 runs Halogen, which
+supports only Qwen4-35B-A3B and Qwen3.8-27B on 64 GB; Gemma 4 26B A4B,
+Muse Glimmer 1.5 30B and Inkling 2 Mini have no Halogen support.
+**Qwen3.8 Flash Next (legacy)** and **Mistral 5 Nano** need 128 GB
+(Mistral 5 Nano is not supported by Halogen at all), where US list
+prices start around **$3,500** and go up to about **$7,000**. The model
+is free; the hardware is the cost. The
 [64 GB tier](/devices/64gb/) covers the five 64 GB configurations.
 
 ## The range
 
 | Device | US list price | Reference engine | Memory |
 |---|---|---|---|
-| GMKtec EVO-X2 64 GB (Strix Halo) | $2,199.99 | Halogen (native Linux only) | 64 GB — five smaller models only |
+| GMKtec EVO-X2 64 GB (Strix Halo) | $2,199.99 | Halogen (native Linux only) | 64 GB — Qwen4-35B-A3B and Qwen3.8-27B only (Halogen supports 3 of 7 models) |
 | RTX Spark mini 64 GB (ASUS ProArt GR1X) | $4,499 | Basalt (Windows 11 Arm64) | 64 GB — five smaller models only |
 | Mac Studio / MacBook Pro 64 GB | not published in USD | oMLX | 64 GB — five smaller models only |
 | RTX Spark notebook 64 GB | not published in USD | Basalt (Windows 11 Arm64) | 64 GB — five smaller models only |
-| Strix Halo 128 GB | from about $3,500 | Halogen (native Linux only) | 128 GB |
+| Strix Halo 128 GB | from about $3,500 | Halogen (native Linux only) | 128 GB — Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B and Qwen3.8-27B; four models unsupported |
 | RTX Spark mini 128 GB | about $5,999 | Basalt (Windows 11 Arm64) | 128 GB |
 | RTX Spark notebook 128 GB | $5,900–$6,999 | Basalt (Windows 11 Arm64) | 128 GB |
 | DGX Spark | $6,950 | Basalt (Linux Arm64) | 128 GB |
@@ -27,7 +31,9 @@ about **$7,000**. The model is free; the hardware is the cost. The
 
 Prices exclude tax and shipping. This edition does not link to retailers.
 A 64 GB device is not a cheaper route to legacy Qwen3.8 Flash Next or
-Mistral 5 Nano; those two need 128 GB.
+Mistral 5 Nano; those two need 128 GB. On AMD gfx1151, Halogen supports
+only Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B and Qwen3.8-27B; image,
+video and 3D generation there uses ComfyUI/diffusion, not Halogen.
 
 ## What the price includes
 

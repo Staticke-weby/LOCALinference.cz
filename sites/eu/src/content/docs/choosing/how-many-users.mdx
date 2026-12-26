@@ -6,9 +6,10 @@ last_verified: 2026-12-26
 
 One local AI box is comfortable for **one to four concurrent users**.
 Above that, per-user speed falls and memory pressure rises. A 64 GB
-box that runs the five smaller models has less room for context and
-concurrent sessions than a 128 GB box; see [models](/models/). The
-reference engines expose concurrency controls (Halogen slots and KV
+box that runs the five smaller models on Basalt or oMLX has less room for
+context and concurrent sessions than a 128 GB box; on the 64 GB Halogen
+machine only Qwen4-35B-A3B and Qwen3.8-27B fit. See [models](/models/).
+The reference engines expose concurrency controls (Halogen slots and KV
 pool, oMLX batch settings, Basalt server configuration) — sizing them
 is part of the setup.
 
