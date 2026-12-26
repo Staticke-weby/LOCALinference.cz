@@ -33,12 +33,49 @@ A když je zařazený, ale chybí mu data, založí se položka v **registru mez
 Nový zdroj se do této tabulky přidá jen tehdy, když je jasné, **co z něj
 na web teče**. Zároveň se zapíše do `data/zdroje.yaml`.
 
+## Sledování nových modelů: podpora v enginech a rychlosti na zařízeních
+
+Nový model se sleduje ve **třech vrstvách** a každá se zapisuje zvlášť:
+
+1. **Je venku a co to je** — datum, model card (Hugging Face / blog výrobce),
+   licence (včetně licence základního modelu), parametry celkem/aktivní,
+   nativní a doporučený kontext, vision/modality, velikost vah.
+2. **Jak ho už zpracovaly referenční enginy** — matice Basalt / Halogen /
+   oMLX: `ano/ne`, balík (název a velikost), minimální verze enginu a datum
+   ověření. Zdroje: `basalt-models-docs` (`docs/models/index.md`),
+   `basalt-models-json`, `halogen-readme` + `docs/performance.md` a changelog,
+   `omlx-benchmarks` + releases. Když engines model ještě nemají, je to
+   kandidát v `data/objevy.yaml`, ne stránka v katalogu.
+3. **Rychlosti na cílových zařízeních** — hledají se jen běhy na zařízeních
+   katalogu (DGX Spark/GB10, RTX Spark N1X, Strix/Gorgon Halo, M5 Max 64/128
+   GB) s referenčním enginem, verzí, balíkem, kontextem, fixturou a zdrojem.
+   Běhy na desktopových RTX 5090/5080, cloudových GPU nebo non-referenčních
+   enginech se do katalogu nepřenášejí; mohou být jen poznámka v kandidátovi.
+   Chybějící měření se zapíše do `data/chybi.yaml`.
+
+### Hardwarová podobnost (`hw_skupina`)
+
+Zařízení se stejným čipem a propustností paměti mají v `data/zarizeni.yaml`
+společnou `hw_skupinu` (např. GB10 řada, N1X 64/128 GB, M5 Max 40c 64/128 GB,
+gfx1151 64/128/192 GB). Díky tomu lze:
+
+- na stránkách zařízení zobrazit příbuzné konfigurace a jejich `hw_pozn`
+  (čím se liší: chlazení, power limit, velikost paměti, UMA carve-out),
+- **orientačně** přenést očekávání rychlosti: stejný model a balík na stejném
+  čipu pojede podobně, pokud se vejde; notebook nebo menší paměť může být
+  pomalejší nebo mít menší kontext/souběžnost,
+- ve `data/mereni.yaml` ale vždy nechat číslo jen u zařízení, kde bylo
+  skutečně naměřeno. Přenesené číslo je `orientační odhad`, ne nový záznam
+  měření; chybí-li měření na konfiguraci, zůstává otevřená mezera.
+
 ## Rytmus
 
-- **Týdně 30 minut** — projít trending, Qwen blog, r/LocalLLaMA a releases.
-  Cílem je zachytit kandidáty, ne je hned zpracovat.
-- **Měsíčně 60 minut** — OEM stránky, české ceny, nová měření, Search Console.
-  Zapsat změny a rozhodnout, co jde do další dávky.
+- **Týdně 30 minut** — projít trending, Qwen blog, seznamy modelů a releases
+  Basaltu/Halogenu/oMLX a r/LocalLLaMA. Cílem je zachytit nové modely a jejich
+  podporu v enginech, ne je hned zpracovat.
+- **Měsíčně 60 minut** — OEM stránky, české ceny, nová měření na cílových
+  zařízeních, Search Console. Zapsat změny a rozhodnout, co jde do další
+  dávky.
 - **Čtvrtletně** — projít `data/objevy.yaml`, zahodit staré kandidáty a
   zkontrolovat, jestli některý zdroj nevyschl nebo nezměnil URL.
 
@@ -56,13 +93,16 @@ na web teče**. Zároveň se zapíše do `data/zdroje.yaml`.
 
 Tvrdá pravidla z `AGENTS.md`:
 
-- **Jen hotová zařízení se 128 GB a více unified paměti.** Žádné whiteboxy,
-  racky ani modely na dvou boxech.
+- **Jen hotová zařízení se 64 GB a více unified paměti.** 64GB tier je jen
+  pro menší modely katalogu; Qwen3.8 Flash Next a Mistral 5 Nano potřebují
+  128 GB. Žádné whiteboxy, racky ani modely na dvou boxech.
 - **Katalogové modely:** kterýkoli model snadno dostupný s alespoň jedním
-  referenčním enginem (Basalt / Halogen / oMLX), který se vejde na 128 GB
-  zařízení včetně KV cache. U kandidáta ověřit matici podpory ve všech třech
-  enginech (ano/ne + balík + minimální verze enginu). Základní model je Qwen3.8
-  Flash Next; další první vlna Qwen4-35B-A3B a Qwen3.8-27B.
+  referenčním enginem (Basalt / Halogen / oMLX), který se vejde na 64 GB
+  (menší modely) nebo 128 GB zařízení včetně KV cache. U kandidáta ověřit
+  matici podpory ve všech třech enginech (ano/ne + balík + minimální verze
+  enginu) a veřejné rychlosti na cílových zařízeních; kde nejsou, zapsat
+  mezeru. Základní model je Qwen3.8 Flash Next; další první vlna
+  Qwen4-35B-A3B a Qwen3.8-27B.
 - **Ostatní enginy (Ollama, LM Studio, vLLM, llama.cpp, TensorFold, forky…)
   nejsou referenční.** Web je může vysvětlit ve slovníku, ale nedoporučuje je
   a nedává z nich čísla do katalogu.
@@ -88,12 +128,13 @@ provozovatele, ne pro automatické zařazení.
 
 ```
 Nový nápad
-  ├─ zařízení ≥128 GB, turnkey? ── ne → zamítnout
-  │     └─ ano → nová OEM varianta nebo stránka zařízení
+  ├─ zařízení ≥64 GB, turnkey? ── ne → zamítnout
+  │     └─ ano → nová OEM varianta / 64GB nebo 128GB tier → stránka zařízení
   ├─ LLM? ── ano → podporuje ho alespoň jeden referenční engine (Basalt /
-  │                Halogen / oMLX) a vejde se na 128 GB?
+  │                Halogen / oMLX) a vejde se na 64 GB (menší) nebo 128 GB?
   │     ├─ ne → zamítnout (nebo jen výklad mimo katalog)
   │     └─ ano → data/modely.yaml (balíky, podpora, stránka) + měření
+  │                na cílových zařízeních; chybějící → data/chybi.yaml
   ├─ generativní model? ── ano → data/generativni-modely.yaml + licence
   ├─ referenční engine / jeho nová verze? ── ano → ověřit, které modely
   │     a metriky se mění; data/enginy.yaml, data/mereni.yaml, changelog
@@ -141,7 +182,7 @@ neřešil znovu.
 
 ## Kdy kandidáta zamítnout
 
-- Je pod 128 GB, whitebox, rack nebo cloud.
+- Je pod 64 GB (nebo 64 GB tier nezvládá žádný katalogový model), whitebox, rack nebo cloud.
 - Vyžaduje pool, tensor parallel mezi boxy nebo offload.
 - Je to dense model, který na boxu poběží nepoužitelně.
 - Model nepodporuje žádný referenční engine (Basalt / Halogen / oMLX) nebo je

@@ -27,6 +27,8 @@
   gpu: Blackwell
   platforma: nvidia
   engine: basalt
+  hw_skupina: nvidia-gb10-128
+  hw_pozn: "GB10 (DGX Spark a OEM GX10/PGX/AI TOP ATOM): stejný čip, 273 GB/s, 128 GB; měření Basaltu platí pro celou řadu GB10, liší se chlazení a porty."
   os: [DGX OS, Ubuntu]
   software: [Basalt, CUDA 13]
   prikon_w: 140
@@ -63,6 +65,8 @@
   gpu: Blackwell
   platforma: nvidia
   engine: basalt
+  hw_skupina: nvidia-n1x-128
+  hw_pozn: "N1X, 128 GB unified, 300 GB/s, stolní 140 W. Stejný čip jako RTX Spark notebook, ale vyšší trvalý výkon."
   os: [Windows 11]
   software: [Basalt, CUDA 13]
   prikon_w: 140
@@ -102,6 +106,8 @@
   gpu: Blackwell RTX
   platforma: nvidia
   engine: basalt
+  hw_skupina: nvidia-n1x-128
+  hw_pozn: "Stejný N1X a 128 GB/300 GB/s jako RTX Spark mini; v notebooku výkon omezuje teplo a baterie (throttling)."
   os: [Windows 11]
   software: [Basalt, CUDA 13]
   prikon_w: 80
@@ -145,6 +151,8 @@
   gpu: Radeon 8060S
   platforma: amd-gfx1151
   engine: halogen
+  hw_skupina: amd-gfx1151-128
+  hw_pozn: "Strix Halo 128 GB (Acemagic, Acer a další OEM): stejný APU Ryzen AI Max+ 395, 256 GB/s; měření Halogenu platí pro řadu, liší se chlazení a UMA carve-out."
   os: [Windows 11, Linux]
   software: [Halogen, ROCm]
   prikon_w: null
@@ -171,6 +179,8 @@
   gpu: Apple M5 Max (40 jader)
   platforma: apple-silicon
   engine: omlx
+  hw_skupina: apple-m5max40c-128
+  hw_pozn: "M5 Max 40c, 128 GB unified, 614 GB/s. Stejný čip jako MacBook Pro 128 GB; stolní Mac Studio drží výkon bez throttlingu."
   os: [macOS]
   software: [oMLX, MLX]
   prikon_w: null
@@ -220,6 +230,8 @@
   gpu: Apple M5 Max (40 jader)
   platforma: apple-silicon
   engine: omlx
+  hw_skupina: apple-m5max40c-128
+  hw_pozn: "Stejný M5 Max 40c a 128 GB/614 GB/s jako Mac Studio; v notebooku výkon při delší zátěži omezuje teplo."
   os: [macOS]
   software: [oMLX, MLX]
   prikon_w: null
@@ -269,6 +281,8 @@
   gpu: Radeon 8065S
   platforma: amd-gfx1151
   engine: halogen
+  hw_skupina: amd-gfx1151-192
+  hw_pozn: "Gorgon Halo 192 GB (Ryzen AI Max+ PRO 495): stejná platforma gfx1151, 256 GB/s; 192 GB dává prostor pro delší kontext, ne vyšší rychlost."
   os:
     - Windows 11
     - Linux
@@ -314,6 +328,8 @@
   gpu: "Apple M5 Max (40 jader)"
   platforma: apple-silicon
   engine: omlx
+  hw_skupina: apple-m5max40c-64
+  hw_pozn: "M5 Max 40c, 64 GB unified, 614 GB/s. Naměřené oMLX session na Mac Studiu 64 GB jsou orientační i pro MacBook Pro 64 GB se stejným čipem; notebook může throttlovat."
   os: [macOS]
   software: [oMLX, MLX]
   prikon_w: null
@@ -357,6 +373,8 @@
   gpu: "Apple M5 Max (40 jader)"
   platforma: apple-silicon
   engine: omlx
+  hw_skupina: apple-m5max40c-64
+  hw_pozn: "Stejný M5 Max 40c a 64 GB/614 GB/s jako Mac Studio 64 GB; vlastní měření v notebooku chybí, použijte orientačně session z Mac Studia 64 GB."
   os: [macOS]
   software: [oMLX, MLX]
   prikon_w: null
@@ -399,6 +417,8 @@
   gpu: Blackwell
   platforma: nvidia
   engine: basalt
+  hw_skupina: nvidia-n1x-64
+  hw_pozn: "N1X, 64 GB unified, 300 GB/s, stolní 140 W. Stejný čip jako RTX Spark notebook 64 GB."
   os: [Windows 11]
   software: [Basalt, CUDA 13]
   prikon_w: 140
@@ -447,6 +467,8 @@
   gpu: "Blackwell RTX"
   platforma: nvidia
   engine: basalt
+  hw_skupina: nvidia-n1x-64
+  hw_pozn: "Stejný N1X a 64 GB/300 GB/s jako RTX Spark mini 64 GB; v notebooku výkon omezuje teplo a baterie."
   os: [Windows 11]
   software: [Basalt, CUDA 13]
   prikon_w: 80
@@ -491,6 +513,8 @@
   gpu: "AMD Radeon 8060S (40 CU)"
   platforma: amd-gfx1151
   engine: halogen
+  hw_skupina: amd-gfx1151-64
+  hw_pozn: "GMKtec EVO-X2 64 GB: stejný APU a 256 GB/s jako Strix Halo 128 GB, ale poloviční paměť; rychlost modelu je podobná, pokud se vejde, kontext a souběžnost jsou omezené. Měření Halogenu na 64 GB chybí."
   os: ["Windows 11", "Linux (nativní, referenční cesta)"]
   software: [Halogen, ROCm]
   prikon_w: 140

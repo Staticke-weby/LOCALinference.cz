@@ -67,3 +67,57 @@ polozky:
     proc: "Jednolirový stolní RTX Spark N1X, až 128 GB a 4TB Gen5 SSD, Windows 11. Oznámeno 10. 11. 2026."
     stav: novy
     poznamka: "GIGABYTE k 23. 11. 2026 neuvádí cenu, konfigurace ani prodejní stránku (jen globální tisková zpráva). Zařadit až s cenou a dostupností."
+
+  - id: O-008
+    datum: 2026-12-26
+    typ: model
+    nazev: "Hy4-flash (Basalt)"
+    url: https://github.com/jesdga95/basalt/blob/main/docs/models/hy4-flash.md
+    proc: "Basalt ho uz zpracoval: balik Hy4-flash-NVFP4 a komunitni beh na GB10 (2. 12. 2026) — vazeny decode 47,2, proza 27,7, prefill 16K 835,8 tok/s. Overit model card, licenci, velikost, 64/128GB fit a podporu oMLX/Halogen."
+    stav: posuzuje-se
+    poznamka: "Basalt docs/models index (26. 12. 2026) uvadi architekturu hy4flash, 42 vrstev, 512 expertu top-16, kontext az 1M, vision dynamic only, tool calling. Na 64/128GB cilovych zarizenich je zatim jen GB10 run; dalsi mereni chybi."
+
+  - id: O-009
+    datum: 2026-12-26
+    typ: model
+    nazev: "Hy4.1-flash (Basalt)"
+    url: https://github.com/jesdga95/basalt/blob/main/docs/models/hy41-flash.md
+    proc: "Basalt ma Hy4.1-flash-NVFP4 a standardni/STQ baliky; nema verejny beh na GB10/RTX Spark/Strix/M5. Overit, zda jde o naslednika Hy4-flash a zda se vejde na 64/128 GB."
+    stav: novy
+    poznamka: "Basalt index: architektura hy4flash, DFly2.1 drafting, 2 a 4 sloty, vision dynamic only, kontext az 1M. Pred zařazením overit model card a licence a oMLX/Halogen support."
+
+  - id: O-010
+    datum: 2026-12-26
+    typ: model
+    nazev: "ERNIE-5.5-Flash (Basalt / oMLX)"
+    url: https://github.com/jesdga95/basalt/blob/main/docs/models/ernie55.md
+    proc: "Basalt ma balik ERNIE-5.5-Flash-Preview-MXFP4 (text-only preview); komunitni behy 24. 12. 2026 jsou jen na desktop RTX 5090+5080, ne na cilovych 64/128GB zarizenich. Overit, zda ho oMLX skutecne podporuje a s jakym balikem."
+    stav: posuzuje-se
+    poznamka: "Basalt index: architektura ernie55, 43 vrstev (37 HCA, 6 sparse MLA), 512 expertu top-10, kontext az 1M, vision ne (text-only preview), 1 slot. Rychlosti na GB10/N1X/Strix/M5 chybi."
+
+  - id: O-011
+    datum: 2026-12-26
+    typ: model
+    nazev: "GLM-5.3-Flash (Basalt / oMLX)"
+    url: https://github.com/jesdga95/basalt/blob/main/docs/models/glm-5-3-flash.md
+    proc: "Basalt nema publikovany balik (jen prevod z Unsloth GGUF) a tool calling/thinking nemeri; oMLX ho uvadi. Overit velikost a zda se vubec vejde na 64/128 GB s rozumnym kontextem."
+    stav: posuzuje-se
+    poznamka: "Basalt index: architektura glm5next, 46 bloku, 288 expertu top-8; nema --kv (fp32 cache), 1 sekvence, nema paralelni sloty; vision ne. Pred rozhodnutim o zamitnuti overit fit na 128 GB a oMLX mereni."
+
+  - id: O-012
+    datum: 2026-12-26
+    typ: model
+    nazev: "DeepSeek-V4.1-Flash (Basalt / oMLX)"
+    url: https://github.com/jesdga95/basalt/blob/main/docs/models/deepseek41.md
+    proc: "Basalt ma DeepSeek-V4.1-Flash-1017-UD-IQ1_M (kompromisni 1bitova kvantizace) a behy 24.-25. 12. 2026 jen na desktop RTX; oMLX ho uvadi. Overit, zda se s referencnim balikem vejde na 128 GB a zda existuje mereni na cilovem zarizeni."
+    stav: posuzuje-se
+    poznamka: "Basalt index: architektura deepseek41, 40 vrstev, 384 expertu top-6, kontext az 1M, vision dynamic only, DSpark drafter. Vsechny dosavadni runy jsou na RTX 5090/6000D, ne na DGX/RTX Spark/Strix/M5."
+
+  - id: O-013
+    datum: 2026-12-26
+    typ: model
+    nazev: "MiniMax M3 (oMLX)"
+    url: https://omlx.ai/benchmarks/performance
+    proc: "oMLX ho uvadi s vlastnimi jadry; Basalt ani Halogen ho v dostupnych seznamech nemaji. Overit model card, licenci, velikost a mereni na M5 Max 64/128 GB."
+    stav: novy
+    poznamka: "Zatim jen kandidat oMLX; bez overeneho model cardu a mereni na cilovem zarizeni. Nesmi se uvadet cisla bez zdroje."

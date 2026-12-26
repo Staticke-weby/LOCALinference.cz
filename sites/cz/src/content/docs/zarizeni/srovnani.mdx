@@ -48,6 +48,25 @@ jsou v samostatných přehledech:
 [Strix Halo OEM](/zarizeni/strix-halo/) a
 [RTX Spark mini](/zarizeni/rtx-spark-mini/).
 
+## Hardware similarity: podobný čip = podobné výsledky
+
+Když mají zařízení **stejný čip a propustnost paměti**, očekávejte u modelu,
+který se vejde, podobné rychlosti — v katalogu proto vedeme hardwarové
+skupiny (`hw_skupina`) a na stránce [64 GB zařízení](/zarizeni/64gb/) i u
+každého EN zařízení jsou vidět příbuzné modely:
+
+- **Mac Studio 64 GB ↔ MacBook Pro 16" 64 GB** — M5 Max 40c, 64 GB, 614 GB/s;
+- **RTX Spark mini 64 GB ↔ RTX Spark notebook 64 GB** — N1X, 64 GB, 300 GB/s;
+- **GMKtec EVO-X2 64 GB ↔ Strix Halo 128 GB** — stejný Ryzen AI Max+ 395 a
+  256 GB/s, ale poloviční paměť omezí kontext a KV pool;
+- **OEM varianty** (Acemagic/Acer u Strix Halu, ASUS/Lenovo/GIGABYTE/HP/Dell
+  u GB10): měření jednoho boxu je orientační pro celou řadu; rozdíly dělá
+  chlazení, power limit a provedení.
+
+Přenášení čísel je jen **orientační odhad**: číslo zůstává měřením
+konkrétního zařízení, ne novým měřením jiného boxu. Kde přímé měření na
+konfiguraci chybí, zůstává otevřená mezera.
+
 ## Jak vybrat AI box: tři otázky
 
 1. **Kolik lidí to má obsloužit?** Do čtyř stačí jeden box. Pro víc

@@ -70,6 +70,9 @@ const engines: Record<string, { name: string; slug: string; version: string }> =
 };
 
 const engine = engines[z.id];
+const sourozenci = getZarizeni().filter(
+  (x) => x.id !== z.id && z.hw_skupina && x.hw_skupina === z.hw_skupina,
+);
 ---
 
 <StarlightPage
@@ -141,6 +144,31 @@ const engine = engines[z.id];
 
   <p>{en.for_who}</p>
   <p><strong>Not for:</strong> {en.not_for}</p>
+
+  {z.hw_skupina && (
+    <>
+      <h2>Same hardware family: {z.hw_skupina}</h2>
+      {z.hw_pozn && <p>{z.hw_pozn}</p>}
+      {sourozenci.length > 0 && (
+        <ul>
+          {sourozenci.map((s) => (
+            <li>
+              <a href={`/devices/${s.id}/`}>{s.nazev}</a>
+              {s.hw_pozn ? ` — ${s.hw_pozn}` : ''}
+            </li>
+          ))}
+        </ul>
+      )}
+      <p>
+        Measurements stay attributed to the device that was actually tested.
+        Sibling devices share the chip and memory bandwidth, so the same model
+        should land in a similar range when it fits; thermal and power limits
+        (especially laptops) can lower sustained speed. See the
+        <a href="/sources/measurements/">measurement table</a> for the measured
+        device and settings.
+      </p>
+    </>
+  )}
 
   <div class="li-dve-sloupce">
     <div>

@@ -875,3 +875,15 @@
     - modely/inkling-2-mini
     - zdroje/co-nevime
   zdroj: https://omlx.ai/benchmarks/performance
+
+- datum: 2026-12-26
+  typ: obsah
+  titulek: "Hardwarové skupiny a sledování nových modelů"
+  co_se_zmenilo: "Zavedeny hardwarové skupiny (hw_skupina) pro zařízení se stejným čipem a propustností paměti; na stránkách zařízení se zobrazují příbuzné konfigurace s poznámkou, že přenesená čísla jsou jen orientační a měření zůstává u skutečně testovaného zařízení. Do data/objevy.yaml přidáni kandidáti nových modelů (Hy4-flash, Hy4.1-flash, ERNIE-5.5-Flash, GLM-5.3-Flash, DeepSeek-V4.1-Flash, MiniMax M3) se stavem podpory v enginech a dostupnými rychlostmi na cílových zařízeních. Registr zdrojů doplněn o HF trending, Halogen README a Basalt models.json; postup objevování a AGENTS.md aktualizovány."
+  dotcene_stranky:
+    - zarizeni/64gb
+    - zarizeni/srovnani
+    - zdroje/co-nevime
+    - zdroje/zdroje
+    - data
+  zdroj: https://github.com/jesdga95/basalt/blob/main/docs/models/index.md

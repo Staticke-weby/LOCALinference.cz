@@ -27,11 +27,19 @@ Interní registr všech mezer je v `data/chybi.yaml`; níže je jeho veřejný v
 | **Halogen 0.24.2 na Strix Halo** | potvrzení výrobních čísel | nezávislý test Pondhouse je z 0.23.4, výrobní čísla z 0.20.7–0.22.0 | vysoká |
 | **Halogen 0.24.2 na Gorgon Halo** | nezávislé měření | dostupný je jen test 0.20.7 (Petronella) | střední |
 | **oMLX 0.8.9 na M5 Max 128 GB** | základní matice pro Qwen3.8 FN, Qwen4 a Qwen3.8-27B je doplněná; chybí Gemma 4 26B A4B a širší TTFT/souběžnostní matice | bez zvoleného balíku se čísla hýbou 60–113 tok/s; jednotlivé session mají různé zrychlení | střední |
-| **Další modely** | Gemma 4 26B A4B (Basalt GB10, oMLX 0.8.9); zbývající kandidáti GLM-5.3-Flash, DeepSeek V4.1 Flash, MiniMax M3 | katalog je multi-modelový, Halogen z těchto modelů nepodporuje žádný | střední |
+| **Další modely** | Gemma 4 26B A4B (Basalt GB10, oMLX 0.8.9); kandidáti Hy4-flash, Hy4.1-flash, ERNIE-5.5-Flash, GLM-5.3-Flash, DeepSeek-V4.1-Flash a MiniMax M3 — sleduje se podpora v enginech a rychlosti na cílových zařízeních | katalog je multi-modelový; u kandidátů chybí model card, licence nebo měření na GB10/N1X/Strix/M5, u některých i Published balík | střední |
 | **TTFT / souběžnost / 128k** | jednotná matice pro Basalt, Halogen, oMLX | Pondhouse přidal 4 a 8 uživatelů a 131k prefill u Halogenu, chybí ale decode @128k a agregát při 4+ streamech v jednotné konfiguraci | střední |
 | **64 GB tier** | Basalt na RTX Sparku 64 GB, Halogen na Strix Halu 64 GB a vlastní měření MacBook Pro 64 GB | 64 GB je jen pro pět menších modelů (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B, Inkling 2 Mini); Qwen3.8 Flash Next a Mistral 5 Nano zůstávají na 128 GB | vysoká |
 
 ### Co chybí na 64 GB
+
+**Přenášení podle hardwaru:** u zařízení se stejnou `hw_skupinou` (stejný
+čip a propustnost paměti) lze čekat obdobné rychlosti modelu, který se
+vejde — např. Mac Studio 64 GB → MacBook Pro 64 GB, RTX Spark mini 64 GB →
+notebook 64 GB, GMKtec EVO-X2 64 GB → Strix Halo 128 GB. Je to jen
+orientační očekávání: měření zůstává u skutečně testovaného zařízení a
+rozdíly dělá throttling, chlazení a menší paměť. Chybějící měření na
+konkrétní konfiguraci jsou níže.
 
 **64 GB tier** ([64 GB zařízení](/zarizeni/64gb/)) je jen pro pět
 menších modelů; Qwen3.8 Flash Next a Mistral 5 Nano zůstávají na

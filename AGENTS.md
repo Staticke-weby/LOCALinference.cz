@@ -509,6 +509,21 @@ výslovně označený výklad mimo katalog.
   4K 91,6; Inkling 2 Mini 4K 107,4 tok/s). Basalt na RTX Sparku 64 GB a
   Halogen na Strix Halu 64 GB jsou otevřené mezery B11-01/B11-02.
 
+## Hardwarová podobnost (`hw_skupina`)
+
+- Zařízení se stejným čipem a propustností paměti mají v `data/zarizeni.yaml`
+  společné `hw_skupina` a `hw_pozn` (co je stejné a co se liší: chlazení,
+  power limit, velikost paměti, UMA carve-out). Skupiny jsou například
+  GB10 128 GB, N1X 64/128 GB, M5 Max 40c 64/128 GB, gfx1151 64/128/192 GB.
+- **Použití:** na stránkách zařízení zobrazit příbuzné konfigurace; čtenáři
+  říct, že stejný model a balík na stejném čipu pojede obdobně, pokud se
+  vejde. Rozdíl dělá hlavně throttling (notebook), menší paměť (64 GB vs
+  128 GB) a chlazení.
+- **Mez:** přenesené číslo je orientační očekávání, ne nové měření. V
+  `data/mereni.yaml` zůstává číslo jen u zařízení, kde bylo skutečně
+  naměřeno; chybějící měření na konkrétní konfiguraci je položka v
+  `data/chybi.yaml`, ne dopočítaný řádek.
+
 ---
 
 ## 5. Technika

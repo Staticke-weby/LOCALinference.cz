@@ -42,6 +42,8 @@ export type Zarizeni = {
   gpu: string;
   platforma: 'nvidia' | 'amd-gfx1151' | 'apple-silicon';
   engine: 'basalt' | 'halogen' | 'omlx';
+  hw_skupina?: string;
+  hw_pozn?: string;
   os: string[];
   software: string[];
   prikon_w: number | null;

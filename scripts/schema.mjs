@@ -62,6 +62,8 @@ export const zarizeni = z.object({
   gpu: z.string().min(1),
   platforma: z.enum(['nvidia', 'amd-gfx1151', 'apple-silicon']),
   engine: z.enum(['basalt', 'halogen', 'omlx']),
+  hw_skupina: z.string().min(1).optional(),
+  hw_pozn: z.string().min(1).optional(),
   os: z.array(z.string().min(1)).min(1),
   software: z.array(z.string().min(1)).min(1),
   prikon_w: z.number().positive().nullable(),

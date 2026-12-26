@@ -50,6 +50,27 @@ exist only for oMLX; Basalt on RTX Spark 64 GB and Halogen on Strix
 Halo 64 GB are open gaps. Measured sessions run at 4K context; treat
 32K–64K as the practical range to test, not a promise of 128K.
 
+## Hardware similarity: similar chip, similar speed
+
+Devices with the same chip and memory bandwidth should land in a similar
+range for a model that fits. The catalogue records which devices share a
+hardware family (`hw_skupina`), lists siblings on each device page, and
+keeps every measurement attributed to the device that was actually tested:
+
+- Mac Studio 64 GB and MacBook Pro 16" 64 GB: same M5 Max 40c, 64 GB,
+  614 GB/s; Mac Studio sessions are orientation for the notebook, which
+  can throttle.
+- RTX Spark mini 64 GB and RTX Spark notebook 64 GB: same N1X, 64 GB,
+  300 GB/s; no 64 GB Basalt run yet.
+- GMKtec EVO-X2 64 GB: same Ryzen AI Max+ 395 and 256 GB/s as Strix Halo
+  128 GB; speed should be similar for models that fit, while half the
+  memory limits context and KV pool. No Halogen 64 GB run yet.
+- OEM variants with the same chip follow the same logic; cooling, power
+  limits and chassis explain the differences.
+
+Transferred figures are orientation, not new measurements; missing
+configurations stay listed in [what we do not know](/sources/what-we-dont-know/).
+
 ## Measured 64 GB sessions
 
 The [measurement table](/sources/measurements/) lists all five oMLX

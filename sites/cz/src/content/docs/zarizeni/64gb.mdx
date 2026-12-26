@@ -127,6 +127,33 @@ tím, že KV cache ubírá z menší rezervy: měřené session jsou při 4K,
   128GB strojích. Qwen3.8 Flash Next (62,1 GiB váhy) se nevejde.
 - **Rodina:** [Strix Halo 128 GB](/zarizeni/strix-halo/).
 
+## Stejný čip, podobné výsledky
+
+U zařízení se stejným čipem a propustností paměti očekávejte **obdobné
+rychlosti modelu, pokud se na konfiguraci vejde** — čísla ale zůstávají
+vázaná na změřené zařízení a jeho podmínky:
+
+- **Mac Studio 64 GB a MacBook Pro 16" 64 GB** mají stejný M5 Max 40c,
+  64 GB unified paměti a 614 GB/s. Naměřené oMLX session z Mac Studia
+  64 GB jsou proto orientačním odhadem i pro MacBook Pro 64 GB; vlastní
+  měření notebooku s throttlingem chybí.
+- **RTX Spark mini 64 GB a RTX Spark notebook 64 GB** mají stejný N1X,
+  64 GB unified paměti a 300 GB/s. Měření Basaltu na 64 GB zatím není
+  žádné, ale při stejném modelu a balíku by se měly pohybovat podobně;
+  notebook omezí teplo a baterie.
+- **GMKtec EVO-X2 64 GB** používá stejný APU Ryzen AI Max+ 395 a
+  256 GB/s jako Strix Halo 128 GB. Rychlost Halogenu pro model, který se
+  vejde, bude podobná jako na 128GB Strix Halu, ale poloviční paměť sníží
+  dostupný kontext a KV pool; měření Halogenu na 64 GB chybí.
+- **OEM varianty** (Acemagic/Acer u Strix Halo, ASUS/Lenovo/GIGABYTE/HP/Dell
+  u GB10) se stejným čipem se řídí stejnou logikou: měření jednoho boxu
+  je orientační pro celou řadu, rozdíly dělá chlazení, power limit a
+  provedení.
+
+**Co z toho neplyne:** přenesené číslo není nové měření a nezapisuje se
+jako měření jiného zařízení. Kde není měření na dané konfiguraci, je to
+v [registru mezer](/zdroje/co-nevime/) jako otevřená položka.
+
 ## Měření na 64GB konfiguracích
 
 <TabulkaMereni zarizeni="mac-studio-64" />

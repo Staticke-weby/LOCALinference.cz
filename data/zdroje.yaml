@@ -1864,3 +1864,34 @@
   priorita: stredni
   posledni_kontrola: 2026-12-26
   stav: ok
+
+- id: hf-trending
+  nazev: "Hugging Face - trending modely"
+  url: https://huggingface.co/models?sort=trending
+  typ: html
+  co_sledujeme: [nove-modely, licence, trendy]
+  frekvence: tydne
+  priorita: vysoka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: halogen-readme
+  nazev: "Halogen - README a seznam modelu"
+  url: https://raw.githubusercontent.com/peonist-ai/halogen-flash-server/main/README.md
+  typ: html
+  co_sledujeme: [modely, verze, platforma]
+  frekvence: tydne
+  priorita: vysoka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: basalt-models-json
+  nazev: "Basalt - models.json (seznam modelu a baliku)"
+  url: https://raw.githubusercontent.com/jesdga95/basalt/main/docs/models/models.json
+  typ: html
+  co_sledujeme: [modely, baliky, verze]
+  frekvence: tydne
+  priorita: stredni
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
