@@ -130,11 +130,11 @@ u vypnutého projektu.
 - Stačí **jednorázová odpověď**, ne akce.
 - Model je **malý a nespolehlivý** na tool calling.
 
-Agent na notebooku nemusí mít vlastní GPU: pokud běží model doma na
-128GB boxu, [Dropcord](https://dropcord.localinference.eu/) spojí laptop
-s modelem přes šifrovaný relay bez otevírání portů (OpenCode, Codex,
-Claude Code nebo OpenAI-kompatibilní klient). Zatím je otestovaný s
-Basaltem; pro Halogen a oMLX je to cíl, ne potvrzená cesta.
+Agent na notebooku nemusí mít vlastní GPU: když model běží doma na
+128GB boxu, [Dropcord](https://dropcord.localinference.eu/) ho do
+notebooku přivede přes internet bez otevírání portů. OpenCode, Codex,
+Claude Code i OpenAI-kompatibilní klient se připojí jedním odkazem a
+počítají na domácím boxu. Funguje s Basaltem.
 
 ## Kudy dál
 

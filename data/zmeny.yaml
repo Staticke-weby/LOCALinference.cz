@@ -910,3 +910,24 @@
     - zdroje/zdroje
     - data
   zdroj: https://github.com/LOCALinference-eu/Dropcord/releases/tag/v0.1.0
+
+- datum: 2026-12-26
+  typ: obsah
+  titulek: "Oprava panelu Dropcord a odstranění cenového tlačítka z homepage"
+  co_se_zmenilo: "Panel Dropcord na CZ i EN homepage přestylován (hlavička s ikonou, dvousloupcový seznam vlastností, kontrastní tlačítka, tmavý i světlý motiv) a odstraněno cenové tlačítko AlzaCena z CZ homepage."
+  dotcene_stranky:
+    - index
+  zdroj: https://dropcord.localinference.eu/
+
+- datum: 2026-12-26
+  typ: obsah
+  titulek: "Přepis textů o Dropcordu pro běžné čtenáře"
+  co_se_zmenilo: "Panel Dropcord na CZ i EN homepage a zmínky na podstránkách přepsány srozumitelně: co nástroj lidem umožní (model z domova na notebooku na cestách, půjčení kolegovi, kódovací agenti, šifrované připojení bez účtu a otevírání portů). Odstraněny věty o neotestovaných enginech a z tlacitek i popisků licence MIT; stručně uvedeno, že funguje s Basaltem."
+  dotcene_stranky:
+    - index
+    - temata/provoz
+    - temata/provoz/api-server
+    - temata/agenti
+    - vyber/kolik-uzivatelu
+    - zdroje/zdroje
+  zdroj: https://dropcord.localinference.eu/

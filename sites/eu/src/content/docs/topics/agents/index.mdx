@@ -190,10 +190,9 @@ Sources.
 
 An agent on a laptop does not need its own GPU: when the model runs at
 home on a 128GB box, [Dropcord](https://dropcord.localinference.eu/)
-connects the laptop to the model through an encrypted relay without
-opening ports (OpenCode, Codex, Claude Code or an OpenAI-compatible
-client). Only Basalt has been tested so far; Halogen and oMLX are the
-target, not a confirmed path yet.
+brings it to the laptop over the internet without opening ports.
+OpenCode, Codex, Claude Code and OpenAI-compatible clients connect with
+one link and compute on the home box. It works with Basalt.
 
 ## Where next
 
