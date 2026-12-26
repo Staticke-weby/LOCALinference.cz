@@ -13,14 +13,17 @@ podrobnější stránky, kde je zdroj a datum.
 ## Stačí 64 GB paměti?
 
 Pro Qwen3.8 Flash Next ne. Model má 180 miliard parametrů (6 miliard
-aktivních) a do 128 GB se vejde včetně KV cache pro rozumný kontext. Na 64 GB se
-nevejde v použitelné kvalitě, proto menší zařízení do katalogu
-nezařazujeme. Podrobnosti jsou u [modelu](/modely/qwen3-8-flash-next/).
+aktivních) a do 128 GB se vejde včetně KV cache pro rozumný kontext. Na
+64 GB se nevejde v použitelné kvalitě, ale vejdou se tam menší modely
+katalogu (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4, Muse Glimmer, Inkling 2
+Mini) — viz [64 GB zařízení](/zarizeni/64gb/). Podrobnosti jsou u
+[modelu](/modely/qwen3-8-flash-next/).
 
 ## Můžu použít vlastní počítač nebo whitebox?
 
-Web řeší **hotová zařízení** se 128 GB a více unified paměti.
-Skládačky, racky a klasické grafické karty s 24 GB do katalogu
+Web řeší **hotová zařízení** se 64 GB a více unified paměti (64 GB tier
+jen pro menší modely; Qwen3.8 Flash Next a Mistral 5 Nano potřebují
+128 GB). Skládačky, racky a klasické grafické karty s 24 GB do katalogu
 nepatří — model se na ně nevejde celý. Proč to tak je, vysvětluje
 [128 GB unified memory](/temata/128gb-unified-memory/).
 
@@ -152,7 +155,7 @@ Podrobnosti jsou v [bezpečné volbě](/vyber/bezpecna-volba/) a
       name: 'Stačí 64 GB paměti?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Pro Qwen3.8 Flash Next ne. Model se vejde do 128 GB včetně KV cache; na 64 GB neběží v použitelné kvalitě.',
+        text: 'Pro Qwen3.8 Flash Next a Mistral 5 Nano ne: potřebují 128 GB. Na 64 GB funguje Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4, Muse Glimmer a Inkling 2 Mini.',
       },
     },
     {
@@ -160,7 +163,7 @@ Podrobnosti jsou v [bezpečné volbě](/vyber/bezpecna-volba/) a
       name: 'Můžu použít vlastní počítač nebo whitebox?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Web řeší hotová zařízení se 128 GB a více unified paměti. Skládačky a karty s 24 GB do katalogu nepatří.',
+        text: 'Web řeší hotová zařízení se 64 GB a více unified paměti (64 GB jen pro menší modely; Qwen3.8 Flash Next a Mistral 5 Nano potřebují 128 GB). Skládačky a karty s 24 GB do katalogu nepatří.',
       },
     },
     {

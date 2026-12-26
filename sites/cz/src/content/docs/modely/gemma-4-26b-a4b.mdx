@@ -1,6 +1,6 @@
 ---
 title: "Gemma 4 26B A4B: malý MoE s vision a 262k kontextem"
-description: "MoE model od Google DeepMind s 25,2B celkem a 3,8B aktivními parametry, 262 144 kontextem a vision. Balíky pro Basalt a oMLX, rychlost na Macu a kde dává smysl."
+description: "MoE model od Google DeepMind s 25,2B celkem a 3,8B aktivními parametry, 262 144 kontextem a vision. Balíky pro Basalt a oMLX, rychlost na 64 a 128 GB a kde dává smysl."
 last_verified: 2026-12-26
 sidebar:
   label: Gemma 4 26B A4B
@@ -23,8 +23,8 @@ chybí — Basalt balík je dokumentovaný, ale veřejný komunitní běh nemá.
 - **K čemu je:** chat, kód, obrázky a úlohy na středně dlouhém kontextu,
   kde stačí menší MoE a hlavně rychlost a nízké paměťové nároky.
 - **Kolik lidí obslouží:** menší MoE s 3,8B aktivními parametry zvládne
-  víc streamů než dense modely, ale na 128 GB se počítá hlavně s jedním
-  až několika uživateli podle enginu.
+  víc streamů než dense modely, ale na 64 GB či 128 GB se počítá hlavně
+  s jedním až několika uživateli podle enginu.
 - **Co od něj čekat:** malý paměťový otisk (peak MLX ~17–23 GB podle
   kontextu) a na Macu přes 100 tok/s při 16K.
 - **Kde nestačí:** nejvyšší kvalita a dlouhé agentní smyčky na 1M
@@ -49,8 +49,8 @@ verze enginů. Čísla rychlosti jsou vázaná na verzi modelu, verzi enginu
 a balík.
 
 **Kontext:** 262 144 tokenů je nativní strop, ne doporučený provozní bod.
-Delší kontext zvyšuje KV cache a snižuje rychlost; na 128 GB se rozumný
-provozní bod pohybuje podle enginu a souběžnosti níž.
+Delší kontext zvyšuje KV cache a snižuje rychlost; na 64 GB či 128 GB se
+rozumný provozní bod pohybuje podle enginu a souběžnosti níž.
 
 ## Co umí Gemma 4 26B A4B
 
@@ -85,10 +85,20 @@ a forky) nejsou referenční cesta ani zdroj čísel v katalogu.
 
 | Engine | Balík | Váhy a paměť | Minimální zařízení | Poznámka |
 |---|---|---|---|---|
-| [Basalt](/enginy/basalt/) | `Gemma-4-26B-A4B-it-NVFP4-F8` | 17,2 GiB s vision (16,0 GiB bez) | 128 GB | referenční; NVFP4 experti + FP8 projekce, assistant drafter, `--vision dynamic` |
-| [oMLX](/enginy/omlx/) | `gemma-4-26B-A4B-it-oQ4e-mtp` | peak MLX ~17–23 GB podle kontextu | 128 GB | referenční; oQ4e-mtp, Lightning MTP / DFlash |
+| [Basalt](/enginy/basalt/) | `Gemma-4-26B-A4B-it-NVFP4-F8` | 17,2 GiB s vision (16,0 GiB bez) | 64 GB | referenční; NVFP4 experti + FP8 projekce, assistant drafter, `--vision dynamic` |
+| [oMLX](/enginy/omlx/) | `gemma-4-26B-A4B-it-oQ4e-mtp` | peak MLX ~17–23 GB podle kontextu | 64 GB | referenční; oQ4e-mtp, Lightning MTP / DFlash |
 
 **Vision:** Basalt používá `--vision dynamic`; oMLX má vision v balíku.
+
+### Na 64 GB
+
+Gemma 4 26B A4B se vejde na **64 GB** v obou referenčních enginech,
+které ji podporují: Basalt (`Gemma-4-26B-A4B-it-NVFP4-F8`, 17,2 GiB
+s vision) a oMLX (`gemma-4-26B-A4B-it-oQ4e-mtp`). Veřejné měření na
+64 GB je zatím jen komunitní oMLX session na M5 Max 40c / 64 GB
+(0.8.6rc2): **4K 133,4 tok/s**, peak paměti 17,6 GB. Měření Basaltu na
+RTX Sparku 64 GB chybí; Halogen model nepodporuje. Přehled 64GB
+zařízení a cen je na [64 GB zařízeních](/zarizeni/64gb/).
 
 ## Jak rychle běží Gemma 4 26B A4B
 
@@ -135,6 +145,7 @@ a forky) nejsou referenční cesta ani zdroj čísel v katalogu.
 - [Basalt](/enginy/basalt/) a [oMLX](/enginy/omlx/) — referenční enginy.
 - [DGX Spark](/zarizeni/dgx-spark/) a [Mac Studio](/zarizeni/mac-studio/) —
   zařízení pro tento model.
+- [64 GB zařízení](/zarizeni/64gb/) — které stroje mají 64 GB a co na nich běží.
 - [Metodika](/o-webu/metodika/) — proč neodhadujeme.
 
 ## Zdroje
@@ -142,4 +153,5 @@ a forky) nejsou referenční cesta ani zdroj čísel v katalogu.
 - [Gemma 4 26B A4B — model card](https://huggingface.co/google/gemma-4-26B-A4B-it)
 - [Basalt — Gemma 4 (dokumentace)](https://github.com/jesdga95/basalt/blob/main/docs/models/gemma4.md)
 - [oMLX — benchmarky Gemma 4 26B A4B (2by9aqnc)](https://omlx.ai/benchmarks/performance/2by9aqnc)
+- [oMLX — benchmark Gemma 4 26B A4B (64 GB, 4k, 0.8.6rc2)](https://omlx.ai/benchmarks/performance/ahvgrhke)
 - [Jacar — Local LLM benchmarks Apple Silicon](https://jacar.es/en/local-llm-benchmarks-apple-silicon/)

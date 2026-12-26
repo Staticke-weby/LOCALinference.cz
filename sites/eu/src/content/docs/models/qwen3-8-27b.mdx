@@ -1,6 +1,6 @@
 ---
-title: "Qwen3.8-27B on 128 GB: the dense compromise"
-description: "Qwen3.8-27B: a 27B dense model with vision and 262K context. Supported by Basalt, Halogen and oMLX, with lower concurrency and a small memory footprint."
+title: "Qwen3.8-27B on 64 GB and 128 GB: the dense compromise"
+description: "Qwen3.8-27B: a 27B dense model with vision and 262K context. Supported by Basalt, Halogen and oMLX on 64 GB and 128 GB devices, with lower concurrency and a small memory footprint."
 last_verified: 2026-12-26
 ---
 
@@ -37,14 +37,15 @@ Every platform has one reference engine. Other engines (vLLM,
 llama.cpp, Ollama, LM Studio, SGLang, TensorFold and forks) are not the
 reference route on this site.
 
-| Engine | Platform | Support | Pack | Weights / memory | Minimum version |
-|---|---|---|---|---|---|
-| [Basalt](/engines/basalt/) | NVIDIA | yes | `Qwen3.8-27B QUASAR-NVFP4` | size per Basalt pack card | 0.4.0 (verified 0.11.0) |
-| [Halogen](/engines/halogen/) | AMD gfx1151, native Linux | yes | `qwen38-27b-ht4.hgn` (4-bit) | 12.8 GiB | 0.21.0 (verified 0.24.2) |
-| [oMLX](/engines/omlx/) | Apple Silicon, macOS 15+ | yes | `Qwen3.8-27B-oQ4e-mtp` | about 16 GB | 0.6.2 (verified 0.8.9) |
+| Engine | Platform | Support | Pack | Weights / memory | Minimum device | Minimum version |
+|---|---|---|---|---|---|---|
+| [Basalt](/engines/basalt/) | NVIDIA | yes | `Qwen3.8-27B QUASAR-NVFP4` | size per Basalt pack card | 64 GB | 0.4.0 (verified 0.11.0) |
+| [Halogen](/engines/halogen/) | AMD gfx1151, native Linux | yes | `qwen38-27b-ht4.hgn` (4-bit) | 12.8 GiB | 64 GB | 0.21.0 (verified 0.24.2) |
+| [oMLX](/engines/omlx/) | Apple Silicon, macOS 15+ | yes | `Qwen3.8-27B-oQ4e-mtp` | about 16 GB | 64 GB | 0.6.2 (verified 0.8.9) |
 
-All three engines support it. Basalt uses a QUASAR-NVFP4 pack with a
-DFlash 2 drafter, vision and 262K context. Halogen uses the 12.8 GiB
+All three engines support it on 64 GB and 128 GB. Basalt uses a
+QUASAR-NVFP4 pack with a DFlash 2 drafter, vision and 262K context.
+Halogen uses the 12.8 GiB
 `ht4` checkpoint with drafting on by default (37.9 tok/s versus 15.1
 without) and 262K context. oMLX uses `oQ4e-mtp` with Lightning MTP and
 vision; `oQ5e` is a higher-quality alternative.
@@ -88,6 +89,15 @@ benchmarks and licence terms.
 These are public engine or community numbers, not our tests. Speeds
 are tied to the engine version and pack.
 
+## On 64 GB
+
+Qwen3.8-27B fits on the [64 GB devices](/devices/64gb/): Halogen `ht4`
+is 12.8 GiB and the oMLX pack peaks at 19.6 GB. On **oMLX, M5 Max 40c /
+64 GB, 0.8.9**, the 4K session measured **58.6 tok/s decode** and peak
+MLX **19.6 GB**. Basalt on RTX Spark 64 GB and Halogen on Strix Halo
+64 GB have no public measurements yet. Qwen3.8 Flash Next and Mistral 5
+Nano do not fit on 64 GB.
+
 ## Where it pays off, and where it does not
 
 - **Best for:** one person doing interactive work with a modest memory
@@ -116,5 +126,6 @@ are tied to the engine version and pack.
 - [Halogen — repository and performance](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
 - [oMLX - Qwen3.8-27B benchmark](https://omlx.ai/benchmarks/performance/h40nw2do)
 - [oMLX - Qwen3.8-27B 4K session (0.8.9, 24 Dec 2026)](https://omlx.ai/benchmarks/performance/em0kvkmv)
+- [oMLX - Qwen3.8-27B 64 GB session (0.8.9)](https://omlx.ai/benchmarks/performance/db1n201o)
 - [oMLX - repository](https://github.com/jundot/omlx)
 - [Jacar - Apple Silicon local LLM benchmarks (16 December 2026)](https://jacar.es/en/local-llm-benchmarks-apple-silicon/)

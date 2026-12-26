@@ -1,21 +1,26 @@
 ---
 title: "Co je AI notebook a kdy dává smysl"
-description: "AI notebook je přenosný stroj se 128 GB paměti pro lokální model. Vysvětlíme, jak funguje, kde ho brzdí teplo a kdy je lepší AI box."
+description: "AI notebook je přenosný stroj se 64 nebo 128 GB unified paměti pro lokální model. Vysvětlíme, jak funguje, kde ho brzdí teplo a kdy je lepší AI box."
 last_verified: 2026-12-26
 sidebar:
   order: 0
 ---
 
 **AI notebook** je přenosný počítač, na kterém běží jazykový model
-přímo — bez cloudu. Na rozdíl od běžného notebooku má **128 GB
-unified paměti**, takže se do něj model vejde celý.
+přímo — bez cloudu. Na rozdíl od běžného notebooku má **64 GB nebo
+128 GB unified paměti**, takže se do něj model vejde celý. **64 GB
+stačí na menší modely** (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B,
+Muse Glimmer 1.5 30B, Inkling 2 Mini); **Qwen3.8 Flash Next a Mistral
+5 Nano vyžadují 128 GB**. Přehled je na
+[64 GB zařízeních](/zarizeni/64gb/).
 
 ## Jak to funguje
 
 Princip je stejný jako u [AI boxu](/zarizeni/ai-boxy/): procesor
-a grafika sdílejí jeden pool paměti. Model se načte do 128 GB a běží
-na GPU přes referenční engine platformy — [Basalt](/enginy/basalt/) na
-Windows 11 Arm64 (CUDA) nebo [oMLX](/enginy/omlx/) na macOS (MLX/Metal).
+a grafika sdílejí jeden pool paměti. Model se načte do 64 GB nebo
+128 GB a běží na GPU přes referenční engine platformy —
+[Basalt](/enginy/basalt/) na Windows 11 Arm64 (CUDA) nebo
+[oMLX](/enginy/omlx/) na macOS (MLX/Metal).
 
 Rozdíl je v těle. Notebook má tenký chladič a omezený
 [power limit](/slovnik/provoz/power-limit/), takže po delším běhu
@@ -28,7 +33,8 @@ sníží výkon. Tomu se říká [throttling](/slovnik/provoz/throttling/).
 - **Systém a engine** — Windows 11 Arm64 (RTX Spark, Basalt) nebo
   macOS (MacBook Pro, oMLX).
 - **Hmotnost a výdrž** — pro práci na cestách rozhodující.
-- **Cena za 128 GB** — u notebooků vyšší než u stolních boxů.
+- **Cena za paměť** — 128 GB je u notebooků dražší než u stolních boxů;
+  pro menší modely stačí 64 GB varianta.
 
 ## Pro koho je AI notebook
 
@@ -58,11 +64,17 @@ paměť. Když stroj nepotřebujete nosit, kupte box.
   Arm64, Basalt (CUDA 13.4+, R616+), 300 GB/s.
 - [MacBook Pro](/zarizeni/macbook-pro/) — macOS, oMLX, 614 GB/s.
 
+**64 GB varianta** je u obou: Surface Laptop Ultra 64 GB (RTX Spark
+notebook) a MacBook Pro 16" M5 Max 64 GB. Na 64 GB se vejdou jen menší
+modely — Qwen3.8 Flash Next a Mistral 5 Nano potřebují 128 GB.
+Podrobnosti na [64 GB zařízeních](/zarizeni/64gb/).
+
 ## Kudy dál
 
 - [Co je AI box](/zarizeni/ai-boxy/) — stolní varianta.
 - [Enginy](/enginy/) — Basalt, Halogen a oMLX.
-- [Srovnání zařízení](/zarizeni/srovnani/) — všechny 128GB stroje.
+- [Srovnání zařízení](/zarizeni/srovnani/) — všechny 64GB, 128GB a 192GB stroje.
+- [64 GB zařízení](/zarizeni/64gb/) — co běží na 64 GB.
 - [Co je throttling](/slovnik/provoz/throttling/) — proč výkon klesá.
 - [Kolik uživatelů zvládne box](/vyber/kolik-uzivatelu/) — kapacita.
 

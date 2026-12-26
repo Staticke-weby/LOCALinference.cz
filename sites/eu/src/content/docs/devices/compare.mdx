@@ -1,19 +1,33 @@
 ---
-title: "Compare 128GB and 192GB devices: engine, memory, bandwidth and price"
-description: "Side-by-side comparison of turnkey 128GB and 192GB devices: reference engine, memory, bandwidth, US list price, OS and limits. No retailer links."
+title: "Compare 64 GB, 128 GB and 192 GB devices: engine, memory, bandwidth and price"
+description: "Side-by-side comparison of turnkey 64 GB, 128 GB and 192 GB devices: reference engine, memory, bandwidth, US list price, OS and limits. No retailer links."
 last_verified: 2026-12-26
 ---
 
 import TabulkaZarizeniEn from '../../../components/TabulkaZarizeniEn.astro';
 
-Every device has **128 GB of unified memory or more**. The differences
-are bandwidth, software stack, cooling and price.
+The catalogue begins at **64 GB of unified memory** for the five smaller
+models and continues at 128 GB or more. **Qwen3.8 Flash Next** and
+**Mistral 5 Nano** need 128 GB; the differences between machines are
+bandwidth, software stack, cooling and price. See the
+[64 GB tier](/devices/64gb/) for the five 64 GB configurations.
 
 The one exception above 128 GB is [Gorgon Halo 192 GB](/devices/gorgon-halo/):
 it gives the models more precision, context and concurrency, not a way
 to run huge models.
 
 <TabulkaZarizeniEn />
+
+## 64 GB tier
+
+Five 64 GB configurations are in the catalogue: Mac Studio M5 Max 64 GB,
+MacBook Pro 16" M5 Max 64 GB, RTX Spark mini 64 GB (ASUS ProArt GR1X),
+RTX Spark notebook 64 GB (Surface Laptop Ultra) and GMKtec EVO-X2 64 GB
+(Strix Halo). They run Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B,
+Muse Glimmer 1.5 30B and Inkling 2 Mini. Measured 64 GB sessions exist
+only for oMLX on M5 Max 40c; Basalt on RTX Spark 64 GB and Halogen on
+Strix Halo 64 GB have no public runs yet. Details and prices are on the
+[64 GB devices page](/devices/64gb/).
 
 ## Reference engine per platform
 
@@ -34,23 +48,28 @@ each engine uses its own weight format and quantization.
 1. **Software stack.** CUDA (DGX Spark, RTX Spark), ROCm/Linux
    (Strix Halo) and MLX/Metal (Mac) are capable, but each has its own
    reference engine and limits. Halogen does not run on Windows.
-2. **Bandwidth.** It sets the ceiling for token generation. 273–614 GB/s
+2. **Bandwidth.** It sets the ceiling for token generation. 256–614 GB/s
    is the range here.
 3. **Form.** A box stays cool and quiet; a laptop travels but throttles.
-4. **Price.** The cheapest 128GB path is Strix Halo; the most integrated
-   is DGX Spark.
+4. **Price.** The cheapest 64 GB path is GMKtec EVO-X2 64 GB (Strix
+   Halo, $2,199.99); the cheapest 128 GB path is Strix Halo; the most
+   integrated is DGX Spark.
 
 ## What runs on all of them
 
-Three models form the first wave: **Qwen3.8 Flash Next** (baseline,
-180B MoE, 6B active), **Qwen4-35B-A3B** (fast MoE, 35B total, ~3B
-active, 1M context ceiling) and **Qwen3.8-27B** (dense, 27B, lower
-concurrency). All three are supported by Basalt, Halogen and oMLX. Use
-128K tokens as the recommended operating context. The
-[model page](/models/qwen3-8-flash-next/) explains the trade-offs.
+On 128 GB or more, three models form the first wave: **Qwen3.8 Flash
+Next** (baseline, 180B MoE, 6B active), **Qwen4-35B-A3B** (fast MoE, 35B
+total, ~3B active, 1M context ceiling) and **Qwen3.8-27B** (dense, 27B,
+lower concurrency). All three are supported by Basalt, Halogen and oMLX.
+Use 128K tokens as the recommended operating context. On 64 GB only
+Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B and
+Inkling 2 Mini fit; Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB.
+The [Qwen3.8 Flash Next page](/models/qwen3-8-flash-next/) explains the
+trade-offs.
 
 ## Sources
 
+- [64 GB devices](/devices/64gb/) — five configurations, fit and prices
 - [Measurements](/sources/measurements/) — speeds, conditions and sources
 - [What we do not know](/sources/what-we-dont-know/) — open gaps
 - [NVIDIA DGX Spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/) and [NVIDIA RTX Spark](https://www.nvidia.com/en-us/products/rtx-spark/)

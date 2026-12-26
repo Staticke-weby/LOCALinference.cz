@@ -5,9 +5,12 @@ last_verified: 2026-12-26
 ---
 
 A desktop box is the default shape for local AI: it stays on, cools
-better than a laptop and has room for 128 GB or more of unified memory.
+better than a laptop and has room for 64 GB to 192 GB of unified memory.
 
 ## The five boxes
+
+The 128 GB (and 192 GB Gorgon Halo) variants are below; the separate
+[64 GB configurations](/devices/64gb/) are on their own page.
 
 | Device | Reference engine | Bandwidth | Best for |
 |---|---|---|---|
@@ -17,10 +20,16 @@ better than a laptop and has room for 128 GB or more of unified memory.
 | [RTX Spark mini](/devices/rtx-spark-mini/) | [Basalt](/engines/basalt/) (Windows 11 Arm64) | 300 GB/s | Windows desktop; Qwen3.8 FN data not available yet |
 | [Mac Studio](/devices/mac-studio/) | [oMLX](/engines/omlx/) (macOS 15+) | 614 GB/s | Quiet, efficient images |
 
+On 64 GB there are desktop configurations of the **Mac Studio M5 Max
+64 GB**, **RTX Spark mini 64 GB** (ASUS ProArt GR1X) and **GMKtec
+EVO-X2 64 GB** (Strix Halo). They fit the five smaller catalogue models;
+Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB. See the
+[64 GB devices page](/devices/64gb/).
+
 ## What they have in common
 
-- **128 GB of unified memory or more** — the first-wave models fit with
-  a useful context.
+- **64 GB or more of unified memory** — the five smaller models fit on
+  64 GB; Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB.
 - **No discrete VRAM ceiling** — the model can use the whole pool.
 - **One to four users** — more users need another box.
 
@@ -33,10 +42,12 @@ better than a laptop and has room for 128 GB or more of unified memory.
 - **Memory ceiling.** 192 GB on Gorgon Halo buys precision, context and
   concurrency. It does not make huge models usable.
 - **Cooling and noise.** A desktop stays quieter under sustained load.
-- **Price.** Strix Halo is the cheapest; DGX Spark the most integrated.
+- **Price.** The 64 GB GMKtec EVO-X2 is the cheapest entry; Strix Halo
+  is the cheapest 128 GB route and DGX Spark the most integrated.
 
 ## Where next
 
+- [64 GB devices](/devices/64gb/) — 64 GB configurations and what fits
 - [Compare devices](/devices/compare/) — full table.
 - [Engines](/engines/) — Basalt, Halogen and oMLX.
 - [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) — baseline model.

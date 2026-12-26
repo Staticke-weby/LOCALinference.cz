@@ -1,6 +1,6 @@
 ---
-title: "Inkling 2 Mini on 128 GB: looped MoE with 1M context"
-description: "Inkling 2 Mini: looped 26.4B MoE with 5.4B active parameters, vision and 1M context. Supported by Basalt and oMLX on 128 GB devices; Halogen has only an old preview."
+title: "Inkling 2 Mini on 64 GB and 128 GB: looped MoE with 1M context"
+description: "Inkling 2 Mini: looped 26.4B MoE with 5.4B active parameters, vision and 1M context. Supported by Basalt and oMLX on 64 GB and 128 GB devices; Halogen has only an old preview."
 last_verified: 2026-12-26
 ---
 
@@ -36,11 +36,11 @@ Every platform has one reference engine. Other engines (vLLM,
 llama.cpp, Ollama, LM Studio, SGLang, TensorFold and forks) are not the
 reference route on this site.
 
-| Engine | Platform | Support | Pack | Weights / memory | Minimum version |
-|---|---|---|---|---|---|
-| [Basalt](/engines/basalt/) | NVIDIA | yes | `Inkling-2-Mini-NVFP4-MX8` | 19.6 GB (alt `NVFP4-DQ8` 19.7 GB) | 0.5.5 |
-| [Halogen](/engines/halogen/) | AMD gfx1151, native Linux | no | — | — | — |
-| [oMLX](/engines/omlx/) | Apple Silicon, macOS 15+ | yes | `Inkling-2-Mini-oQ4e-mtp` | peak MLX about 18–25 GB | 0.8.3 |
+| Engine | Platform | Support | Pack | Weights / memory | Minimum device | Minimum version |
+|---|---|---|---|---|---|---|
+| [Basalt](/engines/basalt/) | NVIDIA | yes | `Inkling-2-Mini-NVFP4-MX8` | 19.6 GB (alt `NVFP4-DQ8` 19.7 GB) | 64 GB | 0.5.5 |
+| [Halogen](/engines/halogen/) | AMD gfx1151, native Linux | no | — | — | — | — |
+| [oMLX](/engines/omlx/) | Apple Silicon, macOS 15+ | yes | `Inkling-2-Mini-oQ4e-mtp` | peak MLX about 18–25 GB | 64 GB | 0.8.3 |
 
 Basalt uses an NVFP4-MX8 pack with a DSpark drafter, vision and 1M
 context. oMLX ships `oQ4e-mtp` with Lightning MTP, vision and 1M
@@ -50,8 +50,8 @@ tools), which is not a reference route.
 
 ## What it can do
 
-- **Chat, code and agent-style loops** with image input, on one 128 GB
-  machine and a modest memory footprint.
+- **Chat, code and agent-style loops** with image input, on one 64 GB or
+  128 GB machine and a modest memory footprint.
 - **Vision:** text and images; no video.
 - **Long context:** up to 1M tokens natively; use 128K as the working
   setting.
@@ -66,6 +66,7 @@ benchmarks and licence terms.
 
 | Engine / device | Pack | Context | Decode | Prefill | Source |
 |---|---|---|---|---|---|
+| oMLX 0.8.9 / M5 Max 40c, 64 GB | `Inkling-2-Mini-oQ4e-mtp` | 4K | 107.4 tok/s | — | [oMLX](https://omlx.ai/benchmarks/performance/fumi6ar0) |
 | Basalt 0.6.2 / DGX Spark | `Inkling-2-Mini-NVFP4-MX8` | 16K | 51.5 prose / 63.4 conv / 121.6 JSON / 99.2 weighted tok/s | 4,042.8 tok/s | [Basalt run](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/inkling-2-mini/81dbc6913198.json) |
 | Basalt 0.6.2 / DGX Spark | `Inkling-2-Mini-NVFP4-MX8` | 64K | — | 3,605.3 tok/s | [Basalt run](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/inkling-2-mini/81dbc6913198.json) |
 | oMLX 0.8.3 / M5 Max 40c, 128 GB | `oQ4e-mtp` | 32K | 68.6 tok/s | 1,721 tok/s (TTFT 19.04 s) | [oMLX](https://omlx.ai/benchmarks/performance/6esjo6oc) |
@@ -92,6 +93,15 @@ benchmarks and licence terms.
 These are public engine or community numbers, not our tests. Speeds
 are tied to the engine version and pack.
 
+## On 64 GB
+
+Inkling 2 Mini fits on the [64 GB devices](/devices/64gb/): the Basalt
+NVFP4-MX8 pack is 19.6 GB and the oMLX pack peaks at 19.5 GB at 4K. On
+**oMLX, M5 Max 40c / 64 GB, 0.8.9**, the 4K session measured **107.4
+tok/s decode** and peak MLX **19.5 GB**. Basalt on RTX Spark 64 GB has
+no public measurement yet, and Halogen has no reference support. Qwen3.8
+Flash Next and Mistral 5 Nano do not fit on 64 GB.
+
 ## Where it pays off, and where it does not
 
 - **Best for:** users who want a small memory footprint with image
@@ -116,4 +126,5 @@ are tied to the engine version and pack.
 - [Basalt — Inkling 2 Mini docs](https://github.com/jesdga95/basalt/blob/main/docs/models/inkling2.md)
 - [oMLX — Inkling 2 Mini benchmark](https://omlx.ai/benchmarks/performance/6esjo6oc)
 - [oMLX — Inkling 2 Mini 0.8.9 session (25 Dec 2026)](https://omlx.ai/benchmarks/performance/qa7azddj)
+- [oMLX — Inkling 2 Mini 64 GB session (0.8.9)](https://omlx.ai/benchmarks/performance/fumi6ar0)
 - [oMLX — repository](https://github.com/jundot/omlx)

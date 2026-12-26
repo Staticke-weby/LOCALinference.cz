@@ -242,7 +242,7 @@ export default defineConfig({
     starlight({
       title: 'LOCALinference',
       description:
-        'Lokální AI na hotových 128GB zařízeních. Tři referenční enginy (Basalt, Halogen, oMLX), modely Qwen a návody krok za krokem.',
+        'Lokální AI na hotových 64GB a 128GB zařízeních. Tři referenční enginy (Basalt, Halogen, oMLX), modely a návody krok za krokem.',
       favicon: '/favicon.svg',
       defaultLocale: 'root',
       locales: {
@@ -317,6 +317,7 @@ export default defineConfig({
           items: [
             { label: 'Co je AI box', link: '/zarizeni/ai-boxy/' },
             { label: 'Srovnání', link: '/zarizeni/srovnani/' },
+            { label: '64 GB zařízení', link: '/zarizeni/64gb/' },
             { label: 'DGX Spark', link: '/zarizeni/dgx-spark/' },
             { label: 'Strix Halo', link: '/zarizeni/strix-halo/' },
             { label: 'Gorgon Halo 192 GB', link: '/zarizeni/gorgon-halo/' },

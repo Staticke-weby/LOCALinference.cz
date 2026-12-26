@@ -1,6 +1,6 @@
 ---
 title: "Muse Glimmer 1.5 30B: dense model s 1M kontextem, vision a videem"
-description: "Dense 30B model od Meta s licencí Apache-2.0, 1 048 576 kontextem a vision včetně videa. Balíky pro Basalt a oMLX, rychlost, souběžnost a kde dává smysl."
+description: "Dense 30B model od Meta s licencí Apache-2.0, 1 048 576 kontextem a vision včetně videa. Balíky pro Basalt a oMLX, rychlost na 64 a 128 GB, souběžnost a kde dává smysl."
 last_verified: 2026-12-26
 sidebar:
   label: Muse Glimmer 1.5 30B
@@ -88,11 +88,22 @@ a forky) nejsou referenční cesta ani zdroj čísel v katalogu.
 
 | Engine | Balík | Váhy a paměť | Minimální zařízení | Poznámka |
 |---|---|---|---|---|
-| [Basalt](/enginy/basalt/) | `Muse-Glimmer-1.5-30B-NVFP4` | soubor 17,98 GiB s vision a DFlash 2 (~14,6 GiB vah na kartě) | 128 GB | referenční; Meta release NVFP4, video s FFmpeg |
-| [oMLX](/enginy/omlx/) | `Muse-Glimmer-1.5-30B-oQ4e` | peak MLX ~23–25 GB | 128 GB | referenční; oQ4e s DFlash, alternativy oQ4h / oQ5e |
+| [Basalt](/enginy/basalt/) | `Muse-Glimmer-1.5-30B-NVFP4` | soubor 17,98 GiB s vision a DFlash 2 (~14,6 GiB vah na kartě) | 64 GB | referenční; Meta release NVFP4, video s FFmpeg |
+| [oMLX](/enginy/omlx/) | `Muse-Glimmer-1.5-30B-oQ4e` | peak MLX ~23–25 GB | 64 GB | referenční; oQ4e s DFlash, alternativy oQ4h / oQ5e |
 
 **Vision a video:** Basalt balík nese vision a DFlash 2; video se
 zpracovává přes FFmpeg. oMLX balík má vision a video také.
+
+### Na 64 GB
+
+Muse Glimmer 1.5 30B se vejde na **64 GB** v obou referenčních enginech,
+které ji podporují: Basalt (`Muse-Glimmer-1.5-30B-NVFP4`, soubor
+17,98 GiB) a oMLX (`Muse-Glimmer-1.5-30B-oQ4e`, peak MLX ~23–25 GB).
+Veřejné měření na 64 GB je zatím jen komunitní oMLX session na M5 Max
+40c / 64 GB (0.8.9): **4K 91,6 tok/s**, peak paměti 23,9 GB. Měření
+Basaltu na RTX Sparku 64 GB chybí; Halogen model nepodporuje. Přehled
+64GB zařízení a cen je na
+[64 GB zařízeních](/zarizeni/64gb/).
 
 ## Jak rychle běží Muse Glimmer 1.5 30B
 
@@ -145,6 +156,7 @@ zpracovává přes FFmpeg. oMLX balík má vision a video také.
 - [Basalt](/enginy/basalt/) a [oMLX](/enginy/omlx/) — referenční enginy.
 - [DGX Spark](/zarizeni/dgx-spark/) a [Mac Studio](/zarizeni/mac-studio/) —
   zařízení pro tento model.
+- [64 GB zařízení](/zarizeni/64gb/) — které stroje mají 64 GB a co na nich běží.
 - [Metodika](/o-webu/metodika/) — proč neodhadujeme.
 
 ## Zdroje
@@ -153,3 +165,4 @@ zpracovává přes FFmpeg. oMLX balík má vision a video také.
 - [Basalt — Muse Glimmer (dokumentace)](https://github.com/jesdga95/basalt/blob/main/docs/models/museglimmer.md)
 - [oMLX - benchmarky Muse Glimmer 1.5 30B (csj0noxc)](https://omlx.ai/benchmarks/performance/csj0noxc)
 - [oMLX - benchmarky Muse Glimmer 1.5 30B (5c6p14et, 0.8.9)](https://omlx.ai/benchmarks/performance/5c6p14et)
+- [oMLX - benchmark Muse Glimmer 1.5 30B (64 GB, 4k, 0.8.9)](https://omlx.ai/benchmarks/performance/b1sj5du0)

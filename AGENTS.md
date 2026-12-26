@@ -22,9 +22,12 @@ a co od nich čtenář může čekat.
 
 ### Patří
 
-- **Jen hotová zařízení se 128 GB a více unified paměti.** DGX Spark,
-  RTX Spark mini/notebook, OEM boxy se Strix Halo. Nic, co si člověk
-  skládá z komponent, a nic pod 128 GB.
+- **Jen hotová zařízení se 64 GB a více unified paměti.** DGX Spark,
+  RTX Spark mini/notebook, OEM boxy se Strix Halo, Mac Studio/MacBook Pro
+  (i jejich 64GB konfigurace). Nic, co si člověk skládá z komponent, a nic
+  pod 64 GB. **64GB tier** je jen pro menší modely katalogu (Qwen4-35B-A3B,
+  Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B, Inkling 2 Mini);
+  Qwen3.8 Flash Next a Mistral 5 Nano vyžadují 128 GB.
 - **Tři referenční enginy podle platformy:** **Basalt** (jen upstream, ne
   forky) pro NVIDIA — DGX Spark, RTX Spark mini a notebook; **Halogen** pro
   AMD gfx1151 (Strix Halo, Gorgon Halo); **oMLX** pro Apple Silicon (Mac
@@ -35,7 +38,8 @@ a co od nich čtenář může čekat.
   referenční cestu ani jako čísla v katalogu.
 - **Multi-modelový katalog.** Základní model je Qwen3.8 Flash Next; zařazují
   se i další modely snadno dostupné s referenčními enginy, které se vejdou na
-  128 GB zařízení (první vlna: Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B).
+  64 GB (menší modely) nebo 128 GB zařízení (první vlna: Qwen3.8 Flash Next,
+  Qwen4-35B-A3B, Qwen3.8-27B).
   Model musí podporovat alespoň jeden referenční engine; u každého modelu je
   matice podpory Basalt / Halogen / oMLX (ano/ne + balík + minimální verze
   enginu) a „ne“ se nezamlčuje.
@@ -339,10 +343,11 @@ vlastní cestu: `data/objevy.yaml` a postup v `postup-objevovani.md`.
 - **Týdně** se projde trending na Hugging Face, nové modely na HF, vydání
   a seznamy modelů tří referenčních enginů, r/LocalLLaMA a české ceny.
   **Měsíčně** OEM stránky, nezávislá měření a Search Console.
-- **Filtr:** jen 128 GB+ turnkey zařízení, generativní modely zvlášť, vše
-  s veřejným zdrojem. **Modely:** katalogový model = kterýkoli model snadno
-  dostupný s alespoň jedním referenčním enginem (Basalt / Halogen / oMLX),
-  který se vejde na 128 GB zařízení včetně KV cache. U kandidáta ověřit
+- **Filtr:** jen 64 GB+ turnkey zařízení (64GB tier jen na menší modely),
+  generativní modely zvlášť, vše s veřejným zdrojem. **Modely:** katalogový
+  model = kterýkoli model snadno dostupný s alespoň jedním referenčním
+  enginem (Basalt / Halogen / oMLX), který se vejde na 64 GB (nebo 128 GB)
+  zařízení včetně KV cache. U kandidáta ověřit
   podporu ve všech třech enginech (matice `podpora`), balíky, licenci a
   minimální verzi enginu. Základní model je Qwen3.8 Flash Next; další
   první vlna Qwen4-35B-A3B a Qwen3.8-27B.
@@ -487,6 +492,22 @@ výslovně označený výklad mimo katalog.
 - Vysvětlení od problému čtenáře, ne od definice.
 - Konkrétní čísla a příklad na skutečném zařízení.
 - Na konci „Kudy dál“ s 2–4 interními odkazy.
+
+---
+
+## Kde je 64 GB tier a co na něm běží
+
+- **Stránka:** [64 GB zařízení](/zarizeni/64gb/) — Mac Studio M5 Max 64 GB,
+  MacBook Pro 16" M5 Max 64 GB, RTX Spark mini 64 GB, RTX Spark notebook
+  64 GB a GMKtec EVO-X2 64 GB (Strix Halo).
+- **Modely:** Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer
+  1.5 30B a Inkling 2 Mini (podle matice podpory enginu).
+- **Nepatří sem:** Qwen3.8 Flash Next a Mistral 5 Nano — jejich referenční
+  balíky se na 64 GB s rozumnou KV cache nevejdou (128 GB).
+- **Měření:** veřejné jsou zatím jen oMLX session na M5 Max 40c / 64 GB
+  (Qwen4 4K 124,7; Qwen3.8-27B 4K 58,6; Gemma 4 4K 133,4; Muse Glimmer
+  4K 91,6; Inkling 2 Mini 4K 107,4 tok/s). Basalt na RTX Sparku 64 GB a
+  Halogen na Strix Halu 64 GB jsou otevřené mezery B11-01/B11-02.
 
 ---
 

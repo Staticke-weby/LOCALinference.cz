@@ -1,11 +1,11 @@
 ---
-title: "AI laptops: 128GB in a portable machine"
-description: "Two turnkey 128GB laptops for local AI: RTX Spark notebook with Basalt and MacBook Pro with oMLX. Portability, heat and what runs."
+title: "AI laptops: 64 GB and 128 GB in a portable machine"
+description: "Turnkey 64 GB and 128 GB laptops for local AI: RTX Spark notebook with Basalt and MacBook Pro with oMLX. Portability, heat and what runs."
 last_verified: 2026-12-26
 ---
 
-A 128GB laptop puts the whole model in a bag. The trade-off is heat,
-battery life and a smaller thermal envelope than a desktop.
+A 64 GB or 128 GB laptop puts the whole model in a bag. The trade-off
+is heat, battery life and a smaller thermal envelope than a desktop.
 
 ## The two laptops
 
@@ -14,10 +14,16 @@ battery life and a smaller thermal envelope than a desktop.
 | [RTX Spark notebook](/devices/rtx-spark-notebook/) | [Basalt](/engines/basalt/) (Windows 11 Arm64) | 300 GB/s | CUDA on the road; upstream Qwen3.8 FN data not available yet |
 | [MacBook Pro](/devices/macbook-pro/) | [oMLX](/engines/omlx/) (macOS 15+) | 614 GB/s | Silent images and audio |
 
+Both families also come in [64 GB configurations](/devices/64gb/): the
+**MacBook Pro 16" M5 Max 64 GB** (only the 64 GB / 8 TB build) and the
+**RTX Spark notebook 64 GB** (Surface Laptop Ultra 64 GB / 2 TB). They
+fit the five smaller models; Qwen3.8 Flash Next and Mistral 5 Nano need
+128 GB.
+
 ## What to expect
 
-- **Short runs are fine.** A 128GB laptop handles chat, code and image
-  generation.
+- **Short runs are fine.** A 64 GB or 128 GB laptop handles chat, code
+  and image generation.
 - **Long runs throttle.** Video and sustained agents are better on a
   desktop.
 - **Windows on Arm is still a beta path** for some ComfyUI nodes; as of
@@ -28,12 +34,17 @@ battery life and a smaller thermal envelope than a desktop.
 
 ## What runs
 
-The first-wave models fit on both: Qwen3.8 Flash Next, Qwen4-35B-A3B
-and Qwen3.8-27B, with 128K tokens as the recommended operating context.
-See the [model page](/models/qwen3-8-flash-next/).
+On 128 GB the first-wave models fit on both: Qwen3.8 Flash Next,
+Qwen4-35B-A3B and Qwen3.8-27B, with 128K tokens as the recommended
+operating context. On 64 GB only Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4
+26B A4B, Muse Glimmer 1.5 30B and Inkling 2 Mini fit; Qwen3.8 Flash Next
+and Mistral 5 Nano need 128 GB. See the
+[Qwen3.8 Flash Next page](/models/qwen3-8-flash-next/) and the
+[64 GB tier](/devices/64gb/).
 
 ## Where next
 
+- [64 GB devices](/devices/64gb/)
 - [Compare devices](/devices/compare/)
 - [Engines](/engines/) — Basalt, Halogen and oMLX.
 - [Desktop or laptop](/choosing/desktop-vs-laptop/)

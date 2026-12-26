@@ -14,7 +14,7 @@ export default defineConfig({
     starlight({
       title: 'LOCALinference',
       description:
-        'Local AI on turnkey 128GB devices. Three reference engines (Basalt, Halogen, oMLX), Qwen models, what runs, how fast and what it costs.',
+        'Local AI on turnkey 64GB and 128GB+ devices. Three reference engines (Basalt, Halogen, oMLX), models, what runs, how fast and what it costs.',
       favicon: '/favicon.svg',
       defaultLocale: 'root',
       locales: {
@@ -94,6 +94,7 @@ export default defineConfig({
           items: [
             { label: 'Overview', link: '/devices/' },
             { label: 'Compare devices', link: '/devices/compare/' },
+            { label: '64 GB devices', link: '/devices/64gb/' },
             { label: 'AI boxes', link: '/devices/ai-boxes/' },
             { label: 'AI laptops', link: '/devices/ai-laptops/' },
             { label: 'DGX Spark', link: '/devices/dgx-spark/' },

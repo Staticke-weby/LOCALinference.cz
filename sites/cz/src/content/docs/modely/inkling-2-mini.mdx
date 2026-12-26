@@ -1,6 +1,6 @@
 ---
 title: "Inkling 2 Mini: loopovaný MoE s 1M kontextem a vision"
-description: "Loopovaný MoE model od Thinking Machines Lab s 26,4B celkem a 5,4B aktivními parametry, 1 048 576 kontextem a vision. Balíky pro Basalt a oMLX, rychlost, batch a limity."
+description: "Loopovaný MoE model od Thinking Machines Lab s 26,4B celkem a 5,4B aktivními parametry, 1 048 576 kontextem a vision. Balíky pro Basalt a oMLX, rychlost na 64 a 128 GB, batch a limity."
 last_verified: 2026-12-26
 sidebar:
   label: Inkling 2 Mini
@@ -91,11 +91,22 @@ referenční cesta ani zdroj čísel v katalogu.
 
 | Engine | Balík | Váhy a paměť | Minimální zařízení | Poznámka |
 |---|---|---|---|---|
-| [Basalt](/enginy/basalt/) | `Inkling-2-Mini-NVFP4-MX8` | 19,6 GB (alternativa NVFP4-DQ8 19,7 GB) | 128 GB | referenční; NVFP4 experti + MXFP8 část + Q8_0 projekce, DSpark drafter, vision |
-| [oMLX](/enginy/omlx/) | `Inkling-2-Mini-oQ4e-mtp` | peak MLX ~18–25 GB | 128 GB | referenční; oQ4e-mtp, Lightning MTP, vision |
+| [Basalt](/enginy/basalt/) | `Inkling-2-Mini-NVFP4-MX8` | 19,6 GB (alternativa NVFP4-DQ8 19,7 GB) | 64 GB | referenční; NVFP4 experti + MXFP8 část + Q8_0 projekce, DSpark drafter, vision |
+| [oMLX](/enginy/omlx/) | `Inkling-2-Mini-oQ4e-mtp` | peak MLX ~18–25 GB | 64 GB | referenční; oQ4e-mtp, Lightning MTP, vision |
 
 **Vision:** Basalt balík nese vision; oMLX má vision v balíku. Video
 model nepodporuje.
+
+### Na 64 GB
+
+Inkling 2 Mini se vejde na **64 GB** v obou referenčních enginech, které
+ji podporují: Basalt (`Inkling-2-Mini-NVFP4-MX8`, 19,6 GB) a oMLX
+(`Inkling-2-Mini-oQ4e-mtp`, peak MLX ~18–25 GB). Veřejné měření na
+64 GB je zatím jen komunitní oMLX session na M5 Max 40c / 64 GB (0.8.9):
+**4K 107,4 tok/s**, peak paměti 19,5 GB. Měření Basaltu na RTX Sparku
+64 GB chybí; Halogen model oficiálně nepodporuje (jen starý preview
+mimo referenční cestu). Přehled 64GB zařízení a cen je na
+[64 GB zařízeních](/zarizeni/64gb/).
 
 ## Jak rychle běží Inkling 2 Mini
 
@@ -146,6 +157,7 @@ model nepodporuje.
 - [Basalt](/enginy/basalt/) a [oMLX](/enginy/omlx/) — referenční enginy.
 - [DGX Spark](/zarizeni/dgx-spark/) a [Mac Studio](/zarizeni/mac-studio/) —
   zařízení pro tento model.
+- [64 GB zařízení](/zarizeni/64gb/) — které stroje mají 64 GB a co na nich běží.
 - [Metodika](/o-webu/metodika/) — proč neodhadujeme.
 
 ## Zdroje
@@ -154,3 +166,4 @@ model nepodporuje.
 - [Basalt — Inkling 2 (dokumentace)](https://github.com/jesdga95/basalt/blob/main/docs/models/inkling2.md)
 - [oMLX - benchmarky Inkling 2 Mini (6esjo6oc)](https://omlx.ai/benchmarks/performance/6esjo6oc)
 - [oMLX - benchmarky Inkling 2 Mini (qa7azddj, 0.8.9)](https://omlx.ai/benchmarks/performance/qa7azddj)
+- [oMLX - benchmark Inkling 2 Mini (64 GB, 4k, 0.8.9)](https://omlx.ai/benchmarks/performance/fumi6ar0)

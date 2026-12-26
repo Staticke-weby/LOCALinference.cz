@@ -1,6 +1,6 @@
 ---
-title: "Srovnání 128GB a 192GB AI strojů: cena, výkon a Qwen3.8 Flash Next"
-description: "Přehled hotových 128GB a 192GB strojů podle paměti, propustnosti, referenčního enginu a ceny. Kolik stojí, co na nich poběží a proč menší zařízení do katalogu nepatří."
+title: "Srovnání 64GB, 128GB a 192GB AI strojů: cena, výkon a modely"
+description: "Přehled hotových 64GB, 128GB a 192GB strojů podle paměti, propustnosti, referenčního enginu a ceny. Kolik stojí, co na nich poběží a proč menší zařízení do katalogu nepatří."
 last_verified: 2026-12-26
 sidebar:
   label: Srovnání
@@ -11,9 +11,13 @@ import AlzaCena from '../../../components/AlzaCena.astro';
 
 import TabulkaZarizeni from '../../../components/TabulkaZarizeni.astro';
 
-Katalog drží **jen hotové stroje se 128 GB unified paměti a víc**.
-Menší zařízení nezařazujeme: Qwen3.8 Flash Next se na ně nevejde
-v použitelné kvalitě i s rozumným kontextem.
+Katalog drží **jen hotové stroje se 64 GB unified paměti a víc**.
+**64 GB tier** stačí na menší modely — Qwen4-35B-A3B, Qwen3.8-27B,
+Gemma 4 26B A4B, Muse Glimmer 1.5 30B a Inkling 2 Mini; přehled
+zařízení a měření je na [64 GB zařízeních](/zarizeni/64gb/).
+Pro **Qwen3.8 Flash Next** a **Mistral 5 Nano** je potřeba **128 GB**:
+jejich referenční balíky se na 64 GB s rozumnou KV cache nevejdou.
+Menší zařízení než 64 GB nezařazujeme.
 
 Jediná výjimka nad 128 GB je [Gorgon Halo 192 GB](/zarizeni/gorgon-halo/) —
 dává prostor pro Qwen3.8 Flash Next s delším kontextem a víc
@@ -26,6 +30,11 @@ nejsou srovnání stejného softwaru na různém železe, ale „co zařízení
 dá s doporučenou sestavou platformy“.
 
 <TabulkaZarizeni />
+
+Tabulka výše se generuje z dat a obsahuje už i **64GB zařízení**
+(Mac Studio, MacBook Pro, RTX Spark mini a notebook, GMKtec EVO-X2);
+jejich detaily, ceny a měřené modely jsou na
+[64 GB zařízeních](/zarizeni/64gb/).
 
 <AlzaCena kategorie="boxy" />
 
@@ -55,8 +64,9 @@ jsou v samostatných přehledech:
 ## Jak číst srovnání
 
 - **Paměť** rozhoduje, který model se vejde celý. Pro Qwen3.8 Flash Next
-  potřebujete 128 GB; 192 GB dává smysl pro delší kontext a souběžnost,
-  ne pro obří modely.
+  a Mistral 5 Nano potřebujete 128 GB; 64 GB stačí na pět menších modelů
+  ([64 GB zařízení](/zarizeni/64gb/)). 192 GB dává smysl pro delší
+  kontext a souběžnost, ne pro obří modely.
 - **Engine a balík** rozhodují spolu s pamětí: Basalt jede v NVFP4,
   Halogen v `.hgn`/v2, oMLX v MLX oQ4e. Čísla mezi platformami jsou
   orientační, ne laboratorní srovnání 1:1.
@@ -87,6 +97,10 @@ platforma bez upstream čísel — čísla forků do katalogu nebereme.
 
 ## Co na 128GB AI boxu poběží: Qwen3.8 Flash Next
 
+Následující tabulka platí pro **128 GB** (a víc) — Qwen3.8 Flash Next se
+na 64 GB nevejde. Co běží na 64 GB (menší modely), ukazuje
+[64 GB zařízení](/zarizeni/64gb/).
+
 Referenční balík se liší podle platformy:
 
 | Platforma | Referenční engine | Referenční balík | Poznámka |
@@ -101,6 +115,10 @@ bod. Konkrétní chování při souběžnosti se liší podle enginu a pro
 některé kombinace data zatím nejsou.
 
 ## Který 128GB AI box zvolit
+
+Pro menší modely a nižší rozpočet stačí [64 GB tier](/zarizeni/64gb/)
+(Mac Studio 64 GB, RTX Spark mini 64 GB nebo GMKtec EVO-X2 64 GB).
+Tabulka níže platí pro **128 GB** stroje:
 
 | Potřeba | Volba |
 |---|---|
@@ -137,6 +155,7 @@ Podrobnosti v tématu
 ## Kudy dál
 
 - [Enginy: Basalt, Halogen, oMLX](/enginy/) — co který umí a pro která zařízení je.
+- [64 GB zařízení](/zarizeni/64gb/) — 64GB tier a menší modely.
 - [Strix Halo](/zarizeni/strix-halo/)
 - [RTX Spark mini](/zarizeni/rtx-spark-mini/)
 - [RTX Spark notebook](/zarizeni/rtx-spark-notebook/)

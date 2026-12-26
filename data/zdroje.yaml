@@ -1765,3 +1765,102 @@
   posledni_kontrola: 2026-12-26
   stav: ok
 
+- id: apple-mac-studio-cz
+  nazev: "Apple CZ - koupit Mac Studio"
+  url: https://www.apple.com/cz/shop/buy-mac/mac-studio
+  typ: html
+  co_sledujeme: [mereni, cena, zdroje]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: apple-macbook-pro-specs
+  nazev: "Apple - MacBook Pro specifikace"
+  url: https://www.apple.com/macbook-pro/specs/
+  typ: html
+  co_sledujeme: [mereni, cena, zdroje]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: asus-proart-gr1x-product
+  nazev: "ASUS ProArt GR1X (RTX Spark mini)"
+  url: https://www.asus.com/us/displays-desktops/mini-pcs/proart-mini-pc-series/proart-gr1x-mini-pc/
+  typ: html
+  co_sledujeme: [mereni, cena, zdroje]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: gmktec-evo-x2-product
+  nazev: "GMKtec EVO-X2 64GB (Strix Halo)"
+  url: https://www.gmktec.com/products/amd-ryzen%E2%84%A2-ai-max-395-evo-x2-ai-mini-pc
+  typ: html
+  co_sledujeme: [mereni, cena, zdroje]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: omlx-bench-64gb-qwen4-p21yw112
+  nazev: "oMLX benchmark - Qwen4-35B-A3B 64GB (0.8.9)"
+  url: https://omlx.ai/benchmarks/performance/p21yw112
+  typ: html
+  co_sledujeme: [mereni, cena, zdroje]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: omlx-bench-64gb-qwen38-27b-db1n201o
+  nazev: "oMLX benchmark - Qwen3.8-27B 64GB (0.8.9)"
+  url: https://omlx.ai/benchmarks/performance/db1n201o
+  typ: html
+  co_sledujeme: [mereni, cena, zdroje]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: omlx-bench-64gb-gemma4-ahvgrhke
+  nazev: "oMLX benchmark - Gemma 4 26B A4B 64GB (0.8.6rc2)"
+  url: https://omlx.ai/benchmarks/performance/ahvgrhke
+  typ: html
+  co_sledujeme: [mereni, cena, zdroje]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: omlx-bench-64gb-museglimmer-b1sj5du0
+  nazev: "oMLX benchmark - Muse Glimmer 1.5 64GB (0.8.9)"
+  url: https://omlx.ai/benchmarks/performance/b1sj5du0
+  typ: html
+  co_sledujeme: [mereni, cena, zdroje]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: omlx-bench-64gb-inkling2-fumi6ar0
+  nazev: "oMLX benchmark - Inkling 2 Mini 64GB (0.8.9)"
+  url: https://omlx.ai/benchmarks/performance/fumi6ar0
+  typ: html
+  co_sledujeme: [mereni, cena, zdroje]
+  frekvence: mesicne
+  priorita: nizka
+  posledni_kontrola: 2026-12-26
+  stav: ok
+
+- id: amd-ryzen-ai-max-plus-395
+  nazev: "AMD Ryzen AI Max+ 395 (Strix Halo)"
+  url: https://www.amd.com/en/products/processors/laptop/ryzen/ai-max-300-series/amd-ryzen-ai-max-plus-395.html
+  typ: html
+  co_sledujeme: [specifikace, pamet, platforma]
+  frekvence: mesicne
+  priorita: stredni
+  posledni_kontrola: 2026-12-26
+  stav: ok

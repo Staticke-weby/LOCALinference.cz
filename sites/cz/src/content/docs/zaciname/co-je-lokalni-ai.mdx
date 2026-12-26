@@ -137,7 +137,7 @@ když:
 Lokální model za 160 tis. Kč (7 000 USD, odhad) není náhrada špičkového cloudového modelu.
 Je to jiný nástroj: pomalejší, menší, ale pod vaší kontrolou.
 
-## Minimum pro lokální AI: 128 GB a Qwen3.8
+## Minimum pro lokální AI: 64 GB pro menší modely, 128 GB pro Qwen3.8
 
 Na **128 GB** je rozumné minimum **Qwen3.8 Flash Next**. Proč?
 
@@ -151,8 +151,10 @@ Na **128 GB** je rozumné minimum **Qwen3.8 Flash Next**. Proč?
 - Vejde se do 128 GB včetně KV cache; na dlouhý kontext zbývá jen část
   paměti, takže souběžnost klesá.
 
-Menší zařízení do katalogu nezařazujeme — Qwen3.8 Flash Next se na ně
-nevejde v použitelné kvalitě i s rozumným kontextem.
+Na **64 GB** se vejdou menší modely katalogu (Qwen4-35B-A3B, Qwen3.8-27B,
+Gemma 4 26B A4B, Muse Glimmer 1.5 30B a Inkling 2 Mini) — viz
+[64 GB zařízení](/zarizeni/64gb/). Menší zařízení než 64 GB do katalogu
+nebereme; Qwen3.8 Flash Next a Mistral 5 Nano potřebují 128 GB.
 
 ## Co od toho nečekat
 
@@ -172,7 +174,8 @@ nevejde v použitelné kvalitě i s rozumným kontextem.
 1. **Pojmenujte úlohu.** Ne „chci AI“, ale „chci shrnovat smlouvy“ nebo
    „chci psát kód bez posílání repozitáře do cloudu“.
 2. **Vyberte podle paměti, ne podle marketingu.** Model se musí vejít
-   celý. 128 GB je minimum pro Qwen3.8 Flash Next.
+   celý. 128 GB je minimum pro Qwen3.8 Flash Next; na 64 GB vejdou menší
+   modely katalogu.
 3. **Otestujte na svých datech.** Veřejné benchmarky neřeknou, jak model
    zvládne vaši češtinu, vaše dokumenty a vaše nástroje.
 

@@ -1,6 +1,6 @@
 ---
-title: "Qwen3.8-27B: dense model na 128 GB a kdy se vyplatí"
-description: "Dense model s 27B parametry, 262k kontextem a vision. Balíky pro Basalt, Halogen a oMLX, rychlost, souběžnost a kde dává smysl proti MoE modelům."
+title: "Qwen3.8-27B: dense model na 64 GB i 128 GB a kdy se vyplatí"
+description: "Dense model s 27B parametry, 262k kontextem a vision. Balíky pro Basalt, Halogen a oMLX, rychlost na 64 a 128 GB, souběžnost a kde dává smysl proti MoE modelům."
 last_verified: 2026-12-26
 sidebar:
   label: Qwen3.8-27B
@@ -89,14 +89,25 @@ a forky) nejsou referenční cesta ani zdroj čísel v katalogu.
 
 | Engine | Balík | Váhy a paměť | Minimální zařízení | Poznámka |
 |---|---|---|---|---|
-| [Basalt](/enginy/basalt/) | `Qwen3.8-27B-QUASAR-NVFP4` | velikost podle karty balíku | 128 GB | referenční; NVFP4 |
-| [Halogen](/enginy/halogen/) | `qwen38-27b-ht4.hgn` | 12,8 GiB | 128 GB | referenční; drafting zapnutý v defaultu |
-| [oMLX](/enginy/omlx/) | `oQ4e-mtp` | ~15–16 GB (model card fcmeyer ~16 GB) | 128 GB | referenční; standardní MLX formát |
+| [Basalt](/enginy/basalt/) | `Qwen3.8-27B-QUASAR-NVFP4` | velikost podle karty balíku | 64 GB | referenční; NVFP4 |
+| [Halogen](/enginy/halogen/) | `qwen38-27b-ht4.hgn` | 12,8 GiB | 64 GB | referenční; drafting zapnutý v defaultu |
+| [oMLX](/enginy/omlx/) | `oQ4e-mtp` | ~15–16 GB (model card fcmeyer ~16 GB) | 64 GB | referenční; standardní MLX formát |
 
-Model se vejde i na menší paměť než 128 GB, ale katalog webu pokrývá jen
-hotová zařízení se 128 GB a víc; na 128GB stroji zůstává většina paměti
-na KV cache a další modely vedle něj. Konkrétní velikost balíku Basaltu
-je uvedená na kartě balíku v jeho repozitáři.
+Model se vejde i na 64 GB: katalog webu pokrývá hotová zařízení se 64 GB
+a víc a na 64GB stroji zůstává většina paměti na KV cache a další modely
+vedle něj. Konkrétní velikost balíku Basaltu je uvedená na kartě balíku
+v jeho repozitáři.
+
+### Na 64 GB
+
+Qwen3.8-27B se vejde na **64 GB** ve všech třech referenčních enginech:
+Basalt (`Qwen3.8-27B-QUASAR-NVFP4`), Halogen (`qwen38-27b-ht4.hgn`,
+12,8 GiB) i oMLX (`oQ4e-mtp`, ~15–16 GB). Veřejné měření na 64 GB je
+zatím jen komunitní oMLX session na M5 Max 40c / 64 GB (0.8.9):
+**4K 58,6 tok/s**, peak paměti 19,6 GB. Měření Basaltu na RTX Sparku
+64 GB a Halogenu na Strix Halu 64 GB chybí — jsou to otevřené mezery.
+Přehled 64GB zařízení a cen je na
+[64 GB zařízeních](/zarizeni/64gb/).
 
 ## Jak rychle běží Qwen3.8-27B
 
@@ -142,6 +153,7 @@ je uvedená na kartě balíku v jeho repozitáři.
 - [Enginy: Basalt, Halogen, oMLX](/enginy/) — referenční enginy.
 - [Proč MoE](/modely/proc-moe/) — proč rozhodují aktivní parametry.
 - [Jak čteme data](/zaciname/jak-cteme-data/) — TTFT, prefill a rozpětí.
+- [64 GB zařízení](/zarizeni/64gb/) — které stroje mají 64 GB a co na nich běží.
 - [Metodika](/o-webu/metodika/) — proč neodhadujeme.
 
 ## Zdroje
@@ -154,4 +166,5 @@ je uvedená na kartě balíku v jeho repozitáři.
 - [oMLX - benchmarky Qwen3.8-27B (h40nw2do)](https://omlx.ai/benchmarks/performance/h40nw2do)
 - [oMLX - benchmarky Qwen3.8-27B (rh4z8pxo)](https://omlx.ai/benchmarks/performance/rh4z8pxo)
 - [oMLX - benchmark Qwen3.8-27B (0.8.9, 4k)](https://omlx.ai/benchmarks/performance/em0kvkmv)
+- [oMLX - benchmark Qwen3.8-27B (64 GB, 4k, 0.8.9)](https://omlx.ai/benchmarks/performance/db1n201o)
 - [Jacar - Local LLM benchmarks on Apple Silicon (16. 12. 2026)](https://jacar.es/en/local-llm-benchmarks-apple-silicon/)

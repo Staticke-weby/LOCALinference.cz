@@ -36,6 +36,9 @@ davky:
   - id: 10
     nazev: "Referenční enginy a multi-modelový katalog"
     cil: "Doplnit aktuální čísla pro Basalt 0.11, Halogen 0.24.2, oMLX 0.8.9, RTX Spark a další modely."
+  - id: 11
+    nazev: "64 GB tier"
+    cil: "Doplnit měření menších modelů na 64GB konfiguracích RTX Sparku, Strix Halu a MacBooku Pro a ověřit oMLX 0.8.9 pro Gemma 4."
 
 # Stránky, kde je [DOPLNIT] součást vysvětlení metodiky, ne skutečná mezera.
 ignorovat_stranky:
@@ -991,5 +994,44 @@ polozky:
     stav: otevreno
     davka: 10
     hledat: "basalt docs/community/runs, omlx.ai/benchmarks/performance, jacar.es"
+    zdroj: null
+    overeno: 2026-12-26
+
+  - id: B11-01
+    oblast: mereni
+    titulek: "64 GB tier: Basalt na RTX Sparku 64 GB a Halogen na Strix Halu 64 GB"
+    co_chybi: "Chybi verejna mereni na 64GB konfiguraci: Basalt (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B, Inkling 2 Mini) na RTX Spark mini/notebooku 64 GB a Halogen (Qwen4-35B-A3B ht4, Qwen3.8-27B ht4) na Strix Halu 64 GB; overit i UMA carve-out a nizsi KV pool. oMLX 64 GB mereni existuji."
+    kde:
+      - zarizeni/64gb
+      - zarizeni/rtx-spark-mini
+      - zarizeni/rtx-spark-notebook
+      - zarizeni/strix-halo
+      - modely/qwen4-35b-a3b
+      - modely/qwen3-8-27b
+      - modely/gemma-4-26b-a4b
+      - modely/muse-glimmer-1-5-30b
+      - modely/inkling-2-mini
+    priorita: P1
+    stav: otevreno
+    davka: 11
+    hledat: "basalt community runs 64GB RTX Spark; halogen-flash-server performance 64GB Strix Halo; omlx benchmarks 64GB"
+    zdroj: null
+    overeno: 2026-12-26
+
+  - id: B11-02
+    oblast: mereni
+    titulek: "64 GB tier: MacBook Pro 64 GB a Gemma 4 na oMLX 0.8.9"
+    co_chybi: "Chybi vlastni mereni MacBook Pro 16 M5 Max 64 GB (jen orientacne z Mac Studia 64 GB, stejny cip) a oMLX 0.8.9 mereni Gemma 4 26B A4B na 128 GB/64 GB (64 GB session je zatim jen 0.8.6rc2)."
+    kde:
+      - zarizeni/64gb
+      - modely/gemma-4-26b-a4b
+      - modely/qwen4-35b-a3b
+      - modely/qwen3-8-27b
+      - modely/muse-glimmer-1-5-30b
+      - modely/inkling-2-mini
+    priorita: P2
+    stav: otevreno
+    davka: 11
+    hledat: "omlx.ai/benchmarks/performance 0.8.9 Gemma 4 26B A4B 128 GB 64 GB; MacBook Pro M5 Max 64 GB benchmark"
     zdroj: null
     overeno: 2026-12-26

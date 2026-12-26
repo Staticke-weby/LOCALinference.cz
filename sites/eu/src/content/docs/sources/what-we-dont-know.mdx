@@ -1,6 +1,6 @@
 ---
 title: "What we do not know about local AI"
-description: "Open gaps in local AI data: RTX Spark Basalt runs, Halogen 0.24.2 re-measurement, oMLX matrices, TTFT, concurrency, Czech tests, vision and 3D."
+description: "Open gaps in local AI data: 64 GB Basalt and Halogen runs, RTX Spark Basalt runs, Halogen 0.24.2 re-measurement, oMLX matrices, TTFT, concurrency, Czech tests, vision and 3D."
 last_verified: 2026-12-26
 ---
 
@@ -9,6 +9,16 @@ everything. These are the main ones as of 26 December 2026.
 
 ## Measurement gaps
 
+- **64 GB tier** — 64 GB measurements exist only for oMLX on M5 Max
+  40c / 64 GB: Qwen4-35B-A3B, Qwen3.8-27B, Muse Glimmer 1.5 30B and
+  Inkling 2 Mini on 0.8.9, and Gemma 4 26B A4B only on 0.8.6rc2 (its
+  oMLX 0.8.9 session is still missing). There is **no public Basalt
+  measurement on RTX Spark 64 GB** and **no Halogen measurement on Strix
+  Halo 64 GB** (GMKtec EVO-X2), and **no separate MacBook Pro 64 GB
+  measurement** (it has the same M5 Max 40c chip as the Mac Studio
+  64 GB). The 64 GB tier is only for those five smaller models;
+  Qwen3.8 Flash Next and Mistral 5 Nano remain 128 GB. See the
+  [64 GB devices page](/devices/64gb/).
 - **RTX Spark (mini and notebook)** — Basalt officially supports
   Windows 11 Arm64, but there is no upstream community run of Qwen3.8
   Flash Next on N1X. The first upstream run on the notebook is Mistral 5
@@ -55,6 +65,7 @@ we add it with a source and a date and close the gap entry.
 
 ## Where next
 
+- [64 GB devices](/devices/64gb/) — the 64 GB tier
 - [Measurements](/sources/measurements/) — what we do have.
 - [Sources](/sources/sources/) — what we track and how often.
 - [Engines](/engines/) — Basalt, Halogen and oMLX.
@@ -63,6 +74,7 @@ we add it with a source and a date and close the gap entry.
 
 ## Sources
 
+- [64 GB devices](/devices/64gb/) — configurations, fit and oMLX 64 GB sessions
 - [Measurements](/sources/measurements/) — what we do have
 - [Sources](/sources/sources/) — what we track and how often
 - [Open gaps registry (`data/chybi.yaml`)](https://github.com/Staticke-weby/LOCALinference.cz/blob/main/data/chybi.yaml)

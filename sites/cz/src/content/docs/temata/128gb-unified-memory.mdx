@@ -1,6 +1,6 @@
 ---
 title: "128 GB unified memory: proč je minimum pro lokální AI"
-description: "Proč 128 GB unified paměti stačí na Qwen3.8 Flash Next, co se do ní vejde, jak souvisí s kontextem a proč 64 GB nestačí."
+description: "Proč 128 GB unified paměti stačí na Qwen3.8 Flash Next, co se do ní vejde, jak souvisí s kontextem, a co naopak zvládne 64 GB tier pro menší modely."
 last_verified: 2026-12-26
 sidebar:
   label: 128 GB paměti
@@ -9,17 +9,21 @@ sidebar:
 
 import AlzaCena from '../../../components/AlzaCena.astro';
 
-**128 GB unified paměti** je dnes minimum pro Qwen3.8 Flash Next
+**128 GB unified paměti** je minimum pro Qwen3.8 Flash Next
 v použitelné kvalitě. Model má přes 100 GB vah a k tomu potřebuje
-místo na [KV cache](/slovnik/pamet/kv-cache/). Menší zařízení se do
-katalogu nezařazují, protože model na nich buď neběží, nebo běží
-v kvantizaci, která už není použitelná pro práci.
+místo na [KV cache](/slovnik/pamet/kv-cache/). **64 GB** je nově
+zařazený tier pro menší modely katalogu (Qwen4-35B-A3B, Qwen3.8-27B,
+Gemma 4, Muse Glimmer 1.5 a Inkling 2 Mini) — viz
+[64 GB zařízení](/zarizeni/64gb/); Qwen3.8 Flash Next a Mistral 5 Nano
+zůstávají jen na 128 GB. Menší zařízení než 64 GB do katalogu nebereme.
 
 ## Rychlá odpověď
 
 - **128 GB = váhy + KV cache + režie.** Samotné váhy v NVFP4 mají
   ~101 GB; zbytek je na kontext, aktivace a systém.
-- **64 GB nestačí** na Qwen3.8 Flash Next v rozumné kvantizaci.
+- **64 GB nestačí** na Qwen3.8 Flash Next v rozumné kvantizaci, ale
+  stačí na pět menších modelů katalogu s referenčními balíky (měření
+  zatím hlavně oMLX).
 - **192 GB není o rychlosti.** Je to prostor pro delší kontext a víc
   souběžných požadavků, ne pro obří modely.
 
@@ -56,7 +60,7 @@ model „vejde“.
 
 | Paměť | Co umožní | Kde je limit |
 |---|---|---|
-| **64 GB** | menší modely, ne Q38FN v použitelné kvalitě | na katalogový model málo |
+| **64 GB** | menší modely katalogu (Qwen4, Qwen3.8-27B, Gemma 4, Muse Glimmer, Inkling 2 Mini); Qwen3.8 Flash Next ne | Qwen3.8 Flash Next a Mistral 5 Nano potřebují 128 GB |
 | **128 GB** | Q38FN, 128k kontext, 1–4 uživatelé | delší kontext a víc lidí naráží |
 | **192 GB** | delší kontext, víc souběžných požadavků | pořád neobslouží obří modely rychle |
 

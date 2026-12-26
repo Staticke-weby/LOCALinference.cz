@@ -97,7 +97,7 @@
       format: NVFP4 (basaltový .basalt balík)
       vahy_gb: 20
       bpw: null
-      min_ram_gb: 128
+      min_ram_gb: 64
       referencni: true
       zdroj: https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt
       poznamka: "Výchozí NVFP4 balík; na 12/16GB karty jsou STQ balíky, pro 128GB zařízení NVFP4."
@@ -106,7 +106,7 @@
       format: .hgn (vlastní)
       vahy_gb: 18.4
       bpw: 4
-      min_ram_gb: 128
+      min_ram_gb: 64
       referencni: true
       zdroj: https://huggingface.co/peonist-ai/halogen-qwen4-35b-a3b-ht4
       poznamka: "ht4 18,4 GB (výchozí), ht5 23,4 GB od 0.24.0 (bližší originálu, KL 0,035, top-1 92,3 %); vision od 0.22.2; 5bit checkpoint má od 0.24.0 vlastní drafter."
@@ -115,7 +115,7 @@
       format: MLX safetensors (oQe 4bit)
       vahy_gb: 30
       bpw: 4.8
-      min_ram_gb: 128
+      min_ram_gb: 64
       referencni: true
       zdroj: https://omlx.ai/benchmarks/performance/egdoz225
       poznamka: "oQ4e-mtp; peak MLX ~22–40 GB podle kontextu; lze i oQ6e/oQ8."
@@ -167,7 +167,7 @@
       format: NVFP4 (QUASAR checkpoint)
       vahy_gb: null
       bpw: null
-      min_ram_gb: 128
+      min_ram_gb: 64
       referencni: true
       zdroj: https://huggingface.co/jesdga/Qwen3.8-27B-Basalt
       poznamka: "QUASAR-NVFP4 balík, DFlash 2 drafter; 262K kontext."
@@ -176,7 +176,7 @@
       format: .hgn (vlastní, 4bit)
       vahy_gb: 12.8
       bpw: 4
-      min_ram_gb: 128
+      min_ram_gb: 64
       referencni: true
       zdroj: https://huggingface.co/peonist-ai/halogen-qwen3.8-27b
       poznamka: "12,8 GiB checkpoint; drafting on default (37,9 tok/s vs 15,1 bez)."
@@ -185,7 +185,7 @@
       format: MLX safetensors (oQe 4bit)
       vahy_gb: 16
       bpw: 4.9
-      min_ram_gb: 128
+      min_ram_gb: 64
       referencni: true
       zdroj: https://huggingface.co/fcmeyer/Qwen3.8-27B-MLX-oQ4e-mtp
       poznamka: "~16 GB, MTP head zachováno; Lightning MTP. Alternativa oQ5e."
@@ -237,7 +237,7 @@
       format: NVFP4 experti + FP8 projekce
       vahy_gb: 18.5
       bpw: null
-      min_ram_gb: 128
+      min_ram_gb: 64
       referencni: true
       zdroj: https://huggingface.co/jesdga/Gemma-4-Basalt
       poznamka: "17,2 GiB s vision (16,0 bez); assistant drafter v balíku; 262K kontext, vision dynamicky."
@@ -246,7 +246,7 @@
       format: MLX safetensors (oQe 4bit)
       vahy_gb: null
       bpw: null
-      min_ram_gb: 128
+      min_ram_gb: 64
       referencni: true
       zdroj: https://omlx.ai/benchmarks/performance/2by9aqnc
       poznamka: "oQ4e-mtp (nebo oQ4e s Lightning MTP/DFlash); peak MLX ~17–23 GB podle kontextu."
@@ -353,7 +353,7 @@
       format: NVFP4 (Meta release byte-for-byte)
       vahy_gb: 19.3
       bpw: null
-      min_ram_gb: 128
+      min_ram_gb: 64
       referencni: true
       zdroj: https://huggingface.co/jesdga/Muse-Glimmer-1.5-Basalt
       poznamka: "Soubor 17,98 GiB s vision a DFlash 2 drafterem (14,6 GiB vah na kartě); 1M kontext; video s FFmpeg."
@@ -362,7 +362,7 @@
       format: MLX safetensors (oQe 4bit)
       vahy_gb: null
       bpw: null
-      min_ram_gb: 128
+      min_ram_gb: 64
       referencni: true
       zdroj: https://omlx.ai/benchmarks/performance/csj0noxc
       poznamka: "oQ4e s DFlash; peak MLX ~23–25 GB; oQ4h/oQ5e alternativy."
@@ -411,7 +411,7 @@
       format: NVFP4 experti + MXFP8 část + Q8_0 projekce
       vahy_gb: 19.6
       bpw: null
-      min_ram_gb: 128
+      min_ram_gb: 64
       referencni: true
       zdroj: https://huggingface.co/jesdga/Inkling-2-Mini-Basalt
       poznamka: "19,6 GB; DSpark drafter, vision; 1M kontext; bez videa. Alternativa NVFP4-DQ8."
@@ -420,7 +420,7 @@
       format: MLX safetensors (oQe 4bit)
       vahy_gb: null
       bpw: null
-      min_ram_gb: 128
+      min_ram_gb: 64
       referencni: true
       zdroj: https://omlx.ai/benchmarks/performance/6esjo6oc
       poznamka: "oQ4e-mtp, Lightning MTP, vision; peak MLX ~18–25 GB."

@@ -37,8 +37,11 @@ nepatří. Zdůvodnění je ve [slovníku](/slovnik/software/vllm/) a v
 
 ## Co v tabulce měření není
 
-- **Dražší a větší stroje** — vyřazeny, web se drží malých 128GB boxů.
-- **Zařízení pod 128 GB** — vyřazena, nevejde se na ně Qwen3.8 Flash Next.
+- **Dražší a větší stroje** — vyřazeny, web se drží malých 64GB a 128GB boxů.
+- **Zařízení pod 64 GB** — vyřazena, nevejde se na ně žádný katalogový model.
+- **Qwen3.8 Flash Next a Mistral 5 Nano na 64 GB** — nevejdou se, zůstávají
+  jen na 128 GB; na 64 GB jsou ve [64 GB tieru](/zarizeni/64gb/) menší
+  modely (Qwen4, Qwen3.8-27B, Gemma 4, Muse Glimmer, Inkling 2 Mini).
 - **RTX Spark mini i notebook** — upstream Basalt nemá veřejný komunitní
   běh Qwen3.8 FN (mezera P0).
 - **Dlouhý kontext u většiny zařízení** — chybí 128k+ měření v jednotné

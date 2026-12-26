@@ -2,7 +2,7 @@
 
 *Vygenerováno z `data/chybi.yaml`. Neupravuj ručně — měň YAML a spusť `npm run chybi:zapis`.*
 
-**62 položek** · 13 otevreno · 2 hleda-se · 1 ceka-na-vas · 19 prubezne · 27 hotovo · 6 markerů [DOPLNIT] na 5 stránkách.
+**64 položek** · 15 otevreno · 2 hleda-se · 1 ceka-na-vas · 19 prubezne · 27 hotovo · 6 markerů [DOPLNIT] na 5 stránkách.
 
 ## Souhrn podle dávek
 
@@ -18,6 +18,7 @@
 | 8 | Abliterace a bezpečnost | 3 |
 | 9 | Zkušenosti a recenze | 1 |
 | 10 | Referenční enginy a multi-modelový katalog | 6 |
+| 11 | 64 GB tier | 2 |
 
 ## Dávka 1 — Generování: rychlosti, licence a slovník
 
@@ -195,6 +196,18 @@
 - **B10-04** — Chybí nezávislé nebo výrobcem potvrzené měření Halogenu 0.24.2 na Gorgon Halo 192 GB; k dispozici je jen Petronella s 0.20.7. *Hledat:* Gorgon Halo 495 halogen 0.24, Minisforum MS-S1 MAX
 - **B10-06** — Přidány jsou Gemma 4 26B A4B, Mistral 5 Nano, Muse Glimmer 1.5 30B a Inkling 2 Mini. Zbývají další modely podporované referenčními enginy: GLM-5.3-Flash, DeepSeek V4.1 Flash, MiniMax M3 a případné varianty (Gemma 4 31B/12B, Mistral 5 NemoChonk Flash). *Hledat:* Basalt docs/models, oMLX releases, Halogen README
 - **B10-07** — Chybí Basalt GB10 komunitní běh pro Gemma 4 26B A4B na DGX Sparku a novější měření Gemma 4 na oMLX 0.8.9 (na 128 GB je jen starší 12-08 session). Mistral 5 Nano už má RTX Spark notebook běh Basaltu 0.9.0; Muse Glimmer a Inkling 2 Mini mají nové oMLX 0.8.9 session. Chybí 0.11 běhy na RTX Sparku pro ostatní nové modely. *Hledat:* basalt docs/community/runs, omlx.ai/benchmarks/performance, jacar.es
+
+## Dávka 11 — 64 GB tier
+
+*Doplnit měření menších modelů na 64GB konfiguracích RTX Sparku, Strix Halu a MacBooku Pro a ověřit oMLX 0.8.9 pro Gemma 4.*
+
+| ID | Co chybí | Priorita | Stav | Stránky |
+|---|---|---|---|---|
+| B11-01 | 64 GB tier: Basalt na RTX Sparku 64 GB a Halogen na Strix Halu 64 GB | P1 | otevreno | /zarizeni/64gb/<br>/zarizeni/rtx-spark-mini/<br>/zarizeni/rtx-spark-notebook/<br>/zarizeni/strix-halo/<br>/modely/qwen4-35b-a3b/<br>/modely/qwen3-8-27b/<br>/modely/gemma-4-26b-a4b/<br>/modely/muse-glimmer-1-5-30b/<br>/modely/inkling-2-mini/ |
+| B11-02 | 64 GB tier: MacBook Pro 64 GB a Gemma 4 na oMLX 0.8.9 | P2 | otevreno | /zarizeni/64gb/<br>/modely/gemma-4-26b-a4b/<br>/modely/qwen4-35b-a3b/<br>/modely/qwen3-8-27b/<br>/modely/muse-glimmer-1-5-30b/<br>/modely/inkling-2-mini/ |
+
+- **B11-01** — Chybi verejna mereni na 64GB konfiguraci: Basalt (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B, Inkling 2 Mini) na RTX Spark mini/notebooku 64 GB a Halogen (Qwen4-35B-A3B ht4, Qwen3.8-27B ht4) na Strix Halu 64 GB; overit i UMA carve-out a nizsi KV pool. oMLX 64 GB mereni existuji. *Hledat:* basalt community runs 64GB RTX Spark; halogen-flash-server performance 64GB Strix Halo; omlx benchmarks 64GB
+- **B11-02** — Chybi vlastni mereni MacBook Pro 16 M5 Max 64 GB (jen orientacne z Mac Studia 64 GB, stejny cip) a oMLX 0.8.9 mereni Gemma 4 26B A4B na 128 GB/64 GB (64 GB session je zatim jen 0.8.6rc2). *Hledat:* omlx.ai/benchmarks/performance 0.8.9 Gemma 4 26B A4B 128 GB 64 GB; MacBook Pro M5 Max 64 GB benchmark
 
 ## Markery [DOPLNIT] podle stránek
 

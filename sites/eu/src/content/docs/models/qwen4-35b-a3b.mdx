@@ -1,13 +1,13 @@
 ---
-title: "Qwen4-35B-A3B on 128 GB: the fast MoE"
-description: "Qwen4-35B-A3B: 35B MoE with 3B active parameters, vision and 1M context. Supported by Basalt, Halogen and oMLX on 128GB devices, with ample memory headroom."
+title: "Qwen4-35B-A3B on 64 GB and 128 GB: the fast MoE"
+description: "Qwen4-35B-A3B: 35B MoE with 3B active parameters, vision and 1M context. Supported by Basalt, Halogen and oMLX on 64 GB and 128 GB devices, with ample memory headroom."
 last_verified: 2026-12-26
 ---
 
 **Qwen4-35B-A3B** is the fast MoE model in the first wave of the
 catalogue. With **35 billion parameters in total and about 3 billion
-active per token**, it fits on a 128GB machine with a large memory
-reserve, leaving room for long context and concurrent sessions.
+active per token**, it fits on a 64 GB or 128 GB machine with a large
+memory reserve, leaving room for long context and concurrent sessions.
 
 > **These are borrowed data, not our measurements.** Specifications
 > come from the model card and engine documentation; speeds come from
@@ -37,14 +37,15 @@ Every platform has one reference engine. Other engines (vLLM,
 llama.cpp, Ollama, LM Studio, SGLang, TensorFold and forks) are not the
 reference route on this site.
 
-| Engine | Platform | Support | Pack | Weights / memory | Minimum version |
-|---|---|---|---|---|---|
-| [Basalt](/engines/basalt/) | NVIDIA | yes | `Qwen4-35B-A3B-NVFP4` | about 20 GB | 0.7.0 (verified 0.11.0) |
-| [Halogen](/engines/halogen/) | AMD gfx1151, native Linux | yes | `qwen4-35b-a3b-ht4.hgn` (4-bit), `ht5` (5-bit) | ht4 18.4 GB; ht5 23.4 GB | 0.22.0; ht5 and its drafter from 0.24.0; vision from 0.22.2 |
-| [oMLX](/engines/omlx/) | Apple Silicon, macOS 15+ | yes | `Qwen4-35B-A3B-oQ4e-mtp` | about 30 GB weights; peak MLX ~22–40 GB by context (about 36 GB at 32k) | 0.8.5 (verified 0.8.9) |
+| Engine | Platform | Support | Pack | Weights / memory | Minimum device | Minimum version |
+|---|---|---|---|---|---|---|
+| [Basalt](/engines/basalt/) | NVIDIA | yes | `Qwen4-35B-A3B-NVFP4` | about 20 GB | 64 GB | 0.7.0 (verified 0.11.0) |
+| [Halogen](/engines/halogen/) | AMD gfx1151, native Linux | yes | `qwen4-35b-a3b-ht4.hgn` (4-bit), `ht5` (5-bit) | ht4 18.4 GB; ht5 23.4 GB | 64 GB (ht4) | 0.22.0; ht5 and its drafter from 0.24.0; vision from 0.22.2 |
+| [oMLX](/engines/omlx/) | Apple Silicon, macOS 15+ | yes | `Qwen4-35B-A3B-oQ4e-mtp` | about 30 GB weights; peak MLX ~22–40 GB by context (about 36 GB at 32k) | 64 GB | 0.8.5 (verified 0.8.9) |
 
-All three engines support it; the fit on 128 GB has plenty of room
-compared with Qwen3.8 Flash Next. Basalt uses an NVFP4 `.basalt` pack
+All three engines support it; the fit on 64 GB and 128 GB has plenty of
+room compared with Qwen3.8 Flash Next. On 64 GB the oMLX pack peaks at
+22.3 GB in the measured 4K session. Basalt uses an NVFP4 `.basalt` pack
 with MTP/DFlash drafters (two drafters), vision and 1M context. Halogen
 ships `ht4` as the default and `ht5` as the closer-to-original 5-bit
 checkpoint (KL 0.035, top-1 92.3 %) with its own drafter; the 1M
@@ -53,8 +54,8 @@ and 1M context; `oQ6e`/`oQ8` are alternatives.
 
 ## What it can do
 
-- **Fast daily chat and coding** on one 128GB machine, with a memory
-  headroom that leaves plenty for long context.
+- **Fast daily chat and coding** on one 64 GB or 128 GB machine, with
+  memory headroom that leaves room for long context.
 - **Vision:** text and images.
 - **Long context:** up to 1M tokens natively; use 128K as the working
   setting.
@@ -102,6 +103,16 @@ benchmarks and licence terms.
 These are public engine or community numbers, not our tests. Speeds
 are tied to the engine version and pack.
 
+## On 64 GB
+
+Qwen4-35B-A3B fits on the [64 GB devices](/devices/64gb/): the Basalt
+NVFP4 pack is about 20 GB and Halogen `ht4` 18.4 GB, so both fit by pack
+size. On **oMLX, M5 Max 40c / 64 GB, 0.8.9**, the 4K session measured
+**124.7 tok/s decode**, prefill **4,194 tok/s** and peak MLX **22.3 GB**.
+Basalt on RTX Spark 64 GB and Halogen on Strix Halo 64 GB have no public
+measurements yet. Qwen3.8 Flash Next and Mistral 5 Nano do not fit on
+64 GB.
+
 ## Where it pays off, and where it does not
 
 - **Best for:** users who want the fastest model in the first wave and
@@ -131,6 +142,7 @@ are tied to the engine version and pack.
 - [Halogen — performance](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
 - [oMLX - Qwen4-35B-A3B benchmark](https://omlx.ai/benchmarks/performance/egdoz225)
 - [oMLX - Qwen4-35B-A3B 16K DFlash session (0.8.9, 26 Dec 2026)](https://omlx.ai/benchmarks/performance/zwh0fi7s)
+- [oMLX - Qwen4-35B-A3B 64 GB session (0.8.9)](https://omlx.ai/benchmarks/performance/p21yw112)
 - [oMLX - Qwen4-35B-A3B 64K session (0.8.9, 25 Dec 2026)](https://omlx.ai/benchmarks/performance/jqcipxfb)
 - [oMLX - repository](https://github.com/jundot/omlx)
 - [Jacar - Apple Silicon local LLM benchmarks (16 December 2026)](https://jacar.es/en/local-llm-benchmarks-apple-silicon/)

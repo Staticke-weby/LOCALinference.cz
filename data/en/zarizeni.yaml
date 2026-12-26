@@ -58,3 +58,38 @@
     - Only 6.7 percent more bandwidth than Strix Halo
     - Huge models are slow and worse at Q2
     - 6,199-7,499 USD
+
+- id: mac-studio-64
+  verdict: "64 GB of unified memory on an M5 Max with MLX. Smaller models fit comfortably; Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB."
+  for_who: "One or two people who want a quiet desktop for Qwen4, Qwen3.8-27B, Gemma 4, Muse Glimmer or Inkling 2 Mini."
+  not_for: "Anyone who needs Qwen3.8 Flash Next or Mistral 5 Nano on the machine, or CUDA."
+  strengths: ["64 GB unified memory at a much lower price than 128 GB", "Qwen4, Qwen3.8-27B, Gemma 4, Muse Glimmer and Inkling 2 Mini fit", "Quiet and power-efficient"]
+  weaknesses: ["Qwen3.8 Flash Next and Mistral 5 Nano do not fit", "No CUDA", "macOS only"]
+
+- id: macbook-pro-64
+  verdict: "64 GB of unified memory in a MacBook Pro 16. Same M5 Max 40-core chip as the Mac Studio 64 GB; smaller models fit, the two largest models do not."
+  for_who: "People who travel and want the smaller catalogue models locally on macOS."
+  not_for: "Runs that need Qwen3.8 Flash Next or Mistral 5 Nano; sustained server duty."
+  strengths: ["64 GB unified memory in a laptop", "Same M5 Max 40-core chip as the Mac Studio 64 GB", "oMLX and MLX on the road"]
+  weaknesses: ["Qwen3.8 Flash Next and Mistral 5 Nano do not fit", "Thermal throttling under sustained load", "The only 64 GB Alza.cz listing has 8 TB SSD and is expensive"]
+
+- id: rtx-spark-mini-64
+  verdict: "A 64 GB Windows 11 Arm64 RTX Spark desktop with Basalt. Smaller models fit; Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB."
+  for_who: "Buyers who want one Windows desktop for Qwen4, Qwen3.8-27B, Gemma 4, Muse Glimmer or Inkling 2 Mini."
+  not_for: "Anyone who needs Qwen3.8 Flash Next or Mistral 5 Nano locally, or verified 64 GB Basalt runs."
+  strengths: ["64 GB unified memory with Windows 11 and CUDA", "Same N1X chip as the 128 GB RTX Spark mini", "Qwen4, Qwen3.8-27B, Gemma 4, Muse Glimmer and Inkling 2 Mini fit"]
+  weaknesses: ["Qwen3.8 Flash Next and Mistral 5 Nano do not fit", "Windows on Arm; little public 64 GB measurement data", "No NVLink-C2C clustering"]
+
+- id: rtx-spark-notebook-64
+  verdict: "64 GB of unified memory and CUDA in an RTX Spark notebook. Smaller models fit; the two largest models need 128 GB."
+  for_who: "People who want Qwen4, Qwen3.8-27B, Gemma 4, Muse Glimmer or Inkling 2 Mini on the road with CUDA."
+  not_for: "Runs that need Qwen3.8 Flash Next or Mistral 5 Nano; long sustained load."
+  strengths: ["64 GB unified memory in a laptop", "Same N1X chip as the 128 GB RTX Spark notebook", "Basalt and CUDA"]
+  weaknesses: ["Qwen3.8 Flash Next and Mistral 5 Nano do not fit", "Windows on Arm; little public 64 GB measurement data", "Thermal limits and price"]
+
+- id: strix-halo-64
+  verdict: "The cheapest 64 GB unified-memory route for Qwen4 and Qwen3.8-27B with Halogen on native Linux. Qwen3.8 Flash Next and Mistral 5 Nano do not fit."
+  for_who: "A single user or small team comfortable with native Linux and Halogen who wants the smaller models on a budget."
+  not_for: "Anyone who needs Qwen3.8 Flash Next, Mistral 5 Nano, Windows or verified 64 GB Halogen measurements."
+  strengths: ["Lowest 64 GB unified-memory price", "Qwen4-35B-A3B and Qwen3.8-27B fit with reference packs", "Halogen on native Linux (gfx1151)"]
+  weaknesses: ["Qwen3.8 Flash Next (62.1 GiB weights) and Mistral 5 Nano do not fit", "Halogen is native Linux only and has no published 64 GB measurements", "No verified Czech price; USD conversion is an estimate"]

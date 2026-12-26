@@ -1,13 +1,13 @@
 ---
-title: "Gemma 4 26B A4B on 128 GB: compact MoE with vision"
-description: "Gemma 4 26B A4B: 25.2B MoE with 3.8B active parameters, vision and 262K context. Supported by Basalt and oMLX on 128 GB devices; Halogen has no support."
+title: "Gemma 4 26B A4B on 64 GB and 128 GB: compact MoE with vision"
+description: "Gemma 4 26B A4B: 25.2B MoE with 3.8B active parameters, vision and 262K context. Supported by Basalt and oMLX on 64 GB and 128 GB devices; Halogen has no support."
 last_verified: 2026-12-26
 ---
 
 **Gemma 4 26B A4B** is a compact sparse model from Google DeepMind.
 With **25.2 billion parameters in total and 3.8 billion active per
-token** (the nominal 26B A4B name), it fits on a 128 GB machine with a
-small memory footprint and a 262K context window.
+token** (the nominal 26B A4B name), it fits on a 64 GB or 128 GB machine
+with a small memory footprint and a 262K context window.
 
 > **These are borrowed data, not our measurements.** Specifications
 > come from the model card and engine documentation; speeds come from
@@ -36,11 +36,11 @@ Every platform has one reference engine. Other engines (vLLM,
 llama.cpp, Ollama, LM Studio, SGLang, TensorFold and forks) are not the
 reference route on this site.
 
-| Engine | Platform | Support | Pack | Weights / memory | Minimum version |
-|---|---|---|---|---|---|
-| [Basalt](/engines/basalt/) | NVIDIA | yes | `Gemma-4-26B-A4B-it-NVFP4-F8` | 17.2 GiB with vision (16.0 without) | 0.6.0 |
-| [Halogen](/engines/halogen/) | AMD gfx1151, native Linux | no | — | — | — |
-| [oMLX](/engines/omlx/) | Apple Silicon, macOS 15+ | yes | `gemma-4-26B-A4B-it-oQ4e-mtp` | peak MLX about 17–23 GB by context | 0.7.0 |
+| Engine | Platform | Support | Pack | Weights / memory | Minimum device | Minimum version |
+|---|---|---|---|---|---|---|
+| [Basalt](/engines/basalt/) | NVIDIA | yes | `Gemma-4-26B-A4B-it-NVFP4-F8` | 17.2 GiB with vision (16.0 without) | 64 GB | 0.6.0 |
+| [Halogen](/engines/halogen/) | AMD gfx1151, native Linux | no | — | — | — | — |
+| [oMLX](/engines/omlx/) | Apple Silicon, macOS 15+ | yes | `gemma-4-26B-A4B-it-oQ4e-mtp` | peak MLX about 17–23 GB by context | 64 GB | 0.7.0 |
 
 Basalt uses an NVFP4 pack with FP8 projections, an assistant drafter in
 the pack, vision via `--vision dynamic` and 262K context. oMLX ships
@@ -49,8 +49,8 @@ Gemma 4 at all.
 
 ## What it can do
 
-- **Drafting, chat and code** on one 128 GB machine with a small memory
-  reserve compared with larger MoE models.
+- **Drafting, chat and code** on one 64 GB or 128 GB machine with a
+  small memory reserve compared with larger MoE models.
 - **Vision:** text and images on both reference engines.
 - **Long context:** up to 262K tokens natively; use 128K as the working
   setting.
@@ -65,6 +65,7 @@ benchmarks and licence terms.
 
 | Engine / device | Pack | Context | Decode | Prefill | Source |
 |---|---|---|---|---|---|
+| oMLX 0.8.6rc2 / M5 Max 40c, 64 GB | `oQ4e-mtp` | 4K | 133.4 tok/s | — | [oMLX](https://omlx.ai/benchmarks/performance/ahvgrhke) |
 | oMLX 0.7.0 / M5 Max 40c, 128 GB | `oQ4e-mtp` | 16K | 107.3 tok/s | 3,315 tok/s (TTFT 4.94 s) | [oMLX](https://omlx.ai/benchmarks/performance/2by9aqnc) |
 | oMLX 0.7.0 / M5 Max 40c, 128 GB | `oQ4e-mtp` | 8K / 32K / 64K / 128K | 117.7 / 86.2 / 68.5 / 35.7 tok/s | — | [oMLX](https://omlx.ai/benchmarks/performance/2by9aqnc) |
 | oMLX 0.8.6rc2 / Apple Silicon | `oQ4e-mtp` | — | 141.0 tok/s | — | [Jacar](https://jacar.es/en/local-llm-benchmarks-apple-silicon/) |
@@ -82,6 +83,16 @@ benchmarks and licence terms.
 
 These are public engine or community numbers, not our tests. Speeds
 are tied to the engine version and pack.
+
+## On 64 GB
+
+Gemma 4 26B A4B fits on the [64 GB devices](/devices/64gb/): the Basalt
+NVFP4-F8 pack is 17.2 GiB with vision and the oMLX pack peaks at 17.6 GB
+at 4K. On **oMLX 0.8.6rc2, M5 Max 40c / 64 GB**, the 4K session measured
+**133.4 tok/s decode** and peak MLX **17.6 GB**. Basalt on RTX Spark
+64 GB has no public measurement yet, Halogen does not support the model,
+and an oMLX 0.8.9 session is still missing. Qwen3.8 Flash Next and
+Mistral 5 Nano do not fit on 64 GB.
 
 ## Where it pays off, and where it does not
 
@@ -108,5 +119,6 @@ are tied to the engine version and pack.
 - [Gemma 4 26B A4B — model card](https://huggingface.co/google/gemma-4-26B-A4B-it)
 - [Basalt — Gemma 4 docs](https://github.com/jesdga95/basalt/blob/main/docs/models/gemma4.md)
 - [oMLX — Gemma 4 26B A4B benchmark](https://omlx.ai/benchmarks/performance/2by9aqnc)
+- [oMLX — Gemma 4 26B A4B 64 GB session (0.8.6rc2)](https://omlx.ai/benchmarks/performance/ahvgrhke)
 - [Jacar — Apple Silicon local LLM benchmarks](https://jacar.es/en/local-llm-benchmarks-apple-silicon/)
 - [oMLX — repository](https://github.com/jundot/omlx)

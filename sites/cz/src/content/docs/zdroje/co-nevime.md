@@ -1,6 +1,6 @@
 ---
 title: "Co nevíme: mezery v datech o lokální AI"
-description: "Veřejný seznam toho, co u lokálních modelů a referenčních enginů chybí: Basalt 0.11 na DGX Spark, RTX Spark bez měření, Halogen 0.24.2, oMLX referenční balík."
+description: "Veřejný seznam toho, co u lokálních modelů a referenčních enginů chybí: Basalt 0.11 na DGX Spark, RTX Spark bez měření, Halogen 0.24.2, oMLX referenční balík a 64GB tier."
 last_verified: 2026-12-26
 sidebar:
   order: 2
@@ -29,6 +29,23 @@ Interní registr všech mezer je v `data/chybi.yaml`; níže je jeho veřejný v
 | **oMLX 0.8.9 na M5 Max 128 GB** | základní matice pro Qwen3.8 FN, Qwen4 a Qwen3.8-27B je doplněná; chybí Gemma 4 26B A4B a širší TTFT/souběžnostní matice | bez zvoleného balíku se čísla hýbou 60–113 tok/s; jednotlivé session mají různé zrychlení | střední |
 | **Další modely** | Gemma 4 26B A4B (Basalt GB10, oMLX 0.8.9); zbývající kandidáti GLM-5.3-Flash, DeepSeek V4.1 Flash, MiniMax M3 | katalog je multi-modelový, Halogen z těchto modelů nepodporuje žádný | střední |
 | **TTFT / souběžnost / 128k** | jednotná matice pro Basalt, Halogen, oMLX | Pondhouse přidal 4 a 8 uživatelů a 131k prefill u Halogenu, chybí ale decode @128k a agregát při 4+ streamech v jednotné konfiguraci | střední |
+| **64 GB tier** | Basalt na RTX Sparku 64 GB, Halogen na Strix Halu 64 GB a vlastní měření MacBook Pro 64 GB | 64 GB je jen pro pět menších modelů (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B, Inkling 2 Mini); Qwen3.8 Flash Next a Mistral 5 Nano zůstávají na 128 GB | vysoká |
+
+### Co chybí na 64 GB
+
+**64 GB tier** ([64 GB zařízení](/zarizeni/64gb/)) je jen pro pět
+menších modelů; Qwen3.8 Flash Next a Mistral 5 Nano zůstávají na
+**128 GB**. Měření na 64 GB jsou zatím jen komunitní oMLX session na
+M5 Max 40c, chybí:
+
+- **Basalt na RTX Sparku 64 GB** (mini i notebook) — žádný veřejný
+  upstream běh.
+- **Halogen na Strix Halu 64 GB** (GMKtec EVO-X2) — výrobce měřil na
+  128GB strojích.
+- **Vlastní měření MacBook Pro 64 GB** — v notebooku s throttlingem
+  nejsou čísla pro 64GB konfiguraci.
+- **oMLX 0.8.9 u Gemma 4 26B A4B** — existuje jen session 0.8.6rc2 na
+  64 GB; pro 0.8.9 číslo chybí.
 
 ## Hlavní mezery v datech o lokální AI
 

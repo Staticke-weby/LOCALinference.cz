@@ -63,16 +63,20 @@ tok/s. Podrobnosti v [RTX Spark mini](/zarizeni/rtx-spark-mini/).
 
 ## Dražší zařízení nezařazujeme
 
-Web se drží **malých 128GB boxů za dosažitelnou cenu**. Dražší a větší
-stroje do katalogu nepatří — pro víc uživatelů se škáluje počtem boxů,
-ne dražším strojem. Zařízení pod 128 GB nezařazujeme, protože na nich
-Qwen3.8 Flash Next neběží.
+Web se drží **malých 64GB a 128GB boxů za dosažitelnou cenu**. Dražší a
+větší stroje do katalogu nepatří — pro víc uživatelů se škáluje počtem
+boxů, ne dražším strojem. 64GB konfigurace zařazujeme jen pro menší
+modely katalogu (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse
+Glimmer 1.5 30B, Inkling 2 Mini); Qwen3.8 Flash Next a Mistral 5 Nano
+potřebují 128 GB. Podrobnosti jsou na stránce [64 GB zařízení](/zarizeni/64gb/).
 
-## Minimum pro lokální AI: 128 GB a Qwen3.8
+## Minimum pro lokální AI: 64 GB pro menší modely, 128 GB pro Qwen3.8
 
-**128 GB unified paměti** a **Qwen3.8 Flash Next**. Cokoli menšího
-nezvládne model v použitelné kvantizaci i s rozumným kontextem. Cokoli
-většího je o kompromisech, ne o magii.
+**Qwen3.8 Flash Next a Mistral 5 Nano potřebují 128 GB unified paměti.**
+Na **64 GB** funguje pět menších modelů katalogu s referenčními balíky
+a rozumným kontextem (měření na 64 GB jsou zatím hlavně oMLX); menší
+konfigurace do katalogu nebereme. Větší stroje než 128 GB jsou o
+kompromisech (delší kontext, víc souběžnosti), ne o magii.
 
 ## Než koupíte AI box: rozhodovací checklist
 

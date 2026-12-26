@@ -859,3 +859,19 @@
     - modely/muse-glimmer-1-5-30b
     - modely/inkling-2-mini
   zdroj: https://omlx.ai/benchmarks/performance
+
+- datum: 2026-12-26
+  typ: obsah
+  titulek: "64 GB tier: vybrana zařízení a menší modely"
+  co_se_zmenilo: "Katalog rozšířen o 64GB konfigurace vybraných zařízení (Mac Studio M5 Max 64 GB, MacBook Pro 16 M5 Max 64 GB, RTX Spark mini 64 GB, RTX Spark notebook 64 GB a GMKtec EVO-X2 64 GB) s cenami, zdroji a dostupnými oMLX 0.8.9 měřeními. Na 64 GB se vejdou Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B a Inkling 2 Mini; Qwen3.8 Flash Next a Mistral 5 Nano zůstávají jen na 128 GB. Doplňky jsou v samostatné stránce /zarizeni/64gb/ a v datech."
+  dotcene_stranky:
+    - zarizeni/64gb
+    - zarizeni/srovnani
+    - kde-koupit
+    - modely/qwen4-35b-a3b
+    - modely/qwen3-8-27b
+    - modely/gemma-4-26b-a4b
+    - modely/muse-glimmer-1-5-30b
+    - modely/inkling-2-mini
+    - zdroje/co-nevime
+  zdroj: https://omlx.ai/benchmarks/performance
