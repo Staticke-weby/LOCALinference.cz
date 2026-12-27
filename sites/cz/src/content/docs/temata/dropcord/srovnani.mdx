@@ -1,0 +1,153 @@
+---
+title: "Dropcord ve srovnání: port forwarding, veřejný tunel, VPN a LM Link"
+description: "Pět způsobů, jak se dostat k lokálnímu modelu na jiném počítači: co kdo vidí, kdo nese data, co potřebuje druhý člověk a kdy se hodí který."
+last_verified: 2026-12-27
+---
+
+Lokální model běží na jednom počítači, ale použít ho chcete z notebooku,
+z kanceláře nebo od kolegy. Způsobů je víc a každý se hodí k něčemu
+jinému. **Dropcord** je bezplatný open-source nástroj (licence MIT,
+verze 0.2.3 z 26. 12. 2026 pro Windows, macOS a Linux), který model
+zpřístupní jen pozvaným zařízením šifrovaně a bez otevírání portů.
+Tahle stránka ho srovnává s port forwardingem, veřejným tunelem, privátní
+sítí a LM Linkem podle oficiální dokumentace Dropcordu. Pro koho je: pro
+týmy a jednotlivce, kteří se rozhodují, jak se k modelu dostat, aniž by
+si otevřeli dveře do sítě.
+
+## Rychlá odpověď
+
+- **Každý způsob někomu vyhovuje.** Záleží na tom, komu model dáváte a
+  co kromě modelu potřebujete.
+- **Otevřený port bez přihlášení je riziko.** Mnoho lokálních enginů
+  nevyžaduje API klíč; kdokoli, kdo adresu najde, může použít vaši GPU.
+- **Dropcord** dá model jen zařízením, která pozvete. Druhá strana
+  nepotřebuje účet, jen aplikaci a váš odkaz.
+- **LM Studio na vašich vlastních zařízeních?** Zkuste nejdřív LM Link.
+- **Potřebujete vzdálenou plochu, soubory nebo domácí server?** Hodí se
+  privátní síť jako Tailscale.
+- **Stavíte veřejnou službu s přihlášením?** Tunel nebo server s
+  gateway.
+- **Telefon?** Dropcord nemá appku a neplánuje ji.
+
+## Pět způsobů v tabulce
+
+Tabulka vychází z oficiální stránky Compare, kde je Dropcord ověřoval v
+prosinci 2026; zde ji přebíráme k 26. 12. 2026. Produkty se mění, proto
+si před volbou ověřte aktuální stav u jejich výrobců.
+
+| Způsob | Co může kdo dosáhnout | Kdo nese data | Co potřebuje druhý člověk |
+|---|---|---|---|
+| **Port forwarding** | Váš engine, otevřený celému internetu, dokud nepřidáte přihlášení | Váš poskytovatel internetu. Šifrováno jen tehdy, když nastavíte HTTPS | Adresu |
+| **Veřejný tunel** (ngrok, Cloudflare Tunnel) | Veřejnou adresu. U ngroku je otevřená všem, dokud ji nezabezpečíte | Tunelovou firmu. ngrok ve výchozím stavu ukončuje HTTPS ve svém cloudu | Adresu a přihlášení, které nastavíte |
+| **Privátní síť** (Tailscale) | Počítač, který sdílíte, zúžený pravidly, která napíšete | Přímo, nebo přes server Tailscale, end-to-end šifrovaně | Účet u Tailscale a aplikaci |
+| **LM Link** (LM Studio) | Modely v LM Studiu napříč zařízeními, která vlastníte | End-to-end šifrovaně přes Tailscale | LM Studio nebo jeho serverovou verzi na každém zařízení |
+| **Dropcord** | Jeden načtený model, a to jen zařízením, která pozvete | Přímo, nebo přes relay, end-to-end šifrovaně. Relay může být váš vlastní | Aplikaci a váš odkaz |
+
+End-to-end šifrování znamená, že obsah chrání koncové počítače a
+prostředník ho nemůže přečíst. U Dropcordu relay (pomocný server, který
+strany spojí) vidí jen adresy, čas a objem dat, ne prompty ani odpovědi.
+
+## Proč je otevřený port bez přihlášení riziko
+
+Lokální enginy obvykle poslouchají jen na svém počítači. Ollama se
+váže na `127.0.0.1` a jeho lokální API nechce žádné heslo. To je doma v
+pořádku, ale na internetu ne: když přesměrujete port na routeru, kdokoli,
+kdo adresu najde, může vaši GPU používat, a někdy i spravovat modely.
+Podobně je to s veřejným tunelem bez přihlášení: adresa je veřejná a
+ochrana je jen to, co sami nastavíte. Mnoho domácích připojení navíc
+port vůbec přesměrovat neumí, protože poskytovatel sdílí jednu veřejnou
+adresu mezi více domácností.
+
+Dropcord to řeší obráceně: oba počítače se připojují ven k relay a pak
+se snaží spojit přímo. Engine zůstane zavřený, router měnit nemusíte a
+pozvaná zařízení dosáhnou jen na požadavky modelu. Správa modelů,
+nastavení enginu a soubory jsou mimo dosah a webové stránky v prohlížeči
+Dropcord odmítne. Víc k zabezpečení provozu najdete v tématech
+[Bezpečnost provozu](/temata/provoz/bezpecnost-provozu/) a
+[API server](/temata/provoz/api-server/).
+
+## Kdy zvolit jiný způsob
+
+- **LM Studio na všech vlastních zařízeních:** nejdřív vyzkoušejte LM
+  Link. Je zabudovaný v programu, který už máte.
+- **Potřebujete víc než model** (vzdálenou plochu, soubory, domácí
+  server): privátní síť jako Tailscale pokryje všechno najednou.
+- **Stavíte veřejnou službu:** chcete veřejnou adresu s pořádným
+  přihlášením, takže tunel nebo server s gateway.
+- **Potřebujete telefon:** Dropcord nemá telefonní aplikaci a neplánuje
+  ji. Druhá strana musí mít počítač.
+- **Chcete podrobnosti k jednotlivým nástrojům:** oficiální stránka
+  Compare odkazuje na samostatná srovnání Tailscale, ngroku a Cloudflare
+  Tunnel a LM Linku.
+
+## Kdy se hodí Dropcord
+
+Dropcord se hodí, když chcete model **půjčit člověku, ne otevřít mu
+síť**. Přítel nebo kolega nepotřebuje účet, vidí jen model, který jste
+načetli, a má denní limit, který mu můžete změnit během práce. Vy vidíte,
+kolik tokenů každé zařízení spotřebovalo. Je zdarma a jediný server,
+který je ve hře, si můžete provozovat sami.
+
+Hodí se i pro vlastní zařízení: notebook se připojí k modelu na domácím
+počítači, ať jste v obýváku, nebo na cestě. Bez port forwardingu, VPN a
+veřejné adresy. Když jste ve stejné síti, data jdou přímo mezi počítači
+a nikam neodcházejí. Na Windows je potřeba ověřit síť a firewall; co s
+tím, popisuje téma [Lokální AI na Windows 11](/temata/lokalni-ai-na-windows-11/).
+
+## Co Dropcord neřeší
+
+- **Není to vzdálená plocha ani VPN pro celou síť.** Pozvané zařízení
+  dosáhne jen na model, ne na soubory ani jiné služby.
+- **Majitel počítače s modelem vidí prompty.** Dropcord je neukládá, ale
+  kdo má přístup ke stroji, může je číst. Při přímém spojení navíc druhá
+  strana vidí vaši IP adresu, dokud nezapnete Hide my IP address.
+- **Neochrání před špatnou odpovědí agenta.** Kódovací agent otevírá
+  soubory a spouští příkazy, které model navrhne; připojujte ho jen k
+  lidem, kterým věříte.
+- **Nemá telefonní aplikaci** a není určený na sdílení účtu cloudové
+  služby ani na placené tokeny.
+- **Zatím bez nezávislého auditu.** Dropcord je mladý projekt; pokud
+  zpracováváte regulovaná data, berte to v úvahu.
+
+## Který stroj a kolik uživatelů
+
+Dropcord sám o výkonu nerozhoduje; záleží na modelu, enginu a počtu
+souběžných požadavků. Orientační přehledy máme v tématech
+[128GB unified paměť](/temata/128gb-unified-memory/),
+[Kolik uživatelů zvládne box](/vyber/kolik-uzivatelu/) a
+[Lokální AI pro firmy](/temata/lokalni-ai-pro-firmy/). Mezi hotová
+zařízení patří [Mac Studio](/zarizeni/mac-studio/), [Mac Studio 64 GB](/zarizeni/mac-studio-64/),
+[MacBook Pro](/zarizeni/macbook-pro/), [MacBook Pro 64 GB](/zarizeni/macbook-pro-64/),
+[Strix Halo](/zarizeni/strix-halo/), [Strix Halo 64 GB](/zarizeni/strix-halo-64/),
+[RTX Spark mini](/zarizeni/rtx-spark-mini/), [RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/),
+[RTX Spark notebook](/zarizeni/rtx-spark-notebook/), [RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/)
+a [DGX Spark](/zarizeni/dgx-spark/). Na 64 GB běží pět menších modelů
+katalogu, na 128 GB všech sedm včetně legacy Qwen3.8 Flash Next. Pro
+Windows je užitečný [WSL2](/slovnik/software/wsl2/), vysvětlení paměti
+najdete u [KV cache](/slovnik/pamet/kv-cache/). Jak data ověřujeme,
+popisuje [metodika](/o-webu/metodika/).
+
+## Kudy dál
+
+- [Dropcord](/temata/dropcord/) — rozcestník k nástroji.
+- [Jak Dropcord funguje](/temata/dropcord/jak-funguje/) — spojení, relay a klíče.
+- [Bezpečnost Dropcordu](/temata/dropcord/bezpecnost/) — kdo co vidí.
+- [Dropcord pro kódovací agenty](/temata/dropcord/pro-agenty/) — OpenCode, Codex, Claude Code.
+- [Dropcord pro tým a firmu](/temata/dropcord/tym/) — fronta, limity a vlastní relay.
+- [Bezpečná volba](/vyber/bezpecna-volba/) — kritéria výběru stroje.
+- [Kolik uživatelů zvládne box](/vyber/kolik-uzivatelu/) — kapacita a souběžnost.
+- [Srovnání zařízení](/zarizeni/srovnani/) — všechny boxy a notebooky na jednom místě.
+
+## Zdroje
+
+- [Dropcord — Compare: Five ways to reach a local LLM from elsewhere](https://dropcord.localinference.eu/compare/)
+- [Dropcord — Security: Why not just open the port?](https://dropcord.localinference.eu/security/)
+- [Dropcord — Your own devices](https://dropcord.localinference.eu/remote-access/)
+- [Dropcord — Share with friends](https://dropcord.localinference.eu/share-with-friends/)
+- [Dropcord — How the relay works](https://dropcord.localinference.eu/relay-server/)
+- [Dropcord — Self-hosted relay](https://dropcord.localinference.eu/self-hosted-relay/)
+- [Dropcord — Docs](https://dropcord.localinference.eu/docs/)
+- [Dropcord v0.2.3 na GitHubu (release, 26. 12. 2026)](https://github.com/LOCALinference-eu/Dropcord/releases/tag/v0.2.3)
+- [Dropcord na GitHubu — zdrojový kód a licence MIT](https://github.com/LOCALinference-eu/Dropcord)
+
+Srovnání vychází z oficiální dokumentace Dropcordu k 26. 12. 2026 a údaje byly ověřeny 27. 12. 2026. Věci se mohou měnit.

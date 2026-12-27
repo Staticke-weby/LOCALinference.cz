@@ -1,0 +1,174 @@
+---
+title: "Dropcord: what it is and when it helps"
+description: "Dropcord shares a model running on your computer with a laptop, a friend or a team over an encrypted connection: no account, no open ports and no telemetry. What it does, what to expect and where to go next."
+last_verified: 2026-12-27
+---
+
+Your model runs on your desktop, mini PC or server. You want to use it from a laptop on
+the road, lend it to a colleague or a friend, or point a coding agent at it. **Dropcord**
+connects those computers over the internet without an account, without open ports and
+without telemetry. The traffic is end-to-end encrypted, the program is open source under
+the MIT license, and the current version is **0.2.3**, released on 26 December 2026 for
+Windows 10 and newer, macOS 11 and newer and Linux.
+
+The makers call it an extension cord for AI models: you run the cord to another computer,
+and that computer uses the power socket you already have. Dropcord is a project of
+localinference.eu and lives on [GitHub](https://github.com/LOCALinference-eu/Dropcord).
+
+## Short answer
+
+- **What it does:** the computer with the model shares the model loaded right now; another
+  computer uses it as a local OpenAI-compatible API.
+- **What you do not need:** an account, a public IP address, a domain, a VPN or a forwarded
+  router port.
+- **How it is protected:** end-to-end encryption built on iroh and QUIC, a one-use invite
+  link per device, per-device limits and instant removal.
+- **What it is not:** a public tunnel, a VPN for your whole network or a chat application.
+- **Who it is for:** one person with several computers, a small team, a friend without a
+  GPU and coding agents.
+
+## What Dropcord does
+
+Install Dropcord on the computer that runs the model and on every computer that should use
+it. On the host, Dropcord looks for the engine already running there and shares the model
+it has loaded; nothing in the engine changes. On the other computer, you paste an invite
+link, Dropcord confirms whose model it is, and afterwards that device can use the model
+until you remove it.
+
+The second computer needs no graphics card and no engine of its own. Its apps talk to a
+local address on that computer, by default `http://127.0.0.1:11435/v1`, under the model
+name `auto`. Dropcord encrypts each request and delivers it to the computer with the
+model; the path is described in [How Dropcord works](/topics/dropcord/how-it-works/).
+
+| Item | State as of 27 December 2026 |
+|---|---|
+| Current version | 0.2.3 (26 December 2026) |
+| License | MIT, source code public on GitHub |
+| Platforms | Windows 10+, macOS 11+ (Apple and Intel), Ubuntu 22.04+, Debian 12+, Fedora, openSUSE, Linux server without a window |
+| Account | none |
+| Open ports | none; both sides connect outwards |
+| Encryption | end-to-end, iroh over QUIC |
+| Telemetry | none; checks the newest version number on start and once a day, can be turned off |
+| Price | free, including the relay server offered in the app |
+| Chat interface | none of its own; use OpenCode, OpenChamber, Codex, Claude Code or another OpenAI-compatible app |
+| Phone app | none, and none is planned |
+
+## Why it is not a public tunnel or port forwarding
+
+Many local engines listen only on their own computer and ask for no password. Ollama's
+local API, for example, needs no authentication. If you forward a router port or put a
+public tunnel in front of such an engine, anyone who finds the address can use your GPU
+and sometimes manage your models. Dropcord takes the opposite route: **the engine stays
+closed**.
+
+- **Access.** A tunnel exposes an address anyone can try. Dropcord accepts only devices
+  you invite, and access is tied to the key of that one device, not to a shared password.
+- **Scope.** A tunnel opens the whole HTTP server of the engine. Dropcord lets invited
+  devices send model requests only; managing models, engine settings and files are out of
+  reach, and requests that would make the engine open links to images or remote tools are
+  refused.
+- **Account and middleman.** Some tunnels and private networks require an account and
+  their servers handle more of the path. Dropcord needs no account, and the relay sees
+  only addresses, times and amounts of data, never the content. You can run your own relay.
+
+The full [comparison to port forwarding, tunnels, Tailscale and LM Link](/topics/dropcord/compare/)
+is on a separate page.
+
+## Who it is for, and who it is not for
+
+| Situation | Does Dropcord fit? |
+|---|---|
+| A powerful desktop at home, a laptop on the road | Yes, the main use case |
+| A colleague or friend without a powerful GPU | Yes: invite and per-device token limits |
+| A coding agent on the laptop, the model on the desktop | Yes: OpenCode, OpenChamber, Codex, Claude Code and other OpenAI-compatible apps |
+| A small team in the office and at home | Yes: one device and one limit per person |
+| A mini PC or server as a shared model | Yes, including a Linux server without a window |
+| You need remote desktop, files and the model together | A private network such as Tailscale fits better |
+| A public service with a login for anyone | A tunnel or a server with an API gateway fits better |
+| A phone as the client | No, there is no phone app and none is planned |
+| A larger company needing single sign-on and audit logs | Not in 0.2.3; see what is missing below |
+
+## What to expect, and what not to expect
+
+**You can expect:**
+
+- Using the model from another computer at home or away. In the same network the data goes
+  directly and never leaves the house; outside it the connection is direct when the
+  networks allow and goes through the relay otherwise.
+- One-click or one-command setup for OpenCode, OpenChamber, Codex and Claude Code, or a
+  base URL and the model name `auto` for any other app with an OpenAI-compatible provider.
+- Sharing with friends or colleagues with limits on tokens per day, requests per minute,
+  tokens per answer and requests at once. Usage counts by model and by device stay on your
+  computer for 90 days; Dropcord does not save the text.
+- Running your own relay on a small VPS, so no third party sees who connects.
+- No telemetry: Dropcord sends no statistics or crash reports, and the version check can
+  be switched off.
+
+**Do not expect:**
+
+- **A chat application.** Dropcord has no chat window of its own. Use OpenCode (it also
+  works for a plain chat), OpenChamber, Codex, Claude Code or another OpenAI-compatible app
+  and pick the shared model there.
+- **A phone app.** There is none, and the makers say none is planned; the other side has
+  to be a computer.
+- **Availability when the host is asleep or off.** Then the model is not available. When
+  the computer is back, the client reconnects by itself.
+- **Automatic model loading.** Dropcord shares only the model loaded in the engine and
+  never loads or switches models by itself. When the host loads another model, everyone
+  gets it under the same name `auto`.
+- **Verified support for every engine.** Dropcord has been tested only with Basalt so
+  far. It looks for Gufo, oMLX, llama.cpp, vLLM, LM Studio and Ollama too, but those
+  combinations are unconfirmed.
+- **Enterprise features.** Single sign-on, an audit log, a lock that allows only the
+  company relay and several GPU servers behind one address are missing in 0.2.3; the
+  makers suggest a gateway such as LiteLLM in front of a server engine such as vLLM if you
+  need them today.
+- **Shared cloud subscriptions.** Dropcord shares only a model running on your own
+  hardware, never tokens from a paid subscription.
+
+## Dropcord topic cluster
+
+This page is the hub. The other pages in the cluster go deeper:
+
+- [How Dropcord works](/topics/dropcord/how-it-works/): relay, direct connection,
+  end-to-end encryption, the local API and what happens on outages or model changes.
+- [Dropcord and security](/topics/dropcord/security/): who can see what, which protections
+  apply and what Dropcord does not protect.
+- [Dropcord for coding agents](/topics/dropcord/coding-agents/): OpenCode, OpenChamber,
+  Codex and Claude Code against a model on another computer.
+- [Dropcord for teams](/topics/dropcord/team/): limits, queues, usage counts and your own
+  relay.
+- [Dropcord compared](/topics/dropcord/compare/): port forwarding, tunnels, private
+  networks and LM Link.
+
+## Where next
+
+- [Engines](/engines/): Basalt for NVIDIA, Gufo for AMD and oMLX for Apple Silicon, the engines Dropcord shares a model from.
+- [Devices](/devices/): the turnkey 64 GB and 128 GB machines that can host the model.
+- [Guides](/guides/): first start on each platform and per-engine setup.
+- [API server](/topics/operations/api-server/): the classic way to expose a model on a network with a reverse proxy and authentication.
+- [Operational security](/topics/operations/security/): access, logs, backups and incident response for local AI.
+- [Local AI on Windows 11](/topics/local-ai-on-windows-11/): running the host on Windows.
+- [Local AI for business](/topics/local-ai-for-business/): when a company model pays off.
+- [128 GB unified memory](/topics/128gb-unified-memory/): why some models need 128 GB and others fit 64 GB.
+- [How many users one device can handle](/choosing/how-many-users/): concurrency and queueing on one box.
+- [Unified memory](/dictionary/memory/unified-memory/): why the host's memory decides which model it can run at all.
+- [Methodology](/about/methodology/): how we treat vendor claims and sources.
+- [What we do not know](/sources/what-we-dont-know/): open gaps in our data.
+
+## Sources
+
+All official Dropcord pages were verified on 27 December 2026.
+
+- [Dropcord homepage](https://dropcord.localinference.eu/): what Dropcord does, features, limits, supported systems and requirements.
+- [Download Dropcord](https://dropcord.localinference.eu/download/): version 0.2.3 of 26 December 2026, platforms, files, open source and checksums.
+- [Security](https://dropcord.localinference.eu/security/): who can read what, protections and what it does not protect.
+- [Your own devices](https://dropcord.localinference.eu/remote-access/): on the road and at home, sleeping, restarting, fixed IP and phone questions.
+- [Share with friends](https://dropcord.localinference.eu/share-with-friends/): invite links, limits, pausing and removing access.
+- [Coding agents](https://dropcord.localinference.eu/coding-agents/): OpenCode, OpenChamber, Codex, Claude Code, tested engines and the local base URL.
+- [Companies](https://dropcord.localinference.eu/team/): queues, usage counts, own relay and missing enterprise features.
+- [Compare](https://dropcord.localinference.eu/compare/): port forwarding, tunnels, Tailscale, LM Link and Dropcord compared.
+- [Connect apps](https://dropcord.localinference.eu/connect-apps/): base URL, model name `auto`, apps that work and what does not.
+- [Help](https://dropcord.localinference.eu/help/): setup, invite links, model changes, usage, automatic switching and updates.
+- [Guides](https://dropcord.localinference.eu/guides/): per-engine and per-app guides, including which engine has been tested.
+- [Dropcord on GitHub](https://github.com/LOCALinference-eu/Dropcord): source code and MIT license; [release 0.2.3](https://github.com/LOCALinference-eu/Dropcord/releases/tag/v0.2.3) lists what is new and the files for each system.

@@ -19,18 +19,18 @@ ale na prototyp, pozadí do hry nebo produktový náhled to dnes stačí.
 
 ## Co dnes jde
 
-- **Mesh s PBR** — barva, drsnost, kovovost; výstup GLB.
+- **Mesh s [PBR](/slovnik/software/pbr/)** — barva, drsnost, kovovost; výstup GLB.
 - **Více pohledů** — z několika fotek je model věrnější.
 - **Rozdělení na části** — některé modely umí samostatné komponenty.
 - **Retopologie** — hrubý mesh je potřeba zjednodušit pro hru.
 
 ## Co z toho poběží u nás
 
-Na DGX Spark a RTX Spark přes ComfyUI; veřejné číslo pro ně
-nemáme. Na **Strix Halo** trvá TRELLIS.2 při rozlišení 512 **116 s**
+Na [DGX Spark](/zarizeni/dgx-spark/) a [RTX Spark](/zarizeni/rtx-spark-notebook/) přes ComfyUI; veřejné číslo pro ně
+nemáme. Na **[Strix Halo](/zarizeni/strix-halo/)** trvá TRELLIS.2 při rozlišení 512 **116 s**
 a při 1024 **399 s** (Windows, ROCm, včetně textury a postprocessingu;
 [kroqueta-s](https://github.com/kroqueta-s/trellis-strix-halo)).
-Na **Macu** je to **5 min 13 s** celkem, z toho zhruba 3 min 20 s
+Na **[Macu](/zarizeni/mac-studio/)** je to **5 min 13 s** celkem, z toho zhruba 3 min 20 s
 generování a pečení textury (M4 Pro 24 GB, MPS;
 [trellis-mac](https://github.com/shivampkumar/trellis-mac)).
 
@@ -52,6 +52,11 @@ generování a pečení textury (M4 Pro 24 GB, MPS;
 ## Na kterých zařízeních to poběží
 
 <ZarizeniProGenerovani kategorie="3d" />
+
+3D generování nejde přes LLM engine; pro textové modely na stejném
+stroji viz referenční enginy [Basalt](/enginy/basalt/),
+[Gufo](/enginy/gufo/) a [oMLX](/enginy/omlx/) a příklad
+[Qwen3.8-27B](/modely/qwen3-8-27b/).
 
 ## Kudy dál
 

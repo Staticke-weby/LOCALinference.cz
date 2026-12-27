@@ -11,9 +11,9 @@ sidebar:
 
 import TabulkaMereni from '../../../components/TabulkaMereni.astro';
 
-**Souhrn:** Referenční cestou na Strix Halo 128 GB je **Gufo 0.45.0**
+**Souhrn:** Referenční cestou na [Strix Halo 128 GB](/zarizeni/strix-halo/) je **[Gufo 0.45.0](/enginy/gufo/)**
 (MIT, Linux + nativní Windows jako vývojový cíl). Referenční balík pro
-Qwen3.8 Flash Next (legacy) je **GGUF `UD-Q4_K_XL` + DFlash2 drafter**
+[Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) (legacy) je **[GGUF](/slovnik/software/gguf/) `UD-Q4_K_XL` + DFlash2 drafter**
 (MTP volitelný). Benchmark výrobce Gufa (24. 12. 2026, commit f1e62536,
 Strix Halo 128 GB, prompt 2 048 tokenů, 128 tokenů odpovědi, teplota 0,
 thinking off) dává **decode 51,4 tok/s** na mixu úloh @4K a **58,8 tok/s
@@ -73,7 +73,7 @@ kontext, drafter, teplota, verze).
 
 - **DFlash2 (referenční, výchozí):** malý drafter navrhuje bloky tokenů,
   model je ověřuje; greedy výstup je shodný s AR. `UD-Q4_K_XL` + DFlash2.
-- **MTP (volitelný):** `--speculative mtp`, `mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf`
+- **[MTP](/slovnik/software/mtp/) (volitelný):** `--speculative mtp`, `mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf`
   (~2,8 GB). V benchmarku 24. 12. 2026 byl na novém textu pro 1 uživatele
   o ~8 % rychlejší než DFlash2 a pro 4–8 uživatelů o 3–7 % rychlejší,
   pro 2 uživatele o 2 % pomalejší. Není referenční.
@@ -81,7 +81,7 @@ kontext, drafter, teplota, verze).
 - **Kontext:** nativně 262 144 tokenů; 1M je s `--enable-yarn` jiná
   konfigurace (opt-in), ne výchozí stav.
 - **Paměť:** UD-Q4_K_XL má ~111 GB vah, peak 86–91 GiB při 128K kontextu;
-  delší kontext a KV cache jdou nad tento peak.
+  delší kontext a [KV cache](/slovnik/pamet/kv-cache/) jdou nad tento peak.
 
 ## Kontrola roofline
 
@@ -142,7 +142,7 @@ souběžné streamy na starší 0.5.0).
   nezávislý lab LLMKube testoval starší 0.5.0 na Strix Halu (262K).
 - TTFT studeného promptu Gufo v benchmarku neuvádí; tabulka TTFT je
   výpočet z prefillu.
-- Chybí měření na 64 GB Strix Halu (GMKtec EVO-X2), kde se Qwen3.8 Flash
+- Chybí měření na [64 GB Strix Halu (GMKtec EVO-X2)](/zarizeni/strix-halo-64/), kde se Qwen3.8 Flash
   Next nevejde (peak 86–91 GiB) — čeká na měření ostatních modelů.
 - Benchmark neuvádí power limit ani spotřebu; různé stroje měly 123–125 GiB
   viditelné paměti (ROCm 7.2.3 / 10.1.0, různé kernely).
@@ -153,8 +153,15 @@ souběžné streamy na starší 0.5.0).
 - Nezávislý test Gufa 0.45.0 na Strix Halu i Gorgon Halu se stejnou
   konfigurací (UD-Q4_K_XL + DFlash2).
 - Měření TTFT a prefillu na stejném studeném promptu pro 8K, 32K a 128K.
-- Měření na 64 GB Strix Halu (Qwen4-35B-A3B, Qwen3.8-27B, Inkling 2 Mini).
+- Měření na 64 GB Strix Halu ([Qwen4-35B-A3B](/modely/qwen4-35b-a3b/), [Qwen3.8-27B](/modely/qwen3-8-27b/), [Inkling 2 Mini](/modely/inkling-2-mini/)).
 - Srovnání DFlash2 a MTP na stejné úloze a verzi.
+
+## Kudy dál
+
+- [Téma Qwen3.8 Flash Next](/temata/qwen3-8-flash-next/) — co model umí a kde jsou limity.
+- [Roofline](/rychlost/roofline/) — vzorec a kontrola stropu.
+- [Data a měření](/data/) — přehled všech měření podle zařízení a enginu.
+- [Registr zdrojů](/zdroje/zdroje/) — co sledujeme a jak často se to kontroluje.
 
 ## Zdroje
 

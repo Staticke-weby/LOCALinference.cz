@@ -1,0 +1,116 @@
+---
+title: "Dropcord compared: port forwarding, public tunnel, VPN and LM Link"
+description: "Five ways to reach a local LLM from another device: port forwarding, ngrok or Cloudflare Tunnel, Tailscale, LM Studio LM Link and Dropcord. What gets exposed, who carries the data and when to pick another way."
+last_verified: 2026-12-27
+---
+
+A model on a desktop or server is more useful when a laptop or another device can reach it. There are five common ways to do that, and each works for someone. [Dropcord](/topics/dropcord/) (version 0.2.3, released 26 December 2026, MIT licence) is one of them. This page summarises the comparison published in Dropcord's official documentation and checked in December 2026. It is not our own test of the options.
+
+Some terms first. **Port forwarding** tells your router to send incoming connections from the internet to one computer on the local network. A **public tunnel** is a service such as ngrok or Cloudflare Tunnel that gives your local computer a public address and passes traffic through the provider. A **private network** such as Tailscale puts your devices on a virtual network, so you reach them by identity rather than an open public port. **LM Link** is a feature of LM Studio, and **Dropcord** is the tool described on this site's [Dropcord pages](/topics/dropcord/how-it-works/).
+
+## Five ways at a glance
+
+| Way | What others can reach | Who carries the data | What the other person needs |
+|---|---|---|---|
+| **Port forwarding** | Your engine, open to the whole internet unless you add a login | Your internet provider. Encrypted only if you set up HTTPS | The address |
+| **Public tunnel** (ngrok, Cloudflare Tunnel) | A public address. With ngrok it is open to everyone unless you secure it | The tunnel company. ngrok ends HTTPS in its own cloud by default | The address and the login you set up |
+| **Private network** (Tailscale) | The computer you share, narrowed down by rules you write | Goes directly or through a Tailscale server, end-to-end encrypted | A Tailscale account and the app |
+| **LM Link** (LM Studio) | Models in LM Studio, across devices you own | End-to-end encrypted through Tailscale | LM Studio or its server version running on each device |
+| **Dropcord** | The one model you have loaded, only for devices you invited | Goes directly or through a relay, end-to-end encrypted. The relay can be your own | The app and your link |
+
+This is the comparison from Dropcord's official documentation as of 26 December 2026. Products change, so check the official pages for the current state.
+
+## Port forwarding
+
+You open a port on your router and point it at the engine running on your computer. Unless you add authentication, the engine is open to the whole internet. The data is encrypted only if you set up HTTPS yourself, and your internet provider carries it.
+
+There are two practical problems. Many engines ask for no password, so anyone who finds the address can use your GPU. And many home connections cannot forward a port at all, because the provider shares one public address among several homes.
+
+## Public tunnel
+
+A tunnel gives your local engine a public address through a third-party service. Remote access becomes easy, but the tunnel company carries the data, and with ngrok the address is open to everyone unless you secure it; ngrok also ends HTTPS in its own cloud by default. You need to set up a login yourself, and the other person needs the address and that login.
+
+## Private network
+
+A private network such as Tailscale connects your devices as if they were on one network. It narrows what can be reached to the computer you share, with rules you write. Traffic goes directly or through a Tailscale server, end-to-end encrypted. The other person needs a Tailscale account and the app.
+
+This is the right layer when you need more than one model: remote desktop, files or a home server. It secures all of that at once.
+
+## LM Link
+
+LM Link connects models in LM Studio across devices you own. The connection is end-to-end encrypted through Tailscale, and each device needs LM Studio or its server version running. It is the natural choice when LM Studio is already your program on every device you want to connect.
+
+## Dropcord
+
+Dropcord exposes one loaded model to devices you invite. The other person needs the app and an invite link, not an account or an API key. Data goes directly between the two computers when their networks allow it, otherwise through a relay, end-to-end encrypted. You can run that relay yourself, or use the free public relay.
+
+Invited devices reach only the model requests: they cannot load another model, change the engine or open files on the computer with the model. You see how many tokens each device used and can change daily limits while the other person works. Dropcord is free and open source.
+
+## Why an open port without authentication is risky
+
+Many local engines ask for no password. Ollama, for example, binds to `127.0.0.1` and its local API needs no authentication. That is fine on one computer and dangerous behind a forwarded port or a public tunnel without a login: anyone who finds the address can use your GPU and sometimes manage your models. Encryption does not fix missing authentication either; without HTTPS the data also travels unprotected.
+
+Dropcord answers this differently. Both computers connect outwards, so the router needs no changes and the engine stays closed to the internet. A relay server helps them find each other, then they connect directly if the networks allow it, or send already encrypted data through the relay if they do not.
+
+## How Dropcord carries the data
+
+- **No open ports.** Provider and client connect outwards to the relay on TCP 443, the port ordinary secure websites use. UDP is used only for direct connections.
+- **Direct when possible.** In the same network data goes between the computers and never reaches the internet. Across networks it goes directly if the networks allow it; otherwise through the relay.
+- **Encrypted end to end.** The computers verify each other by their keys and encrypt the traffic. The relay forwards data it cannot read or change. The app shows which path is in use and its latency in milliseconds.
+- **What the relay sees.** IP addresses of both sides, device keys, when they connect and how much data passes. It never sees prompts, answers, files, the model name or the invite link.
+- **Local address only.** Apps on the client computer use `http://127.0.0.1:11435/v1`. That address works only on that computer; browser pages are refused. A direct connection reveals IP addresses to the other side, unless **Hide my IP address** sends everything through the relay.
+- **Relay choice.** The free public relay is run by localinference.eu in Germany. After 1 GB in 24 hours from one address it slows that address to 50 kB/s. Your own relay takes a small Linux VPS with Docker, a domain and a TLS certificate, and has no default daily limit. The test server used about 12 MB of memory.
+
+## When to pick something else
+
+Dropcord's official comparison is explicit that another option may be better:
+
+- **You use LM Studio on all your own devices:** try LM Link first. It is built into the program you already have.
+- **You need more than the model:** remote desktop, files, a home server. A private network such as Tailscale covers all of it at once.
+- **You are building a public service:** you want a public address with a proper login, so use a tunnel or a server with a gateway.
+- **You need the details:** Dropcord's official pages cover Tailscale, ngrok and Cloudflare Tunnel, and LM Link separately.
+- **You need a phone:** Dropcord has no phone app and none is planned. The other device has to be a computer.
+
+## When Dropcord fits better
+
+Dropcord fits when you want to give the model to a person, not open your network to them. The friend or colleague needs no account, sees only the model you have loaded and has a daily limit you can change while they work. You get token counts per device, and you can run the only server involved yourself.
+
+The model still runs on a machine from our catalogue. On Apple Silicon that means the [Mac Studio](/devices/mac-studio/), [Mac Studio 64 GB](/devices/mac-studio-64/), [MacBook Pro](/devices/macbook-pro/) or [MacBook Pro 64 GB](/devices/macbook-pro-64/); on NVIDIA the [DGX Spark](/devices/dgx-spark/), [RTX Spark mini](/devices/rtx-spark-mini/), [RTX Spark mini 64 GB](/devices/rtx-spark-mini-64/), [RTX Spark notebook](/devices/rtx-spark-notebook/) or [RTX Spark notebook 64 GB](/devices/rtx-spark-notebook-64/); on AMD the [Strix Halo](/devices/strix-halo/) and [GMKtec EVO-X2 64 GB](/devices/strix-halo-64/), or the larger [Gorgon Halo](/devices/gorgon-halo/). Compare memory and bandwidth on the [device comparison](/devices/compare/). For Windows 11 hosts see [Local AI on Windows 11](/topics/local-ai-on-windows-11/) and the [WSL2](/dictionary/software/wsl2/) entry; context and KV cache sizes are explained under [KV cache](/dictionary/memory/kv-cache/).
+
+Practical guides show when each fit matters: [coding agents from a laptop](/topics/dropcord/coding-agents/) and [Dropcord for a team](/topics/dropcord/team/).
+
+## Limits of this comparison
+
+- It is a summary of Dropcord's official comparison, not an independent benchmark. Dropcord is one of the options compared, so treat it as the vendor's own account and check the linked documentation for current details.
+- Dropcord is not a remote desktop, VPN or file server. It shares one loaded model with invited devices.
+- It has no accounts for colleagues, no SSO, no audit log and no phone app. Its own page lists these as gaps for larger companies.
+- Whoever runs the computer with the model can read prompts. Dropcord is young and has not been independently audited. See our [operations security](/topics/operations/security/) and [Dropcord security](/topics/dropcord/security/) pages before sending sensitive data.
+
+## Where next
+
+- [Operations security](/topics/operations/security/) - access, data and incidents.
+- [API server](/topics/operations/api-server/) - TLS, authentication and limits.
+- [Local AI on Windows 11](/topics/local-ai-on-windows-11/) - Windows hosts and WSL2.
+- [Local AI for business](/topics/local-ai-for-business/) - when local AI pays off.
+- [128 GB unified memory](/topics/128gb-unified-memory/) - 64 GB versus 128 GB.
+- [Dropcord overview](/topics/dropcord/) - what the app does.
+- [How Dropcord works](/topics/dropcord/how-it-works/) - direct path and relay.
+- [Dropcord security](/topics/dropcord/security/) - who can read what.
+- [Dropcord for coding agents](/topics/dropcord/coding-agents/) - OpenCode, Codex, Claude Code.
+- [Dropcord for a team](/topics/dropcord/team/) - limits and your own relay.
+- [Safe choice](/choosing/safe-choice/) - the conservative pick.
+- [How many users](/choosing/how-many-users/) - sizing one box.
+
+## Sources
+
+- [Dropcord: Five ways to reach a local LLM from elsewhere](https://dropcord.localinference.eu/compare/)
+- [Dropcord: Your home LLM on all your devices](https://dropcord.localinference.eu/remote-access/)
+- [Dropcord: Is it safe to share a local LLM?](https://dropcord.localinference.eu/security/)
+- [Dropcord: What the relay server does](https://dropcord.localinference.eu/relay-server/)
+- [Dropcord: Run your own relay server](https://dropcord.localinference.eu/self-hosted-relay/)
+- [Dropcord documentation: Network](https://dropcord.localinference.eu/docs/network/)
+- [Dropcord documentation: API](https://dropcord.localinference.eu/docs/api/)
+- [Dropcord v0.2.3 release notes](https://github.com/LOCALinference-eu/Dropcord/releases/tag/v0.2.3)
+- [Dropcord repository](https://github.com/LOCALinference-eu/Dropcord)
+
+Sources checked 27 December 2026. Dropcord 0.2.3 was released on 26 December 2026 under the MIT licence; products change, so check the official pages for the current state.

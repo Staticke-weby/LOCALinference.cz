@@ -251,7 +251,8 @@ vlastní evidenci:
   změny), `dropcord-download` (verze a platformy), `dropcord-security`
   (šifrování a relay) a `dropcord-basalt` (testovaná integrace s Basaltem).
   Při nové verzi nebo změně testovaných enginů aktualizovat homepage
-  (`DropcordHero` na CZ i EN) a odkazy z podstránek; hlásí to `hlidac`.
+  (`DropcordHero` na CZ i EN), témata `/temata/dropcord/` a `/topics/dropcord/`
+  a odkazy z podstránek; hlásí to `hlidac`.
 - **`data/kurzy.yaml`** — kurzy ČNB a ECB s datem a zdrojem.
 - **`data/enginy.yaml`** — tři referenční enginy (basalt, gufo, omlx):
   platforma, aktuální verze a datum vydání, licence, požadavky, stránka,

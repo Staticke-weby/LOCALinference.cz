@@ -296,3 +296,18 @@
   - /temata/elektrina-hluk-teplo/
   chybi: Chybí veřejné měření hluku v zátěži (D12) a příkon Strix Halo.
   overeno: 2026-11-11
+- id: dropcord
+  nazev: Dropcord
+  hledany_vyraz: dropcord sdílení lokálního modelu
+  popis: Vlastní nástroj na šifrované sdílení lokálního modelu bez účtu a otevřených portů. Jak funguje, kdo co vidí, použití pro kódovací agenty, tým a srovnání s VPN či tunelem.
+  priorita: vysoka
+  stav: hotovo
+  stranky:
+  - /temata/dropcord/
+  - /temata/dropcord/jak-funguje/
+  - /temata/dropcord/bezpecnost/
+  - /temata/dropcord/pro-agenty/
+  - /temata/dropcord/tym/
+  - /temata/dropcord/srovnani/
+  chybi: Chybí nezávislý bezpečnostní audit nástroje a česká měření přenosu na mobilních sítích.
+  overeno: 2026-12-27

@@ -1,6 +1,7 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { getSlovnikEn } from '../../../lib/data';
+import { dictionaryRelated } from '../../../lib/related';
 
 export function getStaticPaths() {
   const vse = getSlovnikEn();
@@ -10,6 +11,7 @@ export function getStaticPaths() {
 const { entry } = Astro.props as {
   entry: { group: string; slug: string; title: string; description: string; text: string };
 };
+const related = dictionaryRelated(entry.group, entry.slug);
 ---
 
 <StarlightPage
@@ -21,6 +23,24 @@ const { entry } = Astro.props as {
 >
   <p class="li-uvod">{entry.description}</p>
   <p>{entry.text}</p>
+
+  {related.terms.length > 0 && (
+    <>
+      <h2>Related terms</h2>
+      <ul>
+        {related.terms.map((link) => (
+          <li><a href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  <h2>Topics, devices and models</h2>
+  <ul>
+    {related.links.map((link) => (
+      <li><a href={link.href}>{link.label}</a></li>
+    ))}
+  </ul>
 
   <h2>Where next</h2>
   <ul>

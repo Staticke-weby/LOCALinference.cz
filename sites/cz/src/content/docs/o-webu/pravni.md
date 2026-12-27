@@ -80,6 +80,10 @@ nepotřebujeme k němu cookie lištu.
 - [Jak píšeme](/o-webu/jak-piseme/) — redakční pravidla.
 - [Zdroje](/zdroje/zdroje/) — odkud data bereme.
 - [Co nevíme](/zdroje/co-nevime/) — kde jsou mezery.
+- [Všechna měření](/zdroje/mereni/) — převzatá čísla s konfigurací.
+- [Co je lokální AI](/zaciname/co-je-lokalni-ai/) — vymezení webu.
+- [Modely katalogu](/modely/) — sedm modelů a jejich balíky.
+- [Zařízení a ceny](/zarizeni/srovnani/) — co web popisuje.
 
 ## Zdroje
 

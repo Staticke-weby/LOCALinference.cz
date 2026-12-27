@@ -292,6 +292,17 @@ export default defineConfig({
                 { label: 'Backups and recovery', link: '/topics/backups-and-recovery/' },
               ],
             },
+            {
+              label: 'Dropcord',
+              items: [
+                { label: 'Overview', link: '/topics/dropcord/' },
+                { label: 'How it works', link: '/topics/dropcord/how-it-works/' },
+                { label: 'Security', link: '/topics/dropcord/security/' },
+                { label: 'Coding agents', link: '/topics/dropcord/coding-agents/' },
+                { label: 'Team', link: '/topics/dropcord/team/' },
+                { label: 'Compare', link: '/topics/dropcord/compare/' },
+              ],
+            },
           ],
         },
         {

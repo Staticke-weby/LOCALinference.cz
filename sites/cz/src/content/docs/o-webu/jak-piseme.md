@@ -50,7 +50,7 @@ jestli se mu to vyplatí.
 
 - **Ano:** hotová zařízení, současné modely katalogu (sedm modelů: Qwen4-35B-A3B,
   Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B, Inkling 2 Mini,
-  Mistral 5 Nano a Qwen3.8 Flash Next legacy; přehled na /modely/), rychlost,
+  Mistral 5 Nano a Qwen3.8 Flash Next legacy; přehled na [katalogu modelů](/modely/)), rychlost,
   TTFT, prefill, kontext, ceny, zdroje.
 - **Ne:** stavba PC, trénink modelů, historické modely jako doporučení,
   obecné AI novinky, návody na stavbu z komponent.
@@ -72,6 +72,10 @@ hardware ani modely a nejsme spojeni s jejich výrobci. Podrobnosti v
 - [Metodika](/o-webu/metodika/) — jak čteme data.
 - [Zdroje](/zdroje/zdroje/) — odkud čerpáme.
 - [Co nevíme](/zdroje/co-nevime/) — kde jsou mezery.
+- [Všechna měření](/zdroje/mereni/) — převzaté tabulky s konfigurací.
+- [Srovnání zařízení](/zarizeni/srovnani/) — co je v katalogu.
+- [Slovník](/slovnik/) — pojmy na jednom místě.
+- [Témata](/temata/) — obsah podle úloh a zařízení.
 
 ## Zdroje
 

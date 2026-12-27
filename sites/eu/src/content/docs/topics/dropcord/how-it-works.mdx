@@ -1,0 +1,177 @@
+---
+title: "How Dropcord works: relay, direct connection and API"
+description: "How two computers find each other through a relay, connect directly when the network allows, keep traffic end-to-end encrypted and expose a local OpenAI-compatible API on the laptop."
+last_verified: 2026-12-27
+---
+
+Dropcord connects two computers that usually sit behind home routers and have no public
+address. The trick is that **both sides connect outwards**, first to a relay server, and
+then try to find a direct path to each other. Apps on the laptop talk only to a local
+address, as if the model ran there. This page follows the data from an app to the model and back, including what happens when the host sleeps or the model changes.
+
+## Short answer
+
+- **No router ports.** Both the host and the client open outbound TCP 443 to the relay, the same port ordinary HTTPS websites use; UDP is used only when a direct connection is possible.
+- **The relay introduces the computers** and steps aside when they can connect directly. In the same Wi-Fi or LAN the data never leaves the network; between networks it goes directly after hole punching, or through the relay when that fails.
+- **Content is always end-to-end encrypted** (iroh over QUIC). The relay sees IP addresses, times, amounts of data and device keys, never prompts or answers.
+- **On the laptop a local OpenAI-compatible API appears**, by default at `http://127.0.0.1:11435/v1` with the model name `auto`.
+- **When the host sleeps or fails**, the model is unavailable and the client reconnects by itself when the host is back. No fixed IP address or domain is needed.
+
+## Terms first
+
+| Term | What it means here |
+|---|---|
+| **Relay server** | A small server on the internet that tells both sides their public address and, when necessary, forwards encrypted data it cannot read. |
+| **End-to-end encryption (E2E)** | The two computers encrypt data for each other; a middleman has no key and can neither read nor alter it. |
+| **API** | The interface one program uses to send requests to another. |
+| **Endpoint** | One concrete address of an API, for example `http://127.0.0.1:11435/v1`. |
+| **OpenAI-compatible** | The interface follows the request and response shape of the OpenAI API, so common apps and agents can use it without special code. |
+| **Hole punching** | Both computers send data to each other at the same moment, so most home routers let the reply in without a forwarded port. |
+
+## The path step by step
+
+1. **Both sides call the relay.** The computer with the model and the laptop each open an
+   outbound encrypted connection on TCP 443. Routers and company networks usually allow
+   it, so nobody opens a port on the router.
+2. **The relay tells them where they are.** A home computer does not know which address
+   the internet sees. The relay tells each side its public address, and the two exchange
+   these addresses.
+3. **They try to reach each other directly.** Both send data to the other side at the same
+   moment and most home routers let the answers in (hole punching).
+4. **The data takes the shortest way.** In the same home or office network it goes from
+   one computer to the other and never reaches the internet. Between two networks it goes
+   directly if step 3 succeeds; if not, the relay keeps passing the encrypted data along.
+   The path can change during a conversation and apps do not notice.
+
+The app always shows which route is in use and how many milliseconds it takes, measured
+every 5 seconds. In a direct connection each side sees the other's IP address; the
+**Hide my IP address** setting on the host (or `--relay-only` on the client) sends
+everything through the relay instead.
+
+## What the relay sees
+
+| Relay sees | Relay cannot see | Relay could do |
+|---|---|---|
+| IP addresses of both sides and public keys of the devices | prompts, answers, attached files | delay data or drop it |
+| when the devices are connected and how much data passes | the model name and the invite link | nothing undetected: if it changed data, the other side would notice and refuse it |
+| | content, because it has no key | |
+
+The relay is `iroh-relay`, open source in Rust under
+Apache 2.0 or MIT, used unchanged from upstream. The connection between the computers
+uses **QUIC**, the protocol behind HTTP/3, with encryption built in. On the way to the
+relay the sealed data travels inside ordinary HTTPS with a Let's Encrypt certificate, a
+second layer of encryption.
+
+Our free server **Test** is run by localinference.eu in Germany. It keeps addresses and
+amounts of data in memory for up to 24 hours only to apply the limits, and does not write
+them to disk. After 1 GB in 24 hours from one address it slows that address to 50 kB/s;
+it does not cut anyone off, and both sides are told. The limits may change and apply only
+to that free server; on your own relay there is no daily limit by default.
+
+## The local API on the laptop
+
+On the computer that uses the model, Dropcord offers an address compatible with OpenAI
+and Anthropic libraries. Every shared model gets its own endpoint: the first is usually
+port `11435`, the next `11436` and so on.
+
+| Setting | Value |
+|---|---|
+| Base URL | `http://127.0.0.1:11435/v1` |
+| Model | `auto` |
+| API key | anything; it is not checked |
+| Context length | the number shown next to the model in the Dropcord window |
+
+The name `auto` means the model loaded on the host right now. Dropcord passes on
+`/v1/models`, `/v1/chat/completions`, `/v1/completions`, `/v1/responses`, `/v1/messages`
+(Anthropic Messages) and `/v1/embeddings`, as long as the host engine supports that
+interface. Everything else returns 404 and never reaches the engine; Dropcord does not
+translate one interface into another. Only programs on the laptop can use the address;
+web pages in a browser are refused. If an app runs in Docker it has its own
+`127.0.0.1`, so run Dropcord in a container sharing the app's network.
+
+## Running your own relay
+
+You do not have to: the app offers the free relay. A company or a private person may want
+their own, so nobody else sees who connects and they set their own limits. The server
+program is the same upstream iroh-relay.
+
+- **Requirements:** a Linux server with a public IPv4 address and root access, a domain or
+  subdomain such as `relay.example.org`, and reachable ports **80/TCP, 443/TCP and
+  7842/UDP**. A small VPS with 1 processor and 1 GB of memory is enough for a few friends.
+- **Setup:** the official guide for Debian 13 installs Docker and saves two files,
+  `config.toml` and `docker-compose.yml`. The relay obtains and renews its Let's Encrypt
+  certificate by itself.
+- **Memory:** on the test server the relay took about **12 MB of RAM**; it does no model
+  computing, only connection handling.
+- **Token:** a random access token created with `openssl rand -hex 32` locks a private
+  relay; without it the relay refuses to start. Invite links carry the token, so invited
+  people enter nothing.
+- **Changing relays:** invited devices learn the new relay address on their next connection
+  without new links. The old relay must stay up until they have moved, at most 90 days.
+
+For a private network of your own devices only, compare this with a classic
+[API server](/topics/operations/api-server/).
+
+## When the host sleeps, restarts or changes the model
+
+| Situation | What happens |
+|---|---|
+| The host sleeps or is off | The model is unavailable; the client reconnects by itself once the host is back. Turning automatic sleep off on the host avoids surprises. |
+| The host restarts | Dropcord turns on starting when you sign in at first sharing, so sharing continues after a restart without opening a window. If you turn that off, open Dropcord after each restart. |
+| The host loads another model | The name `auto` stays; the next request goes to the new model. The Dropcord window shows the new name within about 5 seconds, OpenCode within about 10 seconds, Codex and Claude Code at their next start. |
+| No model is loaded | Requests get the error `model_not_loaded`; Dropcord never loads or switches a model by itself. |
+| The host pauses sharing or is on battery | Answers in progress finish; new requests get a message to try again later. Sharing resumes by itself. |
+| The connection drops | An unresponsive side counts as disconnected after 15 seconds; a request waits 10 seconds for a lost connection (15 if the loss was not noticed). Retries pause from 1 second up to 30 seconds. |
+| A request waits in the queue | At most 5 minutes, then the request gets an error. A finished answer nobody reads ends after 1 minute. |
+
+**No fixed IP address or domain is needed.** The computers recognise each other by their keys, not by an address, so a new IP address from your provider breaks nothing.
+
+## With the reference engines and devices
+
+Dropcord does not run a model itself. It finds the engine already running on the host and shares the model that is loaded. Officially it has been tested only with **Basalt**; it looks for Gufo, oMLX, llama.cpp, vLLM, LM Studio and Ollama as well, but those combinations are unconfirmed. On this site we describe the reference engines:
+[engines overview](/engines/), [Basalt](/engines/basalt/) for NVIDIA ([CUDA](/dictionary/software/cuda/)),
+[Gufo](/engines/gufo/) for AMD ([ROCm](/dictionary/software/rocm/)) and [oMLX](/engines/omlx/) for Apple Silicon ([MLX](/dictionary/software/mlx/)).
+
+The host needs a machine that fits the model and its context, which depends on
+[unified memory](/dictionary/memory/unified-memory/) and the
+[KV cache](/dictionary/memory/kv-cache/). The catalogue of ready-made hosts is under
+[devices](/devices/): the 64 GB and 128 GB variants of the
+[RTX Spark mini 64 GB](/devices/rtx-spark-mini-64/),
+[RTX Spark notebook 64 GB](/devices/rtx-spark-notebook-64/),
+[Strix Halo 64 GB](/devices/strix-halo-64/),
+[Mac Studio 64 GB](/devices/mac-studio-64/) and
+[MacBook Pro 64 GB](/devices/macbook-pro-64/), plus the larger
+[Strix Halo](/devices/strix-halo/), [Gorgon Halo](/devices/gorgon-halo/),
+[Mac Studio](/devices/mac-studio/), [MacBook Pro](/devices/macbook-pro/) and
+[DGX Spark](/devices/dgx-spark/). First-start guides cover
+[RTX Spark](/guides/rtx-spark/), [Strix Halo](/guides/strix-halo/),
+[Mac](/guides/mac/) and [DGX Spark](/guides/dgx-spark/); the host can also run on
+[Windows 11](/topics/local-ai-on-windows-11/).
+
+## Where next
+
+- [Dropcord: what it is and when it helps](/topics/dropcord/): the cluster hub and overview.
+- [Dropcord and security](/topics/dropcord/security/): who can see what and where the limits are.
+- [Dropcord for coding agents](/topics/dropcord/coding-agents/): OpenCode, OpenChamber, Codex and Claude Code setup.
+- [Dropcord for teams](/topics/dropcord/team/): limits, queues and a company relay.
+- [Dropcord compared](/topics/dropcord/compare/): tunnels, port forwarding, Tailscale and LM Link.
+- [Engines](/engines/): the three reference engines by platform.
+- [Devices](/devices/): turnkey hosts for the model.
+- [Guides](/guides/): first start and engine setup.
+- [API server](/topics/operations/api-server/): exposing a model on a network the classic way.
+- [Operational security](/topics/operations/security/): access, logs and incident response.
+
+## Sources
+
+All official Dropcord pages were verified on 27 December 2026.
+
+- [What the relay server does](https://dropcord.localinference.eu/relay-server/): steps of the connection, what the relay sees, iroh-relay, QUIC, HTTPS, free server and limits.
+- [Run your own relay server](https://dropcord.localinference.eu/self-hosted-relay/): requirements, Docker, ports, token, certificate and relay changes.
+- [Network documentation](https://dropcord.localinference.eu/docs/network/): required ports, direct versus relay, timeouts, version check and limits.
+- [API documentation](https://dropcord.localinference.eu/docs/api/): local address, supported paths, what Dropcord changes and refuses.
+- [Models and names](https://dropcord.localinference.eu/docs/models/): the name `auto`, model changes, context and engines.
+- [Connect apps](https://dropcord.localinference.eu/connect-apps/): base URL, model name, API key and Docker note.
+- [Your own devices](https://dropcord.localinference.eu/remote-access/): sleep, restart and fixed IP questions.
+- [Help](https://dropcord.localinference.eu/help/): step-by-step setup, queues, model switching and limits.
+- [Download Dropcord](https://dropcord.localinference.eu/download/): version 0.2.3 of 26 December 2026 and platforms.
+- [Dropcord on GitHub](https://github.com/LOCALinference-eu/Dropcord) and [release 0.2.3](https://github.com/LOCALinference-eu/Dropcord/releases/tag/v0.2.3): source code, MIT license, tested engine and files.

@@ -6,6 +6,7 @@ import {
   getRtxSparkMiniOem,
   getStrixHaloOem,
 } from '../../../lib/data';
+import { configurationRelated } from '../../../lib/related';
 
 export function getStaticPaths() {
   const rodiny = {
@@ -50,6 +51,7 @@ const datum = new Intl.DateTimeFormat('en-US', {
 
 const jeGufo = rodina.id === 'strix-halo';
 const ma128 = sku.pamet_gb >= 128;
+const related = configurationRelated(rodina.id, sku.pamet_gb);
 const engineName = jeGufo ? 'Gufo' : 'Basalt';
 const enginePath = jeGufo ? '/engines/gufo/' : '/engines/basalt/';
 const modelText = jeGufo
@@ -102,6 +104,14 @@ const modelText = jeGufo
     <li><a href="/devices/configurations/">All OEM configurations</a></li>
     <li><a href={`/devices/${rodina.id}/`}>Full {rodina.nazev} family</a></li>
     <li><a href="/devices/compare/">Compare all devices</a></li>
+  </ul>
+
+  <h2>Related</h2>
+
+  <ul>
+    {related.map((link) => (
+      <li><a href={link.href}>{link.label}</a></li>
+    ))}
   </ul>
 
   <p><em>Variant data verified {datum}.</em></p>

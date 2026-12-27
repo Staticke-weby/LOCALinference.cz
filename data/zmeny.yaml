@@ -1450,3 +1450,23 @@
   - temata/strix-halo
   - vyber/bezpecna-volba
   zdroj: https://www.apple.com/mac-studio/specs/
+- datum: 2026-12-27
+  typ: obsah
+  titulek: 'Dropcord: nová témata o sdílení lokálního modelu a propojení s obsahem webu'
+  co_se_zmenilo: 'Přibylo šest českých a šest anglických témat o našem nástroji Dropcord (verze 0.2.3, MIT): přehled, jak funguje relay a lokální API, bezpečnost a limity, napojení kódovacích agentů, týmové sdílení a srovnání s port forwardingem, tunelem, VPN a LM Link. Témata jsou v sidebarech, na homepage (DropcordHero) a propojená s modely, zařízeními, enginy, slovníkem, tématy agentů a provozu, návody, měřeními a zdroji; přidán řádek do data/temata.yaml, mapování parity a odkazy z existujících stránek.'
+  dotcene_stranky:
+  - temata/dropcord
+  - temata/dropcord/jak-funguje
+  - temata/dropcord/bezpecnost
+  - temata/dropcord/pro-agenty
+  - temata/dropcord/tym
+  - temata/dropcord/srovnani
+  - temata
+  - temata/agenti
+  - temata/provoz
+  - temata/provoz/api-server
+  - temata/provoz/bezpecnost-provozu
+  - vyber/kolik-uzivatelu
+  - zdroje/zdroje
+  - index
+  zdroj: https://dropcord.localinference.eu/

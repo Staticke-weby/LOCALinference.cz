@@ -1,0 +1,180 @@
+---
+title: "Dropcord pro kódovací agenty: OpenCode, OpenChamber, Codex a Claude Code"
+description: "Model běží na silném domácím počítači, agent na notebooku. Dropcord připojí OpenCode, OpenChamber, Codex, Claude Code a další OpenAI-kompatibilní aplikace."
+last_verified: 2026-12-27
+---
+
+Kódovací agent (typická [agentní úloha](/slovnik/software/agentni-ulohy/)) je program, který vede model, čte a mění soubory a volá nástroje. Potřebuje k tomu silný
+model, který se ale často nevejde do paměti notebooku. **Dropcord** je bezplatný open-source nástroj
+(licence MIT, verze 0.2.3 z 26. 12. 2026 pro Windows, macOS a Linux), který spojí agenta na notebooku s
+modelem na silnějším počítači doma nebo v kanceláři. Tahle stránka je o tom, jak ho nastavit pro kódovací agenty a co od toho čekat.
+Pro koho je: pro vývojáře, kteří chtějí svůj model používat z notebooku bez otevírání portů a bez cloudu.
+
+## Rychlá odpověď
+
+- **Model zůstane na silném boxu, agent běží na notebooku.** Dropcord mezi nimi vytvoří šifrované spojení.
+- **OpenCode 2, OpenChamber, Codex a Claude Code** Dropcord připojí sám, většinou jedním kliknutím. Jiná
+  aplikace potřebuje tři hodnoty.
+- **Nastavení agenta zůstává nedotčené.** OpenCode si ponechá svůj `opencode.json` i ostatní modely, Codex
+  a Claude Code fungují dál se svým účtem.
+- **Model `auto`** znamená aktuálně načtený model. Při výměně modelu se aktualizují jeho jméno a délka kontextu.
+- **Žádné otevřené porty.** Oba počítače se připojují ven, obsah je šifrovaný end-to-end (mezi koncovými
+  body) a relay (pomocný server, který strany spojí) obsah nečte.
+
+## Proč model doma a agent na notebooku
+
+Dobré kódovací modely potřebují víc paměti, než kolik má běžný notebook. Na našem webu najdete modely,
+které se vejdou na 64GB nebo 128GB unified paměť (jedna paměť společná pro procesor a grafiku) v hotových
+zařízeních. Když model poběží přímo na notebooku, může být pomalý nebo se nevejde. Když běží na domácím
+boxu, notebook je jen tenký klient.
+
+Dropcord otevře na notebooku lokální adresu `http://127.0.0.1:11435/v1`. Ta funguje jen na tom notebooku a
+jen pro aplikace na něm. Provoz jde šifrovaně na počítač s modelem, ať jste ve stejné Wi-Fi, nebo na cestě.
+Ve stejné síti jde komunikace přímo mezi počítači, jinak se využije relay, který data nevidí. Router měnit
+nemusíte a engine může zůstat zavřený do internetu.
+
+## Co Dropcord připojí
+
+| Aplikace | Co uděláte | Co si pamatovat |
+|---|---|---|
+| **OpenCode 2** | Kliknete na Connect, pak v OpenCode `/models` a vyberete model | Starší OpenCode není podporovaný; `opencode.json` a vaše další modely zůstanou |
+| **OpenChamber** | Kliknete na Connect u OpenCode a vyberete model v OpenChamber | Desktopová i webová aplikace nad OpenCode, nic dalšího nepotřebuje |
+| **Codex** | Kliknete na Connect a spustíte `codex --profile dropcord` | Dropcord přidá samostatný soubor s profilem; potřebuje rozhraní Responses |
+| **Claude Code** | Kliknete na Connect a spustíte `claude --settings ...` | Potřebuje rozhraní Messages a kontext alespoň 64K tokenů |
+| **Jiná aplikace** | Zadáte adresu, model `auto` a libovolný klíč | Musí umět vlastního OpenAI-kompatibilního providera a posílat požadavky z vašeho počítače |
+
+### OpenCode a OpenChamber
+
+Dropcord přidá do OpenCode jeden malý soubor se sdíleným modelem. Váš `opencode.json` zůstane nedotčený
+a ostatní modely vám zůstanou. V OpenCode napište `/models` a vyberte model. Za jménem je v závorce jméno
+člověka, který model sdílí, třeba **flash-next (Tom)**, takže modely od více lidí rozlišíte. Kliknutím na
+Disconnect soubor zmizí.
+
+**OpenChamber** je desktopová a webová aplikace postavená nad OpenCode. Nepotřebuje nic dalšího: stačí
+propojit OpenCode a model vybrat v OpenChamber. OpenCode umí i obyčejný chat s modelem, proto Dropcord
+nemá vlastní chatovací okno.
+
+### Codex a Claude Code
+
+Dropcord přidá samostatný soubor a ukáže příkaz, který ho použije:
+
+```text
+codex --profile dropcord
+claude --settings "C:\Users\you\.claude\dropcord.json"
+```
+
+Bez tohoto přepínače fungují jako dřív s vaším účtem a vašimi modely. Dropcord agentům sdělí i délku
+kontextu načteného modelu, aby dlouhou konverzaci zkrátili včas. Engine na druhém počítači musí podporovat
+rozhraní, které agent používá: **Responses** pro Codex a **Messages** pro Claude Code. Dropcord mezi
+rozhraními nepřekládá. Basalt podporuje obě a s ním jsou obě kombinace testované (Codex 0.180 a Claude Code
+2.1). Claude Code navíc potřebuje model s kontextem alespoň 64K tokenů.
+
+**Pozor u Claude Code:** Anthropic oficiálně nepodporuje použití Claude Code s jinými než anthropickými
+modely. S lokálním modelem to v testech funguje, ale aktualizace to může rozbít. Cena, kterou Claude Code
+ukazuje, je smyšlená a nikdo ji neúčtuje.
+
+### Jiná OpenAI-kompatibilní aplikace
+
+V nastavení hledejte OpenAI-kompatibilního nebo vlastního providera a zadejte:
+
+```text
+Base URL   http://127.0.0.1:11435/v1
+Model      auto
+API key    cokoli, klíč se nekontroluje
+```
+
+Dropcord předá `/v1/chat/completions`, `/v1/completions`, `/v1/responses`, `/v1/messages` a `/v1/embeddings`,
+pokud je engine podporuje. Aplikace musí posílat požadavky z vašeho počítače. Editory, které je posílají přes
+vlastní servery, lokální adresu na notebooku nedosáhnou. Stránka Connect apps uvádí hodnoty pro VS Code,
+Cline, Continue, Zed, JetBrains, Aider, Open WebUI a n8n (podle dokumentace těch aplikací v prosinci 2026,
+Dropcord je nezkoušel jednu po jedné). Když aplikace běží v Dockeru, má vlastní `127.0.0.1`; spusťte Dropcord
+v druhém kontejneru se stejnou sítí, nebo použijte sandbox.
+
+## Model auto a výměna modelu
+
+`auto` znamená model, který je právě načtený. Když na počítači s modelem načtete jiný, OpenCode převezme
+jeho jméno a délku kontextu během několika sekund. Codex a Claude Code dostanou novou délku kontextu při
+příštím spuštění. Nemusíte nic přepisovat.
+
+Ve verzi 0.2.3 umí OpenCode a další aplikace ukázat **OFFLINE** před jménem modelu, když počítač s modelem
+není dostupný, a model zase zmizí, až bude zpátky. OpenCode si pamatuje poslední známý model a jeho kontext,
+takže během výpadku neukazuje zastaralé 32K.
+
+## Co čekat od agentního provozu
+
+- **Hodně tokenů.** Agent posílá celou konverzaci při každém kroku, miliony vstupních tokenů za den jsou
+  normální. Nikdo vám je neúčtuje, ale denní limit pro vlastní zařízení nechte prázdný nebo vysoký.
+- **Víc požadavků naráz.** Každé zařízení může mít 4 běžící nebo čekající požadavky, dokud to nezměníte.
+  Kolik požadavků engine zpracuje současně, nastavíte v Settings; ostatní čekají ve frontě.
+- **Tool calling záleží na modelu.** Dropcord ho předává beze změny. Když agent špatně edituje soubory,
+  zkuste jiný model, než budete hledat chybu ve spojení.
+- **Kód jde na počítač s modelem.** Pokud je váš, zůstane u vás. Pokud patří někomu jinému, majitel ho může číst.
+
+## Sandbox, CI a kontejnery
+
+Kontejnery, cloudové sandboxy a CI úlohy mohou váš model používat taky, i když se z nich ven dostane jen
+přes proxy. Dropcord na to má příkaz `dropcord sandbox`, který spustí agenta s vaším modelem. Uvnitř sandboxu
+potřebuje jen HTTPS k relay serveru, ne UDP, otevřené porty ani VPN. Funguje přes proxy a nic v sandboxu
+neukládá, takže nový kontejner se připojí stejným odkazem. Spotřebu tokenů můžete omezit denním limitem a
+zařízení odebrat i během běhu.
+
+## Bezpečnost a co si pohlídat
+
+- **Šifrování a úzké dveře.** Relay nevidí obsah, jen adresy, čas a objem dat. Pozvaná zařízení dosáhnou
+  jen na požadavky modelu; správa modelů, nastavení enginu a soubory jsou mimo dosah. Klíče k jiným službám
+  Dropcord z požadavku odstraní. Webové stránky v prohlížeči Dropcord odmítne. Nástroje agenta najdete pod
+  pojmem [MCP](/slovnik/software/mcp/).
+- **Kdo vlastní model, může číst prompty.** Dropcord je neukládá, ale majitel počítače s modelem je vidět
+  může. Když agentovi otevřete svůj počítač, připojujte ho jen k lidem, kterým věříte, a nechte ho před
+  spuštěním akcí žádat o potvrzení.
+- **Přímé spojení prozradí IP adresu.** Když zapnete Hide my IP address, všechno jde přes relay.
+- **Žádný nezávislý audit.** Dropcord je mladý projekt, zatím ho nikdo nezávisle neauditoval. Cokoli na
+  vašem notebooku může sdílený model použít, webové stránky ne.
+
+## Který model a stroj
+
+Na 64 GB se vejde pět menších modelů katalogu v rozumné [kvantizaci](/slovnik/software/kvantizace/):
+[Qwen4-35B-A3B](/modely/qwen4-35b-a3b/), [Qwen3.8-27B](/modely/qwen3-8-27b/),
+[Gemma 4 26B A4B](/modely/gemma-4-26b-a4b/), [Muse Glimmer 1.5 30B](/modely/muse-glimmer-1-5-30b/) a
+[Inkling 2 Mini](/modely/inkling-2-mini/). Na 128 GB se přidají [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/)
+(legacy) a [Mistral 5 Nano](/modely/mistral-5-nano/). Vejít se musí i [KV cache](/slovnik/pamet/kv-cache/)
+(paměť pro mezivýsledky modelu) a [kontext](/slovnik/pamet/kontext/), ne jen váhy. Přehled všech sedmi je v
+[katalogu modelů](/modely/).
+
+| Platforma | Referenční engine | Zařízení |
+|---|---|---|
+| NVIDIA | [Basalt](/enginy/basalt/) | [DGX Spark](/zarizeni/dgx-spark/), [RTX Spark mini](/zarizeni/rtx-spark-mini/), [RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/), [RTX Spark notebook](/zarizeni/rtx-spark-notebook/), [RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/) |
+| AMD gfx1151 | [Gufo](/enginy/gufo/) | [Strix Halo](/zarizeni/strix-halo/), [Strix Halo 64 GB](/zarizeni/strix-halo-64/), [Gorgon Halo](/zarizeni/gorgon-halo/) |
+| Apple Silicon | [oMLX](/enginy/omlx/) | [Mac Studio](/zarizeni/mac-studio/), [Mac Studio 64 GB](/zarizeni/mac-studio-64/), [MacBook Pro](/zarizeni/macbook-pro/), [MacBook Pro 64 GB](/zarizeni/macbook-pro-64/) |
+
+Pro Codex a Claude Code je oficiálně testovaný Basalt. U jiných enginů se podpora rozhraní může lišit,
+proto ji před nasazením ověřte.
+
+## Kudy dál
+
+- [Agenti](/temata/agenti/) — přehled agentních úloh a harnessů.
+- [Kde provozovat agenty](/temata/agenti/kde-provozovat-agenty/) — terminál, desktop, gateway.
+- [Bezpečnost agenta](/temata/agenti/bezpecnost-agenta/) — oprávnění, schvalování, sandbox.
+- [OpenCode a OpenChamber](/temata/agenti/nastroje/opencode-a-openchamber/) — harness a workspace.
+- [pi](/temata/agenti/nastroje/pi/) a [omp](/temata/agenti/nastroje/omp/) — další termináloví agenti.
+- [Dropcord](/temata/dropcord/) — rozcestník k nástroji.
+- [Jak Dropcord funguje](/temata/dropcord/jak-funguje/) — spojení, relay a klíče.
+- [Bezpečnost Dropcordu](/temata/dropcord/bezpecnost/) — co vidí kdo.
+- [Tým a firma](/temata/dropcord/tym/) — fronta, limity a vlastní relay.
+- [Srovnání způsobů přístupu](/temata/dropcord/srovnani/) — port forwarding, tunel, VPN, LM Link.
+- [Context engineering](/temata/kontext-engineering/) — co se vejde do kontextu a proč na tom záleží.
+
+## Zdroje
+
+- [Dropcord — Coding agents](https://dropcord.localinference.eu/coding-agents/)
+- [Dropcord — Connect apps](https://dropcord.localinference.eu/connect-apps/)
+- [Dropcord — OpenCode with your own model](https://dropcord.localinference.eu/opencode-local-llm/)
+- [Dropcord — Codex and Claude Code with your own model](https://dropcord.localinference.eu/codex-claude-code-local-llm/)
+- [Dropcord — Sandbox](https://dropcord.localinference.eu/sandbox/)
+- [Dropcord — Security](https://dropcord.localinference.eu/security/)
+- [Dropcord — Your own devices](https://dropcord.localinference.eu/remote-access/)
+- [Dropcord — Documentation](https://dropcord.localinference.eu/docs/)
+- [Dropcord v0.2.3 na GitHubu (release, 26. 12. 2026)](https://github.com/LOCALinference-eu/Dropcord/releases/tag/v0.2.3)
+- [Dropcord na GitHubu — zdrojový kód a licence MIT](https://github.com/LOCALinference-eu/Dropcord)
+
+Údaje ověřeny 27. 12. 2026 proti oficiální dokumentaci Dropcordu k verzi 0.2.3 (26. 12. 2026).

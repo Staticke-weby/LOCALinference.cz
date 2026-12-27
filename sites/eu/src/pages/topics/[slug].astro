@@ -1,6 +1,7 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { getTemataEn } from '../../lib/data';
+import { topicRelated } from '../../lib/related';
 
 export function getStaticPaths() {
   return getTemataEn().map((t) => ({ params: { slug: t.slug }, props: { tema: t } }));
@@ -10,31 +11,7 @@ const { tema } = Astro.props as {
   tema: { slug: string; title: string; description: string; intro: string; points: string[] };
 };
 
-const odkazy: Record<string, string[]> = {
-  'local-ai-images': ['/generation/images/', '/generation/licensing/'],
-  'local-ai-video': ['/generation/video/', '/generation/licensing/'],
-  'local-ai-audio': ['/generation/audio/', '/generation/translation/'],
-  'local-ai-3d': ['/generation/3d/', '/generation/licensing/'],
-  'dgx-spark': ['/devices/dgx-spark/', '/devices/compare/'],
-  'strix-halo': ['/devices/strix-halo/', '/devices/strix-halo-64/', '/devices/compare/'],
-  'rtx-spark': ['/devices/rtx-spark-mini/', '/devices/rtx-spark-mini-64/', '/devices/rtx-spark-notebook/', '/devices/rtx-spark-notebook-64/'],
-  'qwen3-8-flash-next': ['/models/qwen3-8-flash-next/', '/devices/64gb/', '/devices/compare/'],
-  '128gb-unified-memory': ['/devices/compare/', '/models/qwen3-8-flash-next/', '/devices/strix-halo/', '/devices/strix-halo-64/'],
-  'local-ai-on-windows-11': ['/devices/ai-laptops/', '/devices/rtx-spark-mini-64/', '/devices/rtx-spark-notebook-64/', '/devices/rtx-spark-notebook/', '/devices/strix-halo-64/'],
-  'cost-of-local-ai': ['/devices/mac-studio-64/', '/devices/rtx-spark-mini-64/', '/devices/strix-halo-64/', '/devices/compare/'],
-  'local-ai-for-business': ['/devices/mac-studio-64/', '/devices/rtx-spark-mini-64/', '/devices/strix-halo-64/', '/devices/compare/'],
-};
-const nazvy: Record<string, string> = {
-  '/devices/mac-studio-64/': 'Mac Studio 64 GB',
-  '/devices/macbook-pro-64/': 'MacBook Pro 64 GB',
-  '/devices/rtx-spark-mini-64/': 'RTX Spark mini 64 GB',
-  '/devices/rtx-spark-notebook-64/': 'RTX Spark notebook 64 GB',
-  '/devices/strix-halo-64/': 'GMKtec EVO-X2 64 GB',
-  '/devices/64gb/': '64 GB devices',
-  '/devices/compare/': 'Compare devices',
-  '/devices/ai-laptops/': 'AI laptops overview',
-};
-const dalsi = odkazy[tema.slug] ?? ['/devices/compare/', '/generation/'];
+const dalsi = topicRelated(tema.slug);
 ---
 
 <StarlightPage
@@ -52,8 +29,9 @@ const dalsi = odkazy[tema.slug] ?? ['/devices/compare/', '/generation/'];
 
   <h2>Where next</h2>
   <ul>
-    {dalsi.map((href) => <li><a href={href}>{nazvy[href] ?? href}</a></li>)}
-    <li><a href="/devices/compare/">Compare devices</a></li>
+    {dalsi.map((link) => (
+      <li><a href={link.href}>{link.label}</a></li>
+    ))}
   </ul>
 
   <p><em>Last verified: 5 November 2026.</em></p>

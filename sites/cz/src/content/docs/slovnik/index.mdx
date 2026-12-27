@@ -58,6 +58,11 @@ Jak rychle to běží a co ta čísla znamenají.
     href="/slovnik/vykon/tflops/"
     description="Výpočetní výkon. Proč u generování textu ne rozhodující."
   />
+  <LinkCard
+    title="Batch size"
+    href="/slovnik/vykon/batch-size/"
+    description="Dávkování požadavků. Vliv na agregát a TTFT."
+  />
 </CardGrid>
 
 ## Software a runtime
@@ -205,6 +210,41 @@ Co se musí vejít do 64 nebo 128 GB a proč.
     href="/slovnik/pamet/vram/"
     description="Paměť grafického čipu. Proč se u 64 a 128GB boxů chová jinak."
   />
+  <LinkCard
+    title="Prefix caching"
+    href="/slovnik/pamet/prefix-caching/"
+    description="Opakované začátky dotazů. Kdy zkrátí TTFT."
+  />
+  <LinkCard
+    title="PagedAttention"
+    href="/slovnik/pamet/paged-attention/"
+    description="KV cache po stránkách. Víc souběžných požadavků."
+  />
+  <LinkCard
+    title="Offload"
+    href="/slovnik/pamet/offload/"
+    description="Odkládání části modelu. Proč se na 64 a 128 GB nehodí."
+  />
+  <LinkCard
+    title="GTT"
+    href="/slovnik/pamet/gtt/"
+    description="Jak Strix Halo přiděluje paměť grafice."
+  />
+  <LinkCard
+    title="Context rot"
+    href="/slovnik/pamet/context-rot/"
+    description="Proč dlouhý kontext zhoršuje odpovědi."
+  />
+  <LinkCard
+    title="RoPE a YaRN"
+    href="/slovnik/pamet/rope-yarn/"
+    description="Jak model rozumí pozicím a rozšiřuje kontext."
+  />
+  <LinkCard
+    title="N-gramová tabulka"
+    href="/slovnik/pamet/ngram-embeddings/"
+    description="PLE u Qwen3.8 Flash Next. Proč bere 48 GB a jak ji uložit na SSD."
+  />
 </CardGrid>
 
 ## Provoz a hardware
@@ -222,6 +262,11 @@ Proč stroj po hodině zpomalí a co s tím.
     href="/slovnik/provoz/throttling/"
     description="Snížení výkonu kvůli teplotě. Proč benchmarky lžou."
   />
+  <LinkCard
+    title="Prompt injection"
+    href="/slovnik/provoz/prompt-injection/"
+    description="Skrytý pokyn v textu či nástroji. Jak se bránit."
+  />
 </CardGrid>
 
 ## Související výklady
@@ -234,6 +279,13 @@ Pojmy, které mají vlastní delší stránku mimo slovník.
 - [Roofline](/rychlost/roofline/) — teoretický strop v tok/s.
 - [Modely katalogu](/modely/) — přehled všech sedmi modelů, balíků a podpory enginů.
 - [128 GB unified memory](/temata/128gb-unified-memory/) — proč je to minimum pro větší modely.
+- [64 GB zařízení](/zarizeni/64gb/) a [srovnání zařízení](/zarizeni/srovnani/) — co běží na 64, 128 a 192 GB.
+- [Strix Halo](/temata/strix-halo/), [RTX Spark](/temata/rtx-spark/) a [DGX Spark](/temata/dgx-spark/) — témata podle zařízení.
+- [Kvantizace v praxi](/temata/kvantizace-v-praxi/) a [Context engineering](/temata/kontext-engineering/) — formáty a práce s kontextem.
+- [Qwen3.8 Flash Next](/temata/qwen3-8-flash-next/) — model, který potřebuje 128 GB.
+- [Elektřina, hluk a teplo](/temata/elektrina-hluk-teplo/) a [Lokální AI pro firmy](/temata/lokalni-ai-pro-firmy/) — provoz v praxi.
+- [Měření](/zdroje/mereni/), [Co nevíme](/zdroje/co-nevime/) a [kalkulačka](/rychlost/kalkulacka/) — data a výpočty.
+- [Návody](/navody/) — první spuštění na každé platformě.
 
 ## Zdroje
 

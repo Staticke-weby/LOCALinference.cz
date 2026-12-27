@@ -38,8 +38,8 @@ tok/s ≈ (propustnost paměti × efektivita) / (bajty přečtené na token)
 bajty na token ≈ aktivní parametry × bajty na parametr
 ```
 
-- **propustnost paměti** je v GB/s (DGX Spark 273, Strix Halo 256,
-  RTX Spark notebook 300).
+- **[propustnost paměti](/slovnik/vykon/propustnost-pameti/)** je v GB/s ([DGX Spark](/zarizeni/dgx-spark/) 273, [Strix Halo](/zarizeni/strix-halo/) 256,
+  [RTX Spark notebook](/zarizeni/rtx-spark-notebook/) 300).
 - **efektivita** je zlomek stropu, který engine reálně dosáhne.
   U dobré konfigurace 0,7–0,9; u slabší 0,3–0,5.
 - **bajty na token** určuje počet aktivních parametrů a kvantizace.
@@ -92,6 +92,15 @@ kompromis s nižší souběžností.
 - **Dlouhý kontext** snižuje rychlost kvůli KV cache a attention.
 - **Srovnání napříč enginy:** Basalt, Gufo a oMLX mají jiné balíky
   a jiné fixtury; roofline je jen hrubá kontrola, ne srovnávací metrika.
+
+## Slovník k roofline
+
+Pojmy vysvětluje [slovník](/slovnik/): [decode](/slovnik/vykon/decode/),
+[prefill](/slovnik/vykon/prefill/), [TTFT](/slovnik/vykon/ttft/),
+propustnost paměti už je výše,
+dále [TFLOPS](/slovnik/vykon/tflops/), [souběžnost](/slovnik/vykon/soubeznost/),
+[batch size](/slovnik/vykon/batch-size/) a
+[paralelizace](/slovnik/vykon/paralelizace/).
 
 ## Kudy dál
 

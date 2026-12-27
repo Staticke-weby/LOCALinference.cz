@@ -64,7 +64,7 @@ jsou daná jen konkrétními nody a velikostí paměti, ne platformou.
 
 Strix Halo je APU s jednotnou pamětí. GPU vidí systémovou RAM, ale
 jen když jí to systém dovolí. Bez nastavení se ComfyUI chová, jako
-by měl málo VRAM — nebo spadne.
+by měl málo [VRAM](/slovnik/pamet/vram/) — nebo spadne.
 
 ### Co budete potřebovat
 
@@ -76,7 +76,7 @@ by měl málo VRAM — nebo spadne.
 ### Krok 1: nastavte paměť
 
 V BIOSu nastavte **dedikovanou grafickou paměť na minimum** a
-grafickému jádru otevřete **GTT** (sdílený paměťový prostor) přes
+grafickému jádru otevřete **[GTT](/slovnik/pamet/gtt/)** (sdílený paměťový prostor) přes
 parametry jádra. Pro 128GB stroj komunitní návody používají GTT
 kolem **110 GB** a zbytek nechávají systému.
 
@@ -128,7 +128,7 @@ způsobit jiné problémy. Berte je jako startovní bod.
 | Video | ano, pomalejší | Wan 2.2, HunyuanVideo |
 | 3D | ano | TRELLIS.2, Hunyuan3D |
 | Audio | ano | TTS běží i na CPU |
-| FP8 modely | problematické | Qwen-Image FP8 padá, použijte GGUF |
+| FP8 modely | problematické | Qwen-Image FP8 padá, použijte [GGUF](/slovnik/software/gguf/) |
 
 ## Rychlost
 
@@ -140,7 +140,7 @@ jádra.
 Je to **měření výrobce zařízení**, ne nezávislý test — berte ho jako
 horní orientaci. Komunitní měření na jiných konfiguracích hlásí
 u Qwen-Image 30–36 s na srovnatelné rozlišení podle kvantizace.
-Pro RTX Spark `[DOPLNIT: měření]`. Video a 3D vypadají takhle
+Pro RTX Spark `[DOPLNIT: měření]` (mezera v [co nevíme](/zdroje/co-nevime/)). Video a 3D vypadají takhle
 (ComfyUI, 4krokové LoRA, Linux; [kyuz0](https://kyuz0.github.io/amd-strix-halo-comfyui-toolboxes/)):
 
 | Úloha | Model | Nastavení | Čas |
@@ -189,8 +189,10 @@ pro všechny platformy.
 
 - [DGX OS](/generovani/recepty/dgx-os/) — oficiální cesta NVIDIA.
 - [Windows](/generovani/recepty/windows/) — pokud nechcete Dual Boot.
-- [Strix Halo](/zarizeni/strix-halo/) — co zařízení umí s textem.
+- [Strix Halo](/zarizeni/strix-halo/) — co zařízení umí s textem; 64 GB je [GMKtec EVO-X2 64 GB](/zarizeni/strix-halo-64/).
 - [Video](/generovani/video/) — modely a licence.
+- [Basalt](/enginy/basalt/) a [Gufo](/enginy/gufo/) — referenční LLM enginy; příklady [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) a [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) jsou v [katalogu modelů](/modely/).
+- [Všechna měření](/zdroje/mereni/) — převzaté tabulky s konfigurací.
 
 ## Zdroje
 

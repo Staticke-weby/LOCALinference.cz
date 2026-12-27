@@ -48,7 +48,7 @@ desítky sekund. Proto nikdy neporovnávejte TTFT bez délky promptu.
 
 ## Prefill: jak dlouho trvá zpracování promptu
 
-**Prefill** je rychlost, kterou model přečte a zpracuje váš prompt.
+**[Prefill](/slovnik/vykon/prefill/)** je rychlost, kterou model přečte a zpracuje váš prompt.
 Měří se v tok/s vstupu. Je to jiná veličina než rychlost generování.
 
 Příklad: prefill 1 200 tok/s znamená, že 32 000 tokenů trvá zhruba
@@ -58,14 +58,14 @@ dlouhé odpovědi.
 
 ## Decode: generování odpovědi
 
-**Decode** je rychlost, kterou model vydává další tokeny. Měří se v tok/s
+**[Decode](/slovnik/vykon/decode/)** je rychlost, kterou model vydává další tokeny. Měří se v tok/s
 výstupu. Je to číslo, které většina lidí myslí, když se řekne „rychlost
 modelu“.
 
 Pro decode platí přibližně:
 
 ```
-tok/s ≈ (propustnost paměti × efektivita) / (bajty na token)
+tok/s ≈ ([propustnost paměti](/slovnik/vykon/propustnost-pameti/) × efektivita) / (bajty na token)
 bajty na token ≈ aktivní parametry × bajty na parametr
 ```
 
@@ -73,7 +73,7 @@ Více v [roofline](/rychlost/roofline/).
 
 ## Kontext u lokální AI: maximum, doporučení a realita
 
-U každého modelu rozlišujeme tři čísla:
+U každého modelu rozlišujeme tři čísla ([kontext](/slovnik/pamet/kontext/) v [KV cache](/slovnik/pamet/kv-cache/)):
 
 - **nativní maximum** — co model zvládne na papíře (např. 262k),
 - **doporučený provozní kontext** — kde je rozumný kompromis kvality
@@ -84,7 +84,7 @@ U každého modelu rozlišujeme tři čísla:
 Maximum není doporučení. Dlouhý kontext snižuje rychlost a bere paměť
 souběžným streamům. Jeden 200k request může vytlačit ostatní.
 
-## Souběžnost: kolik lidí to obslouží
+## [Souběžnost](/slovnik/vykon/soubeznost/): kolik lidí to obslouží
 
 Souběžnost není totéž jako počet slotů v KV cache. Výrobce může uvést
 16 slotů, ale provozní strop je nižší kvůli prefill interference, tail
@@ -142,6 +142,8 @@ Pokud chcete vlastní číslo:
 - [Co nevíme](/zdroje/co-nevime/) — kde data chybí.
 - [Modely katalogu](/modely/) — konkrétní čísla podle modelu.
 - [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — jeden ze sedmi modelů (legacy).
+- [Mistral 5 Nano](/modely/mistral-5-nano/) — druhý model, který potřebuje 128 GB.
+- [Všechna měření](/zdroje/mereni/) — převzaté tabulky s konfigurací a zdrojem.
 
 ## Zdroje
 

@@ -484,6 +484,17 @@ export default defineConfig({
               items: [{ autogenerate: { directory: 'temata/provoz' } }],
             },
             {
+              label: 'Dropcord',
+              items: [
+                { label: 'Přehled', link: '/temata/dropcord/' },
+                { label: 'Jak funguje', link: '/temata/dropcord/jak-funguje/' },
+                { label: 'Bezpečnost', link: '/temata/dropcord/bezpecnost/' },
+                { label: 'Pro agenty', link: '/temata/dropcord/pro-agenty/' },
+                { label: 'Pro tým', link: '/temata/dropcord/tym/' },
+                { label: 'Srovnání', link: '/temata/dropcord/srovnani/' },
+              ],
+            },
+            {
               label: 'Praxe pro profese',
               items: [{ autogenerate: { directory: 'temata/praxe' } }],
             },

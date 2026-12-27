@@ -1,0 +1,127 @@
+---
+title: "Dropcord for a team and company: limits, quotas and your own relay"
+description: "Share one local LLM with colleagues in the office and from home: fair queue, daily token limits, token counts for 90 days, one invite per device, your own relay and what is still missing for large companies."
+last_verified: 2026-12-27
+---
+
+A company can put one model on one computer, mini PC or server and let colleagues use it from the office and from home. [Dropcord](/topics/dropcord/) does that for small groups without accounts, open ports or a cloud provider. Version 0.2.3 was released on 26 December 2026 under the MIT licence.
+
+Prompts with customer data or source code stay between the colleague's computer and the machine with the model. The data is encrypted end to end, and the relay in between cannot read it. This page describes what the official Dropcord pages say a team gets, how the limits work and where the tool still falls short of a large company deployment.
+
+## What the company gets
+
+| Feature | What it does |
+|---|---|
+| **A fair share for everyone** | Requests wait in a queue in the order they came. Daily token limits keep one busy agent from taking the whole computer. |
+| **Numbers, not contents** | You see how many tokens each device used, by model, for the last 90 days. Dropcord does not save what people wrote. |
+| **Fast in the office, usable at home** | In the office network data goes straight between the computers. From home it works without a VPN: a laptop connects to the model and to nothing else in the office network. |
+| **Leaving is one click** | Remove the device of a colleague who leaves and its access ends at once. Access is tied to that device, so there is no shared password to change. |
+| **No account for colleagues** | Each device is invited by hand with a private link. Nobody creates an account or an API key. |
+
+## How access works
+
+- **One invite per device.** A link connects one device, once. It works for 10 minutes, 1 hour, 1 day, 7 days or 30 days; the default is one day. It is shown only once.
+- **Access belongs to the device key.** After pairing, the device keeps access until you remove it or until the day you chose under **Access ends**. A date works until the end of that day on the clock of the computer that shares.
+- **Removal is immediate.** Removing a device ends its access at once, even in the middle of an answer. With your own relay, a removed device still knows the relay token; change the token to shut it out of the relay too.
+- **Each device sees only itself.** It sees its own limits and its own usage, not the numbers of colleagues.
+- **Hand invitation is the point and the limit.** Each colleague's device is added by you. There is no central directory or single sign-on.
+
+## Limits and quotas
+
+Every device can have its own limits. You can change them while the device works; a changed limit applies within a second and the colleague does not need a new link.
+
+| Limit | What exactly counts | When it is reached |
+|---|---|---|
+| **Tokens per day** | Input and output tokens since midnight UTC | New requests are refused until midnight UTC |
+| **Requests per minute** | Requests in the last 60 seconds | Refused; the error says how long to wait |
+| **Tokens per answer** | Output tokens of one answer, usually including thinking | The engine ends the answer there |
+| **Requests at once** | Running and waiting requests of the device | Refused; try again in a second |
+
+- **Daily limit is checked before a request.** An answer in progress finishes, so the total can end slightly above the limit.
+- **Default:** no token limits, only a cap on parallel requests. The setting **Requests at once from everyone** defaults to 4; other requests wait in order for up to 5 minutes and then get `queue_timeout`. If your engine has its own parallel setting, use the same number there.
+- **Agents eat tokens.** An agent sends the whole conversation with every step. One small task in OpenCode used 32,000 tokens in Dropcord's test; a whole day of coding can need millions.
+- **Token history covers 90 days**, per device and model. Numbers come from the engine; text still in its cache counts as input, interrupted answers are estimated and refused requests do not count. A day starts at midnight UTC.
+- **Owner's own work:** **My own use goes first** can make requests from others wait while the engine is busy with your own work. It requires an engine that reports its state, such as Basalt.
+
+## Office network, home and the relay
+
+In the office, Dropcord looks for the shortest way: when both devices are in the same network, they talk directly over your own Wi-Fi or cable and prompts never leave the house. From home the same setup keeps working without a VPN. If the two networks allow a direct connection, data goes straight between the computers; otherwise it goes through the relay, still encrypted. The app shows which way is in use and its latency in milliseconds.
+
+- **No open ports.** Both computers connect outwards. Nothing has to be opened on your router.
+- **A narrow door.** Invited devices reach only the model requests. Managing models, changing engine settings and reading files are out of reach. Links to images or files inside a request and remote MCP servers are refused; MCP servers configured in the colleague's own agent work because the agent runs them.
+- **What the relay sees:** the IP addresses of both sides, device keys, when they connect and how much data passes. It never sees prompts, answers, attached files, the model name or the invite link. On the public relay, addresses and amounts of data stay in memory for up to 24 hours to apply limits and are not written to disk.
+- **Direct connections reveal IP addresses.** Turn on **Hide my IP address** to send everything through the relay instead.
+
+## Public relay or your own
+
+| Option | What it means for a company |
+|---|---|
+| **Public relay** | Free and ready to use. The Test server in Germany is run by localinference.eu. After 1 GB in 24 hours from one address, that address is slowed to 50 kB/s. An office often has one public address, so everyone in it shares one daily limit. |
+| **Your own relay** | A small Linux server with Docker and a domain. Only your invited people use it, the invite links carry your access token, there is no daily limit unless you set one, and nobody else sees who connects. Colleagues see your company display name next to the relay address. |
+
+Dropcord's official guide sets up a relay on Debian 13 on a small VPS. One processor and 1 GB of memory are enough for a few friends; on the test server the relay took 12 MB of memory.
+
+- **Requirements:** a Linux server with a public IPv4 address and root access, a domain name such as `relay.example.org`, and ports 80/TCP, 443/TCP and 7842/UDP reachable from the internet.
+- **Software:** the relay is iroh-relay, open source under the Apache 2.0 or MIT licence, used unchanged. Docker downloads it when you start it; you do not install it by hand.
+- **Two files:** `config.toml` and `docker-compose.yml` in `/opt/dropcord-relay`. A DNS A record must point the domain at the server with any proxy turned off; wait until the server resolves its own name before continuing.
+- **Certificate and lock:** the relay asks Let's Encrypt for a free HTTPS certificate on first start and renews it by itself. An access token, shown by `openssl rand -hex 32`, goes into `.env`; without the token the relay refuses to start. Test the lock once with a wrong token in Dropcord.
+- **In Dropcord:** under Settings choose **My own relay**, enter the address and token, and add a display name.
+- **Moving to it:** invited devices learn the new relay address on their next connection and need no new links. Keep the old relay running until every device has moved; Dropcord waits at most 90 days.
+- **Changing the token:** let the relay accept both old and new tokens for a while, enter the new token in Settings, and remove the old one after all devices have connected.
+- **Server security:** log in with an SSH key, turn passwords off and enable unattended security updates.
+
+## Where it stands today
+
+Dropcord already suits a group of colleagues who share one computer and do not want to look after a server stack. Larger companies will miss features that are not there yet:
+
+- **Single sign-on** for people and devices.
+- **An audit log** of who used what and when.
+- **A company-relay lock** that allows only the company relay.
+- **Several GPU servers behind one address.**
+
+Dropcord's official page says features for companies are being added step by step. If you need these today, the official page suggests a gateway such as LiteLLM in front of a server engine such as vLLM. Keep in mind that Dropcord is young and has not been independently audited; for regulated data, take that into account.
+
+## Limits to tell colleagues
+
+- **Whoever has access to the model computer can read prompts.** Dropcord does not save them, but the engine may keep its own log. Treat the model computer like a file server and choose where it stands.
+- **The computer must be on.** When it sleeps, sharing sleeps too; turn off automatic sleep on a server or box others depend on. Run the command-line version as a service on a server.
+- **No phone app.** Dropcord has no phone app and none is planned; the other device has to be a computer.
+- **Only models on your hardware.** Dropcord cannot share a paid cloud subscription, only a model running in an engine.
+- **No independent audit yet.** Keys are stored in files on the computers, not in a hardware vault. The official [security page](https://dropcord.localinference.eu/security/) lists what is and is not protected.
+
+## Choosing the box and sizing the group
+
+Our guide to [how many users one local AI box serves](/choosing/how-many-users/) puts one box at one to four concurrent users; five to ten users need a second box, and twenty or more users is a server problem. Dropcord's own answer to **how many people can share one GPU** is that it depends on the model, the card and the way people work: occasional questions from ten people are easier than three coding agents running all day. Start small and watch the Usage page.
+
+- **64 GB devices** are the budget tier. On Basalt and oMLX they fit five smaller catalogue models: Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B and Inkling 2 Mini. On the 64 GB Gufo machine, the [GMKtec EVO-X2 64 GB](/devices/strix-halo-64/), Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini fit. The [64 GB devices](/devices/64gb/) page lists the [Mac Studio 64 GB](/devices/mac-studio-64/), [MacBook Pro 64 GB](/devices/macbook-pro-64/), [RTX Spark mini 64 GB](/devices/rtx-spark-mini-64/), [RTX Spark notebook 64 GB](/devices/rtx-spark-notebook-64/) and the Strix Halo 64 GB machine.
+- **128 GB devices** are needed for Qwen3.8 Flash Next (legacy) and Mistral 5 Nano, which do not fit 64 GB with a reasonable KV cache. Gufo supports Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini, while Gemma 4 26B A4B, Mistral 5 Nano and Muse Glimmer 1.5 30B have no Gufo support. See the [device comparison](/devices/compare/) for [DGX Spark](/devices/dgx-spark/), [Strix Halo](/devices/strix-halo/), [Gorgon Halo](/devices/gorgon-halo/), [Mac Studio](/devices/mac-studio/), [MacBook Pro](/devices/macbook-pro/), [RTX Spark mini](/devices/rtx-spark-mini/) and [RTX Spark notebook](/devices/rtx-spark-notebook/).
+- **Memory is one shared pool.** On these machines the CPU and GPU draw from the same [unified memory](/dictionary/memory/unified-memory/), so weights, KV cache, system and every concurrent request compete for it. The [safe choice](/choosing/safe-choice/) guide explains when 128 GB is the lower-risk default for a team.
+
+## Where next
+
+- [Local AI for business](/topics/local-ai-for-business/) - when local AI pays off.
+- [Operations](/topics/operations/) - running a local AI service.
+- [API server](/topics/operations/api-server/) - access, TLS and limits.
+- [Operations security](/topics/operations/security/) - network, permissions and incidents.
+- [Monitoring](/topics/operations/monitoring/) - health and alerts.
+- [Backups and recovery](/topics/backups-and-recovery/) - restore tests and retention.
+- [How many users](/choosing/how-many-users/) - sizing one box.
+- [Safe choice](/choosing/safe-choice/) - the conservative pick.
+- [Device comparison](/devices/compare/) - memory and bandwidth.
+- [64 GB devices](/devices/64gb/) - what fits and what it costs.
+- [Dropcord overview](/topics/dropcord/) - what the tool is.
+- [Dropcord compared](/topics/dropcord/compare/) - other ways to reach a local LLM.
+
+## Sources
+
+- [Dropcord: Companies](https://dropcord.localinference.eu/team/)
+- [Dropcord: Your own relay](https://dropcord.localinference.eu/self-hosted-relay/)
+- [Dropcord: How the relay works](https://dropcord.localinference.eu/relay-server/)
+- [Dropcord: Security](https://dropcord.localinference.eu/security/)
+- [Dropcord: Your own devices](https://dropcord.localinference.eu/remote-access/)
+- [Dropcord documentation: Sharing, invites and limits](https://dropcord.localinference.eu/docs/sharing/)
+- [Dropcord documentation: Network](https://dropcord.localinference.eu/docs/network/)
+- [Dropcord v0.2.3 release notes](https://github.com/LOCALinference-eu/Dropcord/releases/tag/v0.2.3)
+- [Dropcord repository](https://github.com/LOCALinference-eu/Dropcord)
+
+Sources checked 27 December 2026. Dropcord 0.2.3 was released on 26 December 2026 under the MIT licence; products change, so check the official pages for the current state.

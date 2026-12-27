@@ -1,0 +1,171 @@
+---
+title: "Dropcord a bezpečnost: kdo vidí co a kde je limit"
+description: "Mapa bezpečnosti Dropcordu podle oficiální stránky: kdo vidí prompty, co vidí relay, co Dropcord chrání a co nechrání. Bez marketingových slibů."
+last_verified: 2026-12-27
+sidebar:
+  label: Bezpečnost
+  order: 3
+---
+
+Dropcord slibuje, že obsah vašich požadavků neuvidí nikdo kromě počítače
+s modelem. To je pravda, ale nestačí to říct jednou větou: rozhoduje, kdo
+sedí u daného počítače, co může druhá strana a co všechno zůstává mimo
+ochranu nástroje. Tahle stránka shrnuje bezpečnostní model podle oficiální
+stránky [security](https://dropcord.localinference.eu/security/), bez
+příkras a s jasně pojmenovanými limity.
+
+## Rychlá odpověď
+
+- **Klíčová věta:** kdo provozuje počítač s modelem, může vidět, co mu
+  posíláte. Dropcord sám prompty neukládá, ale engine ani majitel stroje
+  tím vázaný není.
+- **Relay nevidí obsah.** Vidí IP adresy, časy spojení a objem dat.
+- **Šifrování je end-to-end** (iroh / QUIC) a porty zůstávají zavřené.
+- **Přístup je úzký:** pozvané zařízení umí jen posílat požadavky na
+  model, nic víc.
+- **Žádná telemetrie.** Jediný dotaz na web autorů je číslo nejnovější
+  verze a lze ho vypnout.
+- **Žádný nezávislý audit zatím neexistuje.** Dropcord je mladý nástroj;
+  pro regulovaná data to berte v úvahu.
+
+## Kdo vidí co
+
+| Kdo | Co vidí |
+|---|---|
+| Počítač, který model provozuje | vše, co mu pošlete — prompty, přílohy i odpovědi. Musí to vidět, aby mohl odpovědět. Připojujte se jen k lidem, kterým věříte. |
+| Relay server | IP adresy obou stran, kdy se připojily a kolik dat poslaly. Nikdy obsah. |
+| Ostatní pozvaní lidé | jen vlastní požadavky a vlastní spotřebu. |
+| Autoři Dropcordu | nic z konverzací ani z používání. Pro relay, který provozujeme my, platí řádek o relay. Aplikace vždy ukazuje, kdo který server provozuje. |
+
+Aplikace se při startu a pak jednou denně ptá webu autorů na číslo
+nejnovější verze. Web při tom vidí IP adresu, nic dalšího. Kontrolu lze
+vypnout v nastavení nebo příkazem `dropcord updates --check false`.
+
+## Co Dropcord chrání
+
+| Ochrana | Jak funguje |
+|---|---|
+| **End-to-end šifrování** | Počítače se ověří svými klíči a vše mezi nimi zašifrují. Staví na knihovně [iroh](https://github.com/n0-computer/iroh) a protokolu QUIC. Relay přeposílá data, kterým nerozumí. |
+| **Žádné otevřené porty** | Engine zůstává uzavřený do internetu, obě strany se připojují ven. |
+| **Pozvánky s expirací** | Pozvánka platí jednou a jen po zvolenou dobu, od minut do 30 dní, výchozí je 1 den. Dá se zrušit. Po spárování patří přístup ke klíči konkrétního zařízení a lze mu nastavit konec. Výjimkou je sandbox agenta, kde odkaz platí do odebrání zařízení. |
+| **Úzké dveře** | Pozvané zařízení dosáhne jen na modelové požadavky. Správa modelů, nastavení enginu a soubory jsou mimo dosah. Odkazy na obrázky ani vzdálené nástroje v požadavku Dropcord odmítne, aby přes něj nikdo nesahal do vaší sítě. |
+| **Cizí klíče zůstávají doma** | Aplikace někdy posílají s požadavkem klíč k jiné službě. Dropcord ho před odesláním odstraní. |
+| **Limity na zařízení** | Každé zařízení může mít vlastní limit tokenů a požadavků. |
+| **Žádná telemetrie** | Aplikace neměří, jak ji používáte, a neposílá statistiky ani hlášení o pádu. Statistiky spotřeby zůstávají na vašich počítačích. |
+| **Open source** | Zdrojový kód je veřejný a soubory ke stažení sestavuje GitHub z tohoto kódu. |
+| **Okamžité odebrání** | Zařízení odeberete a jeho přístup skončí hned, i uprostřed odpovědi. |
+
+## Co Dropcord nechrání
+
+- **Prompt před provozovatelem modelu.** Dropcord je neukládá, ale majitel
+  počítače nebo jeho engine si může vést vlastní log. Stejně jako u
+  [bezpečnosti provozu](/temata/provoz/bezpecnost-provozu/) platí, že
+  server s modelem je třeba brát jako místo, kde data žijí.
+- **Váš počítač před špatnou odpovědí agenta.** Kódovací agent otevírá
+  soubory a spouští příkazy, které mu model nařídí. Kdo provozuje model,
+  řídí, co agent udělá. Agenta připojujte jen k důvěryhodným lidem a nechte
+  ho před spuštěním příkazu zeptat. Víc v tématu
+  [bezpečnost agenta](/temata/agenti/bezpecnost-agenta/).
+- **IP adresu při přímém spojení.** Když jdou data přímo, druhá strana vidí
+  vaši adresu. Nastavení **Hide my IP address** (nebo `--relay-only`) pošle
+  vše přes relay. Relay adresu vidí dál, ale protějšek ne.
+- **Již kompromitovaný počítač.** Klíče se ukládají do souborů na disku, ne
+  do hardwarového úložiště typu TPM či Secure Enclave.
+- **Lokální adresu před jinými programy.** Cokoli, co běží na notebooku,
+  může sdílený model použít. Webové stránky ne — ty Dropcord blokuje.
+- **Nezávislý audit.** Zatím žádný neproběhl. Kdo našel díru, má ji hlásit
+  soukromě podle `SECURITY.md` v repozitáři.
+
+## Proč nejen otevřít port
+
+Mnoho lokálních enginů nevyžaduje heslo. Například lokální API Ollamy
+autentizaci nemá. Za přesměrovaným portem nebo veřejným tunelem bez
+přihlášení pak kdokoli, kdo adresu najde, může vaši GPU používat a někdy
+i spravovat modely. Dropcord místo toho drží engine zavřený a pouští dovnitř
+jen zařízení s pozvánkou.
+
+Krátké srovnání přístupů:
+
+| Cesta | Co je vystavené | Kdo může obsah číst |
+|---|---|---|
+| Přesměrování portu | celý engine, pokud nemá login | kdokoli, kdo adresu najde, a váš poskytovatel |
+| Veřejný tunel (ngrok, Cloudflare Tunnel) | veřejná adresa a login, který sami nastavíte | tunelová firma (ngrok ukončuje HTTPS ve svém cloudu) |
+| Privátní síť (Tailscale) | počítač podle pravidel, která napíšete | koncové uzly, end-to-end šifrováno |
+| Dropcord | jen načtený model pro pozvaná zařízení | počítač s modelem; relay jen metadata |
+
+Podrobné srovnání včetně toho, kdy se hodí které řešení, je na stránce
+[srovnání](/temata/dropcord/srovnani/). Když potřebujete vystavit model
+jako klasické API s reverzní proxy a lidskou správou, hodí se spíš
+[API server](/temata/provoz/api-server/).
+
+## Bezpečnost v praxi pro tým
+
+Pro malý tým je bezpečnostní model Dropcordu rozumný: každý má vlastní
+zařízení, vlastní limit a přístup lze kdykoli odebrat. Pro větší firmu
+ale k 0.2.3 chybí single sign-on, auditní log a uzamknutí jen na firemní
+relay. Provozovatelé proto doporučují pro větší nasazení gateway před
+serverovým enginem. Firemní souvislosti rozebírá
+[Lokální AI pro firmy](/temata/lokalni-ai-pro-firmy/), kapacitu jednoho
+modelu pro více lidí pak [kolik uživatelů zvládne zařízení](/vyber/kolik-uzivatelu/).
+
+### Co zvážit před sdílením
+
+- **Kdo je na druhé straně.** Pozvánku posílejte soukromě. Odkaz obsahuje
+  tajemství a u privátního relay i přístupový token.
+- **Jaký engine používáte.** Zjistěte, jestli engine loguje požadavky, a
+  nastavte retenci. Související pojmy: [prompt injection](/slovnik/provoz/prompt-injection/)
+  a [MCP](/slovnik/software/mcp/) u agentů.
+- **Jak dlouho pozvánka platí.** Výchozí 1 den je rozumný začátek; kratší
+  doba snižuje riziko, že se odkaz dostane dál.
+- **Limity tokenů.** Chrání počítač před jedním hladovým agentem, ale
+  nezastaví škodlivý obsah. Limity nastavte hned při pozvání.
+- **Vlastní relay.** Pokud vám vadí, že veřejný relay vidí IP adresy,
+  provozujte vlastní. Postup je v
+  [jak Dropcord funguje](/temata/dropcord/jak-funguje/).
+- **Co o tom říká metoda.** Rozdíl mezi ověřeným faktem, tvrzením autorů
+  a otevřenou mezerou popisuje [metodika](/o-webu/metodika/) a přehled
+  [co nevíme](/zdroje/co-nevime/).
+
+## Kudy dál
+
+- [Dropcord: co to je a kdy se hodí](/temata/dropcord/) — přehled nástroje.
+- [Jak Dropcord funguje](/temata/dropcord/jak-funguje/) — relay, přímé
+  spojení a lokální API.
+- [Dropcord pro agenty](/temata/dropcord/pro-agenty/) — rizika agentů
+  a jejich napojení.
+- [Dropcord pro tým](/temata/dropcord/tym/) — sdílení mezi kolegy.
+- [Srovnání s tunely, VPN a LM Link](/temata/dropcord/srovnani/) —
+  alternativa k port forwardingu.
+- [Bezpečnost provozu](/temata/provoz/bezpecnost-provozu/) — přístup, data
+  a incidenty u lokálního modelu.
+- [Bezpečnost agenta](/temata/agenti/bezpecnost-agenta/) — obrana proti
+  injection a zneužití.
+- [API server](/temata/provoz/api-server/) — reverzní proxy, TLS a limity.
+- [Prompt injection](/slovnik/provoz/prompt-injection/) — co to je.
+- [Lokální AI pro firmy](/temata/lokalni-ai-pro-firmy/) — firemní
+  požadavky a mezery.
+- [128 GB unified memory](/temata/128gb-unified-memory/) — proč velké
+  modely potřebují tolik paměti.
+- [Kolik uživatelů zvládne jedno zařízení](/vyber/kolik-uzivatelu/) —
+  kapacita pro tým.
+
+## Zdroje
+
+- [Dropcord — Security](https://dropcord.localinference.eu/security/) —
+  kdo co vidí, co chrání a co nechrání, ověřeno 27. 12. 2026.
+- [Dropcord — jak relay funguje](https://dropcord.localinference.eu/relay-server/) —
+  co relay vidí a co si drží v paměti, ověřeno 27. 12. 2026.
+- [Dropcord — documentation: Network](https://dropcord.localinference.eu/docs/network/) —
+  kontrola nových verzí, proxy a limity, ověřeno 27. 12. 2026.
+- [Dropcord — Help: Invites and limits](https://dropcord.localinference.eu/help/) —
+  expirace pozvánek, odebrání zařízení a co kdo čte, ověřeno 27. 12. 2026.
+- [Dropcord — Coding agents](https://dropcord.localinference.eu/coding-agents/) —
+  co agent může udělat, ověřeno 27. 12. 2026.
+- [Dropcord — Self-hosted relay](https://dropcord.localinference.eu/self-hosted-relay/) —
+  token a zabezpečení vlastního relaye, ověřeno 27. 12. 2026.
+- [Dropcord — Compare](https://dropcord.localinference.eu/compare/) —
+  srovnání s port forwardingem, tunely, Tailscale a LM Link, ověřeno 27. 12. 2026.
+- [Dropcord — GitHub](https://github.com/LOCALinference-eu/Dropcord) —
+  zdrojový kód, licence MIT a `SECURITY.md`.
+- [Dropcord 0.2.3 — vydání](https://github.com/LOCALinference-eu/Dropcord/releases/tag/v0.2.3) —
+  změny a ověření souborů, 26. 12. 2026.

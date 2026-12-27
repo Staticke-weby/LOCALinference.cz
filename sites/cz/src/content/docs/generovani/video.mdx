@@ -21,15 +21,15 @@ větší modely a delší klipy chtějí 128 GB.
 
 ## Co z toho poběží u nás
 
-- **DGX Spark** — CUDA, ComfyUI, oficiální NVIDIA playbook.
-- **RTX Spark** — LTX-2.3 T2V 22B, 1280×720, 121 snímků: **97,6 s**
+- **[DGX Spark](/zarizeni/dgx-spark/)** — CUDA, ComfyUI, oficiální NVIDIA playbook.
+- **[RTX Spark notebook](/zarizeni/rtx-spark-notebook/)** — LTX-2.3 T2V 22B, 1280×720, 121 snímků: **97,6 s**
   na klip (NVFP4; [Principled Technologies](https://www.principledtechnologies.com/Microsoft/RTXSpark-vs-M5Pro-1026/)).
   Stejný test na MacBook Pro M5 Pro trval 530 s.
-- **Strix Halo** — Wan 2.2 720p (41 snímků) kolem **33 min**,
+- **[Strix Halo](/zarizeni/strix-halo/)** — Wan 2.2 720p (41 snímků) kolem **33 min**,
   LTX2 720p (121 snímků) kolem **10 min** a HunyuanVideo 1.5 720p
   (61 snímků) kolem **15,5 min** (ComfyUI, 4kroková LoRA, Linux;
   [kyuz0](https://kyuz0.github.io/amd-strix-halo-comfyui-toolboxes/)).
-- **Mac** — Wan 2.2 512×320 (81 snímků) **10 min 25 s**, 768×512
+- **[Mac Studio](/zarizeni/mac-studio/)** — Wan 2.2 512×320 (81 snímků) **10 min 25 s**, 768×512
   **36 min 53 s** (M5 Max 128 GB, MLX Q4). Na M1 Max 64 GB trvá
   2s klip v 480p přes hodinu.
 
@@ -57,6 +57,11 @@ větší modely a delší klipy chtějí 128 GB.
 ## Na kterých zařízeních to poběží
 
 <ZarizeniProGenerovani kategorie="video" />
+
+Textové modely na stejných strojích běží přes [Basalt](/enginy/basalt/),
+[Gufo](/enginy/gufo/) a [oMLX](/enginy/omlx/) — na 128 GB se vejde i
+[Mistral 5 Nano](/modely/mistral-5-nano/). Generování videa ale nejde
+přes LLM engine.
 
 ## Kudy dál
 

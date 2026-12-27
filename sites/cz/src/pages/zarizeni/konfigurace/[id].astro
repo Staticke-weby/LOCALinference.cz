@@ -100,6 +100,60 @@ const jeGufo = rodina.id === 'strix-halo';
 const ma128 = sku.pamet_gb >= 128;
 const engineNazev = jeGufo ? 'Gufo' : 'Basalt';
 const engineStranka = jeGufo ? '/enginy/gufo/' : '/enginy/basalt/';
+const modelyOdkazy: Array<[string, string]> = jeGufo
+  ? [
+      ['/modely/qwen4-35b-a3b/', 'Qwen4-35B-A3B'],
+      ['/modely/qwen3-8-27b/', 'Qwen3.8-27B'],
+      ['/modely/inkling-2-mini/', 'Inkling 2 Mini'],
+      ['/modely/qwen3-8-flash-next/', 'Qwen3.8 Flash Next (legacy) na 128 GB'],
+    ]
+  : ma128
+    ? [
+        ['/modely/qwen3-8-flash-next/', 'Qwen3.8 Flash Next (legacy)'],
+        ['/modely/qwen4-35b-a3b/', 'Qwen4-35B-A3B'],
+        ['/modely/qwen3-8-27b/', 'Qwen3.8-27B'],
+        ['/modely/gemma-4-26b-a4b/', 'Gemma 4 26B A4B'],
+        ['/modely/muse-glimmer-1-5-30b/', 'Muse Glimmer 1.5 30B'],
+        ['/modely/inkling-2-mini/', 'Inkling 2 Mini'],
+        ['/modely/mistral-5-nano/', 'Mistral 5 Nano'],
+      ]
+    : [
+        ['/modely/qwen4-35b-a3b/', 'Qwen4-35B-A3B'],
+        ['/modely/qwen3-8-27b/', 'Qwen3.8-27B'],
+        ['/modely/gemma-4-26b-a4b/', 'Gemma 4 26B A4B'],
+        ['/modely/muse-glimmer-1-5-30b/', 'Muse Glimmer 1.5 30B'],
+        ['/modely/inkling-2-mini/', 'Inkling 2 Mini'],
+      ];
+const temataOdkazy: Array<[string, string]> =
+  rodina.id === 'dgx-spark'
+    ? [
+        ['/temata/dgx-spark/', 'Téma: DGX Spark'],
+        ['/temata/128gb-unified-memory/', '128 GB unified memory'],
+        ['/temata/cena-lokalni-ai/', 'Cena lokální AI'],
+        ['/temata/lokalni-ai-pro-firmy/', 'Lokální AI pro firmy'],
+      ]
+    : rodina.id === 'strix-halo'
+      ? [
+          ['/temata/strix-halo/', 'Téma: Strix Halo'],
+          ['/temata/128gb-unified-memory/', '128 GB unified memory'],
+          ['/temata/cena-lokalni-ai/', 'Cena lokální AI'],
+          ['/temata/lokalni-ai-na-windows-11/', 'Lokální AI na Windows 11'],
+          ['/temata/qwen3-8-flash-next/', 'Qwen3.8 Flash Next na Strix Halu'],
+        ]
+      : [
+          ['/temata/rtx-spark/', 'Téma: RTX Spark'],
+          ['/temata/lokalni-ai-na-windows-11/', 'Lokální AI na Windows 11'],
+          ['/temata/128gb-unified-memory/', '128 GB unified memory'],
+          ['/temata/cena-lokalni-ai/', 'Cena lokální AI'],
+        ];
+const slovnikOdkazy: Array<[string, string]> = [
+  ['/slovnik/pamet/unified-memory/', 'Unified memory'],
+  ['/slovnik/vykon/propustnost-pameti/', 'Propustnost paměti'],
+  ['/slovnik/software/kvantizace/', 'Kvantizace'],
+  [jeGufo ? '/slovnik/software/gufo/' : '/slovnik/software/basalt/', engineNazev],
+  ['/slovnik/software/gguf/', 'GGUF'],
+  ['/slovnik/vykon/decode/', 'Decode'],
+];
 const modelyPopis = jeGufo
   ? (ma128
       ? 'Na 128 GB unified paměti poběží čtyři modely, které Gufo podporuje: Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini. Gemma 4 26B A4B, Mistral 5 Nano a Muse Glimmer 1.5 30B Gufo nepodporuje.'
@@ -231,6 +285,15 @@ const modelyPopis = jeGufo
     <li><a href="/zarizeni/srovnani/">Srovnání všech zařízení</a></li>
     <li><a href="/zdroje/mereni/">Naměřené hodnoty</a></li>
     <li><a href="/slovnik/">Slovník pojmů</a></li>
+  </ul>
+
+  <h2>Související stránky</h2>
+
+  <ul>
+    {modelyOdkazy.map(([href, label]) => <li><a href={href}>{label}</a></li>)}
+    {temataOdkazy.map(([href, label]) => <li><a href={href}>{label}</a></li>)}
+    {slovnikOdkazy.map(([href, label]) => <li><a href={href}>{label}</a></li>)}
+    <li><a href="/zdroje/co-nevime/">Co nevíme o měřeních</a></li>
   </ul>
 
   <h2>Zdroje</h2>

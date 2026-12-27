@@ -1,0 +1,189 @@
+---
+title: "Jak Dropcord funguje: relay, přímé spojení a API"
+description: "Jak spolu dva počítače přes Dropcord mluví: relay server, přímé spojení, end-to-end šifrování a místní OpenAI-kompatibilní rozhraní na notebooku."
+last_verified: 2026-12-27
+sidebar:
+  label: Jak funguje
+  order: 2
+---
+
+Dropcord spojuje dva počítače, které obvykle nemají veřejnou adresu a jsou
+za domácími routery. Trik je v tom, že se **obě strany připojují ven**,
+nejdřív k relay serveru, a pak se snaží najít přímou cestu. Aplikace na
+notebooku přitom mluví jen s lokální adresou, jako by model běžel přímo
+tam. Tahle stránka rozebírá cestu dat od aplikace k modelu a zpět, včetně
+toho, co se stane, když počítač spí nebo se vymění model.
+
+## Rychlá odpověď
+
+- **Žádné porty na routeru.** Oba počítače otevírají odchozí spojení
+  na TCP 443 k relay serveru.
+- **Relay jen pomůže najít cestu.** Když to síť dovolí (stejná Wi-Fi,
+  LAN, úspěšný hole punching), data jdou přímo.
+- **Obsah je vždy šifrovaný end-to-end** (iroh / QUIC). Relay vidí IP
+  adresy, časy a objem dat, ne prompty ani odpovědi.
+- **Na notebooku vznikne lokální OpenAI-kompatibilní API** na
+  `http://127.0.0.1:11435/v1` s modelem `auto`.
+- **Výpadek počítače s modelem** znamená nedostupnost; klient se připojí
+  sám, až bude stroj zase online.
+
+## Pojmy na začátek
+
+| Pojem | Co to znamená |
+|---|---|
+| **Relay server** | malý server na internetu, který oběma stranám řekne jejich veřejnou adresu a případně přeposílá zašifrovaná data |
+| **End-to-end šifrování (E2E)** | obsah šifrují koncové počítače navzájem; prostředník nemá klíč a nemůže obsah přečíst ani změnit |
+| **API** | rozhraní, přes které jedna aplikace posílá požadavky druhé |
+| **Endpoint** | konkrétní adresa API, v Dropcordu například `http://127.0.0.1:11435/v1` |
+| **OpenAI-kompatibilní** | rozhraní dodržuje tvar požadavků a odpovědí OpenAI API, takže ho umí oslovit běžné aplikace a agenti |
+
+## Cesta dat krok za krokem
+
+1. **Obě strany zavolají relay.** Počítač s modelem i notebook otevřou
+   odchozí šifrované spojení na portu 443, tedy na portu běžných HTTPS
+   stránek. Firemní sítě a routery ho obvykle pouštějí, takže nikdo nic
+   neotevírá.
+2. **Relay jim řekne, kde jsou.** Domácí počítač neví, jakou adresu vidí
+   internet. Relay každé straně sdělí její veřejnou adresu a obě si ji
+   vymění.
+3. **Zkusí přímé spojení.** Obě počítače současně posílají data druhé
+   straně a většina domácích routerů takovou odpověď pustí dovnitř. Tomu se
+   říká **hole punching** neboli prosekávání díry v NATu.
+4. **Data jdou nejkratší cestou.** Ve stejné domácí nebo kancelářské síti
+   jdou rovnou mezi počítači a nikdy neopustí místní síť. Mezi dvěma sítěmi
+   jdou přímo, pokud se krok 3 povedl; jinak je dál předává relay. Cesta se
+   může během konverzace změnit a aplikace to nepozná.
+
+Dropcord v okně vždy ukazuje, která cesta se právě používá (přímo, nebo
+přes relay), a zpoždění v milisekundách, měřené každých 5 sekund.
+
+## Co vidí relay a co ne
+
+Relay je postavený na open source programu `iroh-relay` (Rust, licence
+Apache 2.0 nebo MIT) a Dropcord ho používá beze změny. Mezi počítači běží
+protokol **QUIC** (základ HTTP/3), který má šifrování zabudované. Cestou
+k relay jdou data navíc uvnitř běžného HTTPS spojení s certifikátem Let's
+Encrypt — druhá vrstva šifrování.
+
+| Relay vidí | Relay nevidí |
+|---|---|
+| IP adresy obou stran a veřejné klíče zařízení | prompty, odpovědi, přílohy |
+| kdy jsou strany připojené a kolik dat projde | název modelu a pozvánkový odkaz |
+| | obsah, protože nemá klíč |
+
+Relay může data zdržet nebo zahodit; pokud by je změnil, druhá strana by
+to poznala a odmítla. Náš veřejný server si adresy a objemy dat drží v
+paměti až 24 hodin, jen kvůli uplatnění limitů, a nepíše je na disk.
+Podrobnou mapu rizik a toho, kdo co vidí, najdete na stránce
+[Dropcord a bezpečnost](/temata/dropcord/bezpecnost/).
+
+## Vlastní relay server
+
+Relay si můžete provozovat sami. Hodí se to firmám, které nechtějí, aby
+cizí server viděl, kdo se připojuje, a lidem, kteří chtějí vlastní pravidla
+a žádný denní limit.
+
+- **Co potřebujete:** Linuxový server s veřejnou IPv4 a přístupem roota,
+  doménu nebo subdoménu a otevřené porty 80/TCP, 443/TCP a 7842/UDP.
+  Malý VPS s 1 jádrem a 1 GB paměti stačí pro pár přátel.
+- **Instalace:** oficiální návod pro Debian 13 používá Docker a dva
+  soubory (`config.toml` a `docker-compose.yml`). Relay si sám vyžádá
+  certifikát Let's Encrypt a obnovuje ho.
+- **Zabezpečení:** relay je uzamčený přístupovým tokenem, který je
+  součástí pozvánek. Bez tokenu se nespustí.
+- **Spotřeba:** na testovacím serveru zabíral relay přibližně 12 MB paměti.
+  Relay nepočítá model, jen předává spojení.
+- **Změna relaye:** když v nastavení vyberete jiný server, už pozvaná
+  zařízení se novou adresu naučí sama při dalším připojení. Starý relay
+  musí běžet dál, dokud se nepřestěhují všechna zařízení, nejdéle 90 dní.
+
+## Lokální API na notebooku
+
+Na počítači, který model používá, Dropcord otevře místní adresu. Každé
+sdílené zařízení má vlastní endpoint; první obvykle `11435`, další `11436`
+a výš. Webové stránky v prohlížeči tuto adresu použít nesmějí — Dropcord
+odmítne požadavky, které přijdou přímo z webu. Programy na počítači ji
+použít mohou, proto je lokální adresa přístupná jen z daného stroje.
+
+| Nastavení | Hodnota |
+|---|---|
+| Base URL | `http://127.0.0.1:11435/v1` |
+| Model | `auto` |
+| API key | cokoli, nekontroluje se |
+| Kontext | číslo uvedené u modelu v okně Dropcordu |
+
+Dropcord předává `/v1/models`, `/v1/chat/completions`, `/v1/completions`,
+`/v1/responses`, `/v1/messages` a `/v1/embeddings`, pokud je daný engine
+podporuje. Aplikace v Docker kontejneru lokální adresu nevidí, protože má
+vlastní `127.0.0.1`; tomuto případu se věnuje dokumentace k sandboxu.
+Víc k napojení konkrétních aplikací je na stránce
+[Dropcord pro agenty](/temata/dropcord/pro-agenty/).
+
+## Co se děje při změnách
+
+| Situace | Chování |
+|---|---|
+| Počítač s modelem spí nebo je vypnutý | model není dostupný; po probuzení se klient připojí sám |
+| Počítač s modelem se restartuje | pokud je zapnuté spouštění po přihlášení, sdílení pokračuje; Dropcord to nastaví při prvním sdílení |
+| Neodpovídá druhá strana | po 15 sekundách se spojení považuje za přerušené; požadavek čeká na ztracené spojení 10 sekund, případně 15 |
+| Opakované pokusy o spojení | pauza začíná na 1 sekundě a roste nejvýše na 30 sekund |
+| Požadavek čeká ve frontě | nejvýše 5 minut, pak dostane chybu |
+| Aplikace nečte hotovou odpověď | po 1 minutě odpověď skončí |
+| Změna modelu na straně provozovatele | název `auto` zůstává; další požadavek jde na nový model, okno ukáže nový název do asi 5 sekund, OpenCode do asi 10 sekund, Codex a Claude Code při dalším startu |
+| Žádný model není načtený | požadavek dostane chybu `model_not_loaded`; Dropcord model sám nenačte |
+
+Dropcord nepotřebuje fixní IP adresu ani doménu. Počítače se poznají podle
+klíčů, ne podle adresy, takže změna IP adresy od poskytovatele nic nerozbije.
+
+## Proč to má smysl s referenčními enginy
+
+Dropcord sám model nespouští. Najde engine, který už na počítači běží,
+a sdílí model, který má načtený. Oficiálně je vyzkoušený s Basaltem;
+najde i Gufo, oMLX, Ollama, LM Studio, llama.cpp a vLLM, ale ty jsou podle
+autorů zatím netestované. Na našem webu popisujeme referenční kombinace:
+[Basalt](/enginy/basalt/) pro NVIDIA, [Gufo](/enginy/gufo/) pro AMD a
+[oMLX](/enginy/omlx/) pro Apple Silicon. Jaký stroj zvolit, ukazuje
+[srovnání zařízení](/zarizeni/srovnani/) a návody na první spuštění
+[RTX Spark](/navody/rtx-spark/), [Strix Halo](/navody/strix-halo/),
+[Mac](/navody/mac/) a [DGX Spark](/navody/dgx-spark/).
+
+## Kudy dál
+
+- [Dropcord: co to je a kdy se hodí](/temata/dropcord/) — přehled a rozcestník.
+- [Dropcord a bezpečnost](/temata/dropcord/bezpecnost/) — kdo vidí co
+  a kde jsou limity ochrany.
+- [Dropcord pro agenty](/temata/dropcord/pro-agenty/) — OpenCode,
+  OpenChamber, Codex a Claude Code.
+- [Dropcord pro tým](/temata/dropcord/tym/) — sdílení mezi kolegy a limity.
+- [Srovnání s tunely a VPN](/temata/dropcord/srovnani/) — kdy zvolit jinou cestu.
+- [Enginy](/enginy/) — přehled referenčních enginů.
+- [API server](/temata/provoz/api-server/) — klasické vystavení modelu po síti.
+- [Lokální AI na Windows 11](/temata/lokalni-ai-na-windows-11/) — hostitel
+  modelu v praxi.
+- [Unified memory](/slovnik/pamet/unified-memory/) — proč je paměť klíčová
+  u strojů, které model hostí.
+- [KV cache](/slovnik/pamet/kv-cache/) — co se děje s kontextem při každém
+  dalším tokenu.
+- [CUDA](/slovnik/software/cuda/), [ROCm](/slovnik/software/rocm/) a
+  [MLX](/slovnik/software/mlx/) — softwarové vrstvy pod enginy.
+
+## Zdroje
+
+- [Dropcord — jak relay funguje](https://dropcord.localinference.eu/relay-server/) —
+  kroky spojení, co relay vidí a na čem je postavený, ověřeno 27. 12. 2026.
+- [Dropcord — documentation: Network](https://dropcord.localinference.eu/docs/network/) —
+  porty, přímé spojení, časové limity a změna relaye, ověřeno 27. 12. 2026.
+- [Dropcord — documentation: Models and names](https://dropcord.localinference.eu/docs/models/) —
+  model `auto`, přepínání a kontext, ověřeno 27. 12. 2026.
+- [Dropcord — vlastní relay](https://dropcord.localinference.eu/self-hosted-relay/) —
+  požadavky, Docker a token, ověřeno 27. 12. 2026.
+- [Dropcord — vaše zařízení](https://dropcord.localinference.eu/remote-access/) —
+  chování při spánku a restartu, ověřeno 27. 12. 2026.
+- [Dropcord — connect apps](https://dropcord.localinference.eu/connect-apps/) —
+  lokální Base URL, model a API klíč, ověřeno 27. 12. 2026.
+- [Dropcord — help](https://dropcord.localinference.eu/help/) — fronty,
+  pozvánky a chování za provozu, ověřeno 27. 12. 2026.
+- [Dropcord — GitHub](https://github.com/LOCALinference-eu/Dropcord) —
+  zdrojový kód, licence MIT a vydání v0.2.3.
+- [iroh-relay na GitHubu](https://github.com/n0-computer/iroh) — knihovna
+  a relay, které Dropcord používá.

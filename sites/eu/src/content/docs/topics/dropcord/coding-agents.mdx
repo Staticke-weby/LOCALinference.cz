@@ -1,0 +1,127 @@
+---
+title: "Dropcord for coding agents: OpenCode, OpenChamber, Codex and Claude Code"
+description: "Connect a coding agent on a laptop to a local LLM on a stronger computer through Dropcord: setup, the model name auto, limits, security and where it can break."
+last_verified: 2026-12-27
+---
+
+A **coding agent** is a program that gives a language model tools in a repository: it reads files, proposes a diff and runs tests. The agent runs on your laptop, but a useful coding model usually needs more memory than a laptop has. [Dropcord](/topics/dropcord/) is an open-source program, version 0.2.3 released on 26 December 2026 under the MIT licence, that connects the agent on the laptop to a model running on a stronger computer at home or in the office.
+
+The connection is encrypted between the two computers and needs no open port. A **relay** server helps the computers find each other and forwards encrypted data only when a direct connection is not possible; the relay cannot read prompts or answers. Everything below comes from Dropcord's official pages checked on 27 December 2026.
+
+## Why this helps
+
+- **The model stays where the memory is.** A laptop does not need enough unified memory for a large coding model. The desktop, mini PC or server runs the model; the laptop runs the agent and the repository.
+- **No ports, no VPN.** Both sides connect outwards. In the same network the data goes directly between the computers; otherwise it goes encrypted through a relay, or your own relay if you run one.
+- **Your agent setup stays as it is.** Dropcord adds one small file or profile per agent. Your other models and accounts are not touched, and plain `opencode`, `codex` or `claude` keep working with your own configuration.
+- **The laptop sees a local address.** Apps on the laptop use `http://127.0.0.1:11435/v1`, an address that works only on that laptop.
+
+## What you need
+
+| Part | Role |
+|---|---|
+| **Computer with the model** | Runs an engine with a loaded model, for example [Basalt](/engines/basalt/) on NVIDIA, [Gufo](/engines/gufo/) on AMD or [oMLX](/engines/omlx/) on Apple Silicon. It shares only the loaded model. |
+| **Laptop** | Runs the coding agent and your repository. Dropcord gives it a local OpenAI-compatible address. |
+| **Dropcord on both** | Windows, macOS and Linux builds are available. The app must run on the laptop; its window can be closed. |
+| **Relay** | Public relay or your own. It sees addresses, times and amounts of data, never the content. |
+
+Dropcord's tested combination is OpenCode 2, Codex 0.180 and Claude Code 2.1 with Basalt. Other engines and apps should work where the documentation says so, but they have not been tried one by one. For choosing a model, see [models](/models/): in our catalogue [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) (legacy) needs 128 GB, while five smaller models such as [Qwen4-35B-A3B](/models/qwen4-35b-a3b/) and [Inkling 2 Mini](/models/inkling-2-mini/) fit 64 GB on Basalt and oMLX. [Mistral 5 Nano](/models/mistral-5-nano/) needs 128 GB. The [64 GB devices](/devices/64gb/) page and [128 GB unified memory](/topics/128gb-unified-memory/) explain the difference, and the [device comparison](/devices/compare/) lists machines that can host the model.
+
+## OpenCode and OpenChamber
+
+Dropcord adds one small file `plugins/dropcord.js` to OpenCode's settings folder, `.config/opencode` in your home folder unless `XDG_CONFIG_HOME` is set. Your `opencode.json` and your other models stay untouched.
+
+- **OpenCode 2 is required.** Older versions are not supported; Dropcord refuses OpenCode 1 because the file would stop it working.
+- In OpenCode, type `/models` and choose the shared model. Its label includes the name of the computer that shares it, for example **flash-next (Tom)**, so models from several people can be told apart.
+- **OpenChamber needs nothing extra.** It is the desktop and web app built on OpenCode: connect OpenCode and choose the model in OpenChamber.
+- **Disconnect removes the file** of that provider. If you edit the file yourself, Dropcord stops managing it and tells you.
+- **Your default model does not change.** Start a task with the shared model using `opencode run -m dropcord/auto "<task>"`.
+- If the model is missing from the list, restart OpenCode after connecting.
+- Since version 0.2.3, OpenCode shows **OFFLINE** before a model whose computer is off, has no model loaded or cannot be reached, and keeps showing the last known model and context length.
+
+## Codex and Claude Code
+
+Both get a separate file and a command that uses it. Starting them without the command works as before, with your own account and models.
+
+| Agent | File | Command | Requirements |
+|---|---|---|---|
+| **Codex** | `~/.codex/dropcord.config.toml` | `codex --profile dropcord` | A Codex version that knows profile files, at least 0.134; tested 0.180. The engine must support the Responses interface. |
+| **Claude Code** | `~/.claude/dropcord.json` | `claude --settings "<path to the file>"` | Tested 2.1. A context of at least 64K tokens and an engine that supports the Messages interface. |
+
+```
+codex --profile dropcord
+claude --settings "C:\Users\you\.claude\dropcord.json"
+```
+
+- **Codex** shows the model `auto` and the provider name in `/status` and says it has no metadata for the model `auto`; that is expected, because the context length is in the profile. Web search is off in this profile, since it would have to run on the provider's computer.
+- **Claude Code** sends every model choice inside it (Opus, Sonnet, Haiku and subagents) to the shared model, shown as **Dropcord (Tom)** in `/model`. The cost it displays is made up; nobody bills you for a shared model.
+- **Claude Code is not officially supported with non-Anthropic models.** Anthropic says so in its documentation. It works in Dropcord's tests, but an update may break it. Dropcord also cannot share a Claude subscription; it shares only models running in an engine.
+- Basalt supports both the Responses and the Messages interface, which is why the tested combination uses it.
+
+## Any other OpenAI-compatible app
+
+An **OpenAI-compatible** app lets you set a custom provider that speaks the same HTTP request format. Enter these values:
+
+| Setting | Value |
+|---|---|
+| Base URL | `http://127.0.0.1:11435/v1` |
+| Model | `auto` |
+| API key | any text; it is not checked and stays on your computer |
+| Context length | the number shown next to the model in the Dropcord window |
+
+Dropcord passes on `/v1/chat/completions`, `/v1/completions`, `/v1/responses`, `/v1/messages` and `/v1/embeddings`, as far as the engine supports them. Dropcord does not translate one interface into another. The app has to send requests from your own computer: apps that route requests through their own servers cannot reach an address on your laptop, and web pages in a browser are refused. Inline code completion is a poor fit, because it wants very short answers from a small, fast model; a large model on another computer suits chat and agents better. Only the three agents above were tested one by one; the official page on [connecting apps](https://dropcord.localinference.eu/connect-apps/) lists where other editors hide the fields.
+
+## The model name auto
+
+The name `auto` means the model that is loaded in the computer's engine right now. You configure the app once.
+
+- When the computer loads a different model, the next request to `auto` goes to it. If an answer is in progress, Dropcord does not interrupt it.
+- OpenCode picks up the new model name, context length and image support within about 10 seconds, without a restart. Codex and Claude Code receive the new context length the next time you start them, because they read their settings only once.
+- A conversation can continue with the new model because apps send the whole conversation with every request. If the conversation is longer than the new model's [context](/dictionary/memory/context/), the engine refuses it; start a new conversation or let the agent shorten the old one.
+- Dropcord never loads, unloads or switches a model on the provider's computer. With no model loaded, requests get the error `model_not_loaded`.
+- Exact model names can be shared instead of, or next to, `auto` with the command line when an answer must come from a particular model. Otherwise use `auto`.
+- Dropcord passes on the context length reported by the engine; if the engine reports none, it uses 32,768 tokens for OpenCode, Codex and Claude Code. For OpenCode and Claude Code it reserves a quarter of the context for the answer, at most 32,000 tokens. The [KV cache](/dictionary/memory/kv-cache/) on the model computer grows with the conversation.
+
+## What to expect from agents
+
+| Topic | What it means in practice |
+|---|---|
+| **Token volume** | An agent resends the whole conversation with every step, so millions of input tokens a day are normal. One small task in OpenCode used 32,000 tokens in Dropcord's test. Nobody bills you, but leave the daily limit empty or high for your own devices. |
+| **Parallel requests** | Agents send several requests at once. Each device may have 4 running or waiting requests unless you change it. Set how many requests the engine works on at the same time in Settings and match your engine's own parallel setting. |
+| **Tool calls** | Dropcord passes tool definitions through unchanged. Whether an agent edits files well depends on the model. If it struggles, try another [model](/models/) before blaming the connection. |
+| **Your code** | Everything the agent sends goes to the computer with the model. If that computer is yours, the code stays with you. If it belongs to somebody else, its owner can read the code and prompts. |
+
+## Sandbox, CI and safety
+
+- **Containers, cloud sandboxes and CI jobs** can reach your model through `dropcord sandbox`. The Linux program is a single file with no dependencies, runs without root and needs only an HTTPS connection to the relay, including through `HTTPS_PROXY`. A sandbox link works again in every fresh sandbox until you remove the device, so treat it like a password, create one link per sandbox and set a daily limit.
+- **An agent opens files and runs commands** that the model asks for. Whoever runs the model controls what it asks for, so connect an agent only to a provider you trust and let the agent ask you before it runs anything. See [agent security](/topics/agents/agent-security/).
+- **Dropcord does not save prompts**, but the engine or the person who owns the model computer may keep logs. Invited devices reach only model requests: they cannot load another model, change the engine or read files on the provider's computer.
+- **Access is per device.** Links expire and can be cancelled; removing a device ends its access at once, even in the middle of an answer.
+
+## Where next
+
+- [Agents and automation](/topics/agents/) - what a local agent can do.
+- [Where to run agents](/topics/agents/where-to-run-agents/) - harnesses, workspaces and gateways.
+- [Coding agents in practice](/topics/agents/coding-agents/) - workflow, sandbox and limits.
+- [Agent security](/topics/agents/agent-security/) - permissions and approval.
+- [Function calling](/topics/agents/function-calling/) - how a model asks for a tool.
+- [MCP](/topics/agents/mcp/) - the standard for connecting tools.
+- [OpenCode and OpenChamber](/topics/agents/tools/opencode-and-openchamber/) - the harness and workspace.
+- [pi](/topics/agents/tools/pi/) - a terminal coding agent.
+- [omp](/topics/agents/tools/omp/) - another terminal agent.
+- [Context engineering](/topics/context-engineering/) - what goes into the context.
+- [Local AI for business](/topics/local-ai-for-business/) - when local AI pays off.
+- [How Dropcord works](/topics/dropcord/how-it-works/) - connection, relay and direct path.
+
+## Sources
+
+- [Dropcord: Coding agents](https://dropcord.localinference.eu/coding-agents/)
+- [Dropcord: Connect apps](https://dropcord.localinference.eu/connect-apps/)
+- [Dropcord documentation: Apps and agents](https://dropcord.localinference.eu/docs/apps/)
+- [Dropcord documentation: Models and names](https://dropcord.localinference.eu/docs/models/)
+- [Dropcord documentation: API](https://dropcord.localinference.eu/docs/api/)
+- [Dropcord: Sandbox](https://dropcord.localinference.eu/sandbox/)
+- [Dropcord: Security](https://dropcord.localinference.eu/security/)
+- [Dropcord v0.2.3 release notes](https://github.com/LOCALinference-eu/Dropcord/releases/tag/v0.2.3)
+- [Dropcord repository](https://github.com/LOCALinference-eu/Dropcord)
+
+Sources checked 27 December 2026. Dropcord 0.2.3 was released on 26 December 2026 under the MIT licence; products change, so check the official pages for the current state.

@@ -19,10 +19,10 @@ a většina z nich už tam je.
 
 | Zařízení | Referenční engine | Poznámka |
 |---|---|---|
-| DGX Spark | [Basalt](/enginy/basalt/) (Linux Arm64) | NVFP4-DQ6_K, CUDA |
-| RTX Spark | [Basalt](/enginy/basalt/) (Windows Arm64) | vyžaduje CUDA 13.4+ a ovladač R616+ |
-| Strix Halo, Gorgon Halo | [Gufo](/enginy/gufo/) | Linux (kernel 6.18.4+, GTT, UMA carve-out, memlock); nativní Windows jako vývojový cíl; WSL2 není referenční cesta |
-| Mac Studio, MacBook Pro | [oMLX](/enginy/omlx/) | macOS 15+, MLX |
+| [DGX Spark](/zarizeni/dgx-spark/) | [Basalt](/enginy/basalt/) (Linux Arm64) | NVFP4-DQ6_K, CUDA |
+| [RTX Spark mini](/zarizeni/rtx-spark-mini/) | [Basalt](/enginy/basalt/) (Windows Arm64) | vyžaduje CUDA 13.4+ a ovladač R616+ |
+| [Strix Halo](/zarizeni/strix-halo/), [Gorgon Halo](/zarizeni/gorgon-halo/) | [Gufo](/enginy/gufo/) | Linux (kernel 6.18.4+, GTT, UMA carve-out, memlock); nativní Windows jako vývojový cíl; WSL2 není referenční cesta |
+| [Mac Studio](/zarizeni/mac-studio/), [MacBook Pro](/zarizeni/macbook-pro/) | [oMLX](/enginy/omlx/) | macOS 15+, MLX |
 
 Staré enginy (vLLM, llama.cpp, Ollama, LM Studio) jsou jiná cesta, ne
 referenční engine webu. Vysvětlení, co které je, najdete ve
@@ -54,9 +54,11 @@ source .venv/bin/activate
 ## Kudy dál
 
 - [Co je Hugging Face](/slovnik/software/huggingface/) — odkud modely.
-- [Návody](/navody/) — první spuštění podle zařízení.
+- [Návody](/navody/) — první spuštění podle zařízení; konkrétně [DGX Spark](/navody/dgx-spark/), [RTX Spark](/navody/rtx-spark/), [Strix Halo](/navody/strix-halo/) a [Mac](/navody/mac/).
 - [Basalt](/enginy/basalt/), [Gufo](/enginy/gufo/), [oMLX](/enginy/omlx/) — referenční enginy.
 - [Slovník](/slovnik/) — všechny pojmy na jednom místě.
+- [Všechna měření](/zdroje/mereni/) — převzatá čísla s konfigurací.
+- [Co nevíme](/zdroje/co-nevime/) — otevřené mezery v datech.
 
 ## Zdroje
 

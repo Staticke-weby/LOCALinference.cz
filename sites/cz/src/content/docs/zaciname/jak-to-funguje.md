@@ -40,7 +40,7 @@ běžné zařízení nevejde. Proto se používá kvantizace.
 
 ## Kvantizace: méně bitů, méně paměti
 
-**Kvantizace** znamená, že se každé číslo uloží s menší přesností.
+**[Kvantizace](/slovnik/software/kvantizace/)** znamená, že se každé číslo uloží s menší přesností.
 Místo 16 bitů třeba 4 bity. Model je pak menší a rychleji se čte z paměti,
 ale může mírně ztratit kvalitu.
 
@@ -65,27 +65,27 @@ Každý z referenčních enginů má vlastní balík — viz
 
 ## Proč se model musí vejít celý do paměti
 
-Malá zařízení — DGX Spark, Strix Halo, RTX Spark — mají **unified paměť**.
+Malá zařízení — [DGX Spark](/zarizeni/dgx-spark/), Strix Halo, RTX Spark — mají **unified paměť** ([unified memory](/slovnik/pamet/unified-memory/)).
 Procesor a GPU sdílejí jeden velký bazén. Když se model do něj nevejde,
 začne se část vah odkládat do pomalejší paměti nebo na disk. Rychlost
 spadne řádově, často na jednotky tokenů za sekundu.
 
-Menší modely katalogu (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B,
+Menší modely katalogu ([Qwen4-35B-A3B](/modely/qwen4-35b-a3b/), Qwen3.8-27B, Gemma 4 26B A4B,
 Muse Glimmer 1.5 30B a Inkling 2 Mini) se vejdou na **64 GB**
 ([64 GB zařízení](/zarizeni/64gb/)). Větší
 model **Qwen3.8 Flash Next** (legacy) potřebuje kolem 101 GB na váhy
 v NVFP4. Z 128 GB pak zbývá zhruba 27 GB na KV cache a aktivace.
-Vejde se na 128 GB, na 64GB stroje ne. Stejně tak **Mistral 5 Nano**
+Vejde se na 128 GB, na 64GB stroje ne. Stejně tak **[Mistral 5 Nano](/modely/mistral-5-nano/)**
 potřebuje 128 GB. Menší zařízení do katalogu nezařazujeme.
 
 ## Paměť a výpočet: dvě úzká hrdla lokální AI
 
 Lokální inference má dva odlišné režimy:
 
-1. **Prefill** — zpracování vstupu. Model musí přečíst celý prompt a spočítat
+1. **[Prefill](/slovnik/vykon/prefill/)** — zpracování vstupu. Model musí přečíst celý prompt a spočítat
    pozornost. Tady rozhoduje **výpočetní výkon** (TFLOPS) a kvalita jader.
    Výsledkem je **TTFT** — čas do prvního tokenu.
-2. **Decode** — generování odpovědi token po tokenu. Model při každém tokenu
+2. **[Decode](/slovnik/vykon/decode/)** — generování odpovědi token po tokenu. Model při každém tokenu
    přečte všechny aktivní váhy. Tady rozhoduje **propustnost paměti** (GB/s).
    Výsledkem je **tok/s** — rychlost čtení.
 
@@ -132,7 +132,7 @@ MoE modelů, jako jsou Qwen4-35B-A3B nebo Qwen3.8 Flash Next.
 ## Kontext a KV cache: kolik paměti zabere
 
 **Kontext** je historie konverzace, kterou si model pamatuje. Ukládá se
-do **KV cache**. Čím delší kontext, tím větší cache — a tím méně paměti
+do **[KV cache](/slovnik/pamet/kv-cache/)**. Čím delší kontext, tím větší cache — a tím méně paměti
 zbývá na další uživatele.
 
 Na DGX Spark zbývá po načtení Qwen3.8 Flash Next zhruba 27 GB. To stačí

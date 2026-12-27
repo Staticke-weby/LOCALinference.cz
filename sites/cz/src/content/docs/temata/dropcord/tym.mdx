@@ -1,0 +1,180 @@
+---
+title: "Dropcord pro tým a firmu: limity, kvóty a vlastní relay"
+description: "Jeden model na jednom počítači pro kolegy v kanceláři i na home office. Fronta, denní limity tokenů, přehled využití a vlastní relay na malém VPS."
+last_verified: 2026-12-27
+---
+
+Prompty se zákaznickými daty nebo zdrojovým kódem by neměly končit u cloudového poskytovatele. **Dropcord** umí jedním modelem
+na jednom počítači, mini PC nebo serveru obsloužit kolegy v kanceláři i na home office. Je zdarma, s otevřeným zdrojovým kódem
+(licence MIT), ve verzi 0.2.3 z 26. 12. 2026 pro Windows, macOS a Linux. Tahle stránka shrnuje, co dnes umí pro firmu, kde jsou jeho
+limity a kdy se vyplatí vlastní relay (pomocný server, přes který jdou šifrovaná data, když se počítače nedokážou spojit přímo).
+
+## Rychlá odpověď
+
+- **Jeden model, více kolegů.** Requests čekají ve frontě v pořadí, v jakém přišly, a denní limity tokenů
+  brání jednomu agentovi zabrat celý počítač.
+- **Přehled, ne odposlech.** Vidíte tokeny podle zařízení a modelu za posledních 90 dní. Co lidé napsali,
+  Dropcord neukládá.
+- **Bez účtů a hesel.** Kolega dostane pozvánku na zařízení. Když odejde, zařízení odeberete a přístup
+  skončí okamžitě.
+- **V kanceláři přímo, z domova bez VPN.** V kancelářské síti jdou data přímo mezi počítači, z domova kolega
+  dosáhne jen na model.
+- **Vlastní relay** běží na malém Linux VPS s Dockerem. Veřejný relay je zdarma, ale v kanceláři s jednou
+  veřejnou IP sdílí všichni jeden denní limit.
+- **Pro velké firmy dnes chybí** SSO, audit log, uzamčení jen na vlastní relay a více GPU serverů za jednou adresou.
+
+## Jak to vypadá v praxi
+
+Počítač s modelem model sdílí, správce nebo majitel klikne na pozvání zařízení a pošle odkaz kolegovi. Kolega
+odkaz vloží do Dropcordu, potvrdí a od té chvíle používá svými aplikacemi model na firemním boxu. Odkaz
+platí jednou, ve výchozím stavu den a nejvýš 30 dní; po použití je bezcenný, takže stará zpráva v chatu
+přístup nedá. Přístup je vázaný na klíč konkrétního zařízení, ne na sdílené heslo. Pozvánka nese jméno firmy,
+takže kolega vidí, ke komu se připojuje.
+
+Kolegové nepotřebují účty ani hesla. Správa modelů, nastavení enginu a soubory jsou jim mimo dosah: dostanou
+jen přístup k požadavkům na model. Když někdo skončí, zařízení odeberete a přístup skončí okamžitě, i uprostřed
+generované odpovědi. Pro relay ale odebrání nestačí: zařízení pořád zná token relay, proto ho při odchodu změňte.
+
+## Férová fronta a denní limity
+
+Requests se řadí do fronty podle pořadí a čekají až 5 minut. Pro každé zařízení jde nastavit **denní limit
+tokenů**, **počet požadavků za minutu** a **nejdelší odpověď**. Limity se mění za provozu a platí okamžitě.
+Sdílení jde pozastavit na hodinu, do rána nebo do odvolání, zvlášť i pro jedno zařízení. Kolik požadavků
+engine zpracuje současně, záleží na nastavení enginu; ostatní čekají ve frontě. Dropcord sám o sobě nikoho
+neúčtuje, limity slouží k tomu, aby jeden náročný agent nesežral celý stroj.
+
+## Přehled využití: čísla, ne obsah
+
+Administrátor vidí, kolik tokenů spotřebovalo každé zařízení a za jaký model, a to za posledních 90 dní.
+**Obsah promptů a odpovědí Dropcord neukládá.** Engine na straně modelu ale může mít vlastní logy a majitel
+počítače s modelem prompty vidět může. Dropcord nemá telemetrii a neposílá statistiky ani crash reporty;
+počítadla využití zůstávají na vašich počítačích. Jediné, na co se aplikace ptá, je číslo nejnovější verze,
+a to jde vypnout.
+
+## Kancelář, domov a síť
+
+V kancelářské síti jdou data přímo mezi počítači. Z domova to funguje bez VPN: notebook kolegy se připojí
+k modelu a k ničemu jinému ve firemní síti. Spojení je šifrované mezi notebookem a počítačem s modelem, relay
+obsah nevidí. Relay ale vidí, které adresy se spojují a kdy, a také objem dat. Když vám to vadí, zprovozněte
+si vlastní relay.
+
+Při přímém spojení obě strany vidí IP adresu té druhé. Nastavení Hide my IP address pošle všechno přes relay.
+Firewall a VPN neřeší jen model: Dropcord otevírá jen požadavky modelu a odmítá odkazy na obrázky a vzdálené
+nástroje uvnitř požadavku.
+
+## Vlastní relay
+
+Relay dokáže obě strany najít a přenášet jejich šifrovaná data, když se nedokážou spojit přímo. S veřejným
+relay od Dropcordu je daný limit a provozovatel vidí, kdo se kdy spojuje. Vlastní relay znamená:
+
+- **Nikdo cizí nevidí, kdo se připojuje.**
+- **Vaše pravidla a žádný denní limit**, dokud si ho sami nenastavíte.
+- **Server v zemi, kterou si vyberete**, takže cesta dat je krátká.
+- **Uzamčení tokenem**, který nosí pozvánky; lidé nic nevyplňují.
+
+### Co potřebuje
+
+| Položka | Požadavek |
+|---|---|
+| Server | Linux s veřejnou IPv4 adresou a root přístupem; na pár lidí stačí malý VPS s 1 procesorem a 1 GB paměti. Na testovacím serveru relay zabíral 12 MB paměti |
+| Doména | Jedno jméno nebo subdoména, třeba `relay.example.org` |
+| Síť | Porty 80/TCP, 443/TCP a 7842/UDP dostupné z internetu |
+| Software | Docker; relay je neměněný open-source program `iroh-relay` (Apache 2.0 nebo MIT) |
+| Certifikát | Let's Encrypt, vydá se zdarma sám a obnovuje se automaticky |
+| Token | Náhodný řetězec v souboru `.env`; bez něj relay odmítne start |
+
+Postup z oficiálního návodu: nasměrovat A záznam domény na IPv4 adresu serveru (u Cloudflare režim DNS only), nainstalovat Docker,
+uložit `config.toml` a `docker-compose.yml`, vygenerovat token příkazem `openssl rand -hex 32`, spustit `docker compose up -d`
+a ověřit `curl https://relay.example.org/healthz`. Pak v Dropcordu v Settings nastavíte Server na **My own relay**, zadáte adresu,
+token a zobrazovaný název. Schválně zadejte špatný token: relay ho musí odmítnout. Bez Dockeru je stejný program na stránce vydání
+iroh pro Linux, macOS a Windows.
+
+### Provoz a změny
+
+- **Bezpečnost serveru:** přihlašování klíčem SSH, vypnutá hesla, `unattended-upgrades` a automatický restart
+  po aktualizaci. Firewall s limity je v návodu pro veřejný relay; s tokenem ho nepotřebujete.
+- **Změna tokenu:** relay musí dočasně přijímat starý i nový token, zařízení si nový vyzvednou při spojení
+  a odeberené zařízení ho nedostane. Pak starý token přestane platit i staré odkazy.
+- **Přechod z jiného relay:** v Settings vyberte nový relay a starý nechte běžet. Zařízení se novou adresu
+  naučí sama při dalším spojení, Dropcord čeká nejvýš 90 dní.
+- **Kolik dat projde:** jen to, co se nedokáže poslat přímo. Text je malý, kódovací agenti a obrázky posílají
+  mnohem víc.
+
+## Veřejný relay versus vlastní
+
+Dropcord nabízí veřejný relay zdarma a bez registrace; běží v Německu a provozuje ho localinference.eu. Na
+vlastním serveru platí fair use: po 1 GB přenesených za 24 hodin z jedné adresy se tato adresa zpomalí na
+50 kB/s. Chatovat se dá i tak a aplikace obě strany upozorní. Limity se mohou měnit a platí jen pro tento
+bezplatný server. Typická kancelář má jednu veřejnou IP adresu, takže na veřejném relay sdílí všichni její
+zaměstnanci jeden denní limit. Firma by proto měla provozovat vlastní relay, kde si pravidla určuje sama.
+
+## Kdy stačí 64 GB a kdy 128 GB
+
+Kolik lidí jeden box obslouží, závisí na modelu, kartě a způsobu práce. Příležitostné dotazy od deseti lidí
+jsou lehčí než tři kódovací agenti běžící celý den. Začněte s malým počtem a sledujte stránku Usage (využití).
+Na výběr stroje se hodí naše přehledy [Kolik uživatelů zvládne box](/vyber/kolik-uzivatelu/) a
+[Lokální AI pro firmy](/temata/lokalni-ai-pro-firmy/).
+
+Na **64 GB** (Mac Studio, MacBook Pro, RTX Spark mini a notebook, GMKtec EVO-X2 se Strix Halem) běží pět
+menších modelů katalogu: [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/), [Qwen3.8-27B](/modely/qwen3-8-27b/),
+[Gemma 4 26B A4B](/modely/gemma-4-26b-a4b/), [Muse Glimmer 1.5 30B](/modely/muse-glimmer-1-5-30b/) a
+[Inkling 2 Mini](/modely/inkling-2-mini/). **128 GB** přidá [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/)
+(legacy) a [Mistral 5 Nano](/modely/mistral-5-nano/); na 128 GB se vejdou včetně KV cache (paměť pro
+mezivýsledky modelu během konverzace) a rozumného kontextu.
+
+| Paměť | Zařízení | Co na něm poběží |
+|---|---|---|
+| 64 GB | [Mac Studio 64 GB](/zarizeni/mac-studio-64/), [MacBook Pro 64 GB](/zarizeni/macbook-pro-64/), [RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/), [RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/), [Strix Halo 64 GB](/zarizeni/strix-halo-64/) | pět menších modelů katalogu |
+| 128 GB | [Mac Studio](/zarizeni/mac-studio/), [MacBook Pro](/zarizeni/macbook-pro/), [RTX Spark mini](/zarizeni/rtx-spark-mini/), [RTX Spark notebook](/zarizeni/rtx-spark-notebook/), [Strix Halo](/zarizeni/strix-halo/), [Gorgon Halo](/zarizeni/gorgon-halo/), [DGX Spark](/zarizeni/dgx-spark/) | všech sedm modelů včetně Qwen3.8 Flash Next a Mistral 5 Nano |
+
+Přehled tieru je na [64 GB zařízení](/zarizeni/64gb/), srovnání všech strojů na [Srovnání zařízení](/zarizeni/srovnani/).
+Unified paměť (společná pro procesor a grafiku) vysvětluje [slovník](/slovnik/pamet/unified-memory/).
+
+## Co dnes pro velké firmy chybí
+
+Dropcord se hodí pro skupinu kolegů, kteří sdílejí jeden počítač a nechtějí spravovat serverový stack. Každé
+zařízení se zve ručně. Větší firmy dnes postrádají **jednotné přihlášení (SSO)**, **audit log**, **zámek,
+který dovolí jen firemní relay**, a **více GPU serverů za jednou adresou**.
+
+Funkce pro firmy přibývají postupně. Když je potřebujete hned, dejte před serverový engine typu
+[vLLM](/slovnik/software/vllm/) gateway jako LiteLLM. Provoz API serveru, monitoring a zálohy řeší naše témata
+[API server](/temata/provoz/api-server/), [Monitoring](/temata/provoz/monitoring/) a
+[Zálohy a obnova](/temata/provoz/zalohy-a-obnova/).
+
+## Na co si dát pozor
+
+- **Kdo má přístup k počítači s modelem, vidí prompty.** Chovejte se k němu jako k souborovému serveru a
+  vyberte, kde stojí.
+- **Počítač musí být zapnutý.** Když je vypnutý, nikdo model nepoužije. S druhým počítačem, který sdílí
+  model, mohou aplikace přepnout automaticky.
+- **Žádná telefonní aplikace.** Dropcord ji nemá a neplánuje; druhý účastník musí mít počítač.
+- **Není to náhrada firemního auditu.** Dropcord je mladý a zatím ho nikdo nezávisle neauditoval. Agentní běh
+  navíc může otevřít riziko špatné odpovědi; viz [Bezpečnost agenta](/temata/agenti/bezpecnost-agenta/) a
+  [MCP](/slovnik/software/mcp/).
+
+## Kudy dál
+
+- [Dropcord](/temata/dropcord/) — rozcestník k nástroji.
+- [Jak Dropcord funguje](/temata/dropcord/jak-funguje/) — spojení, relay a klíče.
+- [Bezpečnost Dropcordu](/temata/dropcord/bezpecnost/) — kdo co vidí.
+- [Dropcord ve srovnání](/temata/dropcord/srovnani/) — jiné způsoby přístupu k modelu.
+- [Lokální AI pro firmy](/temata/lokalni-ai-pro-firmy/) — pilot, náklady, data.
+- [Provoz](/temata/provoz/) — API server, monitoring, zálohy, aktualizace.
+- [Bezpečnost provozu](/temata/provoz/bezpecnost-provozu/) — oprávnění a hranice.
+- [Kolik uživatelů zvládne box](/vyber/kolik-uzivatelu/) — souběžnost a kapacita.
+- [Bezpečná volba](/vyber/bezpecna-volba/) — čím se řídit při výběru stroje.
+- [Srovnání zařízení](/zarizeni/srovnani/) — přehled všech boxů a notebooků.
+
+## Zdroje
+
+- [Dropcord — Companies](https://dropcord.localinference.eu/team/)
+- [Dropcord — Self-hosted relay](https://dropcord.localinference.eu/self-hosted-relay/)
+- [Dropcord — How the relay works](https://dropcord.localinference.eu/relay-server/)
+- [Dropcord — Security](https://dropcord.localinference.eu/security/)
+- [Dropcord — Share with friends](https://dropcord.localinference.eu/share-with-friends/)
+- [Dropcord — Remote access](https://dropcord.localinference.eu/remote-access/)
+- [Dropcord — Documentation](https://dropcord.localinference.eu/docs/)
+- [Dropcord v0.2.3 na GitHubu (release, 26. 12. 2026)](https://github.com/LOCALinference-eu/Dropcord/releases/tag/v0.2.3)
+- [Dropcord na GitHubu — zdrojový kód a licence MIT](https://github.com/LOCALinference-eu/Dropcord)
+
+Údaje ověřeny 27. 12. 2026 proti oficiální dokumentaci Dropcordu k verzi 0.2.3 (26. 12. 2026).

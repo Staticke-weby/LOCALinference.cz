@@ -11,7 +11,7 @@ Cíl projektu jsou **malé 64GB a 128GB boxy za dosažitelnou cenu**. Pro víc
 uživatelů se škáluje **počtem boxů**, ne nákupem dražšího stroje.
 Na 64 GB (pět menších modelů katalogu, viz [64 GB zařízení](/zarizeni/64gb/))
 počítejte spíš s jedním až dvěma
-uživateli; 128 GB je potřeba na Qwen3.8 Flash Next a Mistral 5 Nano.
+uživateli; 128 GB je potřeba na [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) a [Mistral 5 Nano](/modely/mistral-5-nano/).
 
 ## Rychlá odpověď
 
@@ -30,12 +30,12 @@ Co je [souběžnost](/slovnik/vykon/soubeznost/) a proč ji omezuje paměť, je 
 - **4+ uživatelů** = další box, ne větší model.
 - **Fronta a priority** patří do gatewaye, ne do jednotlivých boxů.
 
-Doložená čísla souběžnosti pro aktuální referenční verze jsou hlavně u oMLX 0.8.9
-a u Gufa 0.45.0 (benchmark 24. 12. 2026, Strix Halo): **Qwen3.8 Flash Next** 8 uživatelů
-181,5 tok/s celkem (~23 tok/s na stream), **Qwen4-35B-A3B** 8 uživatelů 363,5 tok/s
-(~45 tok/s na stream), **Inkling 2 Mini** 198,4 a **Qwen3.8-27B** 74,3 tok/s. Jsou to čísla
+Doložená čísla souběžnosti pro aktuální referenční verze jsou hlavně u [oMLX](/enginy/omlx/) 0.8.9
+a u [Gufa](/enginy/gufo/) 0.45.0 (benchmark 24. 12. 2026, [Strix Halo](/zarizeni/strix-halo/)): **Qwen3.8 Flash Next** 8 uživatelů
+181,5 tok/s celkem (~23 tok/s na stream), **[Qwen4-35B-A3B](/modely/qwen4-35b-a3b/)** 8 uživatelů 363,5 tok/s
+(~45 tok/s na stream), **[Inkling 2 Mini](/modely/inkling-2-mini/)** 198,4 a **[Qwen3.8-27B](/modely/qwen3-8-27b/)** 74,3 tok/s. Jsou to čísla
 výrobce, nezávislé ověření chybí; pro Gorgon Halo je jen 8 uživatelů Flash Next (182 tok/s).
-U Basaltu na DGX Spark a u oMLX je širší matice souběžnosti veřejná mezera
+U [Basaltu](/enginy/basalt/) na DGX Spark a u oMLX je širší matice souběžnosti veřejná mezera
 ([Co nevíme](/zdroje/co-nevime/)); plánujte konzervativně a měřte vlastní provoz.
 
 ## Co znamená „souběžný uživatel“
@@ -142,7 +142,7 @@ Pro kolegy na cestách a vlastní zařízení mimo kancelář nemusíte hned
 pořizovat druhý box: [Dropcord](https://dropcord.localinference.eu/)
 připojí jejich notebook k modelu z domácího boxu přes internet a dá vám
 přehled i limity pro každé zařízení. Je to doplněk, ne náhrada kapacity
-pro 20 lidí — na tu pořád platí další box.
+pro 20 lidí — na tu pořád platí další box. Více o nasazení pro kolegy a tým je v tématech [Dropcord pro tým](/temata/dropcord/tym/) a [Dropcord](/temata/dropcord/).
 
 ## Kdy to nepoužívat
 

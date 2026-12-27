@@ -11,6 +11,7 @@ import {
   getZarizeniEn,
   jeAlza,
 } from '../../lib/data';
+import { deviceRelated } from '../../lib/related';
 
 export function getStaticPaths() {
   return getZarizeni().map((z) => ({ params: { id: z.id } }));
@@ -65,6 +66,7 @@ const jeLegacyZdroj = (url: string) => /vllm|llama\.cpp|llamaperf|ollama|tensorf
 const sourozenci = getZarizeni().filter(
   (x) => x.id !== z.id && z.hw_skupina && x.hw_skupina === z.hw_skupina,
 );
+const related = deviceRelated(z);
 ---
 
 <StarlightPage
@@ -414,6 +416,25 @@ const sourozenci = getZarizeni().filter(
     separately. The engine's licence, supported models and sources are on the{' '}
     {engine ? <a href={`/engines/${engine.slug}/`}>{engine.name} page</a> : 'engine page'}.
   </p>
+
+  <div class="li-dve-sloupce">
+    <div>
+      <h2>Read next</h2>
+      <ul>
+        {related.primary.map((link) => (
+          <li><a href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h2>Dictionary and reference</h2>
+      <ul>
+        {related.dictionary.map((link) => (
+          <li><a href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
 
   {z.zdroje?.filter((s) => !jeAlza(s) && !jeLegacyZdroj(s)).length > 0 && (
     <>

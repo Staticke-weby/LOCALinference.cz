@@ -1,0 +1,166 @@
+---
+title: "Dropcord and security: who can see what and where the limits are"
+description: "Who can read prompts with Dropcord, what the relay sees, which protections apply and what Dropcord does not protect: a plain map of trust for sharing a local model."
+last_verified: 2026-12-27
+---
+
+Is it safe to share a local LLM? Yes, if you know who is on the other end. Dropcord
+closes the usual holes of an exposed engine, and its own security page also says plainly
+what it cannot protect. This page maps who sees what, which protections apply, and where
+the responsibility stays with you.
+
+## Short answer
+
+- **The computer that runs the model sees everything you send it.** It has to, or it
+  could not answer. Dropcord does not save prompts, but the host owner could read them.
+- **The relay sees IP addresses, times and amounts, never content.** You can run your own
+  relay so no third party sees even that metadata.
+- **Invited people see only their own requests and their own usage.** Each device gets its
+  own key, its own limits and instant removal.
+- **What it does not protect:** a bad agent answer, your IP address on a direct
+  connection, an already compromised computer, or other programs on the laptop.
+- **The tool is young and no independent audit exists yet.** Keep that in mind for
+  regulated data.
+
+## Who can see what
+
+| Who | What they see |
+|---|---|
+| The computer that runs the model | Everything you send to it, including attached files. It has to read them to answer. Connect only people you trust. Dropcord does not save them; the engine may keep its own log. |
+| The relay server | The IP addresses of both sides, the public keys of the devices, when they connect and how much they send. Never the content. For a relay run by the makers themselves, this row applies to them; the app always says who runs which relay. |
+| Other people you invite | Only their own requests and their own usage. Usage counts are kept on the host computer and shown per device. |
+| The authors of Dropcord | Nothing from your conversations or your usage. The app asks their website for the number of the newest version when it starts and once a day; the website sees your IP address and nothing else. You can turn that check off. |
+
+Usage counts stay on the computers: the host sees tokens per model and per device for
+90 days, and each device sees its own numbers. The relay and the authors see neither.
+
+## What protects you
+
+| Protection | What it means in practice |
+|---|---|
+| **End-to-end encryption** | The two computers verify each other by their keys and encrypt everything between them with iroh over QUIC. The relay forwards data it cannot read or change. On the way to the relay the sealed data also travels inside HTTPS with a Let's Encrypt certificate. |
+| **No open ports** | Your engine stays closed to the internet. Both sides connect outwards; nothing is forwarded on your router. |
+| **Links that expire** | An invite works once and only for the time you choose, from minutes to 30 days (one day by default). You can cancel it. Afterwards access belongs to the key of that one device, and you can let it end on a set day. Exception: an agent sandbox link keeps working until you remove the device. |
+| **A narrow door** | Invited devices reach only model requests. Managing models, engine settings and files are out of reach. Links to images and remote tools inside a request are refused, so nobody can use your engine to look around your network. |
+| **Your other keys stay home** | Apps sometimes send a key for another service along with a request. Dropcord removes it before anything leaves your computer; only the content type header is passed on, and an engine API key never goes to invited devices. |
+| **Limits** | Each device can have its own limit on tokens per day, requests per minute, tokens per answer and requests at once. Changes apply immediately; the daily count resets at midnight UTC. |
+| **Instant removal** | Remove a device and its access ends at once, even in the middle of an answer. Access is tied to the device key, so there is no shared password to change. |
+| **No telemetry** | The app does not measure how you use it and sends no statistics or crash reports. The only automatic request is the version number check, and it can be switched off. |
+| **Open source** | The code is public on GitHub under the MIT license, and GitHub builds the downloadable files from it. |
+
+### A narrow door in practice
+
+The official API documentation lists exactly what passes and what is refused:
+
+| Allowed through the door | Refused or out of reach |
+|---|---|
+| Requests to `/v1/models`, `/v1/chat/completions`, `/v1/completions`, `/v1/responses`, `/v1/messages` and `/v1/embeddings` if the engine supports them | Every other path returns 404 and never reaches the engine |
+| Text, messages and tools defined by your app; MCP servers your agent runs itself | Remote MCP servers inside a request; tools the engine would run itself such as web search, web fetch, code interpreter, code execution, file search and image generation |
+| Files sent inline as `data:` | Links to images and files, which the engine would fetch from the host network |
+| Requests from programs on the laptop | Requests from web pages; requests over 32 MB, with more than a million values, or compressed |
+
+Dropcord also removes settings that would bypass limits or change the engine, lowers the
+answer length to the device limit, and replaces `auto` with the real model name. It does
+not translate between interfaces: the host engine has to support the interface your app
+uses. See the [API documentation](https://dropcord.localinference.eu/docs/api/) for the
+full list.
+
+## What Dropcord does not protect
+
+- **Your prompts from the person who runs the model.** Dropcord does not save them, but
+  the owner of that computer could read them, and the engine may keep its own log. Treat
+  the host like a file server and choose where it stands.
+- **Your computer from a bad answer.** A coding agent opens files and runs commands the
+  model asks for. Whoever runs the model controls what it asks for, so connect an agent
+  only to people you trust and let the agent ask you before it runs anything.
+- **Your IP address in a direct connection.** In a direct connection each side sees the
+  other's address. The **Hide my IP address** setting on the host (or `--relay-only` on
+  the client) sends everything through the relay; the relay still sees your address, and
+  answers may be slower.
+- **A computer that is already compromised.** Dropcord keys are stored in files on your
+  computer, not in a hardware vault.
+- **The local address from other programs.** Anything running on your laptop can use the
+  shared model too. Web pages cannot: Dropcord answers only requests addressed to its own
+  computer and refuses requests that come directly from a page.
+- **An independent guarantee.** Dropcord is young, and nobody independent has audited it
+  yet. If you handle regulated data, take that into account. Security holes can be
+  reported privately through the repository's `SECURITY.md`.
+
+## Port forwarding, tunnels and VPNs
+
+Many engines ask for no password: Ollama's local API, for example, needs no
+authentication. Behind a forwarded port or a public tunnel without a login, anyone who
+finds the address can use your GPU and sometimes manage your models.
+
+| Approach | What is exposed | Who carries the data | What the other person needs |
+|---|---|---|---|
+| Port forwarding | Your engine, open to the whole internet unless you add a login | Your internet provider; encrypted only if you set up HTTPS | The address |
+| Public tunnel (ngrok, Cloudflare Tunnel) | A public address; with ngrok it is open to everyone unless secured | The tunnel company; ngrok ends HTTPS in its own cloud by default | The address and the login you set up |
+| Private network (Tailscale) | The computer you share, narrowed by rules you write | Directly or through a Tailscale server, end-to-end encrypted | A Tailscale account and the app |
+| Dropcord | The one loaded model, only for devices you invite | Directly or through a relay, end-to-end encrypted; the relay can be your own | The app and your invite link |
+
+The detailed [comparison with port forwarding, tunnels, Tailscale and LM Link](/topics/dropcord/compare/)
+is a separate page; check there for the current state of each product.
+
+## Teams, regulated data and the right size
+
+For a company, the deeper question is who inside the company can read prompts: whoever
+has access to the host computer can. Requirements depend on the number of users and on
+what the host machine's [unified memory](/dictionary/memory/unified-memory/) can hold; see
+[Local AI for business](/topics/local-ai-for-business/),
+[128 GB unified memory](/topics/128gb-unified-memory/) and
+[how many users one device can handle](/choosing/how-many-users/).
+
+Dropcord helps with small teams: each colleague has a device, limits and token counts,
+and there is no shared password to change when someone leaves. Two caveats matter in
+organisations:
+
+- **The free relay is shared.** An office often has one public IP address, and on the
+  free relay everyone behind that address shares one daily limit. A company should run
+  its own relay: it sees who connects, but only you, and you set the limits. Removing a
+  device ends its model access, but it still knows the relay token; to shut it out of the
+  relay too, change the token.
+- **Enterprise features are still missing in 0.2.3.** Single sign-on, an audit log, a
+  lock that allows only the company relay and several GPU servers behind one address are
+  not there yet. If you need them today, put a gateway such as LiteLLM in front of a
+  server engine such as vLLM. The details are in
+  [Dropcord for teams](/topics/dropcord/team/).
+
+For a model host with a security checklist, see
+[operational security](/topics/operations/security/) and the classic
+[API server](/topics/operations/api-server/) approach with a reverse proxy and
+authentication. For agents, read
+[agent security](/topics/agents/agent-security/) and
+[prompt injection](/dictionary/operations/prompt-injection/).
+
+## Where next
+
+- [How Dropcord works](/topics/dropcord/how-it-works/): relay, direct connection, encryption and the local API.
+- [Dropcord for coding agents](/topics/dropcord/coding-agents/): connecting OpenCode, OpenChamber, Codex and Claude Code safely.
+- [Dropcord for teams](/topics/dropcord/team/): limits, queues, usage counts and a company relay.
+- [Dropcord compared](/topics/dropcord/compare/): port forwarding, tunnels, Tailscale and LM Link.
+- [Operational security](/topics/operations/security/): access, logs, backups and incident response.
+- [API server](/topics/operations/api-server/): exposing a model on a network with a reverse proxy.
+- [Agent security](/topics/agents/agent-security/): permissions and oversight for agents.
+- [Prompt injection](/dictionary/operations/prompt-injection/): how documents and tools can carry instructions.
+- [MCP](/dictionary/software/mcp/): the tool protocol and its attack surface.
+- [Local AI for business](/topics/local-ai-for-business/): when a company model pays off.
+- [Methodology](/about/methodology/): how we treat vendor claims and sources.
+- [What we do not know](/sources/what-we-dont-know/): open gaps in our data.
+
+## Sources
+
+All official Dropcord pages were verified on 27 December 2026.
+
+- [Security](https://dropcord.localinference.eu/security/): who can read what, what protects you, what it does not protect and the missing independent audit.
+- [What the relay server does](https://dropcord.localinference.eu/relay-server/): what the relay sees and keeps, iroh-relay, QUIC and HTTPS, free server limits.
+- [Run your own relay server](https://dropcord.localinference.eu/self-hosted-relay/): token, limits, relay changes and what happens when someone leaves.
+- [API documentation](https://dropcord.localinference.eu/docs/api/): supported paths, removed headers, settings and tools, refused requests and size limits.
+- [Network documentation](https://dropcord.localinference.eu/docs/network/): direct versus relay, Hide my IP address, version check and times.
+- [Help](https://dropcord.localinference.eu/help/): invite links, link contents, access ending, limits, usage counts and automatic switching.
+- [Share with friends](https://dropcord.localinference.eu/share-with-friends/): invite lifetime, default one day, limits and pausing.
+- [Companies](https://dropcord.localinference.eu/team/): shared office address, own relay and missing enterprise features.
+- [Compare](https://dropcord.localinference.eu/compare/): port forwarding, tunnels, Tailscale, LM Link and Dropcord.
+- [Connect apps](https://dropcord.localinference.eu/connect-apps/): why web pages cannot use the local address and how Docker differs.
+- [Models and names](https://dropcord.localinference.eu/docs/models/): what Dropcord changes in requests and why some tools are removed.
+- [Dropcord on GitHub](https://github.com/LOCALinference-eu/Dropcord) and [release 0.2.3](https://github.com/LOCALinference-eu/Dropcord/releases/tag/v0.2.3): source code, MIT license, security policy and release files.

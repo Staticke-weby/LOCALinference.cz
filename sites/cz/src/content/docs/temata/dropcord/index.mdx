@@ -1,0 +1,186 @@
+---
+title: "Dropcord: co to je a kdy se hodí"
+description: "Dropcord spojí notebook s modelem běžícím na jiném počítači přes šifrované spojení bez účtu a bez otevírání portů. Co umí, co ne a pro koho je."
+last_verified: 2026-12-27
+sidebar:
+  label: Dropcord
+  order: 14
+---
+
+Model běží na vašem výkonném počítači nebo serveru a vy ho chcete používat
+z notebooku na cestách, půjčit kolegovi nebo připojit ke kódovacím agentům.
+**Dropcord** je k tomu určený nástroj: otevřený program pod licencí MIT,
+který vytvoří šifrované spojení mezi dvěma počítači. Nemusíte zakládat účet
+ani otevírat porty na routeru.
+
+Aktuální verze je **0.2.3** z 26. 12. 2026. Projekt je open source na
+[GitHubu](https://github.com/LOCALinference-eu/Dropcord) a vydává ho
+localinference.eu. Není to jen dokumentace k cizímu produktu: Dropcord
+patří do stejné rodiny jako tento web, proto mu věnujeme vlastní sadu
+stránek a u zdrojů rozlišujeme, co tvrdí jeho autoři a co je ověřené.
+
+## Rychlá odpověď
+
+- **Co to dělá:** počítač s modelem sdílí právě načtený model, druhý počítač
+  ho používá přes zabezpečené spojení jako lokální API.
+- **Co nepotřebujete:** účet, veřejnou IP adresu, doménu, VPN ani otevřený
+  port na routeru.
+- **Jak je to chráněné:** end-to-end šifrování postavené na knihovně iroh
+  a protokolu QUIC, pozvánka na jedno zařízení s expirací a limity.
+- **Co to není:** náhrada za veřejný tunel ani chatovací aplikace. Dropcord
+  sám chat nemá, jen propůjčí model aplikacím, které už používáte.
+- **Pro koho:** pro jednotlivce s více počítači, pro malý tým a pro
+  kódovací agenty. Ne pro telefon ani pro velkou firmu s SSO.
+
+## Co Dropcord konkrétně dělá
+
+Představte si ho jako **prodlužovačku k modelu**. Na počítači s grafickou
+kartou nebo Macu s Apple Silicon běží engine (Basalt, Gufo, oMLX a další)
+a v něm načtený model. Dropcord k němu pustí jen vybraná zařízení.
+Na notebooku se objeví lokální adresa OpenAI-kompatibilního rozhraní,
+typicky `http://127.0.0.1:11435/v1` s názvem modelu `auto`. Aplikace
+posílají požadavky tam a Dropcord je zašifruje a doručí ke skutečnému
+modelu. Co znamenají jednotlivé pojmy, rozebírá
+[jak Dropcord funguje](/temata/dropcord/jak-funguje/).
+
+| Vlastnost | Stav k 27. 12. 2026 |
+|---|---|
+| Aktuální verze | 0.2.3 (26. 12. 2026) |
+| Licence | MIT, zdrojový kód veřejný |
+| Platformy | Windows 10+, macOS 11+, Ubuntu, Debian, Fedora, openSUSE, Linux server bez okna |
+| Účet | žádný |
+| Otevřené porty | žádné, obě strany se připojují ven |
+| Šifrování | end-to-end, iroh / QUIC |
+| Telemetrie | žádná, jen dotaz na číslo nové verze (lze vypnout) |
+| Cena | zdarma, včetně veřejného relay serveru |
+| Chatovací rozhraní | vlastní nemá, používá se v OpenCode, OpenChamber, Codexu, Claude Code nebo jiné aplikaci |
+| Mobilní aplikace | žádná a podle autorů se neplánuje |
+
+## Proč to není totéž co veřejný tunel
+
+Veřejný tunel nebo přesměrování portu na routeru vystaví váš engine
+internetu. Řada lokálních enginů přitom nevyžaduje heslo — kdo adresu najde,
+může váš model používat, někdy i spravovat. Dropcord jde opačnou cestou:
+**engine zůstává zavřený** a ven se připojují jen jeho klienti.
+
+Rozdíly jsou vidět na třech místech:
+
+- **Přístup.** U tunelu stačí znát adresu a případně jedno slabé heslo.
+  U Dropcordu musí druhá strana dostat pozvánku a spojení je vázané na klíč
+  konkrétního zařízení.
+- **Rozsah.** Tunel otevře celý HTTP server enginu. Dropcord pustí jen
+  požadavky na modelovou inference, ne správu modelů, nastavení ani soubory.
+- **Účet a prostředník.** Některé tunely a VPN chtějí účet a jejich servery
+  vidí víc. Dropcord účet nemá a relay server vidí jen adresy, časy a objem,
+  ne obsah. Relay si navíc můžete provozovat sami.
+
+Podrobné srovnání s port forwardingem, ngrokem, Cloudflare Tunnel,
+Tailscale a LM Link najdete v samostatném tématu
+[srovnání](/temata/dropcord/srovnani/).
+
+## Co od něj čekat a nečekat
+
+**Můžete čekat:**
+
+- Použití modelu z jiného počítače v domácnosti i mimo ni bez konfigurace
+  routeru.
+- Připojení OpenCode, OpenChamber, Codexu a Claude Code jedním kliknutím
+  nebo jedním příkazem.
+- Přístup pro přátele nebo kolegy s vlastními limity tokenů a požadavků.
+- Souběh několika zařízení, každé s vlastní pozvánkou a vlastním limitem.
+- Provoz bez internetu v jedné síti (data jdou přímo přes Wi-Fi nebo kabel)
+  a vlastní relay na malém VPS pro úplnou nezávislost.
+- Vypnutí kontroly nových verzí a žádné statistiky o používání.
+
+**Nečekejte:**
+
+- **Chatovací aplikaci.** Dropcord není chat. Otevřete OpenCode (umí i prostý
+  chat), OpenChamber nebo jinou OpenAI-kompatibilní aplikaci a v ní model
+  vyberete. Dropcord ji jen připojí.
+- **Telefon.** Žádná mobilní aplikace není a autoři ji neplánují. Druhá
+  strana musí být počítač.
+- **Dostupnost, když počítač s modelem spí nebo je vypnutý.** Model není
+  dostupný; po probuzení se klient připojí sám.
+- **Automatické načítání modelů.** Dropcord sdílí jen to, co je v enginu
+  právě načtené, a sám modely nenačítá ani nepřepíná. Když uživatel načte
+  jiný, všem se změní pod stejným jménem `auto`.
+- **Firemní funkce jako SSO nebo audit log.** Ty k 0.2.3 chybí; autoři
+  doporučují pro větší firmy gateway před enginem.
+- **Ověřenou kvalitu každé kombinace.** Testovaný je zatím jen Basalt;
+  ostatní enginy (Gufo, oMLX, Ollama, LM Studio, llama.cpp, vLLM) Dropcord
+  najde, ale jejich spojení je třeba brát jako netestované.
+
+## Kdy se hodí a kdy ne
+
+| Situace | Dropcord |
+|---|---|
+| Výkonný desktop doma, notebook na cestách | ano, hlavní případ použití |
+| Kolega nebo přítel bez výkonné GPU | ano, pozvánka a limit tokenů |
+| Kódovací agent na notebooku, model na desktopu | ano, OpenCode, Codex, Claude Code nebo jiná OpenAI-kompatibilní aplikace |
+| Malý tým v kanceláři a na home office | ano, každý s vlastním zařízením a limitem |
+| Server v regálu jako sdílený model | ano, včetně Linuxu bez okna |
+| Potřebujete vzdálenou plochu, soubory i model | spíš privátní síť jako Tailscale, viz srovnání |
+| Veřejná služba s přihlášením pro kohokoli | spíš tunel nebo server s API gateway |
+| Telefon jako klient | ne, telefon nepodporuje |
+
+## Bezpečnost a limity
+
+Dropcord šifruje spojení mezi oběma počítači, takže relay ani sítě po cestě
+nevidí prompty ani odpovědi. Nechrání ale před tím, kdo model provozuje:
+počítač s modelem musí požadavkům rozumět, a jeho majitel je tedy může
+vidět. Stejně tak nechrání před špatnou odpovědí agenta, který spouští
+příkazy. Kompletní mapa toho, kdo co vidí a co zůstává mimo ochranu, je na
+stránce [Dropcord a bezpečnost](/temata/dropcord/bezpecnost/).
+
+Veřejný relay server od localinference.eu je zdarma. Po 1 GB dat za 24 hodin
+z jedné adresy začne danou adresu zpomalovat na 50 kB/s; chat při tom
+funguje dál. Kdo nechce spoléhat na cizí server, může si relay provozovat
+sám — na malém VPS zabíral na testovacím serveru přibližně 12 MB paměti.
+
+## Témata k Dropcordu
+
+- [Jak Dropcord funguje](/temata/dropcord/jak-funguje/) — relay, přímé
+  spojení, lokální API a co se děje při výpadku nebo změně modelu.
+- [Dropcord a bezpečnost](/temata/dropcord/bezpecnost/) — kdo vidí co,
+  co Dropcord chrání a jaké má limity.
+- [Dropcord pro agenty](/temata/dropcord/pro-agenty/) — napojení OpenCode,
+  OpenChamber, Codexu a Claude Code na model na jiném počítači.
+- [Dropcord pro tým](/temata/dropcord/tym/) — sdílení jednoho modelu mezi
+  kolegy, limity a vlastní relay.
+- [Srovnání s tunely, VPN a LM Link](/temata/dropcord/srovnani/) — kdy se
+  hodí Dropcord a kdy jiná cesta.
+
+## Kudy dál
+
+- [Enginy](/enginy/) — Basalt, Gufo a oMLX, tedy engine, který model
+  skutečně spouští.
+- [Srovnání zařízení](/zarizeni/srovnani/) — přehled hotových strojů, na kterých model poběží.
+- [Návody](/navody/) — první spuštění enginu na jednotlivých platformách.
+- [API server](/temata/provoz/api-server/) — klasická cesta k modelu po síti
+  s reverzní proxy a autentizací.
+- [Bezpečnost provozu](/temata/provoz/bezpecnost-provozu/) — co hlídat,
+  když model někomu zpřístupníte.
+- [Lokální AI na Windows 11](/temata/lokalni-ai-na-windows-11/) — provoz na
+  počítači, který model hostí.
+- [Lokální AI pro firmy](/temata/lokalni-ai-pro-firmy/) — kdy dává smysl
+  firemní model a jaké má požadavky.
+- [Kolik uživatelů zvládne jedno zařízení](/vyber/kolik-uzivatelu/) — kolik
+  souběžných požadavků se vejde do jedné GPU.
+- [Metodika](/o-webu/metodika/) — jak ověřujeme údaje a co je převzaté.
+
+## Zdroje
+
+- [Dropcord — oficiální web](https://dropcord.localinference.eu/) — přehled,
+  vlastnosti a požadavky, ověřeno 27. 12. 2026.
+- [Dropcord — download](https://dropcord.localinference.eu/download/) —
+  platformy, velikosti a verze 0.2.3, ověřeno 27. 12. 2026.
+- [Dropcord 0.2.3 na GitHubu](https://github.com/LOCALinference-eu/Dropcord/releases/tag/v0.2.3) —
+  změny a soubory vydání, 26. 12. 2026.
+- [Dropcord — repozitář](https://github.com/LOCALinference-eu/Dropcord) —
+  zdrojový kód a licence MIT.
+- [Dropcord — bezpečnost](https://dropcord.localinference.eu/security/) —
+  kdo co vidí, ověřeno 27. 12. 2026.
+- [Dropcord — coding agents](https://dropcord.localinference.eu/coding-agents/) —
+  napojení aplikací a chybějící chat, ověřeno 27. 12. 2026.
+- [Dropcord — help](https://dropcord.localinference.eu/help/) — chování
+  sdílení, pozvánek a restartů, ověřeno 27. 12. 2026.

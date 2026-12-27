@@ -39,11 +39,11 @@ až 200 GB na všechny tiery).
 | Platforma | Cesta | Co funguje | Kde je limit |
 |---|---|---|---|
 | **Windows 11 x64** | Comfy Desktop, CUDA | vše včetně videa a 3D | ovladače |
-| **Windows 11 Arm** (RTX Spark) | Comfy Desktop ARM64 | obrázky a úpravy | chybějící ARM64 balíčky |
-| **macOS** (Apple Silicon) | Comfy Desktop, Metal | obrázky, úpravy, audio | žádné CUDA, video jen přes MLX |
-| **DGX OS** (DGX Spark) | oficiální playbook | vše | ARM64 a kontejnerová omezení |
+| **Windows 11 Arm** ([RTX Spark](/zarizeni/rtx-spark-notebook/)) | Comfy Desktop ARM64 | obrázky a úpravy | chybějící ARM64 balíčky |
+| **macOS** (Apple Silicon, [Mac Studio](/zarizeni/mac-studio/)) | Comfy Desktop, Metal | obrázky, úpravy, audio | žádné CUDA, video jen přes MLX |
+| **DGX OS** ([DGX Spark](/zarizeni/dgx-spark/)) | oficiální playbook | vše | ARM64 a kontejnerová omezení |
 | **Linux x86** (NVIDIA) | ručně nebo kontejner | vše | závisí na distribuci |
-| **Linux** (Strix Halo) | ručně nebo kontejner | obrázky, video, 3D | jádro, GTT, FP8 |
+| **Linux** ([Strix Halo](/zarizeni/strix-halo/)) | ručně nebo kontejner | obrázky, video, 3D | jádro, GTT, FP8 |
 
 Konkrétní postup má každá platforma na vlastní stránce:
 
@@ -126,6 +126,12 @@ Tři pravidla, která platí pro všechny recepty:
 - **DGX OS** má oficiální recept — použijte ho, ne improvizaci.
 - **Strix Halo** vyžaduje správné jádro a nastavení paměti; jinak
   ComfyUI spadne do CPU nebo se u FP8 zhroutí.
+
+## Kudy dál
+
+- [Měření](/zdroje/mereni/) — převzatá čísla s konfigurací.
+- [Co nevíme](/zdroje/co-nevime/) — otevřené mezery u generování i 64GB tieru.
+- [Textové modely](/modely/) — na stejných strojích běží přes [Basalt](/enginy/basalt/), [Gufo](/enginy/gufo/) a [oMLX](/enginy/omlx/); příkladem je [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/). Generování jde mimo LLM enginy.
 
 ## Zdroje
 

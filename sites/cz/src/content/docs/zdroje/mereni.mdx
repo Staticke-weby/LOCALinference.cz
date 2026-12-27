@@ -10,7 +10,7 @@ import TabulkaMereni from '../../../components/TabulkaMereni.astro';
 
 Tohle je jeden přehled měření, která na webu používáme. Ve výchozím
 stavu tabulka ukazuje jen měření na **aktuální verzi referenčního enginu**
-(Basalt 0.11.0, Gufo 0.45.0, oMLX 0.8.9) a v **referenčním balíku
+([Basalt](/enginy/basalt/) 0.11.0, [Gufo](/enginy/gufo/) 0.45.0, [oMLX](/enginy/omlx/) 0.8.9) a v **referenčním balíku
 modelu**. Starší verze enginů a ne-referenční balíky jsou sbalené v sekci
 „Starší měření“ — jsou historické, nedoporučují se podle nich plánovat
 a nesrovnávají se mezi zařízeními. Každý řádek má zařízení, model,
@@ -28,15 +28,15 @@ typ údaje, důvěryhodnost a zdroj.
 Měření jsou jen z **referenčních enginů** platformy a s uvedenou verzí
 enginu, modelem/revizí a balíkem:
 
-- **Basalt** (NVIDIA) — DGX Spark / RTX Spark, aktuální 0.11.0. K 26. 12. 2026
+- **Basalt** (NVIDIA) — [DGX Spark](/zarizeni/dgx-spark/) / [RTX Spark](/zarizeni/rtx-spark-mini/), aktuální 0.11.0. K 26. 12. 2026
   není v referenčním balíku `NVFP4-DQ6_K` žádný běh na 0.11.0 (první běh
   0.11.0 je jen v ne-referenčním IQ2_XS); starší komunitní běhy
   0.6.x–0.10.0 jsou v archivu Starší měření. Na RTX Sparku (N1X) je jen
   starší Mistral 5 Nano 0.9.0.
-- **Gufo** (AMD gfx1151) — Strix Halo a Gorgon Halo, aktuální 0.45.0; referenční balík
+- **Gufo** (AMD gfx1151) — [Strix Halo](/zarizeni/strix-halo/) a [Gorgon Halo](/zarizeni/gorgon-halo/), aktuální 0.45.0; referenční balík
   GGUF `UD-Q4_K_XL` + DFlash2 (MTP volitelný). K 27. 12. 2026 jsou v datech
-  benchmarky výrobce 0.45.0 (24. 12. 2026, Strix Halo a Gorgon Halo) pro Qwen3.8 Flash Next,
-  Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini; nezávislé ověření 0.45.0 chybí.
+  benchmarky výrobce 0.45.0 (24. 12. 2026, Strix Halo a Gorgon Halo) pro [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/),
+  [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/), Qwen3.8-27B a Inkling 2 Mini; nezávislé ověření 0.45.0 chybí.
 - **oMLX** (Apple Silicon) — Mac Studio / MacBook Pro, aktuální 0.8.9;
   aktuální 0.8.9 komunitní session jsou v referenčním balíku pro Qwen3.8
   Flash Next, Qwen4-35B-A3B, Qwen3.8-27B, Mistral 5 Nano, Muse Glimmer
