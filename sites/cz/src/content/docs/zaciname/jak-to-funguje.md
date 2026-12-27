@@ -25,7 +25,7 @@ záhadou.
 - **Na 64 GB se vejdou menší modely**; **128 GB** potřebují Qwen3.8 Flash
   Next (legacy) a Mistral 5 Nano včetně rozumného kontextu.
 - **Engine rozhoduje:** každá platforma má jeden referenční — Basalt pro
-  NVIDIA, Halogen pro AMD gfx1151, oMLX pro Apple Silicon.
+  NVIDIA, Gufo pro AMD gfx1151, oMLX pro Apple Silicon.
 
 ## Model a váhy: jak funguje lokální AI
 
@@ -49,7 +49,7 @@ ale může mírně ztratit kvalitu.
 | FP16 | 16 | ~360 GB | trénink, servery |
 | FP8 | 8 | ~180 GB | NVIDIA, větší stroje |
 | NVFP4 (`NVFP4-DQ6_K`) | ~4,25–4,5 | ~101 GB | Basalt (DGX Spark, RTX Spark) |
-| Halogen v2 `.hgn` | 4,16 průměrně | ~62,1 GiB váhy + ngram tabulka | Halogen (Strix/Gorgon Halo) |
+| Gufo GGUF `UD-Q4_K_XL` | ~4,8 (Q4) | ~111 GB váhy + DFlash2 | Gufo (Strix/Gorgon Halo) |
 | MLX `oQ4e-mtp` | 4,785 (vč. n-gram tabulky) | 100,3 GiB | oMLX (Mac Studio, MacBook Pro) |
 
 Čím nižší přesnost, tím menší paměť a často vyšší rychlost. Zároveň ale
@@ -60,7 +60,7 @@ kvantizace se kvalita obvykle pozná až na vašich datech, ne na marketingu.
 provoz. 8bitová dává smysl tam, kde je paměti dost a záleží na každém
 procentu kvality. 16bitová je pro lokální krabici většinou nesmysl.
 Každý z referenčních enginů má vlastní balík — viz
-[Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/) a
+[Basalt](/enginy/basalt/), [Gufo](/enginy/gufo/) a
 [oMLX](/enginy/omlx/).
 
 ## Proč se model musí vejít celý do paměti
@@ -71,7 +71,8 @@ začne se část vah odkládat do pomalejší paměti nebo na disk. Rychlost
 spadne řádově, často na jednotky tokenů za sekundu.
 
 Menší modely katalogu (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B,
-Muse Glimmer 1.5 30B a Inkling 2 Mini) se vejdou na **64 GB**. Větší
+Muse Glimmer 1.5 30B a Inkling 2 Mini) se vejdou na **64 GB**
+([64 GB zařízení](/zarizeni/64gb/)). Větší
 model **Qwen3.8 Flash Next** (legacy) potřebuje kolem 101 GB na váhy
 v NVFP4. Z 128 GB pak zbývá zhruba 27 GB na KV cache a aktivace.
 Vejde se na 128 GB, na 64GB stroje ne. Stejně tak **Mistral 5 Nano**
@@ -161,7 +162,12 @@ počítají s **thinking off**.
 ## Co z toho plyne pro výběr 64 nebo 128GB AI boxu
 
 - **64 GB** stačí na pět menších modelů katalogu (Qwen4-35B-A3B,
-  Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B, Inkling 2 Mini).
+  Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B, Inkling 2 Mini) —
+  na [Mac Studiu 64 GB](/zarizeni/mac-studio-64/),
+  [MacBooku Pro 64 GB](/zarizeni/macbook-pro-64/),
+  [RTX Sparku mini 64 GB](/zarizeni/rtx-spark-mini-64/),
+  [RTX Sparku notebook 64 GB](/zarizeni/rtx-spark-notebook-64/) a
+  [GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/).
   **128 GB** potřebují Qwen3.8 Flash Next (legacy) a Mistral 5 Nano.
 - **MoE s malým počtem aktivních parametrů** je jediná cesta, jak na
   omezené propustnosti paměti dostat rozumnou kvalitu i rychlost.
@@ -171,7 +177,7 @@ počítají s **thinking off**.
 - **Kontext a souběžnost** se navzájem vytlačují. Jeden dlouhý request
   není totéž jako mnoho krátkých.
 - **Referenční engine platformy** určuje, co je doložené: Basalt,
-  Halogen, nebo oMLX.
+  Gufo, nebo oMLX.
 
 ## Slovník pojmů
 
@@ -199,7 +205,7 @@ počítají s **thinking off**.
 - [Modely katalogu](/modely/) — sedm modelů a jejich skutečné nároky.
 - [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — jeden ze sedmi
   modelů (legacy) a jeho nároky.
-- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
+- [Basalt](/enginy/basalt/), [Gufo](/enginy/gufo/), [oMLX](/enginy/omlx/) — referenční enginy.
 
 ## Zdroje
 
@@ -207,7 +213,7 @@ počítají s **thinking off**.
   architektura, parametry, kontext.
 - [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt) —
   balíky a komunitní běhy.
-- [Halogen — GitHub (peonist-ai/halogen-flash-server)](https://github.com/peonist-ai/halogen-flash-server) —
+- [Gufo — GitHub (gufo-org/gufo)](https://github.com/gufo-org/gufo) —
   konfigurace a měření.
 - [oMLX — GitHub (jundot/omlx)](https://github.com/jundot/omlx) —
   oQ kvantizace a benchmarky.

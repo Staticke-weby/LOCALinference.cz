@@ -83,8 +83,8 @@ Na DGX Spark je referenční cesta:
 Ostatní enginy (vLLM, SGLang, llama.cpp, Ollama, komunitní forky
 Basaltu) jsou jiná cesta, ne referenční engine webu. Čísla z nich se do
 katalogu nepřenášejí — právě proto, že se mezi verzemi a nastaveními
-výrazně rozcházela. Na Strix Halo je referenční [Halogen](/enginy/halogen/)
-(jen nativní Linux), na Macu [oMLX](/enginy/omlx/).
+výrazně rozcházela. Na Strix Halo je referenční [Gufo](/enginy/gufo/)
+(Linux; nativní Windows jako vývojový cíl), na Macu [oMLX](/enginy/omlx/).
 
 ## Kdy zvolit DGX Spark
 
@@ -97,7 +97,7 @@ výrazně rozcházela. Na Strix Halo je referenční [Halogen](/enginy/halogen/)
 ## Kdy ne
 
 - Chcete **nejnižší cenu** za 128 GB — Strix Halo je o 43 tis. Kč
-  levnější, ale referenční Halogen na něm běží jen na nativním Linuxu.
+  levnější, ale referenční Gufo na něm běží jen na nativním Linuxu.
 - Potřebujete **notebook** — berte RTX Spark notebook.
 - Chcete **Windows** a CUDA — RTX Spark je přirozenější.
 - Provozujete **20+ uživatelů** — přidejte boxy, ne dražší stroj.
@@ -119,7 +119,7 @@ a monitoring. Podrobný rozklad je v [ceně lokální AI](/temata/cena-lokalni-a
 | Zařízení | Výhoda | Nevýhoda |
 |---|---|---|
 | **DGX Spark** | CUDA, DGX OS, Basalt, clustering | cena, Linux, uzavřenější stack |
-| **[Strix Halo](/zarizeni/strix-halo/)** | nejnižší cena | Halogen jen nativní Linux, slabší prefill |
+| **[Strix Halo](/zarizeni/strix-halo/)** | nejnižší cena | Gufo na Linuxu (Windows vývojový cíl), slabší prefill |
 | **[RTX Spark notebook](/zarizeni/rtx-spark-notebook/)** | mobilita, Windows, CUDA | throttling, ARM64, chybí čísla |
 | **[Mac Studio](/zarizeni/mac-studio/)** | oMLX, ticho, 614 GB/s | bez CUDA, macOS |
 | **[Gorgon Halo](/zarizeni/gorgon-halo/)** | 192 GB, delší kontext | vyšší cena, stejná propustnost |

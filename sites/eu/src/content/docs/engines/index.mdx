@@ -1,21 +1,21 @@
 ---
-title: "Engines: Basalt, Halogen and oMLX"
-description: "One reference inference engine per platform: Basalt for NVIDIA, Halogen for AMD Strix and Gorgon Halo, oMLX for Apple Silicon."
-last_verified: 2026-12-26
+title: "Engines: Basalt, Gufo and oMLX"
+description: "One reference inference engine per platform: Basalt for NVIDIA, Gufo for AMD Strix and Gorgon Halo, oMLX for Apple Silicon."
+last_verified: 2026-12-27
 ---
 
 **Verdict:** this site compares devices with **one reference engine per
-platform**: **Basalt** for NVIDIA (DGX Spark, RTX Spark), **Halogen** for AMD
+platform**: **Basalt** for NVIDIA (DGX Spark, RTX Spark), **Gufo** for AMD
 gfx1151 (Strix Halo, Gorgon Halo) and **oMLX** for Apple Silicon (Mac Studio,
 MacBook Pro). Every number in the catalogue comes from that engine and is tied
 to its version, the model version and the pack. The catalogue has seven
 models: on Basalt and oMLX, five smaller models fit 64 GB while Qwen3.8
-Flash Next (legacy) and Mistral 5 Nano need 128 GB; Halogen on AMD gfx1151
-supports only Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B and Qwen3.8-27B
-(the two smaller Qwen models fit 64 GB, Flash Next needs 128 GB). Other
-engines (Ollama, LM Studio, vLLM, llama.cpp, TensorFold, forks) are not
-recommended and are not a source of catalogue numbers. Image, video and
-3D generation uses ComfyUI and diffusion models, not Halogen.
+Flash Next (legacy) and Mistral 5 Nano need 128 GB; Gufo on AMD gfx1151
+supports Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B and Inkling
+2 Mini (Qwen4, Qwen3.8-27B and Inkling 2 Mini fit 64 GB, Flash Next needs
+128 GB). The five 64 GB configurations are the [Mac Studio M5 Max 64 GB](/devices/mac-studio-64/), [MacBook Pro 16" M5 Max 64 GB](/devices/macbook-pro-64/), [RTX Spark mini 64 GB](/devices/rtx-spark-mini-64/), [RTX Spark notebook 64 GB](/devices/rtx-spark-notebook-64/) and [GMKtec EVO-X2 64 GB](/devices/strix-halo-64/). Other engines (Ollama, LM Studio, vLLM, llama.cpp, TensorFold, forks)
+are not recommended and are not a source of catalogue numbers. Image, video
+and 3D generation uses ComfyUI and diffusion models, not Gufo.
 
 > **This is third-party data, not our own measurement.** Engine data is
 > cited with version and date; details in the [methodology](/about/methodology/).
@@ -25,7 +25,7 @@ recommended and are not a source of catalogue numbers. Image, video and
 | Platform | Catalogue devices | Reference engine | Licence | Catalogue models supported | Reference pack for Qwen3.8 Flash Next (legacy) |
 |---|---|---|---|---|---|
 | NVIDIA | DGX Spark, RTX Spark mini, RTX Spark notebook (64 GB and 128 GB) | [Basalt](/engines/basalt/) | MIT | all 7 (5 fit 64 GB) | `NVFP4-DQ6_K` + `--kv int8` |
-| AMD gfx1151 | Strix Halo (64 GB and 128 GB), Gorgon Halo | [Halogen](/engines/halogen/) | proprietary EULA (free) | only 3: Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B (2 fit 64 GB) | v2 `.hgn` checkpoint (4.16 bpw) |
+| AMD gfx1151 | Strix Halo (64 GB and 128 GB), Gorgon Halo | [Gufo](/engines/gufo/) | MIT | 4: Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B, Inkling 2 Mini (3 fit 64 GB) | GGUF `UD-Q4_K_XL` + DFlash2 |
 | Apple Silicon | Mac Studio, MacBook Pro (64 GB and 128 GB) | [oMLX](/engines/omlx/) | Apache-2.0 | all 7 (5 fit 64 GB) | `Qwen3.8-Flash-Next-oQ4e-mtp` |
 
 ## How we read the numbers
@@ -36,16 +36,16 @@ recommended and are not a source of catalogue numbers. Image, video and
 - Weighted decode is not prose; fixtures are kept separate.
 - Compare numbers within one platform and one configuration; across platforms
   it is the "recommended setup of that platform", not one engine on different
-  hardware. Quantization differs (NVFP4, .hgn, MLX oQ4e).
+  hardware. Quantization differs (NVFP4, GGUF UD-Q4_K_XL, MLX oQ4e).
 
 ## Read next
 
-- [Basalt](/engines/basalt/) · [Halogen](/engines/halogen/) · [oMLX](/engines/omlx/)
+- [Basalt](/engines/basalt/) · [Gufo](/engines/gufo/) · [oMLX](/engines/omlx/)
 - [Models](/models/) — all seven, from 64 GB models to legacy Qwen3.8 Flash Next and Mistral 5 Nano on 128 GB
 - [Devices](/devices/compare/) · [Guides](/guides/) · [Data](/data/)
 
 ## Sources
 
 - [Basalt](https://basaltllm.com/) and [GitHub](https://github.com/jesdga95/basalt)
-- [Halogen](https://github.com/peonist-ai/halogen-flash-server)
+- [Gufo](https://gufo.blog/) and [GitHub](https://github.com/gufo-org/gufo)
 - [oMLX](https://github.com/jundot/omlx) and [oQ quantization](https://github.com/jundot/omlx/blob/main/docs/oQ_Quantization.md)

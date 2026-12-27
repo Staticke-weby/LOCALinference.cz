@@ -20,6 +20,7 @@ engines and its community runs are the basis of the catalogue numbers.
 - Default model packs are `.basalt` files; the reference Qwen3.8 Flash
   Next (legacy) pack is **`NVFP4-DQ6_K`** with `--kv int8`; MTP drafter is
   on by default. All seven catalogue models have Basalt packs: on 64 GB
+  (the [RTX Spark mini 64 GB](/devices/rtx-spark-mini-64/) and [RTX Spark notebook 64 GB](/devices/rtx-spark-notebook-64/))
   the five smaller models fit, while Qwen3.8 Flash Next (legacy) and
   Mistral 5 Nano need 128 GB. See the [models page](/models/).
 - Vision (dynamic), tools/structured output, up to 64 parallel requests
@@ -34,7 +35,7 @@ engines and its community runs are the basis of the catalogue numbers.
   release archive `linux-arm64`, `uv sync`, `bin/basalt doctor`.
 - **RTX Spark / N1X:** Windows 11 Arm64, CUDA 13.4+, driver R616+, cuBLAS 13
   DLLs next to `basalt.exe`; archive `windows-arm64`; 64 GB and 128 GB
-  configurations.
+  configurations ([RTX Spark mini 64 GB](/devices/rtx-spark-mini-64/) and [RTX Spark notebook 64 GB](/devices/rtx-spark-notebook-64/)).
 - **Caveat:** RTX Spark is officially supported, but the maintainers have no
   measured Windows quality and there is no upstream community run for
   Qwen3.8 Flash Next (legacy) on N1X (as of 26 Dec 2026). We do not use fork

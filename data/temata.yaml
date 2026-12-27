@@ -1,322 +1,298 @@
-# Témata a hledané výrazy. Slouží jako SEO rozcestník i backlog pro GSC.
-# `stav`: hotovo | rozpracovano | ceka-na-data
-# `stranky`: interní cesty, na které téma odkazuje.
-
 - id: lokalni-ai-pro-firmy
   nazev: Lokální AI pro firmy
-  hledany_vyraz: "lokální AI pro firmy"
-  popis: "Kdy se lokální AI vyplatí firmě, jaká je návratnost a co potřebujete umět."
+  hledany_vyraz: lokální AI pro firmy
+  popis: Kdy se lokální AI vyplatí firmě, jaká je návratnost a co potřebujete umět.
   priorita: vysoka
   stav: hotovo
   stranky:
-    - /zaciname/co-je-lokalni-ai/
-    - /zarizeni/srovnani/
-    - /vyber/rozpocet/
-  chybi: "Chybí případové studie českých firem a měření přínosu."
+  - /zaciname/co-je-lokalni-ai/
+  - /zarizeni/srovnani/
+  - /vyber/rozpocet/
+  chybi: Chybí případové studie českých firem a měření přínosu.
   overeno: 2026-11-04
-
 - id: cena-lokalni-ai
   nazev: Kolik stojí lokální AI
-  hledany_vyraz: "kolik stojí lokální AI"
-  popis: "Ceny 128GB boxů v Kč i USD, celkové náklady a kdy se vyplatí oproti cloudu."
+  hledany_vyraz: kolik stojí lokální AI
+  popis: Ceny 128GB boxů v Kč i USD, celkové náklady a kdy se vyplatí oproti cloudu.
   priorita: vysoka
   stav: hotovo
   stranky:
-    - /vyber/rozpocet/
-    - /zarizeni/srovnani/
-    - /zarizeni/dgx-spark/
-    - /zarizeni/strix-halo/
-  chybi: "Chybí české ceny RTX Spark mini a provozní náklady (elektřina, správa)."
+  - /vyber/rozpocet/
+  - /zarizeni/srovnani/
+  - /zarizeni/dgx-spark/
+  - /zarizeni/strix-halo/
+  chybi: Chybí české ceny RTX Spark mini a provozní náklady (elektřina, správa).
   overeno: 2026-11-04
-
 - id: dgx-spark
   nazev: DGX Spark cena a výkon
-  hledany_vyraz: "DGX Spark cena"
-  popis: "DGX Spark 128 GB: cena v Kč, výkon modelů katalogu a české OEM varianty."
+  hledany_vyraz: DGX Spark cena
+  popis: 'DGX Spark 128 GB: cena v Kč, výkon modelů katalogu a české OEM varianty.'
   priorita: vysoka
   stav: hotovo
   stranky:
-    - /zarizeni/dgx-spark/
-    - /zarizeni/dgx-spark/
-    - /navody/dgx-spark/
-    - /modely/qwen3-8-flash-next/
-  chybi: "Chybí nezávislé TTFT a souběžnost 4+."
+  - /zarizeni/dgx-spark/
+  - /zarizeni/dgx-spark/
+  - /navody/dgx-spark/
+  - /modely/qwen3-8-flash-next/
+  chybi: Chybí nezávislé TTFT a souběžnost 4+.
   overeno: 2026-11-04
-
 - id: strix-halo
   nazev: Strix Halo cena a výkon
-  hledany_vyraz: "Strix Halo cena"
-  popis: "Strix Halo 128 GB: nejlevnější cesta k 128 GB, modely s Halogenem, české ceny a limity."
+  hledany_vyraz: Strix Halo cena
+  popis: 'Strix Halo 128 GB: nejlevnější cesta k 128 GB, modely s Gufem, české ceny a limity.'
   priorita: vysoka
   stav: hotovo
   stranky:
-    - /zarizeni/strix-halo/
-    - /zarizeni/strix-halo/
-    - /navody/strix-halo/
-    - /modely/qwen3-8-flash-next/
-  chybi: "Chybí TTFT na jednotném promptu a souběžnost 4+."
-  overeno: 2026-11-04
-
+  - /zarizeni/strix-halo/
+  - /zarizeni/strix-halo/
+  - /navody/strix-halo/
+  - /modely/qwen3-8-flash-next/
+  chybi: Chybí nezávislé ověření Gufa 0.45.0 a veřejná měření na 64 GB Strix Halu.
+  overeno: 2026-12-27
 - id: rtx-spark
   nazev: RTX Spark cena a výkon
-  hledany_vyraz: "RTX Spark cena"
-  popis: "RTX Spark mini a notebook 128 GB: české ceny, výkon a návod na první spuštění modelu."
+  hledany_vyraz: RTX Spark cena
+  popis: 'RTX Spark mini a notebook 128 GB: české ceny, výkon a návod na první spuštění modelu.'
   priorita: vysoka
   stav: hotovo
   stranky:
-    - /zarizeni/rtx-spark-mini/
-    - /zarizeni/rtx-spark-notebook/
-    - /zarizeni/rtx-spark-notebook/
-    - /navody/rtx-spark/
-  chybi: "Chybí první veřejné měření RTX Spark mini."
+  - /zarizeni/rtx-spark-mini/
+  - /zarizeni/rtx-spark-notebook/
+  - /zarizeni/rtx-spark-notebook/
+  - /navody/rtx-spark/
+  chybi: Chybí první veřejné měření RTX Spark mini.
   overeno: 2026-11-04
-
 - id: qwen3-8-flash-next
   nazev: Qwen3.8 Flash Next (legacy)
-  hledany_vyraz: "Qwen3.8 Flash Next"
-  popis: "Jeden ze sedmi modelů katalogu (legacy, 128 GB): kolik potřebuje paměti, kde běží a co od něj čekat."
+  hledany_vyraz: Qwen3.8 Flash Next
+  popis: 'Jeden ze sedmi modelů katalogu (legacy, 128 GB): kolik potřebuje paměti, kde běží a co od něj čekat.'
   priorita: vysoka
   stav: hotovo
   stranky:
-    - /modely/qwen3-8-flash-next/
-    - /data/qwen3-8-flash-next-strix-halo/
-    - /navody/dgx-spark/
-  chybi: "Chybí provozní měření na 128k, české testy a souběžnost 4+."
+  - /modely/qwen3-8-flash-next/
+  - /data/qwen3-8-flash-next-strix-halo/
+  - /navody/dgx-spark/
+  chybi: Chybí provozní měření na 128k, české testy a souběžnost 4+.
   overeno: 2026-11-05
-
 - id: 128gb-unified-memory
   nazev: 128 GB unified memory
-  hledany_vyraz: "128 GB unified memory"
-  popis: "Co zvládne 64 GB na pět menších modelů a proč 128 GB potřebují Qwen3.8 Flash Next a Mistral 5 Nano."
+  hledany_vyraz: 128 GB unified memory
+  popis: Co zvládne 64 GB na pět menších modelů a proč 128 GB potřebují Qwen3.8 Flash Next a Mistral 5 Nano.
   priorita: stredni
   stav: hotovo
   stranky:
-    - /zarizeni/srovnani/
-    - /zaciname/jak-to-funguje/
-    - /zaciname/co-je-lokalni-ai/
-  chybi: "Chybí měření reálného kontextu při souběžnosti."
+  - /zarizeni/srovnani/
+  - /zaciname/jak-to-funguje/
+  - /zaciname/co-je-lokalni-ai/
+  chybi: Chybí měření reálného kontextu při souběžnosti.
   overeno: 2026-11-04
-
 - id: lokalni-ai-na-windows-11
   nazev: Lokální AI na Windows 11
-  hledany_vyraz: "lokální AI na Windows 11"
-  popis: "Která 128GB zařízení běží na Windows 11, jaký software na nich funguje a kdy je Windows výhoda oproti Linuxu."
+  hledany_vyraz: lokální AI na Windows 11
+  popis: Která 128GB zařízení běží na Windows 11, jaký software na nich funguje a kdy je Windows výhoda oproti Linuxu.
   priorita: vysoka
   stav: hotovo
   stranky:
-    - /temata/lokalni-ai-na-windows-11/
-    - /zarizeni/srovnani/
-    - /zarizeni/rtx-spark-notebook/
-    - /zarizeni/strix-halo/
-    - /navody/rtx-spark/
-  chybi: "Chybí měření modelů katalogu na Windows ARM64 proti Linuxu."
+  - /temata/lokalni-ai-na-windows-11/
+  - /zarizeni/srovnani/
+  - /zarizeni/rtx-spark-notebook/
+  - /zarizeni/strix-halo/
+  - /navody/rtx-spark/
+  chybi: Chybí měření modelů katalogu na Windows ARM64 proti Linuxu.
   overeno: 2026-11-04
-
 - id: lokalni-ai-na-obrazky
   nazev: Lokální AI na obrázky
-  hledany_vyraz: "lokální AI na obrázky"
-  popis: "Které modely generují obrázky na 128GB zařízeních, jak rychle, jakou mají licenci a co od nich čekat."
+  hledany_vyraz: lokální AI na obrázky
+  popis: Které modely generují obrázky na 128GB zařízeních, jak rychle, jakou mají licenci a co od nich čekat.
   priorita: vysoka
   stav: hotovo
   stranky:
-    - /temata/lokalni-ai-na-obrazky/
-    - /generovani/obrazky/
-    - /generovani/licence/
-    - /generovani/recepty/
-    - /zarizeni/srovnani/
-  chybi: "Chybí časy pro úpravy obrázků a Z-Image na RTX Spark při 8 krocích."
+  - /temata/lokalni-ai-na-obrazky/
+  - /generovani/obrazky/
+  - /generovani/licence/
+  - /generovani/recepty/
+  - /zarizeni/srovnani/
+  chybi: Chybí časy pro úpravy obrázků a Z-Image na RTX Spark při 8 krocích.
   overeno: 2026-11-05
-
 - id: lokalni-ai-na-video
   nazev: Lokální AI na video
-  hledany_vyraz: "lokální AI na video"
-  popis: "Generování videa na 128GB zařízeních: Wan, LTX a Hunyuan, reálné časy, licence a limity."
+  hledany_vyraz: lokální AI na video
+  popis: 'Generování videa na 128GB zařízeních: Wan, LTX a Hunyuan, reálné časy, licence a limity.'
   priorita: vysoka
   stav: hotovo
   stranky:
-    - /temata/lokalni-ai-na-video/
-    - /generovani/video/
-    - /generovani/rozhybani-obrazku/
-    - /generovani/licence/
-    - /generovani/recepty/
-    - /zarizeni/srovnani/
-  chybi: "Chybí měření videa na DGX Spark a další modely na RTX Spark."
+  - /temata/lokalni-ai-na-video/
+  - /generovani/video/
+  - /generovani/rozhybani-obrazku/
+  - /generovani/licence/
+  - /generovani/recepty/
+  - /zarizeni/srovnani/
+  chybi: Chybí měření videa na DGX Spark a další modely na RTX Spark.
   overeno: 2026-11-05
-
 - id: lokalni-ai-na-audio
   nazev: Lokální AI na audio
-  hledany_vyraz: "lokální AI na audio"
-  popis: "Řeč, klonování hlasu a dabing na 128GB zařízeních: které modely, jaké licence a kde je limit."
+  hledany_vyraz: lokální AI na audio
+  popis: 'Řeč, klonování hlasu a dabing na 128GB zařízeních: které modely, jaké licence a kde je limit.'
   priorita: stredni
   stav: hotovo
   stranky:
-    - /temata/lokalni-ai-na-audio/
-    - /generovani/audio/
-    - /generovani/preklady/
-    - /generovani/licence/
-    - /slovnik/software/tts/
-    - /slovnik/software/stt/
-  chybi: "Chybí veřejné měření TTS na 128GB zařízeních; malé modely běží i na CPU."
+  - /temata/lokalni-ai-na-audio/
+  - /generovani/audio/
+  - /generovani/preklady/
+  - /generovani/licence/
+  - /slovnik/software/tts/
+  - /slovnik/software/stt/
+  chybi: Chybí veřejné měření TTS na 128GB zařízeních; malé modely běží i na CPU.
   overeno: 2026-11-05
-
 - id: lokalni-ai-na-3d
   nazev: Lokální AI na 3D
-  hledany_vyraz: "lokální AI na 3D"
-  popis: "3D modely z fotky na 128GB zařízeních: TRELLIS.2, Pixal3D a Hunyuan3D, časy, formáty a licence."
+  hledany_vyraz: lokální AI na 3D
+  popis: '3D modely z fotky na 128GB zařízeních: TRELLIS.2, Pixal3D a Hunyuan3D, časy, formáty a licence.'
   priorita: stredni
   stav: hotovo
   stranky:
-    - /temata/lokalni-ai-na-3d/
-    - /generovani/3d/
-    - /generovani/herni-prvky/
-    - /generovani/licence/
-    - /slovnik/software/pbr/
-    - /zarizeni/srovnani/
-  chybi: "Chybí měření 3D na DGX Spark a RTX Spark."
+  - /temata/lokalni-ai-na-3d/
+  - /generovani/3d/
+  - /generovani/herni-prvky/
+  - /generovani/licence/
+  - /slovnik/software/pbr/
+  - /zarizeni/srovnani/
+  chybi: Chybí měření 3D na DGX Spark a RTX Spark.
   overeno: 2026-11-05
-
 - id: cestina
   nazev: Čeština a dokumenty
-  hledany_vyraz: "lokální AI čeština"
-  popis: "Jak lokální model zvládá češtinu, shrnutí, extrakci, překlad a hodnocení kvality."
+  hledany_vyraz: lokální AI čeština
+  popis: Jak lokální model zvládá češtinu, shrnutí, extrakci, překlad a hodnocení kvality.
   priorita: vysoka
   stav: hotovo
   stranky:
-    - /temata/cestina/
-    - /temata/cestina/jak-model-zvlada-cestinu/
-    - /temata/cestina/shrnuti-dokumentu/
-    - /temata/cestina/extrakce-dat/
-    - /temata/cestina/preklad-a-korektura/
-    - /temata/cestina/hodnoceni-kvality/
-  chybi: "Chybí veřejné české benchmarky a testy na reálných dokumentech."
+  - /temata/cestina/
+  - /temata/cestina/jak-model-zvlada-cestinu/
+  - /temata/cestina/shrnuti-dokumentu/
+  - /temata/cestina/extrakce-dat/
+  - /temata/cestina/preklad-a-korektura/
+  - /temata/cestina/hodnoceni-kvality/
+  chybi: Chybí veřejné české benchmarky a testy na reálných dokumentech.
   overeno: 2026-11-10
-
 - id: rag
   nazev: RAG a firemní dokumenty
-  hledany_vyraz: "RAG firemní dokumenty"
-  popis: "Jak propojit lokální model s firemními dokumenty: PDF, chunking, embeddingy, citace a oprávnění."
+  hledany_vyraz: RAG firemní dokumenty
+  popis: 'Jak propojit lokální model s firemními dokumenty: PDF, chunking, embeddingy, citace a oprávnění.'
   priorita: vysoka
   stav: hotovo
   stranky:
-    - /temata/rag/
-    - /temata/rag/pdf-a-skeny/
-    - /temata/rag/chunking/
-    - /temata/rag/embeddingy-v-praxi/
-    - /temata/rag/citace-a-hodnoceni/
-    - /temata/rag/opravneni-a-bezpecnost/
-  chybi: "Chybí veřejné české testy retrieval kvality a případové studie."
+  - /temata/rag/
+  - /temata/rag/pdf-a-skeny/
+  - /temata/rag/chunking/
+  - /temata/rag/embeddingy-v-praxi/
+  - /temata/rag/citace-a-hodnoceni/
+  - /temata/rag/opravneni-a-bezpecnost/
+  chybi: Chybí veřejné české testy retrieval kvality a případové studie.
   overeno: 2026-11-10
-
 - id: agenti
   nazev: Agenti a automatizace
-  hledany_vyraz: "lokální AI agent"
-  popis: "Jak postavit lokálního agenta: MCP, function calling, coding agent, office automatizace a bezpečnost."
+  hledany_vyraz: lokální AI agent
+  popis: 'Jak postavit lokálního agenta: MCP, function calling, coding agent, office automatizace a bezpečnost.'
   priorita: vysoka
   stav: hotovo
   stranky:
-    - /temata/agenti/
-    - /temata/agenti/mcp-v-praxi/
-    - /temata/agenti/function-calling-v-praxi/
-    - /temata/agenti/coding-agent/
-    - /temata/agenti/office-automatizace/
-    - /temata/agenti/bezpecnost-agenta/
-    - /temata/agenti/kde-provozovat-agenty/
-    - /temata/agenti/nastroje/pi/
-    - /temata/agenti/nastroje/omp/
-    - /temata/agenti/nastroje/opencode-a-openchamber/
-    - /temata/agenti/nastroje/mausbot/
-    - /temata/agenti/nastroje/openclaw/
-    - /temata/agenti/nastroje/hermes/
-    - /temata/agenti/nastroje/hermes-desktop/
-    - /temata/agenti/nastroje/lm-studio/
-    - /temata/agenti/nastroje/herdr/
-    - /temata/agenti/pamet-agenta/
-    - /temata/agenti/navrh-nastroju/
-  chybi: "Chybí veřejné testy úspěšnosti agentů na českých úlohách."
+  - /temata/agenti/
+  - /temata/agenti/mcp-v-praxi/
+  - /temata/agenti/function-calling-v-praxi/
+  - /temata/agenti/coding-agent/
+  - /temata/agenti/office-automatizace/
+  - /temata/agenti/bezpecnost-agenta/
+  - /temata/agenti/kde-provozovat-agenty/
+  - /temata/agenti/nastroje/pi/
+  - /temata/agenti/nastroje/omp/
+  - /temata/agenti/nastroje/opencode-a-openchamber/
+  - /temata/agenti/nastroje/mausbot/
+  - /temata/agenti/nastroje/openclaw/
+  - /temata/agenti/nastroje/hermes/
+  - /temata/agenti/nastroje/hermes-desktop/
+  - /temata/agenti/nastroje/lm-studio/
+  - /temata/agenti/nastroje/herdr/
+  - /temata/agenti/pamet-agenta/
+  - /temata/agenti/navrh-nastroju/
+  chybi: Chybí veřejné testy úspěšnosti agentů na českých úlohách.
   overeno: 2026-11-10
-
 - id: provoz
   nazev: Provoz a bezpečnost
-  hledany_vyraz: "provoz lokální AI"
-  popis: "Jak provozovat lokální AI: API server, monitoring, aktualizace, bezpečnost, GDPR a AI Act."
+  hledany_vyraz: provoz lokální AI
+  popis: 'Jak provozovat lokální AI: API server, monitoring, aktualizace, bezpečnost, GDPR a AI Act.'
   priorita: vysoka
   stav: hotovo
   stranky:
-    - /temata/provoz/
-    - /temata/provoz/api-server/
-    - /temata/provoz/monitoring/
-    - /temata/provoz/aktualizace/
-    - /temata/provoz/bezpecnost-provozu/
-    - /temata/provoz/gdpr-a-ai-act/
-    - /temata/provoz/reseni-problemu/
-    - /temata/provoz/sandbox-agentu/
-    - /temata/provoz/model-routing/
-    - /temata/provoz/observability/
-    - /temata/provoz/zalohy-a-obnova/
-  chybi: "Chybí české případové studie provozu a incidentů."
+  - /temata/provoz/
+  - /temata/provoz/api-server/
+  - /temata/provoz/monitoring/
+  - /temata/provoz/aktualizace/
+  - /temata/provoz/bezpecnost-provozu/
+  - /temata/provoz/gdpr-a-ai-act/
+  - /temata/provoz/reseni-problemu/
+  - /temata/provoz/sandbox-agentu/
+  - /temata/provoz/model-routing/
+  - /temata/provoz/observability/
+  - /temata/provoz/zalohy-a-obnova/
+  chybi: Chybí české případové studie provozu a incidentů.
   overeno: 2026-11-10
-
 - id: praxe
   nazev: Praxe pro profese
-  hledany_vyraz: "lokální AI pro firmy podle profese"
-  popis: "Jak použít lokální AI v právu, účetnictví, výrobě a vývoji. Úlohy, workflow, data a rizika."
+  hledany_vyraz: lokální AI pro firmy podle profese
+  popis: Jak použít lokální AI v právu, účetnictví, výrobě a vývoji. Úlohy, workflow, data a rizika.
   priorita: vysoka
   stav: hotovo
   stranky:
-    - /temata/praxe/
-    - /temata/praxe/pravo/
-    - /temata/praxe/ucetnictvi/
-    - /temata/praxe/vyroba/
-    - /temata/praxe/vyvojari/
-  chybi: "Chybí české případové studie a měření přínosu v jednotlivých profesích."
+  - /temata/praxe/
+  - /temata/praxe/pravo/
+  - /temata/praxe/ucetnictvi/
+  - /temata/praxe/vyroba/
+  - /temata/praxe/vyvojari/
+  chybi: Chybí české případové studie a měření přínosu v jednotlivých profesích.
   overeno: 2026-11-10
-
 - id: abliterace
   nazev: Abliterované modely
-  hledany_vyraz: "abliterovaný model"
-  popis: "Co je abliterace a odmítání, jak se modely upravují, jaká je cena v kvalitě a bezpečnosti a které buildy Qwen3.8 Flash Next (legacy) se vejdou na 128 GB."
+  hledany_vyraz: abliterovaný model
+  popis: Co je abliterace a odmítání, jak se modely upravují, jaká je cena v kvalitě a bezpečnosti a které buildy Qwen3.8 Flash Next (legacy) se vejdou na 128 GB.
   priorita: vysoka
   stav: hotovo
   stranky:
-    - /temata/abliterace/
-    - /temata/abliterace/odmitani/
-    - /temata/abliterace/jak-abliterace-funguje/
-    - /temata/abliterace/provoz-na-128-gb/
-    - /temata/abliterace/rizika-a-pravo/
-    - /temata/abliterace/kdo-je-tvori/
-    - /modely/qwen3-8-flash-next-abliterated/
-  chybi: "Nezávislé měření parity abliterovaného NVFP4 a česká sada pro měření odmítání."
+  - /temata/abliterace/
+  - /temata/abliterace/odmitani/
+  - /temata/abliterace/jak-abliterace-funguje/
+  - /temata/abliterace/provoz-na-128-gb/
+  - /temata/abliterace/rizika-a-pravo/
+  - /temata/abliterace/kdo-je-tvori/
+  - /modely/qwen3-8-flash-next-abliterated/
+  chybi: Nezávislé měření parity abliterovaného NVFP4 a česká sada pro měření odmítání.
   overeno: 2026-11-10
-
 - id: kontext-engineering
   nazev: Context engineering
-  hledany_vyraz: "context engineering"
-  popis: "Jak skládat systémový prompt, nástroje, dokumenty a historii do kontextu a jak to měřit."
+  hledany_vyraz: context engineering
+  popis: Jak skládat systémový prompt, nástroje, dokumenty a historii do kontextu a jak to měřit.
   priorita: stredni
   stav: hotovo
   stranky:
-    - /temata/kontext-engineering/
-  chybi: "Chybí české příklady rozpočtu kontextu pro konkrétní modely."
+  - /temata/kontext-engineering/
+  chybi: Chybí české příklady rozpočtu kontextu pro konkrétní modely.
   overeno: 2026-11-11
-
 - id: kvantizace-v-praxi
   nazev: Kvantizace v praxi
-  hledany_vyraz: "kvantizace modelu"
-  popis: "Q4, FP8, NVFP4 a GGUF: jak vybrat kvantizaci, kolik paměti ušetří a co měřit."
+  hledany_vyraz: kvantizace modelu
+  popis: 'Q4, FP8, NVFP4 a GGUF: jak vybrat kvantizaci, kolik paměti ušetří a co měřit.'
   priorita: vysoka
   stav: hotovo
   stranky:
-    - /temata/kvantizace-v-praxi/
-  chybi: "Chybí české srovnání kvality kvantizací na stejných úlohách."
+  - /temata/kvantizace-v-praxi/
+  chybi: Chybí české srovnání kvality kvantizací na stejných úlohách.
   overeno: 2026-11-11
-
 - id: elektrina-hluk-teplo
   nazev: Elektřina, hluk a teplo
-  hledany_vyraz: "kolik spotřebuje lokální AI"
-  popis: "Příkon 128GB strojů, roční spotřeba, chybějící měření hluku a vliv tepla na výkon."
+  hledany_vyraz: kolik spotřebuje lokální AI
+  popis: Příkon 128GB strojů, roční spotřeba, chybějící měření hluku a vliv tepla na výkon.
   priorita: stredni
   stav: hotovo
   stranky:
-    - /temata/elektrina-hluk-teplo/
-  chybi: "Chybí veřejné měření hluku v zátěži (D12) a příkon Strix Halo."
+  - /temata/elektrina-hluk-teplo/
+  chybi: Chybí veřejné měření hluku v zátěži (D12) a příkon Strix Halo.
   overeno: 2026-11-11

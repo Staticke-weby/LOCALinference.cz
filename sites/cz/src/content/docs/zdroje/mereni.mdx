@@ -1,6 +1,6 @@
 ---
 title: "Všechna měření: tabulka s konfigurací"
-description: "Přehled převzatých měření referenčních enginů Basalt, Halogen a oMLX na zařízeních katalogu. Konfigurace, engin, verze, balík a zdroj."
+description: "Přehled převzatých měření referenčních enginů Basalt, Gufo a oMLX na zařízeních katalogu. Konfigurace, engin, verze, balík a zdroj."
 last_verified: 2026-12-26
 sidebar:
   order: 0
@@ -10,7 +10,7 @@ import TabulkaMereni from '../../../components/TabulkaMereni.astro';
 
 Tohle je jeden přehled měření, která na webu používáme. Ve výchozím
 stavu tabulka ukazuje jen měření na **aktuální verzi referenčního enginu**
-(Basalt 0.11.0, Halogen 0.24.2, oMLX 0.8.9) a v **referenčním balíku
+(Basalt 0.11.0, Gufo 0.45.0, oMLX 0.8.9) a v **referenčním balíku
 modelu**. Starší verze enginů a ne-referenční balíky jsou sbalené v sekci
 „Starší měření“ — jsou historické, nedoporučují se podle nich plánovat
 a nesrovnávají se mezi zařízeními. Každý řádek má zařízení, model,
@@ -33,10 +33,10 @@ enginu, modelem/revizí a balíkem:
   0.11.0 je jen v ne-referenčním IQ2_XS); starší komunitní běhy
   0.6.x–0.10.0 jsou v archivu Starší měření. Na RTX Sparku (N1X) je jen
   starší Mistral 5 Nano 0.9.0.
-- **Halogen** (AMD gfx1151) — Strix Halo a Gorgon Halo, aktuální 0.24.2;
-  výchozí `v2` checkpoint. K 26. 12. 2026 je bez měření na 0.24.2;
-  výrobcem publikovaná měření (0.20.7–0.22.0) a nezávislé testy (0.20.7,
-  0.23.4) jsou v archivu.
+- **Gufo** (AMD gfx1151) — Strix Halo a Gorgon Halo, aktuální 0.45.0; referenční balík
+  GGUF `UD-Q4_K_XL` + DFlash2 (MTP volitelný). K 27. 12. 2026 jsou v datech
+  benchmarky výrobce 0.45.0 (24. 12. 2026, Strix Halo a Gorgon Halo) pro Qwen3.8 Flash Next,
+  Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini; nezávislé ověření 0.45.0 chybí.
 - **oMLX** (Apple Silicon) — Mac Studio / MacBook Pro, aktuální 0.8.9;
   aktuální 0.8.9 komunitní session jsou v referenčním balíku pro Qwen3.8
   Flash Next, Qwen4-35B-A3B, Qwen3.8-27B, Mistral 5 Nano, Muse Glimmer
@@ -55,7 +55,12 @@ nepatří. Zdůvodnění je ve [slovníku](/slovnik/software/vllm/) a v
 - **Zařízení pod 64 GB** — vyřazena, nevejde se na ně žádný katalogový model.
 - **Qwen3.8 Flash Next a Mistral 5 Nano na 64 GB** — nevejdou se, zůstávají
   jen na 128 GB; na 64 GB jsou ve [64 GB tieru](/zarizeni/64gb/) menší
-  modely (Qwen4, Qwen3.8-27B, Gemma 4, Muse Glimmer, Inkling 2 Mini).
+  modely (Qwen4, Qwen3.8-27B, Gemma 4, Muse Glimmer, Inkling 2 Mini):
+  [Mac Studio 64 GB](/zarizeni/mac-studio-64/),
+  [MacBook Pro 16" 64 GB](/zarizeni/macbook-pro-64/),
+  [RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/),
+  [RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/) a
+  [GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/).
 - **RTX Spark mini i notebook** — upstream Basalt nemá veřejný komunitní
   běh v aktuální 0.11.0 v referenčním balíku (jediný starší běh Mistral
   5 Nano 0.9.0 je v archivu; mezera P0).
@@ -78,6 +83,6 @@ Celý seznam mezer je v [Co nevíme](/zdroje/co-nevime/).
 
 - [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt)
 - [Basalt - komunitní běhy Qwen3.8 Flash Next (archiv starších verzí)](https://github.com/jesdga95/basalt/tree/main/docs/community/runs/qwen3.8-flash-next)
-- [Halogen - výkonové parametry (starší verze)](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
-- [Petronella - Gorgon Halo, Halogen 0.20.7 (archiv starší verze)](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/)
+- [Gufo - výkonové parametry (starší verze)](https://gufo.blog/benchmarks)
+- [LLMKube lab - Qwen3.8 Flash Next s Gufem 0.5.0 (starší verze)](https://llmkube.com/docs/labs/qwen38-flash-next-gufo-on-strix-halo)
 - [oMLX — benchmarky](https://omlx.ai/benchmarks/performance)

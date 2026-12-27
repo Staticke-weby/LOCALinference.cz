@@ -34,7 +34,7 @@ jestli se mu to vyplatí.
    námi. `vypocet` je výpočet z podložených vstupů. `vlastni` nepoužíváme
    a neplánujeme — vlastní měření neprovádíme.
 5. **Tři referenční enginy, jedno zařízení = jeden engine.** Basalt pro
-   NVIDIA, Halogen pro AMD gfx1151, oMLX pro Apple Silicon. Čísla jsou
+   NVIDIA, Gufo pro AMD gfx1151, oMLX pro Apple Silicon. Čísla jsou
    vázaná na verzi enginu, modelu a balík; srovnáváme jen v rámci
    platformy nebo jako „doporučenou sestavu platformy“. Staré enginy
    (Ollama, LM Studio, vLLM, llama.cpp, SGLang, forky) zmiňujeme jen

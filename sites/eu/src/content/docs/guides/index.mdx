@@ -1,6 +1,6 @@
 ---
 title: "First run guides: DGX Spark, RTX Spark, Strix Halo and Mac"
-description: "Step-by-step first run for each 64 GB or 128 GB platform on its reference engine: Basalt for NVIDIA, Halogen for AMD gfx1151 and oMLX for Apple Silicon."
+description: "Step-by-step first run for each 64 GB or 128 GB platform on its reference engine: Basalt for NVIDIA, Gufo for AMD gfx1151 and oMLX for Apple Silicon."
 last_verified: 2026-12-26
 ---
 
@@ -16,7 +16,7 @@ claim we tested every step.
 |---|---|---|---|
 | DGX Spark | [DGX Spark](/guides/dgx-spark/) | [Basalt](/engines/basalt/) | DGX OS (Linux Arm64) |
 | RTX Spark | [RTX Spark](/guides/rtx-spark/) | [Basalt](/engines/basalt/) | Windows 11 on Arm64 |
-| Strix Halo / Gorgon Halo | [Strix Halo](/guides/strix-halo/) | [Halogen](/engines/halogen/) | Native Linux only (no Windows, no WSL2) |
+| Strix Halo / Gorgon Halo | [Strix Halo](/guides/strix-halo/) | [Gufo](/engines/gufo/) | Linux (native Windows is a development target; no WSL2) |
 | Mac | [Mac](/guides/mac/) | [oMLX](/engines/omlx/) | macOS 15+ |
 
 The reference engines, their licences and the supported models are
@@ -29,8 +29,11 @@ this site and their numbers are not used in the catalogue.
 - A turnkey machine with 64 GB or 128 GB of unified memory (or more).
   On Basalt and oMLX, 64 GB fits the five smaller catalogue models
   (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B and
-  Inkling 2 Mini); on the 64 GB Halogen machine (GMKtec EVO-X2) only
-  Qwen4-35B-A3B and Qwen3.8-27B fit. Qwen3.8 Flash Next (legacy) and
+  Inkling 2 Mini); on the 64 GB Gufo machine ([GMKtec EVO-X2](/devices/strix-halo-64/)) only
+  Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini fit. The five 64 GB machines are the
+  [Mac Studio M5 Max 64 GB](/devices/mac-studio-64/), [MacBook Pro 16" M5 Max 64 GB](/devices/macbook-pro-64/),
+  [RTX Spark mini 64 GB](/devices/rtx-spark-mini-64/), [RTX Spark notebook 64 GB](/devices/rtx-spark-notebook-64/) and
+  [GMKtec EVO-X2 64 GB](/devices/strix-halo-64/). Qwen3.8 Flash Next (legacy) and
   Mistral 5 Nano need 128 GB. See [models](/models/).
 - A stable internet connection for drivers and model weights.
 - Disk space for the reference pack (around 100 GB for the Qwen3.8
@@ -44,14 +47,15 @@ this site and their numbers are not used in the catalogue.
   MIT, version 0.11.0 (23 December 2026). The reference pack for
   Qwen3.8 Flash Next (legacy) is `NVFP4-DQ6_K` with int8 KV cache and
   MTP; each model has its own pack on [models](/models/).
-- **Halogen** — engine for AMD gfx1151 (Strix Halo, Gorgon Halo),
-  proprietary EULA, free to use, version 0.24.2. Native Linux only.
-  The reference pack for Qwen3.8 Flash Next (legacy) is the default `v2`
-  checkpoint; Halogen supports only Qwen3.8 Flash Next (legacy),
-  Qwen4-35B-A3B and Qwen3.8-27B in the catalogue (the two smaller Qwen
-  models also fit 64 GB; the other four models are unsupported).
+- **Gufo** - engine for AMD gfx1151 (Strix Halo, Gorgon Halo),
+  MIT licence, version 0.45.0. Linux; native Windows is a development target.
+  The reference pack for Qwen3.8 Flash Next (legacy) is GGUF `UD-Q4_K_XL`
+  with a DFlash2 drafter; Gufo supports Qwen3.8 Flash Next (legacy),
+  Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini in the catalogue (Qwen4,
+  Qwen3.8-27B and Inkling 2 Mini also fit 64 GB in the [GMKtec EVO-X2 64 GB](/devices/strix-halo-64/); Gemma 4, Mistral 5 Nano
+  and Muse Glimmer are unsupported).
   Image, video and 3D generation on gfx1151 uses ComfyUI with
-  ROCm/Vulkan, not Halogen.
+  ROCm/Vulkan, not Gufo.
 - **oMLX** — engine for Apple Silicon, Apache-2.0, version 0.8.9
   (23 December 2026), macOS 15+. The reference pack is
   `Qwen3.8-Flash-Next-oQ4e-mtp` for Qwen3.8 Flash Next (legacy).
@@ -66,5 +70,5 @@ Spark as of 26 December 2026 — the page says so.
 ## Sources
 
 - [Basalt — documentation](https://github.com/jesdga95/basalt/tree/main/docs)
-- [Halogen — documentation](https://github.com/peonist-ai/halogen-flash-server)
+- [Gufo — documentation](https://github.com/gufo-org/gufo)
 - [oMLX — repository](https://github.com/jundot/omlx)

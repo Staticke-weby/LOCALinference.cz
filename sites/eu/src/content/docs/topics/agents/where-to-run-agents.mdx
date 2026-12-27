@@ -26,7 +26,7 @@ tools of the large providers.
 | Layer | What it does | Example |
 |---|---|---|
 | **Model** | generates tokens | a catalogue model, e.g. Qwen4-35B-A3B |
-| **Engine** | serves the model and the API | Basalt, Halogen, oMLX |
+| **Engine** | serves the model and the API | Basalt, Gufo, oMLX |
 | **Harness** | drives the loop and calls tools | pi, omp, OpenCode |
 | **Workspace** | shows sessions and diffs | OpenChamber |
 | **Tool** | reads a file, runs a test | a function or an MCP server |
@@ -103,8 +103,8 @@ in this article.
 
 Most harnesses speak the OpenAI protocol. All they need is a base URL,
 a key and a model ID. Start the **reference engine for your platform**
-— [Basalt](/engines/basalt/) on NVIDIA, [Halogen](/engines/halogen/)
-on AMD gfx1151 (native Linux only) or [oMLX](/engines/omlx/) on Apple
+— [Basalt](/engines/basalt/) on NVIDIA, [Gufo](/engines/gufo/)
+on AMD gfx1151 (Linux; native Windows is a development target) or [oMLX](/engines/omlx/) on Apple
 Silicon — and use its endpoint:
 
 ```text
@@ -113,7 +113,7 @@ model: qwen4-35b-a3b            # or another model ID from /models/
 key: <engine API key if required>
 ```
 
-Halogen serves on port **8731** and uses an API key; oMLX serves on
+Gufo serves on port **8080** and has no authentication by default (keep it on localhost); oMLX serves on
 port **8000**; for Basalt use the port from its configuration. The
 model ID must match what the engine serves; the guide for each engine
 shows how to check `/v1/models`.
@@ -176,7 +176,7 @@ reliably, it will handle the loop.
 ### pi
 
 A minimalist agent in the terminal, MIT, from Earendil Works. It speaks
-to any OpenAI-compatible endpoint — including Basalt, Halogen and oMLX
+to any OpenAI-compatible endpoint — including Basalt, Gufo and oMLX
 — through `models.json`. Its strength is simplicity: it is easy to
 extend and works as an SDK too. Details on the
 [pi page](/topics/agents/tools/pi/).
@@ -199,7 +199,7 @@ supports providers, including local endpoints. Details on the
 Not every tool is a harness. **LM Studio** and **Hermes Desktop** give
 you a model and an OpenAI server, but they do not drive the loop
 themselves — and **neither is a reference engine** on this site. For
-catalogue devices the model server is Basalt, Halogen or oMLX; connect
+catalogue devices the model server is Basalt, Gufo or oMLX; connect
 a harness to its endpoint.
 
 - [LM Studio](/topics/agents/tools/lm-studio/) — a GUI, a server on
@@ -236,7 +236,7 @@ Xorg, not Wayland. Details on the
 
 A gateway that exposes the agent to chat apps. It supports local
 OpenAI-compatible endpoints, including the reference engines Basalt,
-Halogen and oMLX. The default shell setting is permissive; the
+Gufo and oMLX. The default shell setting is permissive; the
 documentation disagrees on the licence (MIT vs. Apache-2.0). Details on
 the [OpenClaw page](/topics/agents/tools/openclaw/).
 
@@ -244,7 +244,7 @@ the [OpenClaw page](/topics/agents/tools/openclaw/).
 
 A self-hosted assistant and gateway from Nous Research. It connects any
 OpenAI-compatible endpoint, including the reference engines Basalt,
-Halogen and oMLX. For agent work it requires at least a 64k context. It
+Gufo and oMLX. For agent work it requires at least a 64k context. It
 has a desktop preview, channels and command approvals. Details on the
 [Hermes page](/topics/agents/tools/hermes/).
 
@@ -344,11 +344,10 @@ A company wants an agent for invoice extraction. The sequence:
 
 1. **Harness:** OpenCode or pi in a container without a network.
 2. **Model:** a catalogue model from [models](/models/) - for example
-   Qwen4-35B-A3B on 64 GB, or Mistral 5 Nano or legacy Qwen3.8 Flash
+   Qwen4-35B-A3B on a [64 GB device](/devices/64gb/) such as the [Mac Studio 64 GB](/devices/mac-studio-64/) or [RTX Spark mini 64 GB](/devices/rtx-spark-mini-64/), or Mistral 5 Nano or legacy Qwen3.8 Flash
    Next on 128 GB - through the platform's reference engine (Basalt,
-   Halogen or oMLX). Halogen supports only Qwen3.8 Flash Next (legacy),
-   Qwen4-35B-A3B and Qwen3.8-27B (the two smaller Qwen models also fit
-   64 GB).
+   Gufo or oMLX). Gufo supports Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini (the two smaller Qwen models also fit
+   64 GB in the [GMKtec EVO-X2 64 GB](/devices/strix-halo-64/)).
 3. **Tools:** read PDF, OCR, write JSON.
 4. **Permissions:** read-only input, output into a single directory.
 5. **Approval:** posting into the accounting system needs a card.
@@ -454,7 +453,7 @@ them.
 ## Where next
 
 - [Agents](/topics/agents/) — what an agent is.
-- [Engines](/engines/) — Basalt, Halogen and oMLX.
+- [Engines](/engines/) — Basalt, Gufo and oMLX.
 - [pi](/topics/agents/tools/pi/) — a minimal harness.
 - [omp](/topics/agents/tools/omp/) — a harness with LSP and subagents.
 - [OpenCode and OpenChamber](/topics/agents/tools/opencode-and-openchamber/) —

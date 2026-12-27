@@ -1,5 +1,5 @@
-# Katalog modelů. Více modelů; každý model má balíky podle referenčních enginů
-# (basalt / halogen / omlx) a matici podpory. Čísla jsou vázaná na verzi enginu
+# Katalog modelů. Více modelů; každý model má balíčky podle referenčních enginů
+# (basalt / gufo / omlx) a matici podpory. Čísla jsou vázaná na verzi enginu
 # a verzi/revizi modelu. Jen modely, které se celé vejdou na jedno zařízení
 # včetně KV cache a rozumného kontextu.
 # `referencni: true` = balík, který web používá pro měření daného enginu.
@@ -7,8 +7,8 @@
 - id: qwen3-8-flash-next
   nazev: Qwen3.8 Flash Next
   vyrobce: Qwen
-  verze: "2026-08-26"
-  revize: "Qwen/Qwen3.8-Flash-Next"
+  verze: '2026-08-26'
+  revize: Qwen/Qwen3.8-Flash-Next
   architektura: MoE
   parametry_celkem_b: 180
   parametry_aktivni_b: 6
@@ -16,70 +16,72 @@
     max: 262144
     max_rozsireni: 1000000
     doporuceny: 131072
-    poznamka: "Nativní maximum 262 144; 1M je opt-in přes YaRN (jiná konfigurace). 128K je běžný provozní bod, maximum je strop, ne cíl."
+    poznamka: Nativní maximum 262 144; 1M je opt-in přes YaRN (jiná konfigurace). 128K je běžný provozní bod, maximum je strop, ne cíl.
   vision: true
-  modality: [text, obraz]
+  modality:
+  - text
+  - obraz
   licence: Qwen Community License 1.0
   baliky:
-    - engine: basalt
-      nazev: Qwen3.8-Flash-Next NVFP4-DQ6_K
-      format: NVFP4 (dense projekce Q6_K)
-      vahy_gb: 101
-      bpw: null
-      min_ram_gb: 128
-      referencni: true
-      zdroj: https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt
-      poznamka: "Výchozí basaltový balík; kv int8, výchozí MTP drafter. Alternativy NVFP4-DQ8 a Unsloth UD-* balíky."
-    - engine: halogen
-      nazev: halogen v2 (qwen38-flash-next-v2.hgn)
-      format: .hgn (vlastní, 4,16 bpw průměr)
-      vahy_gb: 66.7
-      bpw: 4.16
-      min_ram_gb: 128
-      referencni: true
-      zdroj: https://huggingface.co/peonist-ai/halogen-qwen3.8-flash-next
-      poznamka: "62,1 GiB checkpoint + 47,7 GiB ngram tabulka (paged) + 1,39 GiB drafter r2. ht43 je opt-in varianta ~8 GiB menší, prefill o 6–10 % pomalejší."
-    - engine: omlx
-      nazev: Qwen3.8-Flash-Next-oQ4e-mtp
-      format: MLX safetensors (oQe 4bit)
-      vahy_gb: 107.7
-      bpw: 4.785
-      min_ram_gb: 128
-      referencni: true
-      zdroj: https://huggingface.co/Jundot/Qwen3.8-Flash-Next-oQ4e-mtp
-      poznamka: "100,275 GiB (4,785 bpw včetně n-gram tabulky), MTP zachováno, standardní MLX. Alternativy: oQ4h (oQh trellis jen oMLX, mírně pomalejší decode), oQ5e (vyšší kvalita, větší)."
+  - engine: basalt
+    nazev: Qwen3.8-Flash-Next NVFP4-DQ6_K
+    format: NVFP4 (dense projekce Q6_K)
+    vahy_gb: 101
+    bpw: null
+    min_ram_gb: 128
+    referencni: true
+    zdroj: https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt
+    poznamka: Výchozí basaltový balík; kv int8, výchozí MTP drafter. Alternativy NVFP4-DQ8 a Unsloth UD-* balíky.
+  - engine: omlx
+    nazev: Qwen3.8-Flash-Next-oQ4e-mtp
+    format: MLX safetensors (oQe 4bit)
+    vahy_gb: 107.7
+    bpw: 4.785
+    min_ram_gb: 128
+    referencni: true
+    zdroj: https://huggingface.co/Jundot/Qwen3.8-Flash-Next-oQ4e-mtp
+    poznamka: '100,275 GiB (4,785 bpw včetně n-gram tabulky), MTP zachováno, standardní MLX. Alternativy: oQ4h (oQh trellis jen oMLX, mírně pomalejší decode), oQ5e (vyšší kvalita, větší).'
+  - engine: gufo
+    nazev: Qwen3.8 Flash Next UD-Q4_K_XL + DFlash2
+    format: GGUF UD-Q4_K_XL + DFlash2 drafter
+    vahy_gb: 111.3
+    bpw: null
+    min_ram_gb: 128
+    referencni: true
+    zdroj: https://github.com/gufo-org/gufo/blob/main/docs/models/qwen3.8-flash-next.md
+    poznamka: UD-Q4_K_XL (4 shardy, ~111 GB) + DFlash2 drafter (výchozí; MTP volitelný shared-Q8_0, ~2,8 GB). Peak 86-91 GiB při 128K kontextu; 262K nativně, 1M s YaRN opt-in. Vision (mmproj). Q8 varianta není referenční.
   podpora:
     basalt:
       ano: true
       balik: Qwen3.8-Flash-Next NVFP4-DQ6_K
-      od_verze: "0.1.0"
-      poznamka: "NVFP4 balík výchozí; MTP, vision, 262K kontext."
-    halogen:
+      od_verze: 0.1.0
+      poznamka: NVFP4 balík výchozí; MTP, vision, 262K kontext.
+    gufo:
       ano: true
-      balik: halogen v2
-      od_verze: "0.15.0"
-      poznamka: "Výchozí checkpoint v2; ht43 opt-in; 262K nativně, 1M YaRN opt-in."
+      balik: Qwen3.8 Flash Next UD-Q4_K_XL + DFlash2
+      od_verze: 0.1.0
+      poznamka: UD-Q4_K_XL + DFlash2; MTP volitelně; vision; 262K nativně, 1M YaRN opt-in; peak 86-91 GiB → jen 128 GB.
     omlx:
       ano: true
       balik: Qwen3.8-Flash-Next-oQ4e-mtp
-      od_verze: "0.6.3"
-      poznamka: "oQ4e-mtp; MTP/Lightning MTP, vision, 262K kontext."
+      od_verze: 0.6.3
+      poznamka: oQ4e-mtp; MTP/Lightning MTP, vision, 262K kontext.
   role: legacy
   stav: doporuceny
   stranka: /modely/qwen3-8-flash-next/
   zdroje:
-    - https://huggingface.co/Qwen/Qwen3.8-Flash-Next
-    - https://qwen.ai/blog?id=qwen3.8-flash-next
-    - https://github.com/jesdga95/basalt/blob/main/docs/models/qwen38-flash-next.md
-    - https://github.com/peonist-ai/halogen-flash-server
-    - https://github.com/jundot/omlx/blob/main/docs/oQ_Quantization.md
-  overeno: 2026-12-26
-
+  - https://huggingface.co/Qwen/Qwen3.8-Flash-Next
+  - https://qwen.ai/blog?id=qwen3.8-flash-next
+  - https://github.com/jesdga95/basalt/blob/main/docs/models/qwen38-flash-next.md
+  - https://github.com/jundot/omlx/blob/main/docs/oQ_Quantization.md
+  - https://github.com/gufo-org/gufo/blob/main/docs/models/qwen3.8-flash-next.md
+  - https://gufo.blog/benchmarks/qwen3-8-flash-next
+  overeno: &id001 2026-12-27
 - id: qwen4-35b-a3b
   nazev: Qwen4-35B-A3B
   vyrobce: Qwen
-  verze: "2026-11"
-  revize: "Qwen/Qwen4-35B-A3B"
+  verze: 2026-11
+  revize: Qwen/Qwen4-35B-A3B
   architektura: MoE
   parametry_celkem_b: 35
   parametry_aktivni_b: 3
@@ -87,69 +89,71 @@
     max: 1048576
     max_rozsireni: null
     doporuceny: 131072
-    poznamka: "MoE 40 vrstev (30 GDN + 10 QSA), 256 expertů na vrstvu, top-8 + 1 shared. Rychlý model s velkou rezervou v paměti."
+    poznamka: MoE 40 vrstev (30 GDN + 10 QSA), 256 expertů na vrstvu, top-8 + 1 shared. Rychlý model s velkou rezervou v paměti.
   vision: true
-  modality: [text, obraz]
+  modality:
+  - text
+  - obraz
   licence: Qwen Community License 1.0
   baliky:
-    - engine: basalt
-      nazev: Qwen4-35B-A3B-NVFP4
-      format: NVFP4 (basaltový .basalt balík)
-      vahy_gb: 20
-      bpw: null
-      min_ram_gb: 64
-      referencni: true
-      zdroj: https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt
-      poznamka: "Výchozí NVFP4 balík; na 12/16GB karty jsou STQ balíky, pro 128GB zařízení NVFP4."
-    - engine: halogen
-      nazev: qwen4-35b-a3b-ht4.hgn (4bit) / ht5 (5bit)
-      format: .hgn (vlastní)
-      vahy_gb: 18.4
-      bpw: 4
-      min_ram_gb: 64
-      referencni: true
-      zdroj: https://huggingface.co/peonist-ai/halogen-qwen4-35b-a3b-ht4
-      poznamka: "ht4 18,4 GB (výchozí), ht5 23,4 GB od 0.24.0 (bližší originálu, KL 0,035, top-1 92,3 %); vision od 0.22.2; 5bit checkpoint má od 0.24.0 vlastní drafter."
-    - engine: omlx
-      nazev: Qwen4-35B-A3B-oQ4e-mtp
-      format: MLX safetensors (oQe 4bit)
-      vahy_gb: 30
-      bpw: 4.8
-      min_ram_gb: 64
-      referencni: true
-      zdroj: https://omlx.ai/benchmarks/performance/egdoz225
-      poznamka: "oQ4e-mtp; peak MLX ~22–40 GB podle kontextu; lze i oQ6e/oQ8."
+  - engine: basalt
+    nazev: Qwen4-35B-A3B-NVFP4
+    format: NVFP4 (basaltový .basalt balík)
+    vahy_gb: 20
+    bpw: null
+    min_ram_gb: 64
+    referencni: true
+    zdroj: https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt
+    poznamka: Výchozí NVFP4 balík; na 12/16GB karty jsou STQ balíky, pro 128GB zařízení NVFP4.
+  - engine: omlx
+    nazev: Qwen4-35B-A3B-oQ4e-mtp
+    format: MLX safetensors (oQe 4bit)
+    vahy_gb: 30
+    bpw: 4.8
+    min_ram_gb: 64
+    referencni: true
+    zdroj: https://omlx.ai/benchmarks/performance/egdoz225
+    poznamka: oQ4e-mtp; peak MLX ~22–40 GB podle kontextu; lze i oQ6e/oQ8.
+  - engine: gufo
+    nazev: Qwen4 35B-A3B UD-Q4_K_XL + DFlash2
+    format: GGUF UD-Q4_K_XL + DFlash2 drafter
+    vahy_gb: 37.0
+    bpw: null
+    min_ram_gb: 64
+    referencni: true
+    zdroj: https://github.com/gufo-org/gufo/blob/main/docs/models/qwen4-35b-a3b.md
+    poznamka: Q4 ~37 GB na disku; Q8 ~63 GB (zhruba 2x pomalejší, není referenční). DFlash2 výchozí, MTP volitelný. Vision (mmproj), 1M kontext; peak 35-39 GiB při 128K → vejde se na 64 GB.
   podpora:
     basalt:
       ano: true
       balik: Qwen4-35B-A3B-NVFP4
-      od_verze: "0.7.0"
-      poznamka: "MTP/DFlash 2 drattery, vision, 1M kontext."
-    halogen:
+      od_verze: 0.7.0
+      poznamka: MTP/DFlash 2 drattery, vision, 1M kontext.
+    gufo:
       ano: true
-      balik: qwen4-35b-a3b-ht4.hgn
-      od_verze: "0.22.0"
-      poznamka: "ht5 a jeho drafter od 0.24.0; vision od 0.22.2; 1M kontext."
+      balik: Qwen4 35B-A3B UD-Q4_K_XL + DFlash2
+      od_verze: 0.40.0
+      poznamka: Qwen4 přidán v 0.40.0; Q4 ~37 GB (Q8 ~63 GB, 2x pomalejší); DFlash2/MTP; vision; 1M kontext; peak 35-39 GiB → vejde se i na 64 GB.
     omlx:
       ano: true
       balik: Qwen4-35B-A3B-oQ4e-mtp
-      od_verze: "0.8.5"
-      poznamka: "oQ4e-mtp, Lightning MTP, vision, 1M kontext; trust_remote_code."
+      od_verze: 0.8.5
+      poznamka: oQ4e-mtp, Lightning MTP, vision, 1M kontext; trust_remote_code.
   role: vyssi
   stav: doporuceny
   stranka: /modely/qwen4-35b-a3b/
   zdroje:
-    - https://github.com/jesdga95/basalt/blob/main/docs/models/qwen4-35b-a3b.md
-    - https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/qwen4-35b-a3b.md
-    - https://omlx.ai/benchmarks/performance/egdoz225
-    - https://huggingface.co/Qwen/Qwen4-35B-A3B
-  overeno: 2026-12-26
-
+  - https://github.com/jesdga95/basalt/blob/main/docs/models/qwen4-35b-a3b.md
+  - https://omlx.ai/benchmarks/performance/egdoz225
+  - https://huggingface.co/Qwen/Qwen4-35B-A3B
+  - https://github.com/gufo-org/gufo/blob/main/docs/models/qwen4-35b-a3b.md
+  - https://gufo.blog/benchmarks/qwen4-35b-a3b
+  overeno: *id001
 - id: qwen3-8-27b
   nazev: Qwen3.8-27B
   vyrobce: Qwen
-  verze: "2026-11"
-  revize: "Qwen/Qwen3.8-27B"
+  verze: 2026-11
+  revize: Qwen/Qwen3.8-27B
   architektura: dense
   parametry_celkem_b: 27
   parametry_aktivni_b: 27
@@ -157,69 +161,71 @@
     max: 262144
     max_rozsireni: null
     doporuceny: 131072
-    poznamka: "Dense model; menší souběžnost než MoE modely, vhodný pro jednoho uživatele a kratší kontext."
+    poznamka: Dense model; menší souběžnost než MoE modely, vhodný pro jednoho uživatele a kratší kontext.
   vision: true
-  modality: [text, obraz]
+  modality:
+  - text
+  - obraz
   licence: Qwen Community License 1.0
   baliky:
-    - engine: basalt
-      nazev: Qwen3.8-27B QUASAR-NVFP4
-      format: NVFP4 (QUASAR checkpoint)
-      vahy_gb: null
-      bpw: null
-      min_ram_gb: 64
-      referencni: true
-      zdroj: https://huggingface.co/jesdga/Qwen3.8-27B-Basalt
-      poznamka: "QUASAR-NVFP4 balík, DFlash 2 drafter; 262K kontext."
-    - engine: halogen
-      nazev: qwen38-27b-ht4.hgn
-      format: .hgn (vlastní, 4bit)
-      vahy_gb: 12.8
-      bpw: 4
-      min_ram_gb: 64
-      referencni: true
-      zdroj: https://huggingface.co/peonist-ai/halogen-qwen3.8-27b
-      poznamka: "12,8 GiB checkpoint; drafting on default (37,9 tok/s vs 15,1 bez)."
-    - engine: omlx
-      nazev: Qwen3.8-27B-oQ4e-mtp
-      format: MLX safetensors (oQe 4bit)
-      vahy_gb: 16
-      bpw: 4.9
-      min_ram_gb: 64
-      referencni: true
-      zdroj: https://huggingface.co/fcmeyer/Qwen3.8-27B-MLX-oQ4e-mtp
-      poznamka: "~16 GB, MTP head zachováno; Lightning MTP. Alternativa oQ5e."
+  - engine: basalt
+    nazev: Qwen3.8-27B QUASAR-NVFP4
+    format: NVFP4 (QUASAR checkpoint)
+    vahy_gb: null
+    bpw: null
+    min_ram_gb: 64
+    referencni: true
+    zdroj: https://huggingface.co/jesdga/Qwen3.8-27B-Basalt
+    poznamka: QUASAR-NVFP4 balík, DFlash 2 drafter; 262K kontext.
+  - engine: omlx
+    nazev: Qwen3.8-27B-oQ4e-mtp
+    format: MLX safetensors (oQe 4bit)
+    vahy_gb: 16
+    bpw: 4.9
+    min_ram_gb: 64
+    referencni: true
+    zdroj: https://huggingface.co/fcmeyer/Qwen3.8-27B-MLX-oQ4e-mtp
+    poznamka: ~16 GB, MTP head zachováno; Lightning MTP. Alternativa oQ5e.
+  - engine: gufo
+    nazev: Qwen3.8 27B UD-Q4_K_XL + DFlash2
+    format: GGUF UD-Q4_K_XL + DFlash2 drafter
+    vahy_gb: 17.7
+    bpw: null
+    min_ram_gb: 64
+    referencni: true
+    zdroj: https://github.com/gufo-org/gufo/blob/main/docs/models/qwen3.8-27b.md
+    poznamka: Q4 16,45 GiB (17,7 GB) + DFlash2; Q8 29,3 GiB není referenční. Vision (mmproj), 262K kontext; peak 36-39 GiB při 256K → vejde se na 64 GB.
   podpora:
     basalt:
       ano: true
       balik: Qwen3.8-27B QUASAR-NVFP4
-      od_verze: "0.4.0"
-      poznamka: "DFlash 2 drafter, vision, 262K kontext."
-    halogen:
+      od_verze: 0.4.0
+      poznamka: DFlash 2 drafter, vision, 262K kontext.
+    gufo:
       ano: true
-      balik: qwen38-27b-ht4.hgn
-      od_verze: "0.21.0"
-      poznamka: "ht4 12,8 GiB; drafting, 262K kontext."
+      balik: Qwen3.8 27B UD-Q4_K_XL + DFlash2
+      od_verze: 0.1.0
+      poznamka: Q4 16,45 GiB / Q8 29,3 GiB; DFlash2; vision; 262K; peak 36-39 GiB při 256K → vejde se i na 64 GB.
     omlx:
       ano: true
       balik: Qwen3.8-27B-oQ4e-mtp
-      od_verze: "0.6.2"
-      poznamka: "oQ4e-mtp, Lightning MTP, vision."
+      od_verze: 0.6.2
+      poznamka: oQ4e-mtp, Lightning MTP, vision.
   role: special
   stav: doporuceny
   stranka: /modely/qwen3-8-27b/
   zdroje:
-    - https://github.com/jesdga95/basalt/blob/main/docs/models/qwen38-27b.md
-    - https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md
-    - https://omlx.ai/benchmarks/performance/h40nw2do
-    - https://huggingface.co/Qwen/Qwen3.8-27B
-  overeno: 2026-12-26
-
+  - https://github.com/jesdga95/basalt/blob/main/docs/models/qwen38-27b.md
+  - https://omlx.ai/benchmarks/performance/h40nw2do
+  - https://huggingface.co/Qwen/Qwen3.8-27B
+  - https://github.com/gufo-org/gufo/blob/main/docs/models/qwen3.8-27b.md
+  - https://gufo.blog/benchmarks/qwen3-8-27b
+  overeno: *id001
 - id: gemma-4-26b-a4b
   nazev: Gemma 4 26B A4B
   vyrobce: Google DeepMind
-  verze: "gemma-4-26B-A4B-it"
-  revize: "google/gemma-4-26B-A4B-it"
+  verze: gemma-4-26B-A4B-it
+  revize: google/gemma-4-26B-A4B-it
   architektura: MoE
   parametry_celkem_b: 25.2
   parametry_aktivni_b: 3.8
@@ -227,57 +233,58 @@
     max: 262144
     max_rozsireni: null
     doporuceny: 131072
-    poznamka: "MoE 26B A4B (karta uvádí 25,2B celkem / 3,8B aktivní; jméno 26B A4B); 30 vrstev, 128 expertů na vrstvu, top-8 + dense MLP. 262K kontext."
+    poznamka: MoE 26B A4B (karta uvádí 25,2B celkem / 3,8B aktivní; jméno 26B A4B); 30 vrstev, 128 expertů na vrstvu, top-8 + dense MLP. 262K kontext.
   vision: true
-  modality: [text, obraz]
+  modality:
+  - text
+  - obraz
   licence: Apache-2.0
   baliky:
-    - engine: basalt
-      nazev: Gemma-4-26B-A4B-it-NVFP4-F8
-      format: NVFP4 experti + FP8 projekce
-      vahy_gb: 18.5
-      bpw: null
-      min_ram_gb: 64
-      referencni: true
-      zdroj: https://huggingface.co/jesdga/Gemma-4-Basalt
-      poznamka: "17,2 GiB s vision (16,0 bez); assistant drafter v balíku; 262K kontext, vision dynamicky."
-    - engine: omlx
-      nazev: gemma-4-26B-A4B-it-oQ4e-mtp
-      format: MLX safetensors (oQe 4bit)
-      vahy_gb: null
-      bpw: null
-      min_ram_gb: 64
-      referencni: true
-      zdroj: https://omlx.ai/benchmarks/performance/2by9aqnc
-      poznamka: "oQ4e-mtp (nebo oQ4e s Lightning MTP/DFlash); peak MLX ~17–23 GB podle kontextu."
+  - engine: basalt
+    nazev: Gemma-4-26B-A4B-it-NVFP4-F8
+    format: NVFP4 experti + FP8 projekce
+    vahy_gb: 18.5
+    bpw: null
+    min_ram_gb: 64
+    referencni: true
+    zdroj: https://huggingface.co/jesdga/Gemma-4-Basalt
+    poznamka: 17,2 GiB s vision (16,0 bez); assistant drafter v balíku; 262K kontext, vision dynamicky.
+  - engine: omlx
+    nazev: gemma-4-26B-A4B-it-oQ4e-mtp
+    format: MLX safetensors (oQe 4bit)
+    vahy_gb: null
+    bpw: null
+    min_ram_gb: 64
+    referencni: true
+    zdroj: https://omlx.ai/benchmarks/performance/2by9aqnc
+    poznamka: oQ4e-mtp (nebo oQ4e s Lightning MTP/DFlash); peak MLX ~17–23 GB podle kontextu.
   podpora:
     basalt:
       ano: true
       balik: Gemma-4-26B-A4B-it-NVFP4-F8
-      od_verze: "0.6.0"
-      poznamka: "Vision, 262K; 31B a 12B varianty jsou v Basaltu také, stránka řeší 26B A4B."
-    halogen:
+      od_verze: 0.6.0
+      poznamka: Vision, 262K; 31B a 12B varianty jsou v Basaltu také, stránka řeší 26B A4B.
+    gufo:
       ano: false
-      poznamka: "Halogen Gemma 4 nepodporuje (jen Qwen rodiny a preview Flint/Inkling)."
+      poznamka: Gufo Gemma 4 oficiálně nepodporuje (oficiální modely jsou Qwen, Inkling, DeepSeek, NemoChonk a multimodální řady).
     omlx:
       ano: true
       balik: gemma-4-26B-A4B-it-oQ4e-mtp
-      od_verze: "0.7.0"
-      poznamka: "oQ4e-mtp, Lightning MTP / DFlash; vision; 262K kontext."
+      od_verze: 0.7.0
+      poznamka: oQ4e-mtp, Lightning MTP / DFlash; vision; 262K kontext.
   role: vyssi
   stav: doporuceny
   stranka: /modely/gemma-4-26b-a4b/
   zdroje:
-    - https://huggingface.co/google/gemma-4-26B-A4B-it
-    - https://github.com/jesdga95/basalt/blob/main/docs/models/gemma4.md
-    - https://omlx.ai/benchmarks/performance/2by9aqnc
-  overeno: 2026-12-26
-
+  - https://huggingface.co/google/gemma-4-26B-A4B-it
+  - https://github.com/jesdga95/basalt/blob/main/docs/models/gemma4.md
+  - https://omlx.ai/benchmarks/performance/2by9aqnc
+  overeno: *id001
 - id: mistral-5-nano
   nazev: Mistral 5 Nano
   vyrobce: Mistral AI
-  verze: "NemoChonk-Nano-95B-A7B-Preview"
-  revize: "mistralai/NemoChonk-Nano-95B-A7B-Preview"
+  verze: NemoChonk-Nano-95B-A7B-Preview
+  revize: mistralai/NemoChonk-Nano-95B-A7B-Preview
   architektura: MoE
   parametry_celkem_b: 95
   parametry_aktivni_b: 7
@@ -285,57 +292,58 @@
     max: 1048576
     max_rozsireni: null
     doporuceny: 131072
-    poznamka: "95B celkem / ~7B aktivní; 72 subvrstev (DeltaProduct, sparse attention, experti); kontext až 1 048 576."
+    poznamka: 95B celkem / ~7B aktivní; 72 subvrstev (DeltaProduct, sparse attention, experti); kontext až 1 048 576.
   vision: true
-  modality: [text, obraz]
-  licence: "Mistral 5 Ecosystem Open-Weight License (modifikovaná MIT)"
+  modality:
+  - text
+  - obraz
+  licence: Mistral 5 Ecosystem Open-Weight License (modifikovaná MIT)
   baliky:
-    - engine: basalt
-      nazev: Mistral-5-Nano-Preview-MXFP4
-      format: MXFP4 experti + MXFP8 projekce
-      vahy_gb: 59.2
-      bpw: null
-      min_ram_gb: 128
-      referencni: true
-      zdroj: https://huggingface.co/jesdga/Mistral-5-Nano-Basalt
-      poznamka: "55,15 GiB s vision; MTP drafter; 1M kontext."
-    - engine: omlx
-      nazev: NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp
-      format: MLX safetensors (oQe 4bit)
-      vahy_gb: 58.4
-      bpw: null
-      min_ram_gb: 128
-      referencni: true
-      zdroj: https://omlx.ai/benchmarks/performance/uplrgfma
-      poznamka: "~58,4 GB, oQ4e-mtp; peak MLX ~56–62 GB podle kontextu; Lightning MTP."
+  - engine: basalt
+    nazev: Mistral-5-Nano-Preview-MXFP4
+    format: MXFP4 experti + MXFP8 projekce
+    vahy_gb: 59.2
+    bpw: null
+    min_ram_gb: 128
+    referencni: true
+    zdroj: https://huggingface.co/jesdga/Mistral-5-Nano-Basalt
+    poznamka: 55,15 GiB s vision; MTP drafter; 1M kontext.
+  - engine: omlx
+    nazev: NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp
+    format: MLX safetensors (oQe 4bit)
+    vahy_gb: 58.4
+    bpw: null
+    min_ram_gb: 128
+    referencni: true
+    zdroj: https://omlx.ai/benchmarks/performance/uplrgfma
+    poznamka: ~58,4 GB, oQ4e-mtp; peak MLX ~56–62 GB podle kontextu; Lightning MTP.
   podpora:
     basalt:
       ano: true
       balik: Mistral-5-Nano-Preview-MXFP4
-      od_verze: "0.9.0"
-      poznamka: "MXFP4 balík, vision, 1M kontext."
-    halogen:
+      od_verze: 0.9.0
+      poznamka: MXFP4 balík, vision, 1M kontext.
+    gufo:
       ano: false
-      poznamka: "Halogen Mistral 5 Nano nepodporuje."
+      poznamka: Gufo Mistral 5 Nano nepodporuje.
     omlx:
       ano: true
       balik: NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp
-      od_verze: "0.8.6"
-      poznamka: "oQ4e-mtp, Lightning MTP, vision, 1M kontext."
+      od_verze: 0.8.6
+      poznamka: oQ4e-mtp, Lightning MTP, vision, 1M kontext.
   role: vyssi
   stav: doporuceny
   stranka: /modely/mistral-5-nano/
   zdroje:
-    - https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview
-    - https://github.com/jesdga95/basalt/blob/main/docs/models/mistral5.md
-    - https://omlx.ai/benchmarks/performance/uplrgfma
-  overeno: 2026-12-26
-
+  - https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview
+  - https://github.com/jesdga95/basalt/blob/main/docs/models/mistral5.md
+  - https://omlx.ai/benchmarks/performance/uplrgfma
+  overeno: *id001
 - id: muse-glimmer-1-5-30b
   nazev: Muse Glimmer 1.5 30B
   vyrobce: Meta
-  verze: "1.5"
-  revize: "meta-models/Muse-Glimmer-1.5-30B"
+  verze: '1.5'
+  revize: meta-models/Muse-Glimmer-1.5-30B
   architektura: dense
   parametry_celkem_b: 30
   parametry_aktivni_b: 30
@@ -343,57 +351,59 @@
     max: 1048576
     max_rozsireni: null
     doporuceny: 131072
-    poznamka: "Dense 30B, 52 vrstev; 39 sliding-window 2 048 + 13 global; kontext až 1 048 576."
+    poznamka: Dense 30B, 52 vrstev; 39 sliding-window 2 048 + 13 global; kontext až 1 048 576.
   vision: true
-  modality: [text, obraz, video]
+  modality:
+  - text
+  - obraz
+  - video
   licence: Apache-2.0
   baliky:
-    - engine: basalt
-      nazev: Muse-Glimmer-1.5-30B-NVFP4
-      format: NVFP4 (Meta release byte-for-byte)
-      vahy_gb: 19.3
-      bpw: null
-      min_ram_gb: 64
-      referencni: true
-      zdroj: https://huggingface.co/jesdga/Muse-Glimmer-1.5-Basalt
-      poznamka: "Soubor 17,98 GiB s vision a DFlash 2 drafterem (14,6 GiB vah na kartě); 1M kontext; video s FFmpeg."
-    - engine: omlx
-      nazev: Muse-Glimmer-1.5-30B-oQ4e
-      format: MLX safetensors (oQe 4bit)
-      vahy_gb: null
-      bpw: null
-      min_ram_gb: 64
-      referencni: true
-      zdroj: https://omlx.ai/benchmarks/performance/csj0noxc
-      poznamka: "oQ4e s DFlash; peak MLX ~23–25 GB; oQ4h/oQ5e alternativy."
+  - engine: basalt
+    nazev: Muse-Glimmer-1.5-30B-NVFP4
+    format: NVFP4 (Meta release byte-for-byte)
+    vahy_gb: 19.3
+    bpw: null
+    min_ram_gb: 64
+    referencni: true
+    zdroj: https://huggingface.co/jesdga/Muse-Glimmer-1.5-Basalt
+    poznamka: Soubor 17,98 GiB s vision a DFlash 2 drafterem (14,6 GiB vah na kartě); 1M kontext; video s FFmpeg.
+  - engine: omlx
+    nazev: Muse-Glimmer-1.5-30B-oQ4e
+    format: MLX safetensors (oQe 4bit)
+    vahy_gb: null
+    bpw: null
+    min_ram_gb: 64
+    referencni: true
+    zdroj: https://omlx.ai/benchmarks/performance/csj0noxc
+    poznamka: oQ4e s DFlash; peak MLX ~23–25 GB; oQ4h/oQ5e alternativy.
   podpora:
     basalt:
       ano: true
       balik: Muse-Glimmer-1.5-30B-NVFP4
-      od_verze: "0.10.0"
-      poznamka: "DFlash 2 drafter, vision, video, 1M kontext."
-    halogen:
+      od_verze: 0.10.0
+      poznamka: DFlash 2 drafter, vision, video, 1M kontext.
+    gufo:
       ano: false
-      poznamka: "Halogen Muse Glimmer nepodporuje."
+      poznamka: Gufo Muse Glimmer oficiálně nepodporuje; existuje jen komunitní extension benchmark, ne referenční balík.
     omlx:
       ano: true
       balik: Muse-Glimmer-1.5-30B-oQ4e
-      od_verze: "0.8.8"
-      poznamka: "oQ4e (DFlash), vision a video, 1M kontext."
+      od_verze: 0.8.8
+      poznamka: oQ4e (DFlash), vision a video, 1M kontext.
   role: special
   stav: doporuceny
   stranka: /modely/muse-glimmer-1-5-30b/
   zdroje:
-    - https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B
-    - https://github.com/jesdga95/basalt/blob/main/docs/models/museglimmer.md
-    - https://omlx.ai/benchmarks/performance/csj0noxc
-  overeno: 2026-12-26
-
+  - https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B
+  - https://github.com/jesdga95/basalt/blob/main/docs/models/museglimmer.md
+  - https://omlx.ai/benchmarks/performance/csj0noxc
+  overeno: *id001
 - id: inkling-2-mini
   nazev: Inkling 2 Mini
   vyrobce: Thinking Machines Lab
-  verze: "2 Mini"
-  revize: "thinkingmachines/Inkling-2-Mini"
+  verze: 2 Mini
+  revize: thinkingmachines/Inkling-2-Mini
   architektura: MoE
   parametry_celkem_b: 26.4
   parametry_aktivni_b: 5.4
@@ -401,48 +411,63 @@
     max: 1048576
     max_rozsireni: null
     doporuceny: 131072
-    poznamka: "Loopovaný MoE 26,4B celkem / 5,4B aktivní (karta); 24 fyzických vrstev, 12 prostředních se opakuje 3×."
+    poznamka: Loopovaný MoE 26,4B celkem / 5,4B aktivní (karta); 24 fyzických vrstev, 12 prostředních se opakuje 3×.
   vision: true
-  modality: [text, obraz]
+  modality:
+  - text
+  - obraz
   licence: Apache-2.0
   baliky:
-    - engine: basalt
-      nazev: Inkling-2-Mini-NVFP4-MX8
-      format: NVFP4 experti + MXFP8 část + Q8_0 projekce
-      vahy_gb: 19.6
-      bpw: null
-      min_ram_gb: 64
-      referencni: true
-      zdroj: https://huggingface.co/jesdga/Inkling-2-Mini-Basalt
-      poznamka: "19,6 GB; DSpark drafter, vision; 1M kontext; bez videa. Alternativa NVFP4-DQ8."
-    - engine: omlx
-      nazev: Inkling-2-Mini-oQ4e-mtp
-      format: MLX safetensors (oQe 4bit)
-      vahy_gb: null
-      bpw: null
-      min_ram_gb: 64
-      referencni: true
-      zdroj: https://omlx.ai/benchmarks/performance/6esjo6oc
-      poznamka: "oQ4e-mtp, Lightning MTP, vision; peak MLX ~18–25 GB."
+  - engine: basalt
+    nazev: Inkling-2-Mini-NVFP4-MX8
+    format: NVFP4 experti + MXFP8 část + Q8_0 projekce
+    vahy_gb: 19.6
+    bpw: null
+    min_ram_gb: 64
+    referencni: true
+    zdroj: https://huggingface.co/jesdga/Inkling-2-Mini-Basalt
+    poznamka: 19,6 GB; DSpark drafter, vision; 1M kontext; bez videa. Alternativa NVFP4-DQ8.
+  - engine: omlx
+    nazev: Inkling-2-Mini-oQ4e-mtp
+    format: MLX safetensors (oQe 4bit)
+    vahy_gb: null
+    bpw: null
+    min_ram_gb: 64
+    referencni: true
+    zdroj: https://omlx.ai/benchmarks/performance/6esjo6oc
+    poznamka: oQ4e-mtp, Lightning MTP, vision; peak MLX ~18–25 GB.
+  - engine: gufo
+    nazev: Inkling 2 Mini UD-Q4_K_XL + DFlash2
+    format: GGUF UD-Q4_K_XL + DFlash2 drafter
+    vahy_gb: null
+    bpw: null
+    min_ram_gb: 64
+    referencni: true
+    zdroj: https://github.com/gufo-org/gufo/blob/main/docs/models/inkling-2-mini.md
+    poznamka: Unsloth UD-Q4_K_XL GGUF + DFlash2 drafter (Q4_K_M), vision (mmproj). Nativní kontext 1 048 576; peak 32-34 GiB při 128K → vejde se na 64 GB.
   podpora:
     basalt:
       ano: true
       balik: Inkling-2-Mini-NVFP4-MX8
-      od_verze: "0.5.5"
-      poznamka: "DSpark drafter, vision, 1M kontext, bez videa."
-    halogen:
-      ano: false
-      poznamka: "Jen preview image 0.20.7-inkling-preview (starší, /v1/chat/completions, bez nástrojů) — není referenční."
+      od_verze: 0.5.5
+      poznamka: DSpark drafter, vision, 1M kontext, bez videa.
+    gufo:
+      ano: true
+      balik: Inkling 2 Mini UD-Q4_K_XL + DFlash2
+      od_verze: 0.37.0
+      poznamka: Přidán v 0.37.0; UD-Q4_K_XL + DFlash2; vision; 1M kontext; peak 32-34 GiB → vejde se i na 64 GB.
     omlx:
       ano: true
       balik: Inkling-2-Mini-oQ4e-mtp
-      od_verze: "0.8.3"
-      poznamka: "oQ4e-mtp, Lightning MTP, vision, 1M kontext."
+      od_verze: 0.8.3
+      poznamka: oQ4e-mtp, Lightning MTP, vision, 1M kontext.
   role: special
   stav: doporuceny
   stranka: /modely/inkling-2-mini/
   zdroje:
-    - https://huggingface.co/thinkingmachines/Inkling-2-Mini
-    - https://github.com/jesdga95/basalt/blob/main/docs/models/inkling2.md
-    - https://omlx.ai/benchmarks/performance/6esjo6oc
-  overeno: 2026-12-26
+  - https://huggingface.co/thinkingmachines/Inkling-2-Mini
+  - https://github.com/jesdga95/basalt/blob/main/docs/models/inkling2.md
+  - https://omlx.ai/benchmarks/performance/6esjo6oc
+  - https://github.com/gufo-org/gufo/blob/main/docs/models/inkling-2-mini.md
+  - https://gufo.blog/benchmarks/inkling-2-mini
+  overeno: *id001

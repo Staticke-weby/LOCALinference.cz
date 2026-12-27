@@ -1,6 +1,6 @@
 ---
 title: "Návody: zprovoznění lokální AI na třech referenčních enginech"
-description: "Krok za krokem od vybalení po první chat. Návody pro DGX Spark a RTX Spark s Basaltem, Strix Halo a Gorgon Halo s Halogenem a Mac s oMLX."
+description: "Krok za krokem od vybalení po první chat. Návody pro DGX Spark a RTX Spark s Basaltem, Strix Halo a Gorgon Halo s Gufem a Mac s oMLX."
 last_verified: 2026-12-26
 sidebar:
   label: Přehled návodů
@@ -20,7 +20,7 @@ z něj, takže se nemíchají různé enginy a nastavení:
 |---|---|---|---|
 | [DGX Spark](/navody/dgx-spark/) | DGX OS (Linux Arm64) | [Basalt](/enginy/basalt/) | Qwen3.8 Flash Next (legacy), balík NVFP4-DQ6_K; Basalt podporuje všech sedm modelů |
 | [RTX Spark mini/notebook](/navody/rtx-spark/) | Windows 11 Arm64 | [Basalt](/enginy/basalt/) | Qwen3.8 Flash Next (legacy); Basalt podporuje všech sedm modelů, čísla v 0.11.0 zatím nejsou |
-| [Strix Halo](/navody/strix-halo/) a Gorgon Halo | nativní Linux | [Halogen](/enginy/halogen/) | Qwen3.8 Flash Next (legacy), výchozí v2; Halogen podporuje i Qwen4-35B-A3B a Qwen3.8-27B |
+| [Strix Halo](/navody/strix-halo/) a Gorgon Halo | Linux (plně testováno) / nativní Windows (vývojový cíl) | [Gufo](/enginy/gufo/) | Qwen3.8 Flash Next (legacy), UD-Q4_K_XL + DFlash2; Gufo podporuje i Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini |
 | Mac Studio / MacBook Pro | macOS 15+ | [oMLX](/enginy/omlx/) | Qwen3.8 Flash Next (legacy), balík oQ4e-mtp; oMLX podporuje všech sedm modelů |
 
 ## Co mají návody společné
@@ -30,17 +30,19 @@ z něj, takže se nemíchají různé enginy a nastavení:
   se vejdou menší modely (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B,
   Muse Glimmer 1.5 30B, Inkling 2 Mini), Qwen3.8 Flash Next a Mistral
   5 Nano potřebují **128 GB**. Přehled všech sedmi je v
-  [katalogu modelů](/modely/); Basalt a oMLX podporují všech sedm, Halogen
-  tři modely katalogu (Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B).
+  [katalogu modelů](/modely/); Basalt a oMLX podporují všech sedm, Gufo
+  čtyři modely katalogu (Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B, Inkling 2 Mini).
+  64GB varianty strojů jsou na [64 GB zařízeních](/zarizeni/64gb/).
 - **Plný model je velký.** Qwen3.8 Flash Next (legacy) má přes 100 GB a první
   načtení trvá dlouho. Menší modely mají zhruba 18–25 GB; na 64 GB je výchozí
   praktickou volbou Qwen4-35B-A3B. Není to známka poruchy.
-- **API je kompatibilní s OpenAI.** Halogen navíc nabízí i Anthropic
+- **API je kompatibilní s OpenAI.** Gufo navíc nabízí i Anthropic
   rozhraní. Klienti typu Open WebUI, OpenCode nebo `curl` se připojí na
   `/v1`.
 - **Nevystavujte API do internetu.** Basalt a oMLX chraňte v důvěryhodné
-  síti; Halogen lze ochránit klíčem `HALOGEN_API_KEY`. Server mimo localhost
-  vždy zabezpečte podle dokumentace enginu.
+  síti. Gufo na Linuxu standardně **nemá autentizaci** — nechte ho na
+  `localhostu` nebo port 8080 otevírejte jen v důvěryhodné síti podle
+  dokumentace Gufa.
 
 ## Co se u platforem liší
 
@@ -50,11 +52,13 @@ z něj, takže se nemíchají různé enginy a nastavení:
   oficiálně podporovaný (`windows-arm64`, CUDA 13.4+, ovladač R616+), ale
   kvalita běhu na Windows zatím není změřená.
 - **[Strix Halo](/navody/strix-halo/)** a **Gorgon Halo** vyžadují nativní
-  Linux a [Halogen](/enginy/halogen/). Na Windows referenční cesta není;
+  Linux a [Gufo](/enginy/gufo/). Na Windows referenční cesta není;
   výkon tam je výrazně nižší.
 - **Mac** (Apple Silicon M1–M5, macOS 15+) jede přes
   [oMLX](/enginy/omlx/). Pro všech sedm modelů je potřeba Mac s 128 GB
-  (M5 Max); na 64 GB Macu běží pět menších modelů katalogu.
+  (M5 Max); na 64 GB Macu běží pět menších modelů katalogu —
+  [Mac Studio 64 GB](/zarizeni/mac-studio-64/),
+  [MacBook Pro 16" 64 GB](/zarizeni/macbook-pro-64/).
 
 Krátká poznámka k jiným cestám: Ollama, LM Studio, vLLM, llama.cpp ani
 SGLang v návodech nedoporučujeme. Čísla z nich se s referenčními enginy
@@ -66,6 +70,12 @@ nemíchají; vysvětlení najdete ve
 - **Nemáte ještě stroj?** Začněte [výběrem podle rozpočtu](/vyber/rozpocet/).
 - **Nevíte, co model zvládne?** Přečtěte si přehled
   [modelů katalogu](/modely/) — všech sedm modelů, na 64 GB pět menších.
+- **Máte 64 GB?** Podívejte se na [64 GB zařízení](/zarizeni/64gb/):
+  [Mac Studio 64 GB](/zarizeni/mac-studio-64/),
+  [MacBook Pro 16" 64 GB](/zarizeni/macbook-pro-64/),
+  [RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/),
+  [RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/) a
+  [GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/).
 - **Řešíte, kolik lidí to obslouží?** Podívejte se na
   [kolik uživatelů zvládne box](/vyber/kolik-uzivatelu/).
 
@@ -74,6 +84,6 @@ nemíchají; vysvětlení najdete ve
 ## Zdroje
 
 - [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt)
-- [Halogen — GitHub (peonist-ai/halogen-flash-server)](https://github.com/peonist-ai/halogen-flash-server)
+- [Gufo — GitHub (gufo-org/gufo)](https://github.com/gufo-org/gufo)
 - [oMLX — GitHub (jundot/omlx)](https://github.com/jundot/omlx)
 - [NVIDIA DGX Spark — First Boot](https://docs.nvidia.com/dgx/dgx-spark/first-boot.html)

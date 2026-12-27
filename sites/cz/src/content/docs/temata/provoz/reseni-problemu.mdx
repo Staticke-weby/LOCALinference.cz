@@ -75,12 +75,12 @@ PyTorche nebo ovladači.
 | Příznak | Příčina | Co udělat |
 |---|---|---|
 | `out of memory` při načtení | model + KV cache se nevešly | zkratit kontext, nižší kvantizace, menší batch |
-| `unknown model architecture` | starý engine | aktualizovat [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/) nebo [oMLX](/enginy/omlx/) |
+| `unknown model architecture` | starý engine | aktualizovat [Basalt](/enginy/basalt/), [Gufo](/enginy/gufo/) nebo [oMLX](/enginy/omlx/) |
 | `no kernel image is available` | torch nesedí na architekturu | přeinstalovat torch pro správnou CUDA |
 | `permission denied` na soubory modelu | špatná práva | opravit vlastníka a práva |
 | start trvá mnoho minut | načítání z pomalého disku | model na NVMe, ne na síťovém disku |
 | `CUDA error: driver too old` | ovladač starší než runtime | aktualizovat ovladač (RTX Spark: CUDA 13.4+ / R616+) |
-| Halogen nejde spustit na Windows/WSL2 | není nativní Linux | nainstalovat nativní Linux (Halogen je jen gfx1151 Linux) |
+| Gufo nejde spustit na Windows/WSL2 | WSL2 není referenční cesta; nativní Windows ZIP je vývojový cíl | spustit nativní Linux (plně testováno) nebo Windows x86-64 ZIP (vývojový cíl) |
 
 U [DGX Spark](/zarizeni/dgx-spark/) je oficiální cesta kontejner
 NVIDIA; mimo něj se mohou rozcházet verze CUDA a ovladače. Držte se
@@ -117,7 +117,7 @@ hluboko pod ním, brzdí něco jiného než paměť.
 | Windows x64 | CPU fallback, ovladač | `nvidia-smi`, log ComfyUI |
 | Windows on Arm | chybí ARM64 wheel | build ze zdroje, nebo node vynechat |
 | DGX OS | verze CUDA mimo kontejner | oficiální kontejner NVIDIA |
-| Strix Halo | Halogen vyžaduje nativní Linux, gfx1151, jádro se SVM a UMA carve-out | [Halogen](/enginy/halogen/), `rocminfo`, [ROCm](/slovnik/software/rocm/) |
+| Strix Halo | Gufo na Linuxu vyžaduje kernel 6.18.4+, gfx1151, GTT a UMA carve-out na minimum; Windows build je vývojový cíl | [Gufo](/enginy/gufo/), `gufo diagnose`, [ROCm](/slovnik/software/rocm/) |
 | macOS | MPS vs. CPU | oMLX / MLX log enginu, macOS 15+ |
 
 Na Windows on Arm se problémy projevují hlavně u vlastních nodes
@@ -125,9 +125,10 @@ v ComfyUI: část balíčků nemá ARM64 wheel a instalace skončí chybou.
 [Recept pro Windows](/generovani/recepty/windows/) vypisuje konkrétní
 balíčky, které NVIDIA jmenuje.
 
-Na Strix Halo je nejčastější příčinou nativní Linux a jeho jádro/UMA:
-když `rocminfo` kartu vidí, ale Halogen ne, zkontrolujte jádro se SVM,
-UMA carve-out v BIOSu a že nejste ve WSL2 nebo na Windows.
+Na Strix Halo je nejčastější příčinou chybějící příprava hostitele: `gufo diagnose`
+zkontroluje kernel 6.18.4+, firmware 20260110+, `/dev/kfd` a `/dev/dri`, GTT (`amdgpu.gttsize`,
+`ttm.pages_limit`), UMA carve-out v BIOSu (minimum 512 MiB) a `memlock unlimited`. Na Windows
+nastavte Variable Graphics Memory na maximum; WSL2 není referenční cesta.
 
 ## Co poslat podpoře
 
@@ -159,7 +160,7 @@ Bez těchto údajů nejde problém zopakovat a odpověď bude odhad.
 ## Zdroje
 
 - [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt)
-- [Halogen — troubleshooting](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/troubleshooting.md)
+- [Gufo — troubleshooting](https://gufo.blog/docs)
 - [oMLX — GitHub (jundot/omlx)](https://github.com/jundot/omlx)
 - [ComfyUI — dokumentace](https://docs.comfy.org/)
 - [NVIDIA — DGX Spark dokumentace](https://docs.nvidia.com/dgx/dgx-spark/)

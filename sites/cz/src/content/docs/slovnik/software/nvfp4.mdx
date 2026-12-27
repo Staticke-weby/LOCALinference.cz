@@ -1,6 +1,6 @@
 ---
 title: "NVFP4: co to je a proč se používá na DGX Spark"
-description: "NVFP4 je 4bitový formát NVIDIA pro běh modelů na Blackwellu. Vysvětlíme, co znamená pro modely katalogu, jak se liší od balíků Halogenu a oMLX a kdy kvalita bolí."
+description: "NVFP4 je 4bitový formát NVIDIA pro běh modelů na Blackwellu. Vysvětlíme, co znamená pro modely katalogu, jak se liší od balíků Gufa a oMLX a kdy kvalita bolí."
 last_verified: 2026-12-26
 sidebar:
   label: NVFP4
@@ -39,7 +39,7 @@ výsledná velikost není přesně čtvrtina BF16, ale o něco víc.
 | Platforma / engine | Balík | Qwen3.8 FN (legacy) | Hardware | Přenositelnost |
 |---|---|---:|---|---|
 | **Basalt** | `NVFP4-DQ6_K` + int8 KV | ~101 GB | NVIDIA Blackwell | jen NVIDIA |
-| **Halogen** | výchozí `v2` `.hgn` (+ ngram, drafter) | ~62,1 GiB váhy + 47,7 GiB ngram (paged) | AMD gfx1151 | jen AMD gfx1151, Linux |
+| **Gufo** | GGUF `UD-Q4_K_XL` + DFlash2 | ~111 GB váhy + drafter; peak 86–91 GiB při 128K | AMD gfx1151 | Linux + nativní Windows (vývojový cíl) |
 | **oMLX** | `oQ4e-mtp` | 100,3 GiB (107,67 GB) | Apple Silicon | jen Apple |
 | **GGUF Q4** (mimo katalog) | 4bitová kvantizace | ~90–100 GB | CPU, GPU | přenosná |
 
@@ -67,7 +67,7 @@ KV cache.
 - **RTX Spark** — Basalt pro Windows Arm64 (CUDA 13.4+ / R616);
   čísla z N1X zatím chybí.
 
-Na Strix Halo NVFP4 neběží; tam je referenční Halogen se svým `.hgn`
+Na Strix Halo NVFP4 neběží; tam je referenční Gufo se svým GGUF `UD-Q4_K_XL`
 formátem. Na Macu oMLX s MLX kvantizací.
 
 ## Kde je kompromis
@@ -86,7 +86,7 @@ formátem. Na Macu oMLX s MLX kvantizací.
 - **Potřebujete maximální přesnost** — např. právní text, lékařské
   záznamy, finanční výpočty.
 - **Potřebujete přenést model mezi platformami** — vyberte balík
-  cílové platformy: Halogen v2 (AMD) nebo oQ4e-mtp (Apple).
+  cílové platformy: Gufo UD-Q4_K_XL + DFlash2 (AMD) nebo oQ4e-mtp (Apple).
 
 ## Jak ověřit kvalitu
 

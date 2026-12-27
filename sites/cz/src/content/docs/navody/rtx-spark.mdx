@@ -31,7 +31,11 @@ na nabíječce.
 > 11 Arm64, ovladač NVIDIA **R616+**, **CUDA 13.4+**, nástroj `uv`, knihovny
 > **cuBLAS 13** (`cublas64_13.dll` a `cublasLt64_13.dll`), internet a
 > přibližně 120 GB volného místa na balík modelu. Pro stažení z Hugging
-> Face se hodí účet a token.
+> Face se hodí účet a token. Na 64GB variantách
+> ([RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/),
+> [RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/)) použijte
+> některý z pěti menších modelů ([64 GB zařízení](/zarizeni/64gb/));
+> ukázkový Qwen3.8 Flash Next potřebuje 128 GB.
 
 ## Krok 1: Windows a ovladač GPU
 
@@ -79,6 +83,9 @@ než budete pokračovat.
 variantě **NVFP4-DQ6_K** z repozitáře `jesdga/Qwen3.8-Flash-Next-Basalt`
 na Hugging Face. Katalog má sedm modelů a Basalt na Windows Arm64
 podporuje všechny — přehled je v [katalogu modelů](/modely/).
+Na 64 GB se tento model nevejde; použijte Qwen4-35B-A3B, Qwen3.8-27B,
+Gemmu 4 26B A4B, Muse Glimmer 1.5 30B nebo Inkling 2 Mini
+(viz [64 GB zařízení](/zarizeni/64gb/)).
 
 ```powershell
 $env:HF_TOKEN = "váš_token"
@@ -181,6 +188,8 @@ všechny platformy.
 
 - [Modely katalogu](/modely/) — všech sedm modelů a co který zvládne
   (ukázka v návodu je Qwen3.8 Flash Next legacy).
+- [RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/) a [RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/) — 64GB varianty pro pět menších modelů.
+- [64 GB zařízení](/zarizeni/64gb/) — přehled všech 64GB strojů.
 - [Basalt](/enginy/basalt/) — engine, licence a stav podpory.
 - [Měření](/zdroje/mereni/) — doložené běhy s podmínkami.
 

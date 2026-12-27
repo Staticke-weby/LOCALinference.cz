@@ -16,11 +16,23 @@ const odkazy: Record<string, string[]> = {
   'local-ai-audio': ['/generation/audio/', '/generation/translation/'],
   'local-ai-3d': ['/generation/3d/', '/generation/licensing/'],
   'dgx-spark': ['/devices/dgx-spark/', '/devices/compare/'],
-  'strix-halo': ['/devices/strix-halo/', '/devices/compare/'],
-  'rtx-spark': ['/devices/rtx-spark-mini/', '/devices/rtx-spark-notebook/'],
-  'qwen3-8-flash-next': ['/models/qwen3-8-flash-next/', '/devices/compare/'],
-  '128gb-unified-memory': ['/devices/compare/', '/models/qwen3-8-flash-next/'],
-  'local-ai-on-windows-11': ['/devices/ai-laptops/', '/devices/rtx-spark-notebook/'],
+  'strix-halo': ['/devices/strix-halo/', '/devices/strix-halo-64/', '/devices/compare/'],
+  'rtx-spark': ['/devices/rtx-spark-mini/', '/devices/rtx-spark-mini-64/', '/devices/rtx-spark-notebook/', '/devices/rtx-spark-notebook-64/'],
+  'qwen3-8-flash-next': ['/models/qwen3-8-flash-next/', '/devices/64gb/', '/devices/compare/'],
+  '128gb-unified-memory': ['/devices/compare/', '/models/qwen3-8-flash-next/', '/devices/strix-halo/', '/devices/strix-halo-64/'],
+  'local-ai-on-windows-11': ['/devices/ai-laptops/', '/devices/rtx-spark-mini-64/', '/devices/rtx-spark-notebook-64/', '/devices/rtx-spark-notebook/', '/devices/strix-halo-64/'],
+  'cost-of-local-ai': ['/devices/mac-studio-64/', '/devices/rtx-spark-mini-64/', '/devices/strix-halo-64/', '/devices/compare/'],
+  'local-ai-for-business': ['/devices/mac-studio-64/', '/devices/rtx-spark-mini-64/', '/devices/strix-halo-64/', '/devices/compare/'],
+};
+const nazvy: Record<string, string> = {
+  '/devices/mac-studio-64/': 'Mac Studio 64 GB',
+  '/devices/macbook-pro-64/': 'MacBook Pro 64 GB',
+  '/devices/rtx-spark-mini-64/': 'RTX Spark mini 64 GB',
+  '/devices/rtx-spark-notebook-64/': 'RTX Spark notebook 64 GB',
+  '/devices/strix-halo-64/': 'GMKtec EVO-X2 64 GB',
+  '/devices/64gb/': '64 GB devices',
+  '/devices/compare/': 'Compare devices',
+  '/devices/ai-laptops/': 'AI laptops overview',
 };
 const dalsi = odkazy[tema.slug] ?? ['/devices/compare/', '/generation/'];
 ---
@@ -40,7 +52,7 @@ const dalsi = odkazy[tema.slug] ?? ['/devices/compare/', '/generation/'];
 
   <h2>Where next</h2>
   <ul>
-    {dalsi.map((href) => <li><a href={href}>{href}</a></li>)}
+    {dalsi.map((href) => <li><a href={href}>{nazvy[href] ?? href}</a></li>)}
     <li><a href="/devices/compare/">Compare devices</a></li>
   </ul>
 

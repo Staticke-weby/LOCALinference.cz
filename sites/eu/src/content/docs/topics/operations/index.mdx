@@ -11,7 +11,7 @@ security**. This cluster sums up the minimum that any deployment on a
 
 ## Short answer
 
-- **API server** — your platform's reference engine (Basalt, Halogen
+- **API server** — your platform's reference engine (Basalt, Gufo
   or oMLX), not a chat in a terminal.
 - **Authentication** — anyone who reaches the port must not be able to
   use the model.
@@ -23,8 +23,8 @@ security**. This cluster sums up the minimum that any deployment on a
 
 | Layer | Minimum |
 |---|---|
-| **Model** | Any catalogue model your engine and memory support: on Basalt and oMLX five smaller models fit 64 GB; on the 64 GB Halogen machine only Qwen4-35B-A3B and Qwen3.8-27B. Legacy Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB; Halogen supports only Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B and Qwen3.8-27B (see [models](/models/)) |
-| **Engine** | [Basalt](/engines/basalt/), [Halogen](/engines/halogen/) or [oMLX](/engines/omlx/) — the reference engine for your platform |
+| **Model** | Any catalogue model your engine and memory support: on Basalt and oMLX five smaller models fit 64 GB; on the 64 GB Gufo machine ([GMKtec EVO-X2](/devices/strix-halo-64/)) Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini. Legacy Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB; Gufo supports Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini (see [models](/models/) and the [64 GB devices](/devices/64gb/)) |
+| **Engine** | [Basalt](/engines/basalt/), [Gufo](/engines/gufo/) or [oMLX](/engines/omlx/) — the reference engine for your platform |
 | **Access** | reverse proxy, TLS, sign-in |
 | **Monitoring** | metrics and logs |
 | **Backups** | configuration and data |
@@ -35,7 +35,7 @@ security**. This cluster sums up the minimum that any deployment on a
 The model should not run as an open port. You need:
 
 - **OpenAI-compatible API** — for applications and clients.
-- **Authentication** — a token, a session or a proxy. Halogen uses an
+- **Authentication** — a token, a session or a proxy. Gufo uses an
   API key; configure authentication for Basalt and oMLX too.
 - **TLS** — whenever traffic leaves localhost.
 - **Rate limit** — protection against overload.
@@ -149,12 +149,12 @@ together with the KV cache.
 - [Observability](/topics/observability/) — traces and audit.
 - [Backups and recovery](/topics/backups-and-recovery/) — what must not
   be lost.
-- [Engines](/engines/) — Basalt, Halogen and oMLX.
+- [Engines](/engines/) — Basalt, Gufo and oMLX.
 
 ## Sources
 
 - [Basalt — repository and docs](https://github.com/jesdga95/basalt)
-- [Halogen — repository](https://github.com/peonist-ai/halogen-flash-server)
+- [Gufo — repository](https://github.com/gufo-org/gufo)
 - [oMLX — repository](https://github.com/jundot/omlx)
 - [OWASP — LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 - [GDPR — official text](https://eur-lex.europa.eu/eli/reg/2016/679/oj)

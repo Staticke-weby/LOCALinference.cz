@@ -5,119 +5,107 @@
 # Přehled: `npm run objevy`.
 
 polozky:
-  - id: O-001
-    datum: 2026-11-05
-    typ: zarizeni
-    nazev: "Framework Desktop 128 GB"
-    url: https://frame.work/desktop
-    proc: "128GB turnkey Strix Halo, který v katalogu OEM variant chybí."
-    stav: posuzuje-se
-    poznamka: "9. 11. 2026: 128GB DIY 98 390 Kč vč. DPH, skladem ne. DIY není turnkey (chybí disk, OS a ventilátor); hotová 128GB verze není dostupná. Do katalogu hotových zařízení zatím nepatří."
-
-  - id: O-002
-    datum: 2026-11-06
-    typ: zarizeni
-    nazev: "AMD Ryzen AI Halo Developer Platform 128 GB"
-    url: https://www.amd.com/en/products/processors/desktops/ryzen/ryzen-ai-halo.html
-    proc: "První hotový 128GB box přímo od AMD, 3 999 USD, s předinstalovaným Linuxem a ROCm. V katalogu chybí."
-    stav: posuzuje-se
-    poznamka: "9. 11. 2026 ověřeno: 128 GB, 3 999,99 USD, Micro Center exclusive (US), Linux i Windows. Evropská dostupnost a česká cena nejsou; rozhodnout, zda zařadit jako OEM variantu Strix Halo."
-
-  - id: O-003
-    datum: 2026-11-06
-    typ: zarizeni
-    nazev: "Gorgon Halo 192 GB (Ryzen AI Max+ PRO 495)"
-    url: https://videocardz.com/newz/first-amd-gorgon-halo-pc-with-max-pro-495-launches-at-7399-comes-with-192gb-of-memory
-    proc: "Nástupce Strix Halo s 192GB unified paměti. MINISFORUM 7 399 USD, Framework 6 799 USD, BOSGAME 6 199 USD."
-    stav: prevzato
-    poznamka: "Zařazeno jako samostatné zařízení /zarizeni/gorgon-halo/ s jasnou větou, že pro Q38FN nepřináší rychlost."
-
-  - id: O-004
-    datum: 2026-11-06
-    typ: mereni
-    nazev: "veloGB10 v0.7.0: Qwen3.8 FN 137 tok/s na jednom GB10"
-    url: https://forums.developer.nvidia.com/t/velogb10-v0-7-0-release-qwen3-8-flash-next-tp-2-186-tok-sec-single-at-137-tok-sec-on-code/384765
-    proc: "Komunitní měření na GB10: 137 tok/s single a 186 tok/s při TP=2. Ověřit konfiguraci a zda jde o DGX Spark nebo RTX Spark."
-    stav: prevzato
-    poznamka: "15. 12. 2026 ověřeno: kategorie DGX Spark/GB10, veloGB10 v0.7.0, EXL3 3.05 bpw, code workload, TP=1. Zařazeno do data/mereni.yaml s nízkou důvěryhodností; TP=2 (186 tok/s) je mimo katalog. Vision v této verzi chybělo."
-
-  - id: O-005
-    datum: 2026-11-06
-    typ: model
-    nazev: "Unsloth GGUF v3.1 pro Qwen3.8 Flash Next"
-    url: https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF
-    proc: "Aktualizované GGUF z 4. 11. 2026 s vyšší přesností kvantizace. Může změnit doporučenou kvantizaci na llama.cpp."
-    stav: prevzato
-    poznamka: "15. 12. 2026 ověřeno na Hugging Face model cardu: Dynamic v3.1 uvádí +15 % přesnost, -50 % tokenů a +5-8 % rychlost proti jiným kvantizacím stejné velikosti. Velikosti: UD-IQ4_XS 93,7 GB, UD-Q4_K_XL 111 GB. Dopsáno do model page; hodnoty jsou vlastní měření vydavatele."
-
-  - id: O-006
-    datum: 2026-11-23
-    typ: zarizeni
-    nazev: "Dell Creator Edition Desktop (DM1273) 128 GB"
-    url: https://www.dell.com/en-us/shop/desktop-computers/spd/dellcreatoreditiondesktopdm1273
-    proc: "Stolní RTX Spark N1X se 128 GB, v prodeji na Dell.com od 18. 11. 2026. V datech chybí; česká dostupnost ani cena nejsou."
-    stav: novy
-    poznamka: "Dell.com 23. 11. 2026 uvádí 7 464 USD za 128GB/2TB (Gen4 QLC, adaptér 280 W). Žádný nezávislý test zatím neexistuje. Rozhodnout, zda vést jako variantu RTX Spark mini (americká cena v zarizeni.yaml), nebo počkat na českou nabídku."
-
-  - id: O-007
-    datum: 2026-11-23
-    typ: zarizeni
-    nazev: "GIGABYTE AI TOP AERO 128 GB"
-    url: https://www.gigabyte.com/press/news/2467
-    proc: "Jednolirový stolní RTX Spark N1X, až 128 GB a 4TB Gen5 SSD, Windows 11. Oznámeno 10. 11. 2026."
-    stav: novy
-    poznamka: "GIGABYTE k 23. 11. 2026 neuvádí cenu, konfigurace ani prodejní stránku (jen globální tisková zpráva). Zařadit až s cenou a dostupností."
-
-  - id: O-008
-    datum: 2026-12-26
-    typ: model
-    nazev: "Hy4-flash (Basalt)"
-    url: https://github.com/jesdga95/basalt/blob/main/docs/models/hy4-flash.md
-    proc: "Basalt ho uz zpracoval: balik Hy4-flash-NVFP4 a komunitni beh na GB10 (2. 12. 2026) — vazeny decode 47,2, proza 27,7, prefill 16K 835,8 tok/s. Overit model card, licenci, velikost, 64/128GB fit a podporu oMLX/Halogen."
-    stav: posuzuje-se
-    poznamka: "Basalt docs/models index (26. 12. 2026) uvadi architekturu hy4flash, 42 vrstev, 512 expertu top-16, kontext az 1M, vision dynamic only, tool calling. Na 64/128GB cilovych zarizenich je zatim jen GB10 run; dalsi mereni chybi."
-
-  - id: O-009
-    datum: 2026-12-26
-    typ: model
-    nazev: "Hy4.1-flash (Basalt)"
-    url: https://github.com/jesdga95/basalt/blob/main/docs/models/hy41-flash.md
-    proc: "Basalt ma Hy4.1-flash-NVFP4 a standardni/STQ baliky; nema verejny beh na GB10/RTX Spark/Strix/M5. Overit, zda jde o naslednika Hy4-flash a zda se vejde na 64/128 GB."
-    stav: novy
-    poznamka: "Basalt index: architektura hy4flash, DFly2.1 drafting, 2 a 4 sloty, vision dynamic only, kontext az 1M. Pred zařazením overit model card a licence a oMLX/Halogen support."
-
-  - id: O-010
-    datum: 2026-12-26
-    typ: model
-    nazev: "ERNIE-5.5-Flash (Basalt / oMLX)"
-    url: https://github.com/jesdga95/basalt/blob/main/docs/models/ernie55.md
-    proc: "Basalt ma balik ERNIE-5.5-Flash-Preview-MXFP4 (text-only preview); komunitni behy 24. 12. 2026 jsou jen na desktop RTX 5090+5080, ne na cilovych 64/128GB zarizenich. Overit, zda ho oMLX skutecne podporuje a s jakym balikem."
-    stav: posuzuje-se
-    poznamka: "Basalt index: architektura ernie55, 43 vrstev (37 HCA, 6 sparse MLA), 512 expertu top-10, kontext az 1M, vision ne (text-only preview), 1 slot. Rychlosti na GB10/N1X/Strix/M5 chybi."
-
-  - id: O-011
-    datum: 2026-12-26
-    typ: model
-    nazev: "GLM-5.3-Flash (Basalt / oMLX)"
-    url: https://github.com/jesdga95/basalt/blob/main/docs/models/glm-5-3-flash.md
-    proc: "Basalt nema publikovany balik (jen prevod z Unsloth GGUF) a tool calling/thinking nemeri; oMLX ho uvadi. Overit velikost a zda se vubec vejde na 64/128 GB s rozumnym kontextem."
-    stav: posuzuje-se
-    poznamka: "Basalt index: architektura glm5next, 46 bloku, 288 expertu top-8; nema --kv (fp32 cache), 1 sekvence, nema paralelni sloty; vision ne. Pred rozhodnutim o zamitnuti overit fit na 128 GB a oMLX mereni."
-
-  - id: O-012
-    datum: 2026-12-26
-    typ: model
-    nazev: "DeepSeek-V4.1-Flash (Basalt / oMLX)"
-    url: https://github.com/jesdga95/basalt/blob/main/docs/models/deepseek41.md
-    proc: "Basalt ma DeepSeek-V4.1-Flash-1017-UD-IQ1_M (kompromisni 1bitova kvantizace) a behy 24.-25. 12. 2026 jen na desktop RTX; oMLX ho uvadi. Overit, zda se s referencnim balikem vejde na 128 GB a zda existuje mereni na cilovem zarizeni."
-    stav: posuzuje-se
-    poznamka: "Basalt index: architektura deepseek41, 40 vrstev, 384 expertu top-6, kontext az 1M, vision dynamic only, DSpark drafter. Vsechny dosavadni runy jsou na RTX 5090/6000D, ne na DGX/RTX Spark/Strix/M5."
-
-  - id: O-013
-    datum: 2026-12-26
-    typ: model
-    nazev: "MiniMax M3 (oMLX)"
-    url: https://omlx.ai/benchmarks/performance
-    proc: "oMLX ho uvadi s vlastnimi jadry; Basalt ani Halogen ho v dostupnych seznamech nemaji. Overit model card, licenci, velikost a mereni na M5 Max 64/128 GB."
-    stav: novy
-    poznamka: "Zatim jen kandidat oMLX; bez overeneho model cardu a mereni na cilovem zarizeni. Nesmi se uvadet cisla bez zdroje."
+- id: O-001
+  datum: 2026-11-05
+  typ: zarizeni
+  nazev: Framework Desktop 128 GB
+  url: https://frame.work/desktop
+  proc: 128GB turnkey Strix Halo, který v katalogu OEM variant chybí.
+  stav: posuzuje-se
+  poznamka: '9. 11. 2026: 128GB DIY 98 390 Kč vč. DPH, skladem ne. DIY není turnkey (chybí disk, OS a ventilátor); hotová 128GB verze není dostupná. Do katalogu hotových zařízení zatím nepatří.'
+- id: O-002
+  datum: 2026-11-06
+  typ: zarizeni
+  nazev: AMD Ryzen AI Halo Developer Platform 128 GB
+  url: https://www.amd.com/en/products/processors/desktops/ryzen/ryzen-ai-halo.html
+  proc: První hotový 128GB box přímo od AMD, 3 999 USD, s předinstalovaným Linuxem a ROCm. V katalogu chybí.
+  stav: posuzuje-se
+  poznamka: '9. 11. 2026 ověřeno: 128 GB, 3 999,99 USD, Micro Center exclusive (US), Linux i Windows. Evropská dostupnost a česká cena nejsou; rozhodnout, zda zařadit jako OEM variantu Strix Halo.'
+- id: O-003
+  datum: 2026-11-06
+  typ: zarizeni
+  nazev: Gorgon Halo 192 GB (Ryzen AI Max+ PRO 495)
+  url: https://videocardz.com/newz/first-amd-gorgon-halo-pc-with-max-pro-495-launches-at-7399-comes-with-192gb-of-memory
+  proc: Nástupce Strix Halo s 192GB unified paměti. MINISFORUM 7 399 USD, Framework 6 799 USD, BOSGAME 6 199 USD.
+  stav: prevzato
+  poznamka: Zařazeno jako samostatné zařízení /zarizeni/gorgon-halo/ s jasnou větou, že pro Q38FN nepřináší rychlost.
+- id: O-004
+  datum: 2026-11-06
+  typ: mereni
+  nazev: 'veloGB10 v0.7.0: Qwen3.8 FN 137 tok/s na jednom GB10'
+  url: https://forums.developer.nvidia.com/t/velogb10-v0-7-0-release-qwen3-8-flash-next-tp-2-186-tok-sec-single-at-137-tok-sec-on-code/384765
+  proc: 'Komunitní měření na GB10: 137 tok/s single a 186 tok/s při TP=2. Ověřit konfiguraci a zda jde o DGX Spark nebo RTX Spark.'
+  stav: prevzato
+  poznamka: '15. 12. 2026 ověřeno: kategorie DGX Spark/GB10, veloGB10 v0.7.0, EXL3 3.05 bpw, code workload, TP=1. Zařazeno do data/mereni.yaml s nízkou důvěryhodností; TP=2 (186 tok/s) je mimo katalog. Vision v této verzi chybělo.'
+- id: O-005
+  datum: 2026-11-06
+  typ: model
+  nazev: Unsloth GGUF v3.1 pro Qwen3.8 Flash Next
+  url: https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF
+  proc: Aktualizované GGUF z 4. 11. 2026 s vyšší přesností kvantizace. Může změnit doporučenou kvantizaci na llama.cpp.
+  stav: prevzato
+  poznamka: '15. 12. 2026 ověřeno na Hugging Face model cardu: Dynamic v3.1 uvádí +15 % přesnost, -50 % tokenů a +5-8 % rychlost proti jiným kvantizacím stejné velikosti. Velikosti: UD-IQ4_XS 93,7 GB, UD-Q4_K_XL 111 GB. Dopsáno do model page; hodnoty jsou vlastní měření vydavatele.'
+- id: O-006
+  datum: 2026-11-23
+  typ: zarizeni
+  nazev: Dell Creator Edition Desktop (DM1273) 128 GB
+  url: https://www.dell.com/en-us/shop/desktop-computers/spd/dellcreatoreditiondesktopdm1273
+  proc: Stolní RTX Spark N1X se 128 GB, v prodeji na Dell.com od 18. 11. 2026. V datech chybí; česká dostupnost ani cena nejsou.
+  stav: novy
+  poznamka: Dell.com 23. 11. 2026 uvádí 7 464 USD za 128GB/2TB (Gen4 QLC, adaptér 280 W). Žádný nezávislý test zatím neexistuje. Rozhodnout, zda vést jako variantu RTX Spark mini (americká cena v zarizeni.yaml), nebo počkat na českou nabídku.
+- id: O-007
+  datum: 2026-11-23
+  typ: zarizeni
+  nazev: GIGABYTE AI TOP AERO 128 GB
+  url: https://www.gigabyte.com/press/news/2467
+  proc: Jednolirový stolní RTX Spark N1X, až 128 GB a 4TB Gen5 SSD, Windows 11. Oznámeno 10. 11. 2026.
+  stav: novy
+  poznamka: GIGABYTE k 23. 11. 2026 neuvádí cenu, konfigurace ani prodejní stránku (jen globální tisková zpráva). Zařadit až s cenou a dostupností.
+- id: O-008
+  datum: 2026-12-26
+  typ: model
+  nazev: Hy4-flash (Basalt)
+  url: https://github.com/jesdga95/basalt/blob/main/docs/models/hy4-flash.md
+  proc: 'Basalt ho uz zpracoval: balik Hy4-flash-NVFP4 a komunitni beh na GB10 (2. 12. 2026) — vazeny decode 47,2, proza 27,7, prefill 16K 835,8 tok/s. Overit model card, licenci, velikost, 64/128GB fit a podporu oMLX/Gufo.'
+  stav: posuzuje-se
+  poznamka: Basalt docs/models index (26. 12. 2026) uvadi architekturu hy4flash, 42 vrstev, 512 expertu top-16, kontext az 1M, vision dynamic only, tool calling. Na 64/128GB cilovych zarizenich je zatim jen GB10 run; dalsi mereni chybi.
+- id: O-009
+  datum: 2026-12-26
+  typ: model
+  nazev: Hy4.1-flash (Basalt)
+  url: https://github.com/jesdga95/basalt/blob/main/docs/models/hy41-flash.md
+  proc: Basalt ma Hy4.1-flash-NVFP4 a standardni/STQ baliky; nema verejny beh na GB10/RTX Spark/Strix/M5. Overit, zda jde o naslednika Hy4-flash a zda se vejde na 64/128 GB.
+  stav: novy
+  poznamka: 'Basalt index: architektura hy4flash, DFly2.1 drafting, 2 a 4 sloty, vision dynamic only, kontext az 1M. Pred zařazením overit model card a licence a oMLX/Gufo support.'
+- id: O-010
+  datum: 2026-12-26
+  typ: model
+  nazev: ERNIE-5.5-Flash (Basalt / oMLX)
+  url: https://github.com/jesdga95/basalt/blob/main/docs/models/ernie55.md
+  proc: Basalt ma balik ERNIE-5.5-Flash-Preview-MXFP4 (text-only preview); komunitni behy 24. 12. 2026 jsou jen na desktop RTX 5090+5080, ne na cilovych 64/128GB zarizenich. Overit, zda ho oMLX skutecne podporuje a s jakym balikem.
+  stav: posuzuje-se
+  poznamka: 'Basalt index: architektura ernie55, 43 vrstev (37 HCA, 6 sparse MLA), 512 expertu top-10, kontext az 1M, vision ne (text-only preview), 1 slot. Rychlosti na GB10/N1X/Strix/M5 chybi.'
+- id: O-011
+  datum: 2026-12-26
+  typ: model
+  nazev: GLM-5.3-Flash (Basalt / oMLX)
+  url: https://github.com/jesdga95/basalt/blob/main/docs/models/glm-5-3-flash.md
+  proc: Basalt nema publikovany balik (jen prevod z Unsloth GGUF) a tool calling/thinking nemeri; oMLX ho uvadi. Overit velikost a zda se vubec vejde na 64/128 GB s rozumnym kontextem.
+  stav: posuzuje-se
+  poznamka: 'Basalt index: architektura glm5next, 46 bloku, 288 expertu top-8; nema --kv (fp32 cache), 1 sekvence, nema paralelni sloty; vision ne. Pred rozhodnutim o zamitnuti overit fit na 128 GB a oMLX mereni.'
+- id: O-012
+  datum: 2026-12-26
+  typ: model
+  nazev: DeepSeek-V4.1-Flash (Basalt / oMLX)
+  url: https://github.com/jesdga95/basalt/blob/main/docs/models/deepseek41.md
+  proc: Basalt ma DeepSeek-V4.1-Flash-1017-UD-IQ1_M (kompromisni 1bitova kvantizace) a behy 24.-25. 12. 2026 jen na desktop RTX; oMLX ho uvadi. Overit, zda se s referencnim balikem vejde na 128 GB a zda existuje mereni na cilovem zarizeni.
+  stav: posuzuje-se
+  poznamka: 'Basalt index: architektura deepseek41, 40 vrstev, 384 expertu top-6, kontext az 1M, vision dynamic only, DSpark drafter. Vsechny dosavadni runy jsou na RTX 5090/6000D, ne na DGX/RTX Spark/Strix/M5.'
+- id: O-013
+  datum: 2026-12-26
+  typ: model
+  nazev: MiniMax M3 (oMLX)
+  url: https://omlx.ai/benchmarks/performance
+  proc: oMLX ho uvadi s vlastnimi jadry; Basalt ani Gufo ho v dostupnych seznamech nemaji. Overit model card, licenci, velikost a mereni na M5 Max 64/128 GB.
+  stav: novy
+  poznamka: Zatim jen kandidat oMLX; bez overeneho model cardu a mereni na cilovem zarizeni. Nesmi se uvadet cisla bez zdroje.

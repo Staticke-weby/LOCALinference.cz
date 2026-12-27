@@ -1,7 +1,7 @@
 ---
-title: "Strix Halo a Gorgon Halo: jak spustit lokální AI s Halogenem (návod)"
-description: "První spuštění modelu na AMD gfx1151 (ukázka s Qwen3.8 Flash Next legacy) s Halogenem 0.24.2: nativní Linux, BIOS UMA carve-out na minimum, jádro se SVM, Podman a připojení klienta. Katalog má sedm modelů."
-last_verified: 2026-12-26
+title: "Strix Halo a Gorgon Halo: jak spustit lokální AI s Gufem (návod)"
+description: "První spuštění modelu na AMD gfx1151 (ukázka s Qwen3.8 Flash Next legacy) s Gufem 0.45.0: Linux (kernel 6.18.4+, UMA carve-out na minimum, GTT a memlock), Podman, kontejner, ověření API a připojení klienta. Katalog má sedm modelů."
+last_verified: 2026-12-27
 sidebar:
   label: Strix Halo
   order: 2
@@ -12,198 +12,222 @@ import AlzaCena from '../../../components/AlzaCena.astro';
 Tento návod platí pro 128GB boxy s **AMD Ryzen AI Max+ 395** (Strix Halo,
 architektura gfx1151), například Acemagic A10A, Acer Veriton RA110, GMKtec
 EVO-X2 nebo Framework Desktop, i pro **Gorgon Halo** s 192 GB. Oba čipy
-mají stejné GPU gfx1151 a stejný postup. Na 64GB konfiguraci (GMKtec
-EVO-X2 64 GB, viz [64 GB zařízení](/zarizeni/64gb/)) se z modelů
-podporovaných Halogenem vejdou jen Qwen4-35B-A3B a Qwen3.8-27B;
+mají stejné GPU gfx1151 a stejný postup. Na 64GB konfiguraci
+[GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/) se z modelů
+podporovaných Gufem vejdou Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini;
 Qwen3.8 Flash Next (legacy) potřebuje 128 GB.
 
-**Referenční cesta je nativní Linux + Halogen.** Halogen je jen pro nativní
-Linux (WSL2 nepodporuje) a jen pro gfx1151. Většina OEM boxů dnes přichází
-s Windows 11; na Windows referenční cesta neexistuje — výkon je tam výrazně
-nižší (viz sekce „Windows a Strix Halo“ níže).
+**Referenční cesta je Linux + Gufo (0.45.0, licence MIT).** Gufo
+umí i nativní Windows (release ZIP, vývojový cíl), ale plně testovaná je
+Linuxová cesta; postup pro Windows je na konci návodu. Podrobnosti na
+stránce [Gufo](/enginy/gufo/).
 
 > **Co budete potřebovat:** Strix Halo (nebo Gorgon Halo) s gfx1151, nativní
-> Linux (Ubuntu nebo jiná distribuce), Podman, jádro s AMD gfx1151 KFD
-> opravami a `CONFIG_HSA_AMD_SVM`, přístup do BIOS/UEFI, internet a
-> přibližně 120 GB volného místa (váhy mají ~113 GiB). Pro spuštění
-> kontejneru potřebujete oprávnění k `/dev/kfd` a `/dev/dri`.
+> Linux (kernel **6.18.4+** a firmware **20260110+**), Podman, přístup do
+> BIOS/UEFI, internet a přibližně 130 GB volného místa (Qwen3.8 Flash Next
+> UD-Q4_K_XL má ~111 GB + drafter). Pro kontejner potřebujete oprávnění
+> k `/dev/kfd`, `/dev/dri` a `/dev/accel/accel0` (NPU je volitelný).
 
-Halogen je proprietární engine pod licencí Peonist **EULA** (použití zdarma
-včetně komerčního, bez zdrojových kódů, zákaz redistribuce upraveného
-obrazu, bez záruky). Aktuální verze k 26. 12. 2026 je **v0.24.2**.
-Podrobnosti na stránce [Halogen](/enginy/halogen/).
+*Zdroj: [Gufo — instalace](https://github.com/gufo-org/gufo/blob/main/docs/install/README.md), [příprava hostitele](https://github.com/gufo-org/gufo/blob/main/docs/install/host.md).*
 
-## Krok 1: BIOS a UMA carve-out
+## Krok 1: BIOS, UMA carve-out a GTT
 
 Na Strix Halo je „VRAM“ vyhrazená část systémové paměti (UMA carve-out /
-dedicated graphics memory). Pro Halogen nastavte v BIOSu **explicitní
-minimum** (nejmenší povolenou hodnotu), **ne Auto**:
+dedicated graphics memory). Gufo chce téměř celou paměť přes **GTT**, ne
+rezervovanou v BIOSu:
 
-1. Vstupte do BIOS/UEFI (klávesa se liší podle OEM).
-2. Najděte položku **UMA Frame Buffer Size** / **Dedicated Graphics
-   Memory** a nastavte nejmenší možnou hodnotu místo `Auto`.
-3. Uložte a restartujte.
+1. V BIOS/UEFI nastavte **UMA Frame Buffer Size / Dedicated Graphics Memory**
+   na **minimum 512 MiB** (ne Auto).
+2. Do jádra přidejte parametry GTT (na NixOS `boot.kernelParams`). Pro 128 GiB
+   RAM a `MemTotal` 125 635 MiB je výchozí výpočet:
+   ```bash
+   gtt=$(( $(awk '/^MemTotal:/ {print $2}' /proc/meminfo) / 1024 - 4096 ))
+   echo "amdgpu.gttsize=$gtt ttm.pages_limit=$(( gtt * 256 ))"
+   # např. amdgpu.gttsize=121539 ttm.pages_limit=31113984
+   ```
+3. Povolte neomezenou locked paměť (`LimitMEMLOCK=infinity` pro systemd
+   službu, nebo `memlock unlimited` v `/etc/security/limits.d/`).
+4. Restartujte a ověřte:
+   ```bash
+   cat /sys/class/drm/card*/device/mem_info_vram_total   # 536870912 (512 MiB)
+   cat /sys/class/drm/card*/device/mem_info_gtt_total    # MemTotal - 4 GiB v bajtech
+   ulimit -l                                             # unlimited
+   ```
 
-Halogen si paměť alokuje sám; velký carve-out jen zbytečně ubere systémové
-paměti. Konkrétní název položky se liší podle výrobce boxu.
+Konkrétní název položky v BIOSu se liší podle výrobce boxu.
 
-*Zdroj: [Halogen — docs/getting-started.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/getting-started.md)
-a [docs/troubleshooting.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/troubleshooting.md).*
+*Zdroj: [Gufo — příprava hostitele](https://github.com/gufo-org/gufo/blob/main/docs/install/host.md).*
 
-## Krok 2: Kontrola jádra, gfx1151 a SVM
-
-Halogen vyžaduje jádro s opravami KFD pro AMD gfx1151 a zapnutou SVM
-(`CONFIG_HSA_AMD_SVM`). Ověřte:
-
-```bash
-uname -r
-ls /sys/class/kfd/kfd/topology/nodes/
-```
-
-Adresáře v `/sys/class/kfd/kfd/topology/nodes/` musí existovat a odpovídat
-gfx1151; pokud `/sys/class/kfd` chybí nebo jsou uzly prázdné, ověřte
-jádro, firmware a `CONFIG_HSA_AMD_SVM` podle
-[docs/troubleshooting.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/troubleshooting.md).
-Jádro bez těchto oprav není pro Halogen podporované.
-
-*Zdroj: [Halogen — docs/troubleshooting.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/troubleshooting.md).*
-
-## Krok 3: Stažení vah a spuštění Halogenu
-
-Halogen se distribuuje jako kontejnerový obraz na GHCR. První start
-stáhne váhy (přibližně **113 GiB**) do svazku `~/halogen-models`; dejte mu
-čas a místo na disku.
-
-**Ukázkový model v tomto návodu je Qwen3.8 Flash Next (legacy).** Halogen
-dále podporuje Qwen4-35B-A3B a Qwen3.8-27B; ostatní modely katalogu
-(Gemma 4 26B A4B, Mistral 5 Nano, Muse Glimmer 1.5 30B, Inkling 2 Mini)
-Halogen nepodporuje — přehled všech sedmi je v [katalogu modelů](/modely/).
+## Krok 2: Oprávnění k zařízením a `gufo diagnose`
 
 ```bash
-podman run --rm -p 8731:8731 \
-  --device /dev/kfd --device /dev/dri \
-  --group-add keep-groups \
-  --ipc=host --ulimit memlock=-1:-1 \
-  -e HALOGEN_DOWNLOAD=peonist-ai/halogen-qwen3.8-flash-next \
-  -v ~/halogen-models:/models \
-  ghcr.io/peonist-ai/halogen-flash-server:0.24.2
+sudo usermod -aG video,render "$USER"   # potom se odhlaste a přihlaste
+ls -l /dev/kfd /dev/dri/renderD* /dev/accel/accel0
 ```
 
-Obraz potřebuje `--device /dev/kfd --device /dev/dri` a `--group-add
-keep-groups`, aby kontejner viděl GPU a měl přístup k paměti. Pro ochranu
-API si můžete nastavit klíč `HALOGEN_API_KEY` přidáním
-`-e HALOGEN_API_KEY="váš_dlouhý_klíč"` (viz
-[docs/configuration.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/configuration.md)).
+`/dev/accel/accel0` je XDNA NPU (ovladač `amdxdna` v jádře). NPU je pro
+inferenci modelů katalogu volitelný; modely běží na GPU.
 
-*Zdroj: [Halogen — docs/getting-started.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/getting-started.md).*
+## Krok 3: Instalace Gufa (kontejner)
 
-## Krok 4: Ověření API
-
-Halogen nabízí API kompatibilní s **OpenAI** i **Anthropic** na portu
-**8731**. V druhém terminálu ověřte seznam modelů:
+Definujte si `gufo` jako funkci, která spouští kontejner `gufo-runtime` z GHCR:
 
 ```bash
-curl http://127.0.0.1:8731/v1/models
+mkdir -p ~/.local/share/gufo
+gufo() {
+  podman run --rm -it --network host \
+    --userns=keep-id:uid=1000,gid=1000 --group-add keep-groups \
+    --device /dev/kfd --device /dev/dri --device /dev/accel/accel0 \
+    --ulimit memlock=-1 \
+    -v ~/.local/share/gufo:/home/gufo/.local/share/gufo \
+    ghcr.io/gufo-org/toolboxes/gufo-runtime:latest gufo "$@"
+}
 ```
 
-Odpověď vypíše dostupné modely; jejich `id` použijte v dalších
-požadavcích. Chat přes OpenAI rozhraní ověříte takto (řádku
-`Authorization` vynechejte, pokud nemáte nastavený `HALOGEN_API_KEY`):
+Potom zkontrolujte nastavení:
 
 ```bash
-curl http://127.0.0.1:8731/v1/chat/completions \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer váš_klíč" \
-  -d '{"model":"ID_MODELU_Z_VYPSANÝCH","messages":[{"role":"user","content":"Ahoj, odpověz jednou větou."}]}'
+gufo diagnose
 ```
 
-Anthropic klienti míří na `http://127.0.0.1:8731` (endpoint `/v1/messages`)
-podle
-[docs/getting-started.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/getting-started.md).
+`gufo diagnose` zkontroluje ovladače, oprávnění zařízení, GTT a memlock
+a vypíše, co opravit. Pokračujte, až nehlásí chyby. Alternativou je `.deb`
+balíček (Debian 13/14), Nix, Linuxový archiv `.tar.gz`, AUR (jen Strix Halo)
+nebo build ze zdrojů — viz [instalace](https://github.com/gufo-org/gufo/blob/main/docs/install/README.md).
 
-*Zdroj: [Halogen — docs/getting-started.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/getting-started.md)
-a [docs/configuration.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/configuration.md).*
+*Zdroj: [Gufo — README / quickstart](https://github.com/gufo-org/gufo), [instalace](https://github.com/gufo-org/gufo/blob/main/docs/install/README.md).*
 
-## Krok 5: Souběžnost a připojení z jiného zařízení
+## Krok 4: Spuštění modelu
 
-Počet souběžných požadavků a velikost KV poolu (slots) se řídí konfigurací
-Halogenu; výchozí nastavení a parametry najdete v
-[docs/configuration.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/configuration.md).
-Pro více uživatelů zvyšte KV pool a počet slotů s ohledem na 128 GB
-(nebo 192 GB u Gorgon Halo).
+**Ukázkový model v tomto návodu je Qwen3.8 Flash Next (legacy)** s ID
+`flash-next-q4`. První start stáhne UD-Q4_K_XL (4 shardy, ~111 GB), DFlash2
+drafter a `mmproj` pro obrázky do `~/.local/share/gufo/models` a ověří každý
+soubor velikostí a SHA-256; přerušené stahování pokračuje dalším startem.
 
-Pro přístup z jiného zařízení v síti nastavte `HALOGEN_API_KEY`, otevřete
-port 8731 ve firewallu jen pro důvěryhodnou síť a v klientovi použijte
-`http://adresa-stroje:8731/v1` (OpenAI) nebo `http://adresa-stroje:8731`
-(Anthropic). **Bez API klíče server nevystavujte mimo localhost.**
+```bash
+gufo serve llm --model flash-next-q4 --served-model-name qwen --sessions 2 --context 32768
+```
 
-## Orientační čísla (starší měření)
+- `--sessions 2` a `--context 32768` jsou příklad; výchozí `--context` je
+  nativní maximum modelu (262 144), delší kontext s `--enable-yarn` je jiná
+  konfigurace (1M opt-in) a mění kvalitu.
+- DFlash2 je výchozí a doporučený drafter. MTP hlavu lze přidat
+  `--speculative mtp` (stáhne se `mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf`,
+  ~2,8 GB) nebo ji doinstalovat přes `gufo model install flash-next-q4 --component mtp`.
+- `--speculative off` vypne drafter (AR režim).
 
-**Aktuální Halogen 0.24.2 zatím nemá veřejné měření na Strix Halo ani
-Gorgon Halo.** Níže jsou historická data starších verzí, ne aktuální
-doporučení:
+Další modely: `qwen4-35b-a3b-q4` (Qwen4-35B-A3B, Q4 ~37 GB), `qwen27-q4`
+(Qwen3.8-27B, Q4 16,45 GiB), `inkling-2-mini` (Inkling 2 Mini, nativní 1M
+kontext). `gufo model list` vypíše všechny oficiální modely a jejich velikosti.
 
-- výrobce pro výchozí v2 checkpoint na Strix Halo 128 GB, **verze 0.20.7**
-  (prompt cache on, greedy, thinking off): decode kód **100 tok/s** /
-  próza **70 tok/s**, prefill **1 983 / 1 876 / 1 796 tok/s** na 8k / 32k /
-  131k; v 0.22.0 potvrzeno beze změny,
-- nezávislý test Pondhouse Data na Strix Halo 128 GB (**Halogen 0.23.4**,
-  22. 12. 2026): editace kódu 125,5 tok/s, 4 uživatelé 107,1 tok/s celkem
-  (29,1 na stream), prefill 131k 1 658 tok/s,
-- nezávislý test Petronella na Gorgon Halo 192 GB (**Halogen 0.20.7**,
-  21. 11. 2026): 89,9 kód / 69,4 próza tok/s, prefill ~2,3 tis. tok/s.
+Gufo dále podporuje Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B a Inkling
+2 Mini; Gemma 4 26B A4B, Mistral 5 Nano a Muse Glimmer 1.5 30B ne — přehled
+všech sedmi je v [katalogu modelů](/modely/).
 
-Na aktuální 0.24.2 je třeba měření potvrdit; podmínky a raw data jsou
-v [archivu měření](/zdroje/mereni/).
+*Zdroj: [Gufo — modely](https://github.com/gufo-org/gufo/blob/main/docs/models/README.md), [Qwen3.8 Flash Next](https://github.com/gufo-org/gufo/blob/main/docs/models/qwen3.8-flash-next.md), [quickstart](https://github.com/gufo-org/gufo/blob/main/docs/quickstart.md).*
 
-*Zdroj: [Halogen — docs/performance.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md),
-[Petronella Technology Group — Gorgon Halo](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/),
-[Pondhouse Data — Qwen3.8 Flash Next na Strix Halo](https://www.pondhouse-data.com/blog/qwen38-flash-next-benchmark-strix-halo).*
+## Krok 5: Ověření API
 
-## Windows a Strix Halo
+Gufo nabízí OpenAI kompatibilní API na portu **8080** (Chat Completions,
+Responses) i Anthropic kompatibilní `/v1/messages`. Až server odpoví na
+`/ready`, ověřte to:
 
-Na Windows není referenční cesta. Halogen neběží na Windows ani ve **WSL2**
-— vyžaduje nativní Linux s gfx1151. Komunitní cesty na Windows (llama.cpp
-nebo Lemonade) jsou výrazně pomalejší než Halogen na Linuxu; jsou to jiné,
-non-referenční enginy a jejich čísla do katalogu nedáváme. Pokud Strix Halo
-potřebujete s Windows, zvažte jiný stroj, nebo počítejte s násobně nižším
-výkonem.
+```bash
+curl -s http://127.0.0.1:8080/ready
+curl -s http://127.0.0.1:8080/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "qwen", "messages": [{"role": "user", "content": "Ahoj, odpověz jednou větou."}]}'
+```
 
-*Vysvětlení a kontext: [Halogen — README](https://github.com/peonist-ai/halogen-flash-server).*
+`model` musí být jméno, které jste zadali v `--served-model-name` (jinak
+server vrátí `404 model_not_found`). Výchozí hodnota je bez autentizace:
+**Gufo nemá ověřování, nechte ho na localhostu**, nebo si přečtěte
+[exposure](https://github.com/gufo-org/gufo/blob/main/docs/server/README.md)
+před otevřením portu do sítě.
+
+*Zdroj: [Gufo — quickstart](https://github.com/gufo-org/gufo/blob/main/docs/quickstart.md), [server](https://github.com/gufo-org/gufo/blob/main/docs/server/README.md).*
+
+## Krok 6: Připojení klienta z jiného zařízení
+
+Pro přístup z jiného zařízení v síti otevřete port **8080** ve firewallu
+jen pro důvěryhodnou síť a v klientovi nastavte `base_url` na
+`http://adresa-stroje:8080/v1` (OpenAI klienti: Open WebUI, OpenAI SDK,
+Codex a další). Anthropic klienti míří na `http://adresa-stroje:8080`
+(`/v1/messages`). Bez autentizace server nevystavujte mimo localhost;
+postup zabezpečení je v [exposure](https://github.com/gufo-org/gufo/blob/main/docs/server/README.md).
+
+Pro víc uživatelů a dlouhé konverzace se hodí agentní prompt cache
+(výchozí chování) a `--sessions`; popis je v
+[cache](https://github.com/gufo-org/gufo/blob/main/docs/cache.md).
+
+## Orientační čísla (Gufo 0.45.0, UD-Q4_K_XL + DFlash2)
+
+Benchmark výrobce, **24. 12. 2026**, Strix Halo 128 GB a Gorgon Halo 192 GB;
+prompt 2 048 tokenů, 128 tokenů odpovědi, teplota 0, thinking off:
+
+- **Qwen3.8 Flash Next:** Strix Halo decode **51,4 tok/s** na mixu @4K
+  (AR bez drafteru 34,4 tok/s) a 58,8 tok/s @252K; prefill AR 1 683 tok/s
+  @8K a 1 742 tok/s @131K; 8 uživatelů 181,5 tok/s celkem. Gorgon Halo
+  uvádí 48–59 tok/s (DFlash2, nový text) a 182 tok/s pro 8 uživatelů.
+- **Qwen4-35B-A3B:** Strix Halo 96,6 tok/s s DFlash2 @4K (AR 63,1),
+  prefill 3 537 tok/s @8K, 8 uživatelů 363,5 tok/s celkem. Gorgon Halo
+  (AR bez DFlash2) 55,4 tok/s @4K a prefill 3 432 tok/s @8K.
+- **Inkling 2 Mini:** Strix Halo 69,1 tok/s @4K s DFlash2, prefill
+  2 550 tok/s @8K, 8 uživatelů 198,4 tok/s celkem.
+- **Qwen3.8-27B:** Strix Halo 25,6 tok/s @4K s DFlash2 (AR 12,1), prefill
+  605 tok/s @8K, 8 uživatelů 74,3 tok/s celkem.
+
+Čísla jsou vázaná na verzi enginu (0.45.0), balík a commit benchmarku; raw
+data a podmínky jsou v [měřeních](/zdroje/mereni/) a na
+[benchmarcích Gufa](https://gufo.blog/benchmarks).
+
+Stále není k dispozici nezávislý test Gufa 0.45.0 (jen starší lab LLMKube
+s Gufem 0.5.0 na 262K). Je to doložená mezera v [registru mezer](/zdroje/co-nevime/).
+
+## Windows 11 a Strix Halo
+
+**Referenční a plně testovaná cesta je Linux.** Gufo má nativní Windows
+x86-64 build (release ZIP) jako **vývojový cíl**: stáhněte ZIP z
+[GitHub Releases](https://github.com/gufo-org/gufo/releases), rozbalte celý
+ZIP, nechte `gufo.exe` vedle DLL a složek jader a v AMD Adrenalinu nastavte
+**Performance → Tuning → Variable Graphics Memory na maximum** (Windows
+dovolí GPU použít jen asi polovinu zbývající RAM). Na Windows nejsou
+k dispozici měření katalogu; čísla v tabulkách výše jsou z Linuxu.
+
+*Zdroj: [Gufo — Windows](https://github.com/gufo-org/gufo/blob/main/docs/install/windows.md).*
 
 ## Když to nefunguje
 
 | Příznak | Co zkontrolovat |
 |---|---|
-| `/dev/kfd` nebo `/dev/dri` chybí | jádro s gfx1151 KFD opravami, firmware, `CONFIG_HSA_AMD_SVM`; viz docs/troubleshooting.md |
-| Kontejner GPU nevidí | `--device /dev/kfd --device /dev/dri --group-add keep-groups` |
-| Server padá na paměť nebo hlásí GTT | BIOS UMA carve-out na **minimum** (ne Auto), uvolněte RAM, zmenšete KV pool a počet slotů; zkontrolujte pin guard a GTT podle docs/troubleshooting.md |
-| První start visí nebo je dlouhý | stahuje ~113 GiB vah; sledujte logy a místo na disku |
-| API vrací 401/403 | nastavený `HALOGEN_API_KEY` a posílaný klíč v hlavičce |
-| Z jiného zařízení to nejde | firewall, port 8731, API klíč, stejná síť |
-| Na Windows nebo WSL2 to nejde | Halogen je jen nativní Linux |
+| `gufo diagnose` hlásí chybu GPU nebo zařízení | `ls -l /dev/kfd /dev/dri/renderD* /dev/accel/accel0`; členství ve skupinách `video,render`; kernel 6.18.4+ a firmware 20260110+; `usermod` se projeví až po novém přihlášení |
+| Server padá na paměť nebo se dlouho načítá | BIOS UMA carve-out na **minimum 512 MiB**, GTT podle `amdgpu.gttsize` a `ttm.pages_limit`, `memlock unlimited` (viz Krok 1); uvolněte RAM a zmenšete `--context`/`--sessions` |
+| První start visí nebo je dlouhý | stahuje se ~111 GB (Flash Next) nebo ~37 GB (Qwen4); zkontrolujte místo na disku a log |
+| API vrací `404 model_not_found` | požadavek posílá jiné `model`, než je `--served-model-name` |
+| Z jiného zařízení to nejde | firewall, port **8080** (ne 8080), klient míří na `http://adresa-stroje:8080/v1`; server nemá autentizaci, nevystavujte ho veřejně |
+| Na Windows to nejde | nastavte Variable Graphics Memory na maximum; Windows je vývojový cíl — pokud potřebujete jistotu, použijte Linux |
 
 Když tabulka nestačí, pokračujte v
-[docs/troubleshooting.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/troubleshooting.md)
-a v [řešení problémů](/temata/provoz/reseni-problemu/).
+[dokumentaci Gufa](https://gufo.blog/docs) a v
+[řešení problémů](/temata/provoz/reseni-problemu/).
 
 ## Co dál
 
 - [Modely katalogu](/modely/) — všech sedm modelů a co který zvládne
-  (Halogen podporuje Qwen3.8 Flash Next, Qwen4-35B-A3B a Qwen3.8-27B).
-- [Halogen](/enginy/halogen/) — licence, verze a podpora modelů.
+  (Gufo podporuje Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini).
+- [GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/) — 64GB varianta s Gufem (Qwen4-35B-A3B, Qwen3.8-27B, Inkling 2 Mini).
+- [64 GB zařízení](/zarizeni/64gb/) — přehled všech 64GB strojů.
+- [Gufo](/enginy/gufo/) — licence MIT, verze, požadavky a podpora modelů.
 - [Měření](/zdroje/mereni/) — doložené běhy s podmínkami.
 
 <AlzaCena kategorie="boxy" />
 
 ## Zdroje
 
-- [Halogen — GitHub (README)](https://github.com/peonist-ai/halogen-flash-server)
-- [Halogen — docs/getting-started.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/getting-started.md)
-- [Halogen — docs/configuration.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/configuration.md)
-- [Halogen — docs/troubleshooting.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/troubleshooting.md)
-- [Halogen — docs/performance.md](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
-- [Halogen — LICENSE (EULA)](https://github.com/peonist-ai/halogen-flash-server/blob/main/LICENSE.md)
-- [Petronella Technology Group — Gorgon Halo (Halogen 0.20.7)](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/)
-- [Pondhouse Data — Qwen3.8 Flash Next na Strix Halo (Halogen 0.23.4)](https://www.pondhouse-data.com/blog/qwen38-flash-next-benchmark-strix-halo)
-- [Pondhouse Data — Halogen 0.23.4 update review (Qwen4)](https://www.pondhouse-data.com/blog/halogen-flash-server-0234-strix-halo-benchmark)
+- [Gufo — GitHub](https://github.com/gufo-org/gufo) a [release v0.45.0](https://github.com/gufo-org/gufo/releases/tag/v0.45.0)
+- [Gufo — instalace](https://github.com/gufo-org/gufo/blob/main/docs/install/README.md) a [příprava hostitele](https://github.com/gufo-org/gufo/blob/main/docs/install/host.md)
+- [Gufo — Windows](https://github.com/gufo-org/gufo/blob/main/docs/install/windows.md)
+- [Gufo — quickstart](https://github.com/gufo-org/gufo/blob/main/docs/quickstart.md) a [server](https://github.com/gufo-org/gufo/blob/main/docs/server/README.md)
+- [Gufo — modely a paměť](https://github.com/gufo-org/gufo/blob/main/docs/models/README.md)
+- [Gufo — benchmarky](https://gufo.blog/benchmarks): [Qwen3.8 Flash Next](https://gufo.blog/benchmarks/qwen3-8-flash-next), [Qwen4-35B-A3B](https://gufo.blog/benchmarks/qwen4-35b-a3b), [Qwen3.8-27B](https://gufo.blog/benchmarks/qwen3-8-27b), [Inkling 2 Mini](https://gufo.blog/benchmarks/inkling-2-mini)
+- [LLMKube lab — Qwen3.8 Flash Next s Gufem 0.5.0 na Strix Halo (starší verze)](https://llmkube.com/docs/labs/qwen38-flash-next-gufo-on-strix-halo)

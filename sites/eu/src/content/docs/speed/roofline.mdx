@@ -32,7 +32,7 @@ specific engine and pack.
   quantization.
 - The ceiling is not a promise; it is a sanity check.
 - Each platform uses its own reference engine and pack: Basalt
-  `NVFP4-DQ6_K` on NVIDIA, Halogen `.hgn` v2 on AMD gfx1151 and oMLX
+  `NVFP4-DQ6_K` on NVIDIA, Gufo GGUF `UD-Q4_K_XL` + DFlash2 on AMD gfx1151 and oMLX
   `oQ4e-mtp` on Apple Silicon. Exceeding the simplified ceiling with MTP
   is expected on structured or predictable text, not a measurement
   error.
@@ -42,10 +42,10 @@ specific engine and pack.
 - [Calculator](/speed/calculator/) — estimate your device.
 - [Tokens per second](/dictionary/performance/tokens-per-second/)
 - [Models](/models/)
-- [Engines](/engines/) — Basalt, Halogen and oMLX.
+- [Engines](/engines/) — Basalt, Gufo and oMLX.
 
 ## Sources
 
 - [Methodology](/about/methodology/) — how roofline checks are used
 - [Measurements](/sources/measurements/) — measured data with conditions
-- [Basalt — repository](https://github.com/jesdga95/basalt), [Halogen — performance](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md), [oMLX — benchmarks](https://omlx.ai/benchmarks/performance)
+- [Basalt — repository](https://github.com/jesdga95/basalt), [Gufo — performance](https://gufo.blog/benchmarks), [oMLX — benchmarks](https://omlx.ai/benchmarks/performance)

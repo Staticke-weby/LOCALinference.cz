@@ -2,7 +2,7 @@
 # `cas` je převzaté měření s konfigurací; "—" znamená, že veřejné číslo není.
 # `odkaz` míří na stránku s modelem a podrobnostmi.
 # Generativní modely (obrázky, video, 3D) běží přes ComfyUI a difuzní nástroje,
-# NE přes referenční LLM enginy Basalt, Halogen ani oMLX. Časy jsou převzatá
+# NE přes referenční LLM enginy Basalt, Gufo ani oMLX. Časy jsou převzatá
 # měření zdrojů na měřených strojích, ne naše testy; konfigurace paměti zdroje
 # často neuvádějí, takže čísla neberte automaticky jako měření 64GB variant.
 
@@ -84,7 +84,7 @@
       odkaz: /generovani/3d/
 
 - zarizeni: strix-halo
-  poznamka: "Obrázky, video a 3D běží přes ComfyUI/difuzní nástroje (video na Linuxu s 4krokovou LoRA, 3D na Windows s ROCm), ne přes Halogen. Halogen je jen LLM engine pro Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B a Qwen3.8-27B. Zdroj neuvádí konkrétní konfiguraci paměti; nejde o měření GMKtec EVO-X2 64 GB."
+  poznamka: "Obrázky, video a 3D běží přes ComfyUI/difuzní nástroje (video na Linuxu s 4krokovou LoRA, 3D na Windows s ROCm), ne přes Gufo. Gufo je jen LLM engine pro Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini. Zdroj neuvádí konkrétní konfiguraci paměti; nejde o měření GMKtec EVO-X2 64 GB."
   polozky:
     - uloha: Obrázky
       model: Z-Image-Turbo

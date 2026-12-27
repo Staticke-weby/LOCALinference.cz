@@ -14,7 +14,7 @@ provoz na 64 či 128GB boxu.
 
 ## Rychlá odpověď
 
-- **API server** — referenční engine platformy (Basalt, Halogen, oMLX), ne chat v terminálu.
+- **API server** — referenční engine platformy (Basalt, Gufo, oMLX), ne chat v terminálu.
 - **Autentizace** — kdokoli na portu nesmí používat model.
 - **Monitoring** — tok/s, TTFT, fronta, paměť, chyby.
 - **Aktualizace** — pinované verze a plán obnovy.
@@ -25,7 +25,7 @@ provoz na 64 či 128GB boxu.
 | Vrstva | Minimum |
 |---|---|
 | **Model** | některý ze sedmi modelů katalogu ([přehled](/modely/)); na 64 GB pět menších, Qwen3.8 Flash Next (legacy) a Mistral 5 Nano na 128 GB |
-| **Engine** | referenční engine platformy: Basalt / Halogen / oMLX |
+| **Engine** | referenční engine platformy: Basalt / Gufo / oMLX |
 | **Přístup** | reverzní proxy, TLS, přihlášení |
 | **Monitoring** | metriky a logy |
 | **Zálohy** | konfigurace a data |
@@ -147,7 +147,7 @@ měnit model, ověřte, že engine vidí GPU a že se model vešel i s KV cache.
 ## Zdroje
 
 - [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt)
-- [Halogen — GitHub (peonist-ai/halogen-flash-server)](https://github.com/peonist-ai/halogen-flash-server)
+- [Gufo — GitHub (gufo-org/gufo)](https://github.com/gufo-org/gufo)
 - [oMLX — GitHub (jundot/omlx)](https://github.com/jundot/omlx)
 - [OWASP — LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 - [GDPR — oficiální text](https://eur-lex.europa.eu/eli/reg/2016/679/oj)

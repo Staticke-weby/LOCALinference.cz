@@ -90,7 +90,7 @@ kompromis s nižší souběžností.
 - **Režie jader** a podpora modelu v enginu mohou strop výrazně snížit.
 - **Teplota, power limit a throttling** nejsou ve vzorci.
 - **Dlouhý kontext** snižuje rychlost kvůli KV cache a attention.
-- **Srovnání napříč enginy:** Basalt, Halogen a oMLX mají jiné balíky
+- **Srovnání napříč enginy:** Basalt, Gufo a oMLX mají jiné balíky
   a jiné fixtury; roofline je jen hrubá kontrola, ne srovnávací metrika.
 
 ## Kudy dál
@@ -104,5 +104,5 @@ kompromis s nižší souběžností.
 
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
 - [Basalt — komunitní běhy Qwen3.8 Flash Next](https://github.com/jesdga95/basalt/tree/main/docs/community/runs/qwen3.8-flash-next)
-- [Halogen — výkonové parametry](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
+- [Gufo — výkonové parametry](https://gufo.blog/benchmarks)
 - [NVIDIA DGX Spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/)

@@ -43,13 +43,13 @@ volba „iGPU memory“ nebo „UMA frame buffer“, je to ono.
 
 ## Proč na tom záleží
 
-Na Strix Halo běží referenční Halogen s vlastními `.hgn` balíky —
+Na Strix Halo běží referenční Gufo s GGUF balíky `UD-Q4_K_XL` + DFlash2 —
 NVFP4 je záležitost NVIDIA. Menší modely mají malou stopu: Qwen4-35B-A3B
-v `ht4` má ~18,4 GB, Qwen3.8-27B v `ht4` ~12,8 GiB. Legacy Qwen3.8
-Flash Next používá checkpoint v2: ~62,1 GiB vah plus ~47,7 GiB
-n-gramové tabulky (paged), takže na 128 GB je to těsné. Když GPU nevidí
-dost paměti, model se nenačte — a chybová hláška přitom mluví
-o „out of memory“, ne o GTT.
+má Q4 ~37 GB (peak 35–39 GiB při 128K), Qwen3.8-27B 16,45 GiB (peak
+36–39 GiB při 256K), Inkling 2 Mini peak 32–34 GiB. Legacy Qwen3.8
+Flash Next používá `UD-Q4_K_XL`: ~111 GB vah, peak 86–91 GiB při 128K,
+takže na 128 GB je to těsné. Když GPU nevidí dost paměti, model se nenačte —
+a chybová hláška přitom mluví o "out of memory", ne o GTT.
 
 ## Jak to ověřit
 

@@ -29,9 +29,9 @@ Od 26. 12. 2026 stojí web na třech referenčních enginech:
 
 - **[Basalt](/enginy/basalt/)** pro NVIDIA (DGX Spark, RTX Spark) —
   upstream v0.11.0, MIT, balík `NVFP4-DQ6_K` + int8 KV.
-- **[Halogen](/enginy/halogen/)** pro AMD gfx1151 (Strix Halo,
-  Gorgon Halo) — v0.24.2, proprietární EULA, jen nativní Linux;
-  výchozí `v2` checkpoint (`ht43` jen opt-in).
+- **[Gufo](/enginy/gufo/)** pro AMD gfx1151 (Strix Halo,
+  Gorgon Halo) — v0.45.0, licence MIT, Linux + nativní Windows (vývojový
+  cíl); referenční balík GGUF `UD-Q4_K_XL` + DFlash2.
 - **[oMLX](/enginy/omlx/)** pro Apple Silicon (Mac Studio, MacBook Pro)
   — v0.8.9, Apache-2.0, macOS 15+; podporuje všech sedm modelů katalogu,
   referenční balík se liší podle modelu (pro Qwen3.8 Flash Next legacy
@@ -92,7 +92,7 @@ ze srovnání — jen ho nedoporučujeme na denní práci.
 | Typ zdroje | Co od něj bereme | Omezení |
 |---|---|---|
 | **Výrobce** (NVIDIA, AMD, Apple, Qwen) | specifikace, ceny, oficiální benchmarky | měří na nejlepší konfiguraci; výkonové tvrzení je marketing |
-| **Výrobce/komunita enginu** (Basalt, Halogen, oMLX) | oficiální měření enginu, komunitní běhy | různé fixtury a nastavení; nutné číst konfiguraci |
+| **Výrobce/komunita enginu** (Basalt, Gufo, oMLX) | oficiální měření enginu, komunitní běhy | různé fixtury a nastavení; nutné číst konfiguraci |
 | **Nezávislý test** (InferenceX, laboratoře) | výkon za známých podmínek | drahé, často datacentrové GPU, ne krabice |
 | **Komunita** (fóra, `basalt-bench --community`) | reálné konfigurace na konkrétních krabicích | různá kvalita, chybí metodika, ochota sdílet setup |
 | **Výpočet** (roofline) | výpočet tam, kde měření chybí | nepostihuje kvalitu jader, teplotu, režii |
@@ -112,8 +112,8 @@ Stejný model dá na stejném zařízení různá čísla podle toho, co je zapn
 Proto u každého měření evidujeme:
 
 - **model a jeho verzi/revizi**,
-- **engine a verzi** (basalt / halogen / omlx),
-- **balík** (např. NVFP4-DQ6_K, Halogen v2, oQ4e-mtp),
+- **engine a verzi** (basalt / gufo / omlx),
+- **balík** (např. NVFP4-DQ6_K, Gufo UD-Q4_K_XL + DFlash2, oQ4e-mtp),
 - **fixturu** (kód, próza, JSON, konverzace, agregát),
 - **kontext** (délku promptu a strop),
 - **souběžnost** (kolik streamů),
@@ -156,7 +156,7 @@ ne `namereno`, a vždy ukážeme vstupy.
 
 | Typ | Co to znamená | Příklad |
 |---|---|---|
-| `namereno` | převzato od zdroje, ne od nás | komunitní běhy Basaltu, Halogen vendor data, oMLX benchmarky |
+| `namereno` | převzato od zdroje, ne od nás | komunitní běhy Basaltu, Gufo vendor data, oMLX benchmarky |
 | `vypocet` | odvozeno z roofline nebo kapacity | očekávaných 60–80 tok/s |
 | `vlastni` | nepoužíváme a neplánujeme | — |
 
@@ -166,10 +166,11 @@ ne `namereno`, a vždy ukážeme vstupy.
 ## Rozpory v měření lokální AI
 
 Když dva zdroje tvrdí něco jiného, ukážeme oba. Typický případ:
-Qwen3.8 Flash Next na Strix Halo 128 GB s Halogenem — **starší**
-výrobcem publikovaná měření (0.20.7) vs. **starší** nezávislý test na
-Gorgon Halo (Petronella, 0.20.7). Pro aktuální Halogen 0.24.2 měření
-zatím nemáme; v tabulce níže se proto ukáže jen archiv „Starší měření“.
+Qwen3.8 Flash Next na Strix Halo 128 GB s Gufem — **starší**
+benchmarky Gufa 0.45.0 (24. 12. 2026, výrobce) vs. **starší** nezávislý
+lab LLMKube (Gufo 0.5.0) na Strix Halo; pro Gorgon Halo jsou jen
+benchmarky výrobce. Nezávislé ověření Gufa 0.45.0 zatím nemáme; proto
+je v registru mezer.
 
 <TabulkaMereni zarizeni="strix-halo" model="qwen3-8-flash-next" />
 
@@ -184,10 +185,11 @@ rozsahu** pro daný typ úlohy, ne maximum a ne vlastní odhad. Rozptyl
 není chyba webu; je to realita různých konfigurací, balíků a verzí.
 Kdo tvrdí jedno číslo bez podmínek, ten něco zamlčuje.
 
-U Halogenu je důležitější než decode **prefill** — u starších měření
-0.20.7 výrobce publikuje 8k / 32k / 131k (1 983 / 1 876 / 1 796 tok/s
-cold) a s délkou promptu klesá. Pro aktuální 0.24.2 čísla chybí; proto
-u této platformy vždy uvádíme TTFT a verzi, ne jen tok/s.
+U Gufa je důležitější než decode **prefill** — benchmark 0.45.0
+(24. 12. 2026) uvádí 8k / 32k / 131k (1 683 / 1 740 / 1 742 tok/s,
+AR, cold) a s délkou promptu zůstává téměř plochý. TTFT je proto
+výpočet z prefillu, ne měření; u této platformy vždy uvádíme verzi a
+podmínky, ne jen tok/s.
 
 ## Plánovací číslo vs. špička u lokální AI
 
@@ -229,5 +231,5 @@ používáme plánovací číslo, ne špičku.
 - [Registr zdrojů](/zdroje/zdroje/) — co, kde a jak často kontrolujeme
 - [Co nevíme](/zdroje/co-nevime/) — otevřené mezery
 - [Basalt — komunitní běhy](https://github.com/jesdga95/basalt/tree/main/docs/community/runs)
-- [Halogen — měření](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
+- [Gufo — měření](https://gufo.blog/benchmarks)
 - [oMLX — benchmarky](https://omlx.ai/benchmarks/performance)

@@ -48,14 +48,14 @@ const datum = new Intl.DateTimeFormat('en-US', {
   year: 'numeric',
 }).format(new Date(sku.overeno));
 
-const jeHalogen = rodina.id === 'strix-halo';
+const jeGufo = rodina.id === 'strix-halo';
 const ma128 = sku.pamet_gb >= 128;
-const engineName = jeHalogen ? 'Halogen' : 'Basalt';
-const enginePath = jeHalogen ? '/engines/halogen/' : '/engines/basalt/';
-const modelText = jeHalogen
+const engineName = jeGufo ? 'Gufo' : 'Basalt';
+const enginePath = jeGufo ? '/engines/gufo/' : '/engines/basalt/';
+const modelText = jeGufo
   ? (ma128
-      ? 'With 128 GB of unified memory, three models supported by Halogen fit: Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B and Qwen3.8-27B; Qwen4-35B-A3B and Qwen3.8-27B also fit the 64 GB GMKtec EVO-X2, while Qwen3.8 Flash Next needs 128 GB. Halogen does not support Gemma 4 26B A4B, Mistral 5 Nano, Muse Glimmer 1.5 30B or Inkling 2 Mini. Image, video and 3D generation uses ComfyUI and diffusion models on ROCm or Vulkan, not Halogen.'
-      : 'With 64 GB of unified memory, Qwen4-35B-A3B and Qwen3.8-27B fit and are supported by Halogen. Qwen3.8 Flash Next (legacy) requires 128 GB, and Halogen does not support Gemma 4 26B A4B, Mistral 5 Nano, Muse Glimmer 1.5 30B or Inkling 2 Mini. Image, video and 3D generation uses ComfyUI and diffusion models on ROCm or Vulkan, not Halogen.')
+      ? 'With 128 GB of unified memory, four models supported by Gufo fit: Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini; Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini also fit the 64 GB GMKtec EVO-X2, while Qwen3.8 Flash Next needs 128 GB. Gufo does not support Gemma 4 26B A4B, Mistral 5 Nano or Muse Glimmer 1.5 30B. Image, video and 3D generation uses ComfyUI and diffusion models on ROCm or Vulkan, not Gufo.'
+      : 'With 64 GB of unified memory, Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini fit and are supported by Gufo. Qwen3.8 Flash Next (legacy) requires 128 GB, and Gufo does not support Gemma 4 26B A4B, Mistral 5 Nano or Muse Glimmer 1.5 30B. Image, video and 3D generation uses ComfyUI and diffusion models on ROCm or Vulkan, not Gufo.')
   : (ma128
       ? 'With 128 GB of unified memory, all seven catalogue models fit: the five smaller ones — Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B and Inkling 2 Mini — plus Qwen3.8 Flash Next (legacy) and Mistral 5 Nano.'
       : 'With 64 GB of unified memory, the five smaller catalogue models fit: Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B and Inkling 2 Mini. Qwen3.8 Flash Next (legacy) and Mistral 5 Nano require 128 GB.');

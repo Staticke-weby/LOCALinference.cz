@@ -29,13 +29,12 @@ variant. The 64 GB configurations have their own [64 GB devices page](/devices/6
 - **The chip is the same** within a family: GB10 for DGX Spark, Ryzen AI
   Max+ 395 for Strix Halo, N1X for RTX Spark notebook.
 - **The reference engine is the same** within a family: Basalt on DGX
-  Spark and RTX Spark, Halogen on Strix Halo (native Linux only). Halogen
-  supports only Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B and Qwen3.8-27B,
-  so the 128 GB Strix Halo configurations run those three models;
-  Qwen4-35B-A3B and Qwen3.8-27B also fit the 64 GB GMKtec EVO-X2. Gemma 4
-  26B A4B, Mistral 5 Nano, Muse Glimmer 1.5 30B and Inkling 2 Mini have no
-  Halogen support. Image, video and 3D generation uses ComfyUI/diffusion
-  on ROCm or Vulkan, not Halogen.
+  Spark and RTX Spark, Gufo on Strix Halo (Linux; native Windows is a development target). Gufo
+  supports Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini,
+  so the 128 GB Strix Halo configurations run those four models;
+  Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini also fit the [64 GB GMKtec EVO-X2](/devices/strix-halo-64/). Gemma 4
+  26B A4B, Mistral 5 Nano and Muse Glimmer 1.5 30B have no Gufo support.
+  Image, video and 3D generation uses ComfyUI/diffusion on ROCm or Vulkan, not Gufo.
 - **US list prices are not published per SKU.** This edition does not
   invent them or link to retailers.
 
@@ -43,18 +42,18 @@ variant. The 64 GB configurations have their own [64 GB devices page](/devices/6
 
 - [DGX Spark](/devices/dgx-spark/) — Basalt, Linux Arm64, the most
   integrated stack.
-- [Strix Halo](/devices/strix-halo/) — Halogen, native Linux only, the
-  cheapest route to 128 GB.
+- [Strix Halo](/devices/strix-halo/) — Gufo, Linux (native Windows dev target), the
+  cheapest route to 128 GB; the 64 GB variant is the [GMKtec EVO-X2 64 GB](/devices/strix-halo-64/).
 - [RTX Spark notebook](/devices/rtx-spark-notebook/) — Basalt on
-  Windows 11 Arm64; upstream Basalt community runs not available yet.
+  Windows 11 Arm64; upstream Basalt community runs not available yet; the [64 GB notebook](/devices/rtx-spark-notebook-64/) has its own page.
 - [RTX Spark mini](/devices/rtx-spark-mini/) — Basalt on Windows 11 Arm64;
-  the 64 GB mini configuration has its own page.
+  the [64 GB mini configuration](/devices/rtx-spark-mini-64/) has its own page.
 
 These 128 GB NVIDIA variants run all seven catalogue models with Basalt:
 Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B,
 Inkling 2 Mini, Qwen3.8 Flash Next (legacy) and Mistral 5 Nano.
-The 128 GB Strix Halo variants run the three Halogen-supported models:
-Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B and Qwen3.8-27B.
+The 128 GB Strix Halo variants run the three Gufo-supported models:
+Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini.
 
 ## Sources
 
@@ -62,4 +61,4 @@ Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B and Qwen3.8-27B.
 - [Device comparison](/devices/compare/) — all families and configurations
 - [Measurements](/sources/measurements/) — measured speeds with sources
 - [What we do not know](/sources/what-we-dont-know/) — open gaps
-- [Basalt — repository](https://github.com/jesdga95/basalt), [Halogen — documentation](https://github.com/peonist-ai/halogen-flash-server), [oMLX — repository](https://github.com/jundot/omlx)
+- [Basalt — repository](https://github.com/jesdga95/basalt), [Gufo — documentation](https://github.com/gufo-org/gufo), [oMLX — repository](https://github.com/jundot/omlx)

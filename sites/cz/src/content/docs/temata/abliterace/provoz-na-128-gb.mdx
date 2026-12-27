@@ -11,7 +11,7 @@ sidebar:
 > Konfigurace je u každého čísla; kde chybí, je to uvedené.
 
 > **Stav k 26. 12. 2026:** referenční enginy webu ([Basalt](/enginy/basalt/),
-> [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/)) nemají pro
+> [Gufo](/enginy/gufo/), [oMLX](/enginy/omlx/)) nemají pro
 > abliterované buildy Qwen3.8 Flash Next doloženou oficiální podporu
 > ani referenční balík. Tato stránka proto popisuje jen veřejně
 > popsané komunitní buildy a jejich nejistoty — **není to doporučená
@@ -124,7 +124,7 @@ vynechaný flag může znamenat jiné chování nebo pád.
 | DGX Spark | `DevelopingDad/...-Uncensored-DGX-Spark` | 184 GB | ano, mmap | BF16 tabulka na disku, 100 GiB container |
 | DGX / RTX Spark | `lflare/...-CSF-QAD-Abliterated` | 103 GB | ano | Qwen licence, měřená shoda schopností |
 | RTX Spark (základ) | základ NVIDIA FP4-Local + komunitní vLLM port | 102 GB | ano, NVMe cache | 96/32 split, 32 GB volného NVMe |
-| Strix Halo | `huihui-ai/...-v2-GGUF` (UD-IQ4_XS) | 94 GB | ne | llama.cpp, Q8 KV (mimo referenční Halogen) |
+| Strix Halo | `huihui-ai/...-v2-GGUF` (UD-IQ4_XS) | 94 GB | ne | llama.cpp, Q8 KV (mimo referenční Gufo) |
 | Mac | stejné GGUF přes Metal | 94–98 GB | ne | MLX 4bit je těsné (mimo referenční oMLX balík) |
 
 **Nevhodné pro jeden 128GB box:** `orcarouter/...-NVFP4`
@@ -148,7 +148,7 @@ referenční Basalt.
 | **MLX 4bit** | Apple Silicon | nativní Metal | málo místa na kontext, mimo referenční balík |
 
 Žádný z těchto formátů není referenční balík fabriky: Basalt vydává
-vlastní NVFP4 balíky, Halogen `.hgn`, oMLX `oQ4e-mtp`. Abliterované
+vlastní NVFP4 balíky, Gufo GGUF `UD-Q4_K_XL` + DFlash2, oMLX `oQ4e-mtp`. Abliterované
 buildy v těchto balících nejsou doložené.
 
 ## Parita: jak ji měřit
@@ -236,7 +236,7 @@ a TTFT v sekundách). Proto se vyplatí:
 ## Kde je limit
 
 - **Žádný referenční balík.** Abliterované buildy nejsou v Basaltu,
-  Halogenu ani oMLX doložené.
+  Gufa ani oMLX doložené.
 - **Disk není RAM.** Pomalé NVMe poznáte na TTFT a u dlouhých
   promptů.
 - **Page cache se zaplní** a chování se může změnit.
@@ -255,7 +255,7 @@ a TTFT v sekundách). Proto se vyplatí:
   doložené.
 - [NVFP4](/slovnik/software/nvfp4/) — formát.
 - [KV cache](/slovnik/pamet/kv-cache/) — co bere paměť.
-- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
+- [Basalt](/enginy/basalt/), [Gufo](/enginy/gufo/), [oMLX](/enginy/omlx/) — referenční enginy.
 - [DGX Spark](/zarizeni/dgx-spark/) — hardware.
 
 ## Zdroje

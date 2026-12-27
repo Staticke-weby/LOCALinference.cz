@@ -21,7 +21,7 @@ not fit on 128 GB, even if they are called NVFP4.
 - **NVIDIA FP4-Local has ~96 GiB of weights** and on DGX Spark, with PLE
   offload, can serve up to 1M tokens of FP8 KV cache (NVIDIA's claim).
 - **For 128 GB, PLE from SSD decides**, not just the file size.
-- **No reference engine supports it yet:** Basalt, Halogen and oMLX
+- **No reference engine supports it yet:** Basalt, Gufo and oMLX
   ship reference packs for the base Qwen3.8 Flash Next, not for
   abliterated builds. Public abliterated builds were published and
   measured on other engines/containers, which are **not the reference
@@ -79,7 +79,7 @@ you experiment. We do not use those setups for catalogue numbers.
 | Slow first token | disk or cold cache | NVMe, warm-up, smaller prompt |
 | The model still refuses | abliteration on BF16, not NVFP4 | another build, measure on the final format |
 | Broken tool calling | aggressive edit | another build, test the tools |
-| The model does not load in a reference engine | no reference pack for it | use the base Qwen3.8 Flash Next with Basalt, Halogen or oMLX |
+| The model does not load in a reference engine | no reference pack for it | use the base Qwen3.8 Flash Next with Basalt, Gufo or oMLX |
 
 ## Which builds exist
 
@@ -89,7 +89,7 @@ you experiment. We do not use those setups for catalogue numbers.
 | DGX Spark | `DevelopingDad/...-Uncensored-DGX-Spark` | 184 GB | yes, mmap | BF16 PLE on disk; non-reference |
 | DGX / RTX Spark | `lflare/...-CSF-QAD-Abliterated` | 103 GB | yes | Qwen licence; publisher's non-reference setup |
 | RTX Spark | base NVIDIA FP4-Local + non-reference port | 102 GB | yes, NVMe cache | no reference-engine run |
-| Strix Halo | `huihui-ai/...-v2-GGUF` (UD-IQ4_XS) | 94 GB | no | GGUF, not a Halogen pack |
+| Strix Halo | `huihui-ai/...-v2-GGUF` (UD-IQ4_XS) | 94 GB | no | GGUF, not a Gufo pack |
 | Mac | GGUF through Metal | 94–98 GB | no | not an oMLX/MLX pack; MLX 4bit is tight |
 
 **Unsuitable for a single 128 GB box:** `orcarouter/...-NVFP4`
@@ -111,7 +111,7 @@ has publicly measured one on the reference engine.
 | **GGUF Q4/Q5** | Strix, Mac, CPU with other engines | portable | slower, no MTP; not a reference pack |
 | **MLX 4bit** | Apple Silicon | native Metal | little room for context; abliterated builds not covered |
 
-On Strix Halo and Mac, do not expect NVFP4: Halogen uses `.hgn` and
+On Strix Halo and Mac, do not expect NVFP4: Gufo uses GGUF `UD-Q4_K_XL` and
 oMLX uses MLX `oQe`. The public abliterated builds are not published in
 those reference formats.
 
@@ -160,7 +160,7 @@ box** — builds that use 2× DGX Spark do not count as one device at
 
 ## Where the limit is
 
-- **No reference pack.** Basalt, Halogen and oMLX do not ship reference
+- **No reference pack.** Basalt, Gufo and oMLX do not ship reference
   packs for abliterated weights; the catalogue stays on the base model.
 - **A disk is not RAM.** Slow NVMe shows up in TTFT and with long
   prompts.
@@ -174,7 +174,7 @@ box** — builds that use 2× DGX Spark do not count as one device at
 - [Risks and law](/topics/abliteration/risks-and-law/) — liability.
 - [The model variant](/models/qwen3-8-flash-next-abliterated/) — status
   and what is documented.
-- [Engines](/engines/) — Basalt, Halogen and oMLX.
+- [Engines](/engines/) — Basalt, Gufo and oMLX.
 - [NVFP4](/dictionary/software/nvfp4/) — the format.
 - [KV cache](/dictionary/memory/kv-cache/) — what takes the memory.
 - [DGX Spark](/devices/dgx-spark/) — hardware.

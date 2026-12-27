@@ -1,7 +1,7 @@
 ---
 title: "Qwen3.8-27B: dense model na 64 GB i 128 GB a kdy se vyplatí"
-description: "Dense model s 27B parametry, 262k kontextem a vision. Balíky pro Basalt, Halogen a oMLX, rychlost na 64 a 128 GB, souběžnost a kde dává smysl proti MoE modelům."
-last_verified: 2026-12-26
+description: "Dense model s 27B parametry, 262k kontextem a vision. Balíky pro Basalt, Gufo a oMLX, rychlost na 64 a 128 GB, souběžnost a kde dává smysl proti MoE modelům."
+last_verified: 2026-12-27
 sidebar:
   label: Qwen3.8-27B
   order: 3
@@ -74,7 +74,7 @@ a forky) nejsou referenční cesta ani zdroj čísel v katalogu.
 | Platforma | Referenční engine | Referenční balík |
 |---|---|---|
 | NVIDIA (DGX Spark, RTX Spark) | [Basalt](/enginy/basalt/) | `Qwen3.8-27B-QUASAR-NVFP4` |
-| AMD gfx1151 (Strix Halo, Gorgon Halo) | [Halogen](/enginy/halogen/) | `qwen38-27b-ht4.hgn` (12,8 GiB) |
+| AMD gfx1151 (Strix Halo, Gorgon Halo) | [Gufo](/enginy/gufo/) | GGUF `UD-Q4_K_XL` + DFlash2 (Q8 volitelně) |
 | Apple Silicon (Mac Studio, MacBook Pro) | [oMLX](/enginy/omlx/) | `oQ4e-mtp` (~15–16 GB) |
 
 ### Matice podpory
@@ -82,7 +82,7 @@ a forky) nejsou referenční cesta ani zdroj čísel v katalogu.
 | Engine | Platforma | Podpora | Balík | Minimální verze / ověřeno |
 |---|---|---|---|---|
 | [Basalt](/enginy/basalt/) | NVIDIA | ano | `Qwen3.8-27B-QUASAR-NVFP4` | ověřeno 0.6.2, aktuální 0.11.0 |
-| [Halogen](/enginy/halogen/) | AMD gfx1151, nativní Linux | ano | `qwen38-27b-ht4.hgn` | ověřeno 0.21.0, aktuální 0.24.2 |
+| [Gufo](/enginy/gufo/) | AMD gfx1151, Linux + Windows (vývojový cíl) | ano | `UD-Q4_K_XL` + DFlash2 | od 0.1.0, ověřeno 0.45.0 |
 | [oMLX](/enginy/omlx/) | Apple Silicon, macOS 15+ | ano | `oQ4e-mtp` | ověřeno 0.7.0, novější 0.8.6rc2 / 0.8.9 |
 
 ## Kolik paměti potřebuje Qwen3.8-27B
@@ -90,7 +90,7 @@ a forky) nejsou referenční cesta ani zdroj čísel v katalogu.
 | Engine | Balík | Váhy a paměť | Minimální zařízení | Poznámka |
 |---|---|---|---|---|
 | [Basalt](/enginy/basalt/) | `Qwen3.8-27B-QUASAR-NVFP4` | velikost podle karty balíku | 64 GB | referenční; NVFP4 |
-| [Halogen](/enginy/halogen/) | `qwen38-27b-ht4.hgn` | 12,8 GiB | 64 GB | referenční; drafting zapnutý v defaultu |
+| [Gufo](/enginy/gufo/) | `UD-Q4_K_XL` + DFlash2 | Q4 16,45 GiB (17,7 GB) + DFlash2 a `mmproj`; peak 36–39 GiB při 256K kontextu | 64 GB | referenční; Q8 29,3 GiB není referenční |
 | [oMLX](/enginy/omlx/) | `oQ4e-mtp` | ~15–16 GB (model card fcmeyer ~16 GB) | 64 GB | referenční; standardní MLX formát |
 
 Model se vejde i na 64 GB: katalog webu pokrývá hotová zařízení se 64 GB
@@ -101,13 +101,17 @@ v jeho repozitáři.
 ### Na 64 GB
 
 Qwen3.8-27B se vejde na **64 GB** ve všech třech referenčních enginech:
-Basalt (`Qwen3.8-27B-QUASAR-NVFP4`), Halogen (`qwen38-27b-ht4.hgn`,
-12,8 GiB) i oMLX (`oQ4e-mtp`, ~15–16 GB). Veřejné měření na 64 GB je
-zatím jen komunitní oMLX session na M5 Max 40c / 64 GB (0.8.9):
+Basalt (`Qwen3.8-27B-QUASAR-NVFP4`), Gufo (`UD-Q4_K_XL` + DFlash2, peak
+36–39 GiB při 256K) i oMLX (`oQ4e-mtp`, ~15–16 GB). Veřejné měření na 64 GB
+je zatím jen komunitní oMLX session na M5 Max 40c / 64 GB (0.8.9):
 **4K 58,6 tok/s**, peak paměti 19,6 GB. Měření Basaltu na RTX Sparku
-64 GB a Halogenu na Strix Halu 64 GB chybí — jsou to otevřené mezery.
-Přehled 64GB zařízení a cen je na
-[64 GB zařízeních](/zarizeni/64gb/).
+64 GB a Gufa na Strix Halu 64 GB chybí — jsou to otevřené mezery. Přehled
+64GB zařízení a cen je na [64 GB zařízeních](/zarizeni/64gb/). Konkrétně
+jde o [Mac Studio 64 GB](/zarizeni/mac-studio-64/),
+[MacBook Pro 16" M5 Max 64 GB](/zarizeni/macbook-pro-64/),
+[RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/),
+[RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/) a
+[GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/).
 
 ## Jak rychle běží Qwen3.8-27B
 
@@ -120,10 +124,12 @@ Přehled 64GB zařízení a cen je na
   116,7 tok/s; prefill 3 169,9 tok/s na 16k a 2 388 na 64k. Je to
   starší verze enginu; pro aktuální 0.11.0 čísla chybí a jsou otevřenou
   mezerou.
-- **Halogen / Strix Halo (starší 0.21.0; aktuální 0.24.2 zatím bez
-  veřejného měření):** decode 37,9 tok/s s draftingem, bez draftingu jen
-  15,1 tok/s; prefill 578 / 605 / 530 tok/s na 2k / 8k / 32k. Dense
-  model je citlivý na zapnutý drafter.
+- **Gufo / Strix Halo 128 GB (benchmark 0.45.0, 24. 12. 2026):** decode
+  **25,6 tok/s** s DFlash2 na mixu @4K (AR bez drafteru 12,1 tok/s);
+  @252K 13,7 tok/s; prefill AR 605 tok/s @8K a 268 tok/s @131K; 8 uživatelů
+  74,3 tok/s celkem. Dense model je citlivý na zapnutý drafter.
+- **Gufo / Gorgon Halo 192 GB (AR tabulka, 18. 12. 2026):** 11,8 tok/s @4K,
+  prefill 595 tok/s @8K a 285 tok/s @131K (bez DFlash2).
 - **oMLX / M5 Max, 128 GB, `oQ4e-mtp`:** aktuální 0.8.9 (24. 12. 2026,
   Lightning MTP) dává na 4k decode 68,3 tok/s, prefill 1 024 tok/s,
   TTFT 4,00 s a peak MLX 19,6 GB; na 1k 41,4 tok/s a batch 4× 122,6
@@ -141,7 +147,8 @@ Přehled 64GB zařízení a cen je na
 - **Kód na Macu:** ano, s `oQ4e-mtp` a novějším oMLX je decode
   ~68 tok/s na 4k (0.8.9); starší 0.8.6rc2 dávala ~91 tok/s (kód, Jacar).
 - **Dlouhý kontext 128k:** na Macu (starší 0.7.0) ano s poklesem na ~31 tok/s; na
-  Strix Halu s Halogenem omezeno prefillem.
+  Strix Halu s Gufem je prefill na 128K ~268 tok/s a decode s DFlash2
+  klesá k ~14 tok/s — na dlouhý kontext to není hlavní model.
 - **Víc uživatelů nebo agentů:** ne, dense model nemá rezervu
   propustnosti; tam patří Qwen4-35B-A3B.
 - **Maximální kvalita:** ne, tam je Qwen3.8 Flash Next.
@@ -152,10 +159,11 @@ Přehled 64GB zařízení a cen je na
 - [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — starší MoE model
   (legacy) se 180B celkem.
 - [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) — rychlý MoE s 1M kontextem.
-- [Enginy: Basalt, Halogen, oMLX](/enginy/) — referenční enginy.
+- [Enginy: Basalt, Gufo, oMLX](/enginy/) — referenční enginy.
 - [Proč MoE](/modely/proc-moe/) — proč rozhodují aktivní parametry.
 - [Jak čteme data](/zaciname/jak-cteme-data/) — TTFT, prefill a rozpětí.
 - [64 GB zařízení](/zarizeni/64gb/) — které stroje mají 64 GB a co na nich běží.
+- [Mac Studio 64 GB](/zarizeni/mac-studio-64/), [MacBook Pro 16" M5 Max 64 GB](/zarizeni/macbook-pro-64/), [RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/), [RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/) a [GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/) — pět 64GB strojů pro tento model.
 - [Metodika](/o-webu/metodika/) — proč neodhadujeme.
 
 ## Zdroje
@@ -163,8 +171,9 @@ Přehled 64GB zařízení a cen je na
 - [Qwen3.8-27B — model card](https://huggingface.co/Qwen/Qwen3.8-27B)
 - [Basalt — seznam modelů a balíky](https://github.com/jesdga95/basalt/blob/main/docs/models/index.md)
 - [Basalt — komunitní běhy](https://github.com/jesdga95/basalt/tree/main/docs/community/runs)
-- [Halogen — README](https://github.com/peonist-ai/halogen-flash-server)
-- [Halogen — měření (docs/performance.md)](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
+- [Gufo — Qwen3.8-27B (dokumentace balíků a paměti)](https://github.com/gufo-org/gufo/blob/main/docs/models/qwen3.8-27b.md)
+- [Gufo — benchmark Qwen3.8-27B](https://gufo.blog/benchmarks/qwen3-8-27b)
+- [Gufo — releases](https://github.com/gufo-org/gufo/releases)
 - [oMLX - benchmarky Qwen3.8-27B (h40nw2do)](https://omlx.ai/benchmarks/performance/h40nw2do)
 - [oMLX - benchmarky Qwen3.8-27B (rh4z8pxo)](https://omlx.ai/benchmarks/performance/rh4z8pxo)
 - [oMLX - benchmark Qwen3.8-27B (0.8.9, 4k)](https://omlx.ai/benchmarks/performance/em0kvkmv)

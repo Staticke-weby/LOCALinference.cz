@@ -26,9 +26,9 @@ sedí.
 - **[Basalt](/enginy/basalt/)** — MTP/DFlash drafter je součástí
   referenčních `.basalt` balíků (např. Qwen4-35B-A3B, Qwen3.8-27B;
   u legacy Qwen3.8 Flash Next výchozí `NVFP4-DQ6_K`).
-- **[Halogen](/enginy/halogen/)** — balíky mají vlastní draftery:
-  Qwen3.8 Flash Next (legacy) `v2` checkpoint obsahuje drafter r2,
-  Qwen4-35B-A3B `ht5` má vlastní drafter od 0.24.0.
+- **[Gufo](/enginy/gufo/)** — referenční je **DFlash2** drafter (v balících
+  `UD-Q4_K_XL` + DFlash2); MTP je volitelný (`--speculative mtp`,
+  `mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf` ~2,8 GB pro Flash Next).
 - **[oMLX](/enginy/omlx/)** — balíky `oQ4e-mtp` (např. Qwen4-35B-A3B,
   Qwen3.8-27B, Gemma 4 26B A4B) mají MTP/Lightning MTP zapnuté.
 - **Starší enginy (výklad):** vLLM a llama.cpp MTP také podporují,
@@ -47,7 +47,7 @@ Pokud se návrhy neshodují, výhoda mizí.
 
 ## Kudy dál
 
-- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
+- [Basalt](/enginy/basalt/), [Gufo](/enginy/gufo/), [oMLX](/enginy/omlx/) — referenční enginy.
 - [Co je decode](/slovnik/vykon/decode/) — fáze, kterou MTP zrychluje.
 - [Jak čteme data](/zaciname/jak-cteme-data/) — proč se čísla rozcházejí.
 - [Slovník](/slovnik/) — všechny pojmy na jednom místě.
@@ -57,5 +57,5 @@ Pokud se návrhy neshodují, výhoda mizí.
 - [Qwen4-35B-A3B — model card](https://huggingface.co/Qwen/Qwen4-35B-A3B)
 - [Qwen3.8 Flash Next — model card (legacy)](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
 - [Basalt — komunitní běhy](https://github.com/jesdga95/basalt/tree/main/docs/community/runs/qwen3.8-flash-next)
-- [Halogen — GitHub](https://github.com/peonist-ai/halogen-flash-server)
+- [Gufo — GitHub](https://github.com/gufo-org/gufo)
 - [oMLX — oQ kvantizace](https://github.com/jundot/omlx/blob/main/docs/oQ_Quantization.md)

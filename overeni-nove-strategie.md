@@ -1,5 +1,8 @@
 # Ověření nové strategie: tři referenční enginy
 
+> **Poznámka 27. 12. 2026:** dokument je historický plán z 26. 12. 2026; následně byl Halogen jako referenční engine pro AMD nahrazen Gufem (MIT). Aktuální pravidla jsou v `AGENTS.md` a datech.
+
+
 *Ověřeno 26. prosince 2026 · pracovní dokument, data webu zatím neměněna*
 
 Navrhovaná strategie: **jeden referenční engine na platformu** — **Basalt** pro

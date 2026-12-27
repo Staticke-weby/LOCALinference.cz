@@ -1,6 +1,6 @@
 ---
 title: "Hermes: self-hosted agent a gateway s lokálním modelem"
-description: "Hermes Agent od Nous Research je self-hosted asistent s kanály a schvalováním. Připojí OpenAI-kompatibilní endpoint referenčního enginu (Basalt, Halogen, oMLX) a vyžaduje 64k kontextu."
+description: "Hermes Agent od Nous Research je self-hosted asistent s kanály a schvalováním. Připojí OpenAI-kompatibilní endpoint referenčního enginu (Basalt, Gufo, oMLX) a vyžaduje 64k kontextu."
 last_verified: 2026-12-26
 sidebar:
   hidden: true
@@ -15,7 +15,7 @@ endpoint, takže lokální model je první třída.
 
 - **MIT, self-hosted, macOS/Linux/WSL2.**
 - **Lokální model:** referenční engine platformy — [Basalt](/enginy/basalt/),
-  [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/); dokumentace
+  [Gufo](/enginy/gufo/), [oMLX](/enginy/omlx/); dokumentace
   zmiňuje i starší Ollamu, vLLM, llama.cpp, SGLang a LocalAI.
 - **Minimum 64k kontextu** pro agentní práci s nástroji.
 - **Kanály:** Telegram, Discord, Slack, WhatsApp, Signal, e-mail.
@@ -33,7 +33,7 @@ a prohlížet web — proto potřebuje oprávnění a dohled.
 
 ## Připojení lokálního modelu
 
-**Referenční engine platformy** (Basalt, Halogen, oMLX): Hermes mluví
+**Referenční engine platformy** (Basalt, Gufo, oMLX): Hermes mluví
 OpenAI protokolem, takže zadáte jeho base URL, model ID (podle
 konfigurace enginu) a případný klíč. Ukázka používá Qwen3.8 Flash Next
 (legacy); katalog má sedm modelů a můžete použít kterýkoli podporovaný
@@ -44,7 +44,7 @@ model ([přehled](/modely/)):
 model:
   default: "Qwen3.8-Flash-Next"
   provider: "custom"
-  base_url: "http://127.0.0.1:8731/v1"   # Halogen; oMLX :8000, Basalt dle návodu
+  base_url: "http://127.0.0.1:8080/v1"   # Gufo; oMLX :8000, Basalt dle návodu
 ```
 
 V terminálu totéž přes `hermes model` → **Custom endpoint**:
@@ -146,5 +146,5 @@ pro prompt injection z příchozích zpráv.
 
 - [Hermes Agent — dokumentace](https://hermes-agent.nousresearch.com/docs/) — 11. 11. 2026
 - [Hermes — poskytovatelé a lokální endpointy](https://hermes-agent.nousresearch.com/docs/integrations/providers) — 11. 11. 2026
-- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy
+- [Basalt](/enginy/basalt/), [Gufo](/enginy/gufo/), [oMLX](/enginy/omlx/) — referenční enginy
 - [Metodika](/o-webu/metodika/)

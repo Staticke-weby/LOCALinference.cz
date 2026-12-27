@@ -8,7 +8,7 @@ sidebar:
 ---
 
 Lokální AI se mění: nové verze [Basaltu](/enginy/basalt/),
-[Halogenu](/enginy/halogen/), [oMLX](/enginy/omlx/), ovladačů a modelů.
+[Gufa](/enginy/gufo/), [oMLX](/enginy/omlx/), ovladačů a modelů.
 Aktualizace může zlepšit rychlost, ale také rozbít API nebo změnit
 chování. Čísla jsou navíc vázaná na verzi enginu — nová verze může výkon
 změnit i o desítky procent. Bez pinovaných verzí a rollbacku se z provozu
@@ -26,8 +26,8 @@ stane experiment.
 | Co | Proč |
 |---|---|
 | **Model** | jiná revize může mít jiné chování |
-| **Balík** | NVFP4-DQ6_K, Halogen v2/ht43, oQ4e-mtp se liší |
-| **Engine** | verze Basalt / Halogen / oMLX mění API i výkon |
+| **Balík** | NVFP4-DQ6_K, Gufo UD-Q4_K_XL + DFlash2, oQ4e-mtp se liší |
+| **Engine** | verze Basalt / Gufo / oMLX mění API i výkon |
 | **Ovladače** | CUDA/ROCm ovlivní výkon |
 | **OS** | DGX OS, Ubuntu, Windows, macOS |
 | **Konfigurace** | teplota, kontext, MTP/drafter, KV cache |
@@ -75,7 +75,7 @@ Rollback musí být rychlý. Když trvá hodiny, není to rollback.
 
 ## Příklad: rollback
 
-Nová verze Halogenu nebo Basaltu zhorší tool calling. Ve stagingu testy
+Nová verze Gufa nebo Basaltu zhorší tool calling. Ve stagingu testy
 projdou, ale v produkci agent přestane volat nástroj. Rollback na
 předchozí image a konfiguraci vrátí provoz do stavu před aktualizací.
 Bez pinované verze byste nevěděli, kam se vrátit.
@@ -88,7 +88,7 @@ se mění:
 | Co aktualizujete | Riziko | Test | Rollback |
 |---|---|---|---|
 | Model (nová revize) | vysoké | kvalita a tool calling | předchozí revize |
-| Engine (Basalt, Halogen, oMLX) | vysoké | API, výkon, paměť | předchozí verze/image |
+| Engine (Basalt, Gufo, oMLX) | vysoké | API, výkon, paměť | předchozí verze/image |
 | Ovladač CUDA/ROCm | střední | výkon, stabilita | předchozí ovladač |
 | OS | vysoké | vše | snapshot |
 | Konfigurace promptu | nízké | 20 úloh | git |
@@ -104,7 +104,7 @@ měsíce pinuje revize a mění se vědomě, ne při každém vydání.
 - **Nekompatibilita** s novým klientem nebo API.
 
 Naopak „vyšla nová verze“ není důvod. Provoz, který funguje, nemá
-smysl měnit v pátek odpoledne. U Basaltu a Halogenu navíc po aktualizaci
+smysl měnit v pátek odpoledne. U Basaltu a Gufa navíc po aktualizaci
 znovu změřte výkon — čísla se mezi verzemi mohou výrazně lišit.
 
 ## Checklist
@@ -131,12 +131,12 @@ znovu změřte výkon — čísla se mezi verzemi mohou výrazně lišit.
 - [API server](/temata/provoz/api-server/) — přístup.
 - [Monitoring](/temata/provoz/monitoring/) — metriky.
 - [Bezpečnost provozu](/temata/provoz/bezpecnost-provozu/) — obrana.
-- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
+- [Basalt](/enginy/basalt/), [Gufo](/enginy/gufo/), [oMLX](/enginy/omlx/) — referenční enginy.
 - [Modely katalogu](/modely/) — všech sedm modelů a co který zvládne.
 
 ## Zdroje
 
 - [Basalt — releases](https://github.com/jesdga95/basalt/releases)
-- [Halogen — changelog](https://github.com/peonist-ai/halogen-flash-server/blob/main/CHANGELOG.md)
+- [Gufo — changelog](https://github.com/gufo-org/gufo/blob/main/CHANGELOG.md)
 - [oMLX — releases](https://github.com/jundot/omlx/releases)
 - [NVIDIA — DGX Spark dokumentace](https://docs.nvidia.com/dgx/dgx-spark/)

@@ -41,7 +41,7 @@ export type Zarizeni = {
   cpu: string;
   gpu: string;
   platforma: 'nvidia' | 'amd-gfx1151' | 'apple-silicon';
-  engine: 'basalt' | 'halogen' | 'omlx';
+  engine: 'basalt' | 'gufo' | 'omlx';
   hw_skupina?: string;
   hw_pozn?: string;
   os: string[];
@@ -81,7 +81,7 @@ export type Model = {
   verze: string;
   revize?: string | null;
   baliky: {
-    engine: 'basalt' | 'halogen' | 'omlx';
+    engine: 'basalt' | 'gufo' | 'omlx';
     nazev: string;
     format?: string;
     vahy_gb: number | null;
@@ -91,7 +91,7 @@ export type Model = {
     zdroj?: string;
     poznamka?: string;
   }[];
-  podpora: Record<'basalt' | 'halogen' | 'omlx', { ano: boolean; balik?: string | null; od_verze?: string | null; poznamka?: string }>;
+  podpora: Record<'basalt' | 'gufo' | 'omlx', { ano: boolean; balik?: string | null; od_verze?: string | null; poznamka?: string }>;
   role: 'minimum' | 'legacy' | 'vyssi' | 'special';
   stav: 'doporuceny' | 'pod-hranici' | 'jen-pro-velke' | 'referencni';
   stranka?: string;
@@ -100,7 +100,7 @@ export type Model = {
 };
 
 export type Platforma = 'nvidia' | 'amd-gfx1151' | 'apple-silicon';
-export type EngineId = 'basalt' | 'halogen' | 'omlx';
+export type EngineId = 'basalt' | 'gufo' | 'omlx';
 
 export type EngineZaznam = {
   id: EngineId;
@@ -211,7 +211,7 @@ export type Mereni = {
   kvantizace: string;
   balik: string;
   model_verze: string;
-  engine: 'basalt' | 'halogen' | 'omlx';
+  engine: 'basalt' | 'gufo' | 'omlx';
   engine_verze: string;
   fixtura: string;
   kontext: number | null;

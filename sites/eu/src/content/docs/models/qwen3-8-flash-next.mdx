@@ -1,6 +1,6 @@
 ---
 title: "Qwen3.8 Flash Next (legacy) on 128 GB: specs, engines and limits"
-description: "Legacy model Qwen3.8 Flash Next: 180B MoE with 6B active parameters, 262K context, vision and reference packs for Basalt, Halogen and oMLX on 128GB devices. One of seven catalogue models."
+description: "Legacy model Qwen3.8 Flash Next: 180B MoE with 6B active parameters, 262K context, vision and reference packs for Basalt, Gufo and oMLX on 128GB devices. One of seven catalogue models."
 last_verified: 2026-12-26
 ---
 
@@ -11,8 +11,8 @@ catalogue: a 180B sparse mixture-of-experts model with a useful balance
 of quality, speed and memory on a single **128GB** machine, kept for
 continuity and older packs. It has **180 billion parameters** in total
 (125B main, 51B N-gram, 4B MTP), only **6 billion active per token** and
-needs 128 GB with its reference packs. Five smaller models fit on 64 GB
-with Basalt or oMLX, and [Mistral 5 Nano](/models/mistral-5-nano/) also
+needs 128 GB with its reference packs. Five smaller models fit on the
+[64 GB tier](/devices/64gb/) with Basalt or oMLX, while this model does not fit there, and [Mistral 5 Nano](/models/mistral-5-nano/) also
 needs 128 GB; see
 [models](/models/) for all seven. [Qwen4-35B-A3B](/models/qwen4-35b-a3b/)
 (faster MoE) and [Qwen3.8-27B](/models/qwen3-8-27b/) (dense compromise)
@@ -55,7 +55,7 @@ not in the catalogue.
 | Platform | Reference engine | Reference pack |
 |---|---|---|
 | NVIDIA (DGX Spark, RTX Spark) | [Basalt](/engines/basalt/) | `Qwen3.8-Flash-Next` `NVFP4-DQ6_K` + `--kv int8` |
-| AMD gfx1151 (Strix Halo, Gorgon Halo) | [Halogen](/engines/halogen/) | default `v2` checkpoint (`qwen38-flash-next-v2.hgn` + n-gram table + drafter r2) |
+| AMD gfx1151 (Strix Halo, Gorgon Halo) | [Gufo](/engines/gufo/) | GGUF `UD-Q4_K_XL` + DFlash2 drafter (MTP optional) |
 | Apple Silicon (Mac Studio, MacBook Pro) | [oMLX](/engines/omlx/) | `Qwen3.8-Flash-Next-oQ4e-mtp` |
 
 ### Support matrix
@@ -63,7 +63,7 @@ not in the catalogue.
 | Engine | Platform | Support | Pack | Minimum version / verified |
 |---|---|---|---|---|
 | [Basalt](/engines/basalt/) | NVIDIA | yes | `NVFP4-DQ6_K`, `NVFP4-DQ8` | verified 0.11.0 |
-| [Halogen](/engines/halogen/) | AMD gfx1151, native Linux | yes | default `v2`, `ht43` | verified 0.24.2 |
+| [Gufo](/engines/gufo/) | AMD gfx1151, Linux + native Windows (development target) | yes | `UD-Q4_K_XL` + DFlash2 (MTP optional) | from 0.1.0, verified 0.45.0 |
 | [oMLX](/engines/omlx/) | Apple Silicon, macOS 15+ | yes | `oQ4e-mtp` (`oQ4h`, `oQ5e`) | verified 0.8.9 |
 
 ### Weight sizes and memory
@@ -71,7 +71,7 @@ not in the catalogue.
 | Engine | Pack | Weights and memory | Minimum device | Note |
 |---|---|---|---|---|
 | [Basalt](/engines/basalt/) | `NVFP4-DQ6_K` | 101 GB weights | 128 GB | reference; `--kv int8` and MTP drafter by default |
-| [Halogen](/engines/halogen/) | default `v2` | 62.1 GiB weights + 47.7 GiB paged n-gram table + 1.39 GiB drafter; 4.16 bpw average | 128 GB | reference; `ht43` is opt-in only |
+| [Gufo](/engines/gufo/) | `UD-Q4_K_XL` + DFlash2 | ~111 GB weights (4 shards) + DFlash2 drafter; peak 86–91 GiB at 128K context | 128 GB | reference; DFlash2 default, MTP optional (~2.8 GB) |
 | [oMLX](/engines/omlx/) | `oQ4e-mtp` | 100.275 GiB (107.67 GB), 4-bit, 4.785 bpw including n-gram table | 128 GB | reference; standard MLX format |
 
 **Alternatives (not reference):**
@@ -79,19 +79,19 @@ not in the catalogue.
 - **Basalt:** `NVFP4-DQ8` is slower with lower KL divergence than the
   default `NVFP4-DQ6_K`; published by Basalt on
   [Hugging Face](https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt).
-- **Halogen:** `ht43` is the memory-saving option (~53.7 GiB, about
-  8 GiB less) with prefill 6–10 % slower. Default `v2` remains the
-  reference.
+- **Gufo:** MTP (`--speculative mtp`, `mtp-...-shared-Q8_0.gguf`, ~2.8 GB)
+  is optional; in the 24 December 2026 benchmark it was 8% faster than
+  DFlash2 for one user on new text and 3–7% faster for 4–8 users, 2% slower
+  for two. DFlash2 stays the reference.
 - **oMLX:** `oQ4h` is a trellis pack only for oMLX (same size, lower
   KL, decode a few percent slower). `oQ5e` is higher quality and larger
   (~5.5–5.7 bpw).
 
 On a 128GB device the rest of memory holds KV cache, activations and
-engine overhead. With Halogen the n-gram table is read from disk and
-kept in page cache rather than held fully in memory; with oMLX the pack
-alone takes over 107 GB of 128 GB, leaving much less for long context
-and concurrent sessions. Plan by the specific pack and context length,
-not by a single “it fits” number.
+engine overhead. With Gufo the UD-Q4_K_XL pack is ~111 GB with a peak of
+86–91 GiB at 128K context; with oMLX the pack alone takes over 107 GB of
+128 GB, leaving much less for long context and concurrent sessions. Plan
+by the specific pack and context length, not by a single “it fits” number.
 
 **Context:** the native maximum is **262,144 tokens**; 1M with YaRN is
 a different opt-in configuration, not the default. **128K is the
@@ -104,25 +104,21 @@ and quality on retrieval tasks can degrade.
 - **Basalt / RTX Spark:** upstream Basalt has no community run of
   Qwen3.8 Flash Next on N1X as of 26 December 2026. Performance data
   is not yet available; numbers from forks are not used.
-- **Halogen / Strix Halo — older versions only (current 0.24.2 awaits
-  re-measurement):** vendor-published older 0.20.7 figures (default
-  `v2`, greedy, thinking off) are **100 tok/s code / 70 tok/s prose**,
-  prefill **1,983 / 1,876 / 1,796 tok/s** at 8k / 32k / 131k; older 0.22.0
-  confirmed the same quality and speed. Independent Petronella testing
-  on Gorgon Halo 192 GB (older 0.20.7) measured **89.9 code / 69.4 prose
-  tok/s**. Independent Pondhouse Data testing on Strix Halo 128 GB
-  (older 0.23.4, 22 December 2026) measured **125.5 tok/s editing code**,
-  **66.3 German prose**, 4 users **107.1 tok/s total** (29.1 per stream)
-  and 131k tokens of prefill at **1,658 tok/s** (TTFT 79.1 s). Current
-  0.24.2 still needs verification.
+- **Gufo / Strix Halo and Gorgon Halo (0.45.0, 24 December 2026, UD-Q4_K_XL + DFlash2, prompt 2,048 tokens, temperature 0, thinking off):** on Strix Halo 128 GB decode **51.4 tok/s** mixed @4K (AR without drafter 34.4 tok/s) and 58.8 tok/s @252K; prefill AR 1,683 tok/s @8K and 1,742 tok/s @131K; 8 concurrent users **181.5 tok/s total**. On Gorgon Halo 192 GB it lists 48–59 tok/s (DFlash2, new text), 8 users 182 tok/s total and prefill 1,683 tok/s @8K (AR).
+  No independent test of 0.45.0 exists yet; the older LLMKube lab on Gufo
+  0.5.0 (2 October 2026) measured agent-shaped decode 33.5 tok/s at 262K
+  context, two concurrent streams 54.6 tok/s total and cold prefill
+  1,184 tok/s. It is an older version and does not add to the 0.45.0
+  figures.
 - **oMLX / M5 Max 40c, 128 GB — older versions and current 0.8.9:** community benchmarks with the 4-bit MTP setup put Qwen3.8 Flash Next at roughly **67–87 tok/s** decode at 32k–128k on an **older 0.7.0 benchmark** (not current); across older packs and versions one stream ranges about **60–113 tok/s**, with MLX peak memory around 73–91 GB and system peaks up to ~115 GB of 128 GB. A new community session on **oMLX 0.8.9** with `oQ4e-mtp` (26 December 2026, DFlash2 + INT8 Activation Prefill, `enable_thinking` true) measured **97.5 tok/s** at 16K with **3,128 tok/s** prefill, TTFT 5.24 s and peak MLX **72.4 GB**; the same session reached **102.8 tok/s** at 8K and **94.6 tok/s** at 32K. This is the current 0.8.9 session. It uses a different method from the older 0.7.0 benchmark (there 87.2 tok/s at 32K), so do not add the figures together.
 
-**What this means in daily use:** use the lower end of the measured
-prose or code range for planning, not the weighted headline. Older
-public sources cited around 70 tok/s on DGX Spark against 37–46 tok/s
-from other engines; that difference was configuration, workload and
-run length, not physics. The catalogue now keeps one reference engine
-per platform and its measured range.
+**What this means in daily use:** use 51.4 tok/s mixed decode (DFlash2) and
+~23 tok/s per stream at 8 users for planning; AR without a drafter is
+34.4 tok/s and is not the default. Older public sources cited around
+70 tok/s on DGX Spark against 37–46 tok/s from other engines; that
+difference was configuration, workload and run length, not physics.
+The catalogue now keeps one reference engine per platform and its
+measured range.
 
 ## Where it pays off
 
@@ -162,7 +158,7 @@ Internal use in a small company is unaffected.
 ## Where next
 
 - [Models](/models/) — all seven models, their packs and support.
-- [Engines: Basalt, Halogen, oMLX](/engines/) — reference engines by
+- [Engines: Basalt, Gufo, oMLX](/engines/) — reference engines by
   platform.
 - [Qwen4-35B-A3B](/models/qwen4-35b-a3b/) — fast MoE with 1M context.
 - [Qwen3.8-27B](/models/qwen3-8-27b/) — dense compromise with lower
@@ -170,7 +166,7 @@ Internal use in a small company is unaffected.
 - [Abliterated variant](/models/qwen3-8-flash-next-abliterated/) —
   what is documented and what is not.
 - [Data: Qwen3.8 FN on Strix Halo](/data/qwen3-8-flash-next-strix-halo/) —
-  Halogen conditions and range.
+  Gufo conditions and range.
 - [Quantization in practice](/topics/quantization-in-practice/) — how
   to choose a format.
 - [Devices](/devices/) — what runs it and what it costs.
@@ -183,10 +179,10 @@ Internal use in a small company is unaffected.
 - [Basalt — Qwen3.8-Flash-Next docs](https://github.com/jesdga95/basalt/blob/main/docs/models/qwen38-flash-next.md)
 - [Basalt — community runs](https://github.com/jesdga95/basalt/tree/main/docs/community/runs)
 - [Basalt — Qwen3.8 Flash Next run on 0.11.0 (IQ2_XS, 23 Dec 2026)](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/qwen3.8-flash-next/adb8289a1099.json)
-- [Halogen — performance and conditions](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
-- [Halogen — repository](https://github.com/peonist-ai/halogen-flash-server)
-- [Petronella - Ryzen AI Max+ 395 benchmarks](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/)
-- [Pondhouse Data - Qwen3.8 Flash Next on Strix Halo (0.23.4)](https://www.pondhouse-data.com/blog/qwen38-flash-next-benchmark-strix-halo)
+- [Gufo — Qwen3.8 Flash Next benchmark](https://gufo.blog/benchmarks/qwen3-8-flash-next)
+- [Gufo — Qwen3.8 Flash Next model page](https://github.com/gufo-org/gufo/blob/main/docs/models/qwen3.8-flash-next.md)
+- [Gufo — repository](https://github.com/gufo-org/gufo)
+- [LLMKube lab — Qwen3.8 Flash Next on Gufo 0.5.0 on Strix Halo (older version)](https://llmkube.com/docs/labs/qwen38-flash-next-gufo-on-strix-halo)
 - [oMLX — benchmarks](https://omlx.ai/benchmarks/performance)
 - [oMLX — Qwen3.8 Flash Next M5 Max 16K session (0.8.9, 26 Dec 2026)](https://omlx.ai/benchmarks/performance/2xm0l5a9)
 - [oMLX — repository](https://github.com/jundot/omlx)

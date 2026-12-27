@@ -7,7 +7,7 @@ last_verified: 2026-12-26
 A local model is a large file of **weights** plus a runtime that runs
 it. The weights are the model; the runtime is the **reference engine**
 for your platform: [Basalt](/engines/basalt/) on NVIDIA,
-[Halogen](/engines/halogen/) on AMD gfx1151 or
+[Gufo](/engines/gufo/) on AMD gfx1151 or
 [oMLX](/engines/omlx/) on Apple Silicon. Other engines such as vLLM,
 llama.cpp or Ollama are not the reference route on this site.
 
@@ -16,7 +16,7 @@ llama.cpp or Ollama are not the reference route on this site.
 The full model is too large for most machines. **Quantization** stores
 weights at 4 or 8 bits instead of 16. A 180B model at 4-bit fits in
 128 GB; at 16-bit it does not. Each reference engine uses its own
-format: Basalt `NVFP4`, Halogen `.hgn`, oMLX MLX `oQe`.
+format: Basalt `NVFP4`, Gufo GGUF `UD-Q4_K_XL`, oMLX MLX `oQe`.
 
 ## Context and KV cache
 
@@ -39,5 +39,5 @@ time to first token (TTFT).
 
 - [Dictionary](/dictionary/) — all terms.
 - [Models](/models/) — context and memory.
-- [Engines](/engines/) — Basalt, Halogen and oMLX.
+- [Engines](/engines/) — Basalt, Gufo and oMLX.
 - [Devices](/devices/compare/) — bandwidth by device.

@@ -29,7 +29,7 @@ katalog ho vede jako Preview.
 - **Co od něj čekat:** na DGX Spark ~46 tok/s v próze, 70 tok/s v JSON
   (starší Basalt 0.10.0; aktuální 0.11.0 zatím bez veřejného měření);
   na Macu ~128 tok/s na 128k za cenu TTFT ~52 s (oMLX 0.8.9).
-- **Kde nestačí:** nasazení na Strix Halo — Halogen model nepodporuje;
+- **Kde nestačí:** nasazení na Strix Halo — Gufo model nepodporuje;
   komerční použití vyžaduje kontrolu vlastní licence.
 
 ## Mistral 5 Nano: specifikace a kontext
@@ -73,7 +73,7 @@ a forky) nejsou referenční cesta ani zdroj čísel v katalogu.
 | Platforma | Referenční engine | Referenční balík |
 |---|---|---|
 | NVIDIA (DGX Spark, RTX Spark) | [Basalt](/enginy/basalt/) | `Mistral-5-Nano-Preview-MXFP4` |
-| AMD gfx1151 (Strix Halo, Gorgon Halo) | [Halogen](/enginy/halogen/) | nepodporuje |
+| AMD gfx1151 (Strix Halo, Gorgon Halo) | [Gufo](/enginy/gufo/) | nepodporuje |
 | Apple Silicon (Mac Studio, MacBook Pro) | [oMLX](/enginy/omlx/) | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` |
 
 ### Matice podpory
@@ -81,7 +81,7 @@ a forky) nejsou referenční cesta ani zdroj čísel v katalogu.
 | Engine | Platforma | Podpora | Balík | Minimální verze / ověřeno |
 |---|---|---|---|---|
 | [Basalt](/enginy/basalt/) | NVIDIA | ano | `Mistral-5-Nano-Preview-MXFP4` | od 0.9.0 |
-| [Halogen](/enginy/halogen/) | AMD gfx1151, nativní Linux | ne | — | nepodporuje |
+| [Gufo](/enginy/gufo/) | AMD gfx1151, Linux + nativní Windows (vývojový cíl) | ne | — | nepodporuje |
 | [oMLX](/enginy/omlx/) | Apple Silicon, macOS 15+ | ano | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | od 0.8.6 |
 
 ## Kolik paměti potřebuje Mistral 5 Nano
@@ -136,7 +136,7 @@ než u menších modelů.
   pro aktuální 0.11.0 veřejné měření chybí.
 - **Dlouhý kontext na Macu:** ano s rezervou ~60 GB paměti, ale počítejte
   s TTFT ~52 s na 128k.
-- **AMD gfx1151 (Strix Halo):** ne, Halogen model nepodporuje.
+- **AMD gfx1151 (Strix Halo):** ne, Gufo model nepodporuje.
 - **Víc souběžných uživatelů:** spíš ne — velké váhy nechávají na 128 GB
   méně prostoru pro KV cache; tam jsou vhodnější menší MoE modely.
 - **Komerční nasazení:** licence „Mistral 5 Ecosystem Open-Weight License

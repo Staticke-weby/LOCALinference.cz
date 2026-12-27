@@ -1,0 +1,211 @@
+---
+title: "GMKtec EVO-X2 64 GB (Strix Halo): cena, modely a co od něj čekat"
+description: "Nejlevnější cesta k 64 GB unified paměti: GMKtec EVO-X2 64 GB (Strix Halo) s Gufem 0.45.0 (MIT) zvládne Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini. Měření na 64 GB chybí, orientační čísla jsou ze 128 GB."
+last_verified: 2026-12-26
+sidebar:
+  label: GMKtec EVO-X2 64 GB
+---
+
+import RozcestnikZarizeni from '../../../components/RozcestnikZarizeni.astro';
+import RychlaFakta from '../../../components/RychlaFakta.astro';
+import AlzaCena from '../../../components/AlzaCena.astro';
+
+**Verdikt:** Nejlevnější cesta k 64 GB unified paměti v katalogu. GMKtec
+EVO-X2 64 GB je mini PC s čipem AMD Ryzen AI Max+ 395 (Strix Halo, GPU
+gfx1151). [Unified paměť](/slovnik/pamet/unified-memory/) je jeden společný zásobník pro procesor i GPU —
+model i jeho [kontext](/slovnik/pamet/kontext/) se do něj musí vejít oba. Referenční engine je
+[Gufo](/enginy/gufo/) 0.45.0, open source (MIT), který běží na **Linuxu**
+(plně testovaná cesta) a nativně na **Windows x86-64** (vývojový cíl).
+Na 64 GB zvládne Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini;
+[Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) (legacy) potřebuje 128 GB
+a [Gemma 4 26B A4B](/modely/gemma-4-26b-a4b/), [Mistral 5 Nano](/modely/mistral-5-nano/)
+a [Muse Glimmer 1.5 30B](/modely/muse-glimmer-1-5-30b/) Gufo nepodporuje.
+Veřejné měření Gufa na 64 GB Strix Halu chybí.
+
+<aside class="tip">
+**Pro koho:** jeden uživatel nebo malý tým, který zvládne Linux (nebo
+akceptuje Windows jako vývojový cíl), chce Qwen4-35B-A3B, Qwen3.8-27B nebo
+Inkling 2 Mini a hledá nejnižší cenu za 64 GB unified paměti.
+**Pro koho ne:** kdo potřebuje Qwen3.8 Flash Next (legacy), Gemmu 4,
+Mistral 5 Nano nebo Muse Glimmer, ověřená 64GB měření, nejrychlejší prefill
+nebo bezproblémový Windows stack.
+**Modely:** Gufo podporuje čtyři modely katalogu (Qwen3.8 Flash Next (legacy),
+Qwen4-35B-A3B, Qwen3.8-27B, Inkling 2 Mini); na 64 GB se vejdou Qwen4-35B-A3B,
+Qwen3.8-27B a Inkling 2 Mini, Qwen3.8 Flash Next (legacy) potřebuje 128 GB.
+</aside>
+
+**První spuštění:** [návod krok za krokem](/navody/strix-halo/) — od
+nastavení BIOSu a parametrů jádra po první dotaz na API.
+
+> **Toto jsou převzatá data, ne naše měření.** Specifikace a ceny jsou
+> z oficiálních zdrojů GMKtec a AMD, orientační rychlosti z benchmarků
+> výrobce Gufa na 128 GB Strix Halu (24. 12. 2026). Měření přímo na 64 GB
+> chybí; kde číslo nemáme, je to v textu řečeno. Podrobnosti v
+> [metodice](/o-webu/metodika/).
+
+<RozcestnikZarizeni navod="/navody/strix-halo/" />
+
+## Co to znamená v praxi
+
+- **Pro jaké úlohy:** dokumenty, chat, kód a agenti na třech menších
+  modelech katalogu s otevřeným enginem, bez CUDA.
+- **Kolik lidí obslouží:** jednoho uživatele nebo malý tým; na 64 GB je
+  menší rezerva pro [KV cache](/slovnik/pamet/kv-cache/) (paměť kontextu, tedy dosud přečtený text
+  konverzace) než na 128 GB.
+- **Co to stojí:** **≈ 50 193 Kč odhad** bez DPH a dopravy (2 199,99 USD
+  bez DPH a dopravy; GMKtec, 26. 12. 2026). Česká cena není doložená,
+  přepočet kurzem ČNB je orientační.
+- **Kde narazíte:** Linux je podmínka referenční cesty, nativní Windows je
+  jen vývojový cíl, měření na 64 GB chybí a [prefill](/slovnik/vykon/prefill/) (zpracování promptu před
+  prvním tokenem) je slabší než u CUDA strojů.
+
+## Rychlá fakta
+
+<RychlaFakta id="strix-halo-64" />
+
+**Specifikace:** AMD Ryzen AI Max+ 395 (16 jader), Radeon 8060S (40 CU),
+64 GB unified LPDDR5X-8000 s propustností 256 GB/s, příkon 140 W peak /
+120 W sustained. Paměť je připájená, 64 GB nejde rozšířit (GMKtec a AMD,
+26. 12. 2026).
+
+## Co na něm poběží
+
+**Referenční engine: [Gufo](/enginy/gufo/) 0.45.0 (MIT).** Referenční balíky
+jsou GGUF **UD-Q4_K_XL** s **DFlash2** drafterem (pomocný model, který
+navrhuje další tokeny a zrychluje [decode](/slovnik/vykon/decode/); MTP je volitelný); vision je
+součástí balíků (`mmproj`).
+
+| Model | Balík Gufa | Váhy a peak | Na 64 GB |
+|---|---|---|---|
+| [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) | UD-Q4_K_XL + DFlash2 | ~37 GB na disku; peak 35–39 GiB při 128K | **ano** (nižší KV pool) |
+| [Qwen3.8-27B](/modely/qwen3-8-27b/) | UD-Q4_K_XL + DFlash2 | 16,45 GiB; peak 36–39 GiB při 256K | **ano** |
+| [Inkling 2 Mini](/modely/inkling-2-mini/) | UD-Q4_K_XL + DFlash2, `mmproj` | peak 32–34 GiB při 128K | **ano** |
+| [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) (legacy) | UD-Q4_K_XL + DFlash2 | ~111 GB; peak 86–91 GiB při 128K | **ne** — potřebuje 128 GB |
+| [Gemma 4 26B A4B](/modely/gemma-4-26b-a4b/), [Mistral 5 Nano](/modely/mistral-5-nano/), [Muse Glimmer 1.5 30B](/modely/muse-glimmer-1-5-30b/) | — | — | **ne** — Gufo je nepodporuje |
+
+Peak je nejvyšší obsazená paměť při daném kontextu; hodnoty jsou změřené
+na 128GB Strix Halu (benchmark Gufa, 24. 12. 2026). Na 64 GB se tři menší
+modely vejdou, ale s menší rezervou na systém, kontext a [souběžnost](/slovnik/vykon/soubeznost/) (více požadavků najednou).
+
+**Co z toho plyne pro denní použití:** na 64 GB máte tři modely katalogu
+s referenčními balíky Gufa; Qwen3.8 Flash Next (legacy) potřebuje 128 GB
+a Gemmu 4, Muse Glimmer ani Mistral 5 Nano Gufo nepodporuje.
+
+## Jak rychle
+
+**Veřejné měření Gufa na 64 GB Strix Halu chybí.** Benchmarky výrobce Gufa
+(gufo-org) jsou na 128GB Strix Halu a Gorgon Halu 192 GB; je to otevřená
+mezera v [registru mezer](/zdroje/co-nevime/). Tabulka níže jsou
+**orientační čísla z 128 GB Strix Halu, ne měření 64 GB**:
+
+| Model | Decode @4K (DFlash2) | Prefill AR @8K | 8 uživatelů celkem |
+|---|---:|---:|---:|
+| Qwen4-35B-A3B | 96,6 tok/s (AR 63,1) | 3 537 tok/s | 363,5 tok/s |
+| Qwen3.8-27B | 25,6 tok/s (AR 12,1) | 605 tok/s | 74,3 tok/s |
+| Inkling 2 Mini | 69,1 tok/s (AR 48,2) | 2 550 tok/s | 198,4 tok/s |
+
+*Orientační čísla z 128 GB Strix Halu (Gufo 0.45.0), ne měření 64 GB.*
+Převzaté benchmarky výrobce Gufa, commity z 24. 12. 2026; UD-Q4_K_XL +
+DFlash2, prompt 2 048 tokenů, 128 tokenů odpovědi, teplota 0, thinking off.
+Nezávislé ověření Gufa 0.45.0 chybí (mezera B10-03). Zdroj:
+[benchmarky Gufa](https://gufo.blog/benchmarks).
+
+**Co z čísel plyne pro denní použití:** tok/s (tokeny za sekundu, hrubá míra
+rychlosti odpovědi) na 128 GB ukazují, že Qwen4-35B-A3B je nejrychlejší
+volba (~97 tok/s pro jednoho uživatele, ~364 tok/s pro 8 lidí) a dense
+Qwen3.8-27B jede na ~26 tok/s. GMKtec EVO-X2 64 GB má stejný APU a 256 GB/s
+jako 128GB Strix Halo, takže u modelu a balíku, který se vejde, očekávejte
+**obdobnou rychlost** — je to přenesené očekávání, ne měření 64 GB.
+
+## Kontext: maximum není doporučení
+
+Nativní maximum modelu (262 144 tokenů u Qwen3.8-27B, 1 048 576 tokenů
+u Qwen4-35B-A3B a Inklingu 2 Mini) je strop, ne cíl. Gufo drží KV cache
+podle `--context` a počtu souběžných session (`--sessions`); čím delší
+kontext a víc session, tím dřív dojde paměť.
+
+- **Na 64 GB se vejdou jen tři modely a s nižším KV poolem.** Peak 32–39 GiB
+  je změřený na 128GB stroji; na 64 GB počítejte s menší rezervou.
+- **32K–64K je praktický rozsah na vyzkoušení**, ne slib 128K nebo 256K.
+  Delší kontext zhoršuje kvalitu i rychlost.
+- **Qwen3.8 Flash Next (legacy) potřebuje 128 GB** (peak 86–91 GiB při
+  128K); Mistral 5 Nano Gufo nepodporuje.
+
+## Pro koho je a kde je limit
+
+| Situace | Doporučení |
+|---|---|
+| Jeden uživatel nebo malý tým, Linux, Qwen4-35B-A3B, Qwen3.8-27B nebo Inkling 2 Mini | **Ano** — nejnižší cena za 64 GB |
+| Bezproblémový Windows stack | **Ne** — Gufo na Windows je vývojový cíl; ověřený Windows stack je RTX Spark |
+| Qwen3.8 Flash Next (legacy) | **Ne** — potřebuje 128 GB → [Strix Halo 128 GB](/zarizeni/strix-halo/) |
+| Gemma 4 26B A4B, Mistral 5 Nano, Muse Glimmer 1.5 30B | **Ne** — Gufo je nepodporuje |
+| Ověřená 64GB měření a nejrychlejší prefill | **Ne** — měření chybí, prefill je slabší než u CUDA |
+
+## Kde koupit
+
+- **Oficiální cena:** 2 199,99 USD bez DPH a dopravy za 64 GB RAM + 1 TB SSD
+  (GMKtec, 26. 12. 2026).
+- **Česká cena:** není doložená. Přepočet kurzem ČNB 22,815 Kč/USD
+  (15. 12. 2026) je **≈ 50 193 Kč odhad** bez DPH a dopravy
+  (2 199,99 USD × 22,815 Kč). Je to orientační odhad, ne česká maloobchodní
+  cena; DPH ani doprava v něm nejsou. Alza.cz tento model v 64GB verzi
+  k 26. 12. 2026 neuvádí.
+- Pro srovnání: [64 GB zařízení](/zarizeni/64gb/) ukazují celý tier
+  a [Strix Halo 128 GB](/zarizeni/strix-halo/) jeho 128GB varianty.
+  Ceny tříd a nejlevnější vstup shrnuje téma [cena lokální AI](/temata/cena-lokalni-ai/).
+
+<AlzaCena kategorie="boxy" />
+
+## Na co si dát pozor
+
+- **Linux je podmínka referenční cesty.** Gufo na Linuxu vyžaduje kernel
+  6.18.4+, firmware 20260110+, BIOS **UMA carve-out na minimum** 512 MiB
+  (část paměti vyhrazená v BIOSu pro GPU), GTT přes `amdgpu.gttsize` a
+  `ttm.pages_limit` (paměť nad rámec carve-outu, kterou GPU vidí) a
+  `memlock unlimited`. Nastavení ověří `gufo diagnose`.
+- **Windows je jen vývojový cíl.** Gufo má nativní Windows x86-64 release
+  ZIP a v AMD Adrenalinu potřebuje Variable Graphics Memory na maximum;
+  autoři ho popisují jako development target a měření z Windows nejsou.
+- **Žádná veřejná 64GB měření.** Čísla na této stránce jsou z 128 GB Strix
+  Halu a jsou od výrobce Gufa; nezávislé ověření 0.45.0 chybí (B10-03).
+- **Česká cena je jen odhad.** Alza.cz model neuvádí a přepočet z USD je
+  orientační, bez DPH a dopravy.
+- **Generování obrázků, videa a 3D nejde přes Gufo.** [Gufo](/slovnik/software/gufo/) je referenční
+  LLM engine; na Strix Halu tyto úlohy běží přes ComfyUI a difuzní nástroje
+  na [ROCm](/slovnik/software/rocm/) nebo Vulkan, ne přes Gufo.
+- **Paměť je připájená.** 64 GB nejde rozšířit; kdo potřebuje Qwen3.8 Flash
+  Next (legacy), musí na 128 GB.
+- **Prefill je slabší** než u CUDA strojů; dlouhé dokumenty znamenají delší
+  čekání na první token, tedy vyšší [TTFT](/slovnik/vykon/ttft/).
+
+## Kudy dál
+
+- [Strix Halo 128 GB](/zarizeni/strix-halo/) — stejný čip a engine, 128 GB; vejde se i Qwen3.8 Flash Next (legacy).
+- [Gorgon Halo 192 GB](/zarizeni/gorgon-halo/) — stejný engine, delší kontext.
+- [64 GB zařízení](/zarizeni/64gb/) — přehled celého tieru.
+- [Gufo](/enginy/gufo/) — referenční engine pro gfx1151, licence MIT.
+- [Modely katalogu](/modely/) — všech sedm modelů a jejich podpora enginy.
+- [Srovnání zařízení](/zarizeni/srovnani/) — všechny stroje v katalogu.
+- [Co nevíme](/zdroje/co-nevime/) — otevřené mezery, včetně měření na 64 GB.
+- [Kde koupit](/kde-koupit/) — české ceny a odkazy na prodejce.
+- [Téma: Strix Halo](/temata/strix-halo/) — přehled platformy, modelů a limitů.
+- [Téma: Cena lokální AI](/temata/cena-lokalni-ai/) — kolik stojí lokální AI a kde je nejlevnější vstup.
+- [Téma: 128 GB unified paměti](/temata/128gb-unified-memory/) — proč některé modely potřebují 128 GB.
+
+**Další 64GB konfigurace:**
+
+- [RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/) — stolní NVIDIA N1X s referenčním Basaltem.
+- [RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/) — přenosný NVIDIA N1X se stejným 64GB tierem.
+- [Mac Studio M5 Max 64 GB](/zarizeni/mac-studio-64/) — stolní Mac s Apple Silicon a referenčním enginem oMLX.
+- [MacBook Pro 16" M5 Max 64 GB](/zarizeni/macbook-pro-64/) — přenosný Mac s Apple Silicon a enginem oMLX.
+
+## Zdroje
+
+- [GMKtec — EVO-X2 64 GB (Strix Halo)](https://www.gmktec.com/products/amd-ryzen%E2%84%A2-ai-max-395-evo-x2-ai-mini-pc) — specifikace a oficiální cena 2 199,99 USD (26. 12. 2026).
+- [AMD — Ryzen AI Max+ 395](https://www.amd.com/en/products/processors/laptop/ryzen/ai-max-300-series/amd-ryzen-ai-max-plus-395.html) — specifikace APU.
+- [Gufo — GitHub a dokumentace](https://github.com/gufo-org/gufo) — v0.45.0 (24. 12. 2026), licence MIT ([LICENSE](https://github.com/gufo-org/gufo/blob/main/LICENSE), [release v0.45.0](https://github.com/gufo-org/gufo/releases/tag/v0.45.0)).
+- [Gufo — modely a paměť](https://github.com/gufo-org/gufo/blob/main/docs/models/README.md) — balíky, peak a požadavky na RAM.
+- [Gufo — příprava hostitele (Linux)](https://github.com/gufo-org/gufo/blob/main/docs/install/host.md) a [Windows](https://github.com/gufo-org/gufo/blob/main/docs/install/windows.md).
+- [Gufo — benchmarky](https://gufo.blog/benchmarks) — Strix Halo 128 GB a Gorgon Halo, commity 24. 12. 2026: [Qwen3.8 Flash Next](https://gufo.blog/benchmarks/qwen3-8-flash-next), [Qwen4-35B-A3B](https://gufo.blog/benchmarks/qwen4-35b-a3b), [Qwen3.8-27B](https://gufo.blog/benchmarks/qwen3-8-27b), [Inkling 2 Mini](https://gufo.blog/benchmarks/inkling-2-mini).
+- [ČNB — kurzovní lístek (15. 12. 2026)](https://www.cnb.cz/en/financial-markets/foreign-exchange-market/central-bank-exchange-rate-fixing/central-bank-exchange-rate-fixing/daily.txt) — 1 USD = 22,815 Kč, použitý odhad přepočtu.
+- [Návod: Strix Halo](/navody/strix-halo/) a [Enginy: Gufo](/enginy/gufo/) — interní stránky s postupem a požadavky.

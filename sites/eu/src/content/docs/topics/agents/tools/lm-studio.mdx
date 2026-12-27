@@ -1,6 +1,6 @@
 ---
 title: "LM Studio: a local server and GUI (not the reference engine)"
-description: "LM Studio runs local models and offers an OpenAI-compatible server on :1234. It is not the reference engine on this site; for catalogue devices use Basalt, Halogen or oMLX."
+description: "LM Studio runs local models and offers an OpenAI-compatible server on :1234. It is not the reference engine on this site; for catalogue devices use Basalt, Gufo or oMLX."
 last_verified: 2026-12-26
 ---
 
@@ -10,7 +10,7 @@ and its numbers are not in the catalogue.
 
 > **Not the reference route.** For the 64 GB and 128 GB devices covered here, the
 > reference engines are [Basalt](/engines/basalt/) on NVIDIA,
-> [Halogen](/engines/halogen/) on AMD gfx1151 (native Linux only) and
+> [Gufo](/engines/gufo/) on AMD gfx1151 (Linux; native Windows is a development target) and
 > [oMLX](/engines/omlx/) on Apple Silicon. LM Studio is a different
 > model runner, useful to know about, but not recommended for the
 > catalogue devices or used for their measurements.
@@ -23,7 +23,7 @@ and its numbers are not in the catalogue.
 - **Not a harness** — it does not run the loop or approve actions
   itself.
 - **Not the reference engine** — its runtime is based on llama.cpp;
-  the catalogue uses Basalt, Halogen or oMLX.
+  the catalogue uses Basalt, Gufo or oMLX.
 - **No authentication by default** — localhost only.
 
 ## What it is
@@ -42,10 +42,10 @@ you:
 LM Studio is a runner and a chat GUI, not an agent harness and not one
 of the three reference engines. Its speed on a given device is not
 comparable with the catalogue numbers, which come only from Basalt,
-Halogen and oMLX with their reference packs.
+Gufo and oMLX with their reference packs.
 
 If you run a reference engine and need a chat front end, connect an
-OpenAI-compatible front end to the engine's API (Halogen on port 8731
+OpenAI-compatible front end to the engine's API (Gufo on port 8080
 with an API key, oMLX on port 8000, Basalt on the port in its
 configuration) — or use the engine's own interface, such as the oMLX
 admin UI.
@@ -82,7 +82,7 @@ If you encounter LM Studio in another setup, its API looks like this:
 
 ## Where next
 
-- [Engines](/engines/) — Basalt, Halogen and oMLX.
+- [Engines](/engines/) — Basalt, Gufo and oMLX.
 - [Agents](/topics/agents/) — the hub for everything an agent needs.
 - [pi](/topics/agents/tools/pi/) — an agent that connects to a local
   endpoint.

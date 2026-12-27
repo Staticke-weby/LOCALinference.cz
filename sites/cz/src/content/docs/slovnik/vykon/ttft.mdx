@@ -29,19 +29,18 @@ ale na první token čekáte 40 sekund.
 
 ## Konkrétní čísla
 
-Na Strix Halo 128 GB s referenčním [Halogenem](/enginy/halogen/)
-0.24.2 vychází výrobcem publikovaný prefill **starší verze 0.20.7**
-(1 983 / 1 876 / 1 796 tok/s na 8k / 32k / 131k) v historickém
+Na Strix Halo 128 GB s referenčním [Gufem](/enginy/gufo/) 0.45.0
+vychází výrobcem publikovaný prefill **1 683 / 1 740 / 1 742 tok/s** na
+8k / 32k / 131k (AR, cold; benchmark 24. 12. 2026) v orientačním
 **výpočtu**:
 
 - krátký dotaz: ~0,5 s,
-- 32k dokument: **~17 s** před prvním tokenem,
-- 128k dokument: **~71 s**.
+- 32k dokument: **~19 s** před prvním tokenem,
+- 128k dokument: **~75 s**.
 
-Čísla jsou **výpočet** z historického měření výrobce enginu, ne naše
-měření ani čísla pro 0.24.2 — aktuální verze čeká na přeměření.
-Podrobnosti v [měřeních](/zdroje/mereni/) a na stránce
-[Halogenu](/enginy/halogen/).
+Čísla jsou **výpočet** z prefillu benchmarku 0.45.0, ne naše měření TTFT;
+skutečný studený TTFT zahrnuje načtení a frontu. Podrobnosti v
+[měřeních](/zdroje/mereni/) a na stránce [Gufa](/enginy/gufo/).
 
 ## Co s tím
 
@@ -60,6 +59,6 @@ Podrobnosti v [měřeních](/zdroje/mereni/) a na stránce
 
 ## Zdroje
 
-- [Halogen — výkonové parametry](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
+- [Gufo — výkonové parametry](https://gufo.blog/benchmarks)
 - [Basalt — komunitní běhy](https://github.com/jesdga95/basalt/tree/main/docs/community/runs/qwen3.8-flash-next)
 - [Metodika](/o-webu/metodika/)

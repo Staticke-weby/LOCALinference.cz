@@ -29,7 +29,7 @@ kód, a neporovnává nástroje velkých poskytovatelů.
 | Vrstva | Co dělá | Příklad |
 |---|---|---|
 | **Model** | generuje tokeny | některý ze sedmi modelů katalogu ([přehled](/modely/)) |
-| **Engine** | obsluhuje model a API | [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) |
+| **Engine** | obsluhuje model a API | [Basalt](/enginy/basalt/), [Gufo](/enginy/gufo/), [oMLX](/enginy/omlx/) |
 | **Harness** | vede smyčku a volá nástroje | pi, omp, OpenCode |
 | **Workspace** | ukazuje session a diff | OpenChamber |
 | **Nástroj** | čte soubor, spouští test | funkce nebo MCP server |
@@ -113,11 +113,11 @@ model: Qwen3.8-Flash-Next (balík NVFP4-DQ6_K)
 klíč: nechat prázdné / podle konfigurace
 ```
 
-**Halogen (AMD gfx1151 — Strix/Gorgon Halo, nativní Linux):**
+**Gufo (AMD gfx1151 — Strix/Gorgon Halo, Linux; nativní Windows je vývojový cíl):**
 
 ```text
-base URL: http://127.0.0.1:8731/v1
-model: Qwen3.8 Flash Next (výchozí v2 checkpoint)
+base URL: http://127.0.0.1:8080/v1 (bez výchozí autentizace; jen localhost)
+model: Qwen3.8 Flash Next (UD-Q4_K_XL + DFlash2)
 klíč: API klíč podle konfigurace
 ```
 
@@ -154,7 +154,7 @@ před první užitečnou větou.
 Lokální model v harnessu selhává nejčastěji na třech místech:
 
 **1. Chat template.** Model dostane text bez správných značek a
-neví, kde je systémová zpráva. U referenčních enginů (Basalt, Halogen,
+neví, kde je systémová zpráva. U referenčních enginů (Basalt, Gufo,
 oMLX) se šablona načte z modelu nebo podle oficiální dokumentace
 enginu; u starších enginů to řeší `--jinja` u llama.cpp nebo
 `--chat-template` u vLLM. Když model odpovídá mimo
@@ -188,7 +188,7 @@ model zvládne jedno volání spolehlivě, zvládne i smyčku.
 ### pi
 
 Minimalistický agent v terminálu, MIT, od Earendil Works. Umí
-lokální OpenAI-kompatibilní endpointy (referenční Basalt, Halogen,
+lokální OpenAI-kompatibilní endpointy (referenční Basalt, Gufo,
 oMLX) a v dokumentaci i starší llama.cpp router, Ollamu, LM Studio
 nebo vLLM přes `models.json`. Silný je v jednoduchosti: snadno se
 rozšíří a dá se použít i jako SDK. Podrobnosti v
@@ -210,7 +210,7 @@ v [podstránce OpenCode a OpenChamber](/temata/agenti/nastroje/opencode-a-opench
 ## Model runnery a referenční enginy
 
 Referenční engine platformy ([Basalt](/enginy/basalt/),
-[Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/)) je vrstva, která
+[Gufo](/enginy/gufo/), [oMLX](/enginy/omlx/)) je vrstva, která
 model obsluhuje a dává OpenAI API. Ostatní nástroje typu **LM Studio**
 a **Hermes Desktop** jsou starší runnery mimo referenční strategii:
 
@@ -246,7 +246,7 @@ Xorg, Wayland ne. Podrobnosti v
 ### OpenClaw
 
 Gateway, který zpřístupní agenta z chatů. Umí OpenAI-kompatibilní
-endpoint lokálních referenčních enginů (Basalt, Halogen, oMLX);
+endpoint lokálních referenčních enginů (Basalt, Gufo, oMLX);
 dokumentace zmiňuje i starší Ollamu. Výchozí nastavení shellu je benevolentní;
 licence se v dokumentaci rozchází (MIT vs. Apache-2.0). Podrobnosti
 v [podstránce OpenClaw](/temata/agenti/nastroje/openclaw/).
@@ -255,7 +255,7 @@ v [podstránce OpenClaw](/temata/agenti/nastroje/openclaw/).
 
 Self-hosted asistent a gateway od Nous Research. Připojí libovolný
 OpenAI kompatibilní endpoint — na zařízeních katalogu referenční
-Basalt, Halogen nebo oMLX (dokumentace zmiňuje i starší Ollama, vLLM
+Basalt, Gufo nebo oMLX (dokumentace zmiňuje i starší Ollama, vLLM
 a llama.cpp). Pro agentní práci vyžaduje aspoň 64k kontextu. Má desktop preview,
 kanály a schvalování příkazů. Podrobnosti v
 [podstránce Hermes](/temata/agenti/nastroje/hermes/).
@@ -336,7 +336,7 @@ Firma chce agenta na extrakci faktur. Postup:
 1. **Harness:** OpenCode nebo pi v kontejneru bez sítě.
 2. **Model:** jeden ze sedmi modelů katalogu ([přehled](/modely/)), v ukázce
    Qwen3.8 Flash Next (legacy) přes referenční engine ([Basalt](/enginy/basalt/)
-   na NVIDIA boxu, [Halogen](/enginy/halogen/) na Strix Halo s Linuxem,
+   na NVIDIA boxu, [Gufo](/enginy/gufo/) na Strix Halo s Linuxem,
    [oMLX](/enginy/omlx/) na Macu).
 3. **Nástroje:** čtení PDF, OCR, zápis JSON.
 4. **Oprávnění:** read-only vstup, výstup do jednoho adresáře.
@@ -462,5 +462,5 @@ text vám je nevyvrátí; jen říká, že lokální cesta jde i bez nich.
 - [OpenClaw](https://github.com/openclaw/openclaw)
 - [Hermes Agent — dokumentace](https://hermes-agent.nousresearch.com/docs/)
 - [Herdr](https://herdr.dev/)
-- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy
+- [Basalt](/enginy/basalt/), [Gufo](/enginy/gufo/), [oMLX](/enginy/omlx/) — referenční enginy
 - [Metodika](/o-webu/metodika/)

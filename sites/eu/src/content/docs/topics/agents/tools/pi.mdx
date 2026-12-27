@@ -1,6 +1,6 @@
 ---
 title: "pi: a minimal terminal agent with a local model"
-description: "pi is a small coding agent for the terminal. Connect it to the local OpenAI-compatible endpoint of Basalt, Halogen or oMLX and extend it to suit you."
+description: "pi is a small coding agent for the terminal. Connect it to the local OpenAI-compatible endpoint of Basalt, Gufo or oMLX and extend it to suit you."
 last_verified: 2026-12-26
 ---
 
@@ -14,7 +14,7 @@ model and easy to extend.
 - **MIT, terminal, macOS/Linux/Windows.** Node 22.19+.
 - **Local model:** any OpenAI-compatible endpoint, including the
   reference engines [Basalt](/engines/basalt/),
-  [Halogen](/engines/halogen/) and [oMLX](/engines/omlx/) through
+  [Gufo](/engines/gufo/) and [oMLX](/engines/omlx/) through
   `models.json`.
 - **Strength:** simplicity and extensibility.
 - **Weakness:** no GUI, no team management, approval depends on the
@@ -35,7 +35,7 @@ base for other tools (for example OpenClaw or
 ## Connecting a local model
 
 pi talks to a local OpenAI-compatible endpoint. Start the reference
-engine for your platform per its guide — Basalt on NVIDIA, Halogen on
+engine for your platform per its guide — Basalt on NVIDIA, Gufo on
 AMD gfx1151 or oMLX on Apple Silicon — and add the endpoint to
 `models.json`:
 
@@ -52,8 +52,8 @@ AMD gfx1151 or oMLX on Apple Silicon — and add the endpoint to
 }
 ```
 
-Use the port and model ID from your engine: Halogen serves on port
-8731 and uses an API key; oMLX on port 8000; for Basalt use the port
+Use the port and model ID from your engine: Gufo serves on port
+8080 and uses an API key; oMLX on port 8000; for Basalt use the port
 from its configuration. The exact `models.json` keys are in the pi
 documentation. Tool calling needs a model and engine configuration that
 support it; verify it on one simple tool.
@@ -129,7 +129,7 @@ tokens and keys into the prompt.
 ## Where next
 
 - [Agents](/topics/agents/) — the hub for everything an agent needs.
-- [Engines](/engines/) — Basalt, Halogen and oMLX.
+- [Engines](/engines/) — Basalt, Gufo and oMLX.
 - [omp](/topics/agents/tools/omp/) — the fork with LSP and subagents.
 - [OpenCode and OpenChamber](/topics/agents/tools/opencode-and-openchamber/) —
   a harness and a workspace.

@@ -1,6 +1,6 @@
 ---
-title: "Quantization in practice: NVFP4, .hgn, oQ4e and how to choose"
-description: "Quantization shrinks a model but changes quality and speed. The reference packs for Basalt, Halogen and oMLX, memory maths, and what to measure before deployment."
+title: "Quantization in practice: NVFP4, GGUF UD-Q4_K_XL, oQ4e and how to choose"
+description: "Quantization shrinks a model but changes quality and speed. The reference packs for Basalt, Gufo and oMLX, memory maths, and what to measure before deployment."
 last_verified: 2026-12-26
 ---
 
@@ -14,13 +14,14 @@ precision all matter.
 - **Fewer bits means less memory**, but more loss.
 - **4 bits** is the practical default for large models today.
 - **Each reference engine has its own reference pack:** Basalt
-  `NVFP4-DQ6_K` (NVIDIA), Halogen `.hgn` v2 (AMD gfx1151) and oMLX
+  `NVFP4-DQ6_K` (NVIDIA), Gufo GGUF `UD-Q4_K_XL` (AMD gfx1151) and oMLX
   `oQ4e-mtp` (Apple Silicon).
 - **NVFP4** is NVIDIA's format for Blackwell; it does not run
   elsewhere. MLX `oQe` is Apple Silicon only.
-- **Old engines and other formats** (GGUF, EXL3, vLLM, llama.cpp,
+- **Other engines and formats** (EXL3, FP8, vLLM, llama.cpp,
   SGLang) are not the reference route on this site; they can appear
-  only as an explanation of what is different.
+  only as an explanation of what is different. GGUF is the reference
+  pack format of Gufo (UD-Q4_K_XL).
 - **Always measure** quality against the baseline.
 
 ## Formats
@@ -29,8 +30,7 @@ precision all matter.
 |---|---|---|---|
 | **Basalt `NVFP4-DQ6_K`** | DGX Spark, RTX Spark | reference for NVIDIA; native Blackwell format | NVIDIA only |
 | **Basalt `NVFP4-DQ8`** | DGX Spark, RTX Spark | lower KL than the default | slower; alternative, not reference |
-| **Halogen `.hgn` v2** | AMD gfx1151, native Linux | reference for AMD; ~4.16 bpw average trunk | Halogen only, Intel/AMD other GPUs not supported |
-| **Halogen `ht43`** | AMD gfx1151, native Linux | ~8 GiB less memory | prefill 6–10 % slower; opt-in, not reference |
+| **Gufo GGUF UD-Q4_K_XL** + DFlash2 | AMD gfx1151, Linux (native Windows is a development target) | open format, ~4-bit weights, DFlash2 drafter | needs 128 GB for Qwen3.8 Flash Next; MTP optional |
 | **oMLX `oQ4e-mtp`** | Apple Silicon | reference for Mac; standard MLX format | Mac only; tight on 128 GB |
 | **oMLX `oQ4h` / `oQ5e`** | Apple Silicon | oQ4h lower KL, oQ5e higher quality | oQ4h a few % slower decode; oQ5e larger; alternatives |
 | **GGUF Q4/Q5/Q6** | other engines, CPU | portable | not a reference pack on this site |
@@ -55,18 +55,22 @@ scales, embeddings and KV cache.
 Qwen3.8 Flash Next (legacy) has 180 billion parameters in total and
 6 billion active per token (MoE). The reference packs for the catalogue
 size it as follows; on Basalt and oMLX the five smaller models fit on
-64 GB and their packs are on [models](/models/). On the 64 GB Halogen
-machine only Qwen4-35B-A3B and Qwen3.8-27B fit, and Halogen supports
-only Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B and Qwen3.8-27B; image,
-video and 3D generation uses ComfyUI/diffusion, not Halogen.
+64 GB and their packs are on [models](/models/). The 64 GB machines are the
+[Mac Studio M5 Max 64 GB](/devices/mac-studio-64/), [MacBook Pro 16" M5 Max 64 GB](/devices/macbook-pro-64/),
+[RTX Spark mini 64 GB](/devices/rtx-spark-mini-64/), [RTX Spark notebook 64 GB](/devices/rtx-spark-notebook-64/) and
+[GMKtec EVO-X2 64 GB](/devices/strix-halo-64/). On the 64 GB Gufo
+machine ([GMKtec EVO-X2](/devices/strix-halo-64/)) Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini fit, and Gufo
+supports Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B and
+Inkling 2 Mini; image, video and 3D generation uses ComfyUI/diffusion,
+not Gufo.
 
 | Engine and pack | Weight size | Fits in 128 GB? |
 |---|---:|---|
 | Basalt `NVFP4-DQ6_K` | 101 GB | yes, about 27 GB left before KV cache |
-| Halogen default `v2` | 62.1 GiB weights + 47.7 GiB paged n-gram table + 1.39 GiB drafter; 4.16 bpw average | yes; n-gram table is paged from disk, not held fully in RAM |
+| Gufo GGUF `UD-Q4_K_XL` + DFlash2 | ~111 GB weights (4 shards) + drafter; peak 86–91 GiB at 128K | yes on 128 GB, not on 64 GB |
 | oMLX `oQ4e-mtp` | 100.275 GiB (107.67 GB), 4.785 bpw including n-gram table | yes, but tight: system peaks up to ~115 GB of 128 GB observed |
 | FP8 | 176 GB | no |
-| Halogen `ht43` (opt-in) | about 53.7 GiB | yes, with ~8 GiB less than v2 and prefill 6–10 % slower |
+| Gufo Q8 (not reference) | Qwen4 ~63 GB; Qwen3.8-27B 29.3 GiB | larger, about 2× slower |
 
 The remaining memory is not free: part goes to the system, the rest
 to the KV cache for context. That is why a 128 GB machine is paired
@@ -79,7 +83,7 @@ measurements.
 Weight quantization is only half of the equation. The KV cache grows
 with context length and the number of concurrent requests. Shrinking
 it (for example Basalt `--kv int8` instead of a wider cache, or the KV
-options in Halogen and oMLX) saves memory but may cost accuracy on long
+options in Gufo and oMLX) saves memory but may cost accuracy on long
 context. 128K is the recommended operating context for all seven
 catalogue models; each model maximum is a ceiling, not a working setting.
 
@@ -108,7 +112,7 @@ one benchmark.
 | Reference engine | Reference format | Note |
 |---|---|---|
 | Basalt on NVIDIA | NVFP4 (`NVFP4-DQ6_K` default, `NVFP4-DQ8` alternative) | depends on the GPU generation; RTX Spark supports NVFP4 |
-| Halogen on AMD gfx1151 | `.hgn` v2 (default), `ht43` opt-in | own format; native Linux only |
+| Gufo on AMD gfx1151 | GGUF `UD-Q4_K_XL` + DFlash2 | open format; Linux (native Windows is a development target) |
 | oMLX on Apple Silicon | MLX `oQe` (`oQ4e-mtp` reference; `oQ4h`, `oQ5e` alternatives) | standard MLX format |
 
 When the format does not match the engine, the model either does not
@@ -153,14 +157,15 @@ reference route in this catalogue.
 - [Topics](/topics/) — overview.
 - [Quantization](/dictionary/software/quantization/) — the term.
 - [NVFP4](/dictionary/software/nvfp4/) — NVIDIA's format.
-- [Engines](/engines/) — Basalt, Halogen and oMLX.
+- [Engines](/engines/) — Basalt, Gufo and oMLX.
 - [Models](/models/) - what runs on 64 GB and 128 GB, and engine support.
+- [64 GB devices](/devices/64gb/) — the five 64 GB configurations.
 - [Roofline](/speed/roofline/) — the speed ceiling.
 
 ## Sources
 
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
 - [Basalt — Qwen3.8 Flash Next pack docs](https://github.com/jesdga95/basalt/blob/main/docs/models/qwen38-flash-next.md)
-- [Halogen — repository and docs](https://github.com/peonist-ai/halogen-flash-server)
+- [Gufo — repository and docs](https://github.com/gufo-org/gufo)
 - [oMLX — oQ quantization](https://github.com/jundot/omlx/blob/main/docs/oQ_Quantization.md)
 - [Methodology](/about/methodology/)

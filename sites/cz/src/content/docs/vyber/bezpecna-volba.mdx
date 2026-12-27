@@ -16,7 +16,7 @@ všech sedm.
 ## Rychlá odpověď
 
 - **Nejlevnější rozumná volba** je Strix Halo 128 GB: 119 990 Kč vč. DPH;
-  na pět menších modelů stačí i 64 GB konfigurace (Mac Studio 64 GB od
+  na pět menších modelů stačí i 64 GB konfigurace ([Mac Studio 64 GB](/zarizeni/mac-studio-64/) od
   108 990 Kč).
 - **Připlácíte za ekosystém**, ne za rychlost modelu.
 - **64 GB je minimum pro pět menších modelů**; Qwen3.8 Flash Next (legacy)
@@ -29,7 +29,7 @@ všech sedm.
   Qwen3.8 Flash Next (legacy) a Mistral 5 Nano — bez toho se nevejdou.
 - **Propustnost aspoň 250 GB/s** — pod tím už je decode nepříjemný.
 - **Funkční referenční engine platformy** — Basalt (NVIDIA),
-  Halogen (AMD gfx1151) nebo oMLX (Apple Silicon), ne „nějak to půjde“.
+  Gufo (AMD gfx1151) nebo oMLX (Apple Silicon), ne „nějak to půjde“.
 - **Alespoň 50 tok/s v použitelné kvalitě** — pod tím se práce nedá
   dělat plynule. Podrobnosti v [metodice](/o-webu/metodika/).
 - **Záruka a servis** — u stroje za statisíce není detail.
@@ -42,11 +42,18 @@ na stránce zařízení.
 
 | Zařízení | Cena od | Za co se připlácí |
 |---|---:|---|
-| [Mac Studio 64 GB](/zarizeni/64gb/#mac-studio-64) | 108 990 Kč | 64 GB tier: pět menších modelů, oMLX |
-| [Strix Halo](/zarizeni/strix-halo/) | 119 990 Kč | nejnižší cena za 128 GB; Halogen jen nativní Linux |
+| [Mac Studio 64 GB](/zarizeni/mac-studio-64/) | 108 990 Kč | 64 GB tier: pět menších modelů, oMLX |
+| [Strix Halo](/zarizeni/strix-halo/) | 119 990 Kč | nejnižší cena za 128 GB; Gufo na Linuxu (nativní Windows vývojový cíl) |
 | [RTX Spark notebook](/zarizeni/rtx-spark-notebook/) | 144 989 Kč | mobilita, Windows on Arm, Basalt |
 | [Mac Studio 128 GB](/zarizeni/mac-studio/) | 147 990 Kč | všech sedm modelů, ticho, oMLX, macOS |
 | [DGX Spark](/zarizeni/dgx-spark/) | 179 990 Kč | CUDA, Basalt, 128 GB pro všech sedm modelů |
+
+Celý 64GB tier tvoří [Mac Studio 64 GB](/zarizeni/mac-studio-64/),
+[MacBook Pro 16" 64 GB](/zarizeni/macbook-pro-64/),
+[RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/),
+[RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/) a
+[GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/) —
+přehled je na [64 GB zařízeních](/zarizeni/64gb/).
 
 Rozdíl mezi nejlevnějším 64GB a nejdražším 128GB strojem je **71 000 Kč**. Za to
 dostanete hlavně software: CUDA, kontejnery a recepty, které někdo
@@ -82,7 +89,7 @@ pracovat a jaký runtime potřebujete rozjet.
 |---|---|---|
 | Windows a jeden stroj na práci i AI | **RTX Spark 128 GB** | Windows, CUDA a Basalt pro Windows ARM64 |
 | Linux, Basalt a nejmíň překvapení | **DGX Spark** | oficiální cesta a komunitní běhy Basaltu; Linux řešíte vy |
-| Nejnižší cenu za 128 GB | **Strix Halo** | Halogen na nativním Linuxu; na Windows výrazně nižší výkon |
+| Nejnižší cenu za 128 GB | **Strix Halo** | Gufo na nativním Linuxu; na Windows výrazně nižší výkon |
 | Ticho a nízkou spotřebu | **Mac Studio** | oMLX, nízký hluk, žádná CUDA |
 
 Dvě věci, aby to nebylo naivní doporučení:
@@ -90,9 +97,9 @@ Dvě věci, aby to nebylo naivní doporučení:
 - **RTX Spark** je nejmladší platforma. CUDA na Windows ARM vyžaduje
   13.4+ a R616+ a část Python ekosystému potřebuje ARM64 kola.
   První odpoledne padne na instalaci.
-- **Strix Halo** má 50 TOPS NPU, ale Halogen ho nepoužívá. NPU obslouží
+- **Strix Halo** má 50 TOPS NPU, ale Gufo ho nepoužívá. NPU obslouží
   jen malé modely přes FastFlowLM; velké modely katalogu na NPU neběží.
-  A referenční Halogen běží jen na nativním Linuxu, ne ve Windows/WSL2.
+  A referenční Gufo běží jen na nativním Linuxu, ne ve Windows/WSL2.
 
 ## Rozhodovací zkratka
 
@@ -123,6 +130,7 @@ Dvě věci, aby to nebylo naivní doporučení:
 ## Kudy dál
 
 - [Ceny a rozpočet](/vyber/rozpocet/) — kolik co stojí.
+- [64 GB zařízení](/zarizeni/64gb/) — pět 64GB strojů: [Mac Studio 64 GB](/zarizeni/mac-studio-64/), [MacBook Pro 64 GB](/zarizeni/macbook-pro-64/), [RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/), [RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/) a [GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/).
 - [Box vs. notebook](/vyber/stolni-vs-notebook/) — forma podle použití.
 - [Srovnání zařízení](/zarizeni/srovnani/) — konkrétní modely.
 - [Modely katalogu](/modely/) — všech sedm modelů a kolik potřebují paměti.
@@ -133,4 +141,4 @@ Dvě věci, aby to nebylo naivní doporučení:
 
 - [Metodika](/o-webu/metodika/) — jak čteme data.
 - [Srovnání zařízení](/zarizeni/srovnani/) — ceny a specifikace.
-- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
+- [Basalt](/enginy/basalt/), [Gufo](/enginy/gufo/), [oMLX](/enginy/omlx/) — referenční enginy.

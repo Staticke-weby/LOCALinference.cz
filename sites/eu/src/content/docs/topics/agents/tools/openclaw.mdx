@@ -13,7 +13,7 @@ Slack. It works with local models, but its defaults are permissive.
 - **A self-hosted gateway**, not a model and not a harness.
 - **Local model:** any OpenAI-compatible endpoint — use the reference
   engine for your platform: [Basalt](/engines/basalt/),
-  [Halogen](/engines/halogen/) or [oMLX](/engines/omlx/).
+  [Gufo](/engines/gufo/) or [oMLX](/engines/omlx/).
 - **Channels:** Telegram, Slack, Discord and others.
 - **Risk:** the default exec is wide open; the gateway must not be
   public.
@@ -31,7 +31,7 @@ layer for reaching a harness from your phone.
 
 1. Install OpenClaw and go through onboarding.
 2. In the provider settings, pick a custom OpenAI-compatible endpoint
-   pointing at your reference engine: Halogen on port 8731 with an API
+   pointing at your reference engine: Gufo on port 8080 with an API
    key, oMLX on port 8000, or Basalt on the port in its configuration.
 3. Verify that the model can do tool calling.
 4. Test a simple tool from the chat.
@@ -109,7 +109,7 @@ them means fewer ways for something to go wrong.
 ## Where next
 
 - [Agents](/topics/agents/) — the hub for everything an agent needs.
-- [Engines](/engines/) — Basalt, Halogen and oMLX.
+- [Engines](/engines/) — Basalt, Gufo and oMLX.
 - [Hermes](/topics/agents/tools/hermes/) — the alternative with memory.
 - [MausBot](/topics/agents/tools/mausbot/) — a desktop with approval cards.
 - [pi](/topics/agents/tools/pi/) — a minimal harness.

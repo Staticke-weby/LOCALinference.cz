@@ -1,7 +1,7 @@
 ---
-title: "Qwen3.8 Flash Next na Strix Halo 128 GB s Halogenem: co říkají měření"
-description: "Datová karta Strix Halo 128 GB: historická měření Halogenu (0.20.7 výrobce, Pondhouse 0.23.4, Petronella 0.20.7 na Gorgon Halu) a co z nich plyne. Aktuální Halogen 0.24.2 zatím bez měření."
-last_verified: 2026-12-26
+title: "Qwen3.8 Flash Next na Strix Halo 128 GB s Gufem: co říkají měření"
+description: "Datová karta Strix Halo 128 GB: měření Gufa 0.45.0 (benchmark 24. 12. 2026, UD-Q4_K_XL + DFlash2 a AR), podmínky, roofline kontrola a co z nich plyne pro denní použití."
+last_verified: 2026-12-27
 typ: data
 id: qwen3-8-flash-next-strix-halo
 sidebar:
@@ -11,177 +11,155 @@ sidebar:
 
 import TabulkaMereni from '../../../components/TabulkaMereni.astro';
 
-**Souhrn:** Referenční cestou na Strix Halo 128 GB je **Halogen 0.24.2**
-(nativní Linux, gfx1151) s výchozím checkpointem `v2`
-(`qwen38-flash-next-v2.hgn` + ngram tabulka + drafter, 62,1 GiB váhy,
-průměrně 4,16 bpw). Pro **aktuální 0.24.2 zatím nemáme veřejné měření**;
-všechna čísla níže jsou **historická měření starších verzí** a nejsou to
-čísla aktuální 0.24.2. Výrobce uvádí pro 0.20.7 (výchozí `v2`, greedy,
-thinking off) **kód 100 a prózu 70 tok/s**; v 0.22.0 potvrzuje stejnou
-kvalitu i rychlost. Prefill je **1 983 / 1 876 / 1 796 tok/s** na
-8k / 32k / 131k, agentní tah (kontext 30–96k) má medián 2,1 s a první
-token 1,2 s (0.20.7). Nezávislý test Petronella na Gorgon Halo 192 GB
-s Halogenem 0.20.7 naměřil 89,9 kód / 69,4 próza tok/s, 4 streamy
-115 tok/s celkem, 16 streamů 163 tok/s a prefill 2 314 tok/s @9k /
-2 257 @37k. Nezávislý test Pondhouse Data na **Strix Halo 128 GB**
-(Halogen 0.23.4, 22. 12. 2026) naměřil editaci kódu **125,5 tok/s**,
-nový kód 94,7, německou prózu 66,3; 4 uživatelé 107,1 tok/s celkem
-(29,1 na stream, TTFT 0,51 s), 8 uživatelů 130,9 tok/s celkem (17,7 na
-stream); prefill 20 tisíc tokenů 1 839 tok/s (TTFT 11,0 s) a 131 tisíc
-tokenů 1 658 tok/s (TTFT 79,1 s). Tato čísla nejsou výsledky aktuální
-0.24.2 a nepoužívejte je jako aktuální doporučení.
+**Souhrn:** Referenční cestou na Strix Halo 128 GB je **Gufo 0.45.0**
+(MIT, Linux + nativní Windows jako vývojový cíl). Referenční balík pro
+Qwen3.8 Flash Next (legacy) je **GGUF `UD-Q4_K_XL` + DFlash2 drafter**
+(MTP volitelný). Benchmark výrobce Gufa (24. 12. 2026, commit f1e62536,
+Strix Halo 128 GB, prompt 2 048 tokenů, 128 tokenů odpovědi, teplota 0,
+thinking off) dává **decode 51,4 tok/s** na mixu úloh @4K a **58,8 tok/s
+@252K**; AR bez drafteru 34,4 tok/s @4K a 33,4 tok/s @252K. Prefill je
+**1 683 tok/s @8K** a **1 742 tok/s @131K** (AR). Osm souběžných uživatelů
+dává **181,5 tok/s celkem**. Pro Qwen3.8 Flash Next **chybí nezávislé
+měření 0.45.0**; starší lab LLMKube na Gufu 0.5.0 (2. 10. 2026) naměřil
+na 262K kontextu agentní decode 33,5 tok/s a cold prefill 1 184 tok/s —
+je to jiná verze, proto se s benchmarkem 0.45.0 nesčítá.
 
-> **Toto není naše měření.** Čísla pocházejí z dokumentace výrobce
-> Halogenu a z nezávislých testů Petronella Technology Group a Pondhouse
-> Data. Jsou to historická data starších verzí (0.20.7, 0.23.4); naše je
-> jejich srovnání, kontrola roofline a interpretace.
+> **Toto není naše měření.** Čísla pocházejí z benchmarků výrobce Gufa
+> (`gufo.blog/benchmarks`) a ze staršího labu LLMKube. Naše je jejich
+> srovnání, kontrola roofline a interpretace.
 
-## Historická měření (starší verze)
-
-> **Tabulka:** výchozí stav ukazuje jen měření na aktuální verzi
-> referenčního enginu a v referenčním balíku. Pro Halogen 0.24.2 zatím
-> žádné není, proto se historická data zobrazí po rozbalení
-> „Starší měření“; níže je jejich podmíněný rozbor.
+## Měření Gufa 0.45.0 (Strix Halo 128 GB)
 
 <TabulkaMereni zarizeni="strix-halo" model="qwen3-8-flash-next" />
 
-**Podmínky (historická měření):** výchozí image Halogenu, výchozí `v2`
-checkpoint, prompt cache zapnutá, greedy, thinking off, přibližně 85 W
-sustained (u výrobce). Pondhouse měřil 0.23.4 s `HALOGEN_CTX=32768`,
-`HALOGEN_MAX_TOK=4096`, 4 sloty pro 4 uživatele a 131 072 pro 131k test,
-teplota 0, thinking off; 128GB stroj měl 512 MiB UMA carve-out a ~85,9 GiB
-GTT. Čísla z různých verzí enginu (0.20.7, 0.22.0, 0.23.4) a různých
-strojů (Strix Halo 128 GB vs. Gorgon Halo 192 GB) se nepřepočítávají;
-uvádíme raw hodnotu a podmínky. Žádné z nich není měření 0.24.2.
+**Podmínky:** AMD Ryzen AI Max+ 395 (Strix Halo), 128 GB unified
+(125 GiB viditelných), ROCm 7.2.3, Linux 7.1.8; Gufo 0.45.0 (benchmark
+commit f1e62536, 24. 12. 2026), `UD-Q4_K_XL` (4 shardy) + DFlash2 drafter,
+prompt 2 048 tokenů, 128 tokenů odpovědi, teplota 0, thinking off.
+Hloubky 4K–258K jsou z tabulky benchmarku; AR řádky jsou z tabulky
+„Single user, autoregressive“ (bez drafteru). Neuvedená spotřeba/teplota:
+benchmark neuvádí power limit; jde o stroje s 123–125 GiB viditelné paměti
+při ROCm 7.2.3 / 10.1.0, ne o jeden konkrétní OEM box.
+
+Na **Gorgon Halo 192 GB** téhož dne Gufo uvádí 48–59 tok/s (DFlash2,
+nový text), 8 uživatelů 182 tok/s celkem a prefill 1 683 tok/s @8K
+(AR tabulka); na 258K 1 647 tok/s. Data pro Gorgon jsou v
+[měřeních](/zdroje/mereni/) a na stránce [Gorgon Halo](/zarizeni/gorgon-halo/).
 
 ## Důvěryhodnost
 
-- **Důvěryhodnost (historická data):** střední. Pro Strix Halo existuje
-  výrobcem publikované měření (0.20.7/0.22.0) i nezávislý test (Pondhouse
-  Data, 0.23.4); pro Gorgon Halo jen nezávislý test Petronella se starší
-  0.20.7. Pro aktuální 0.24.2 data nejsou.
-- **Kód / próza (Strix Halo, výrobce):** 100 / 70 tok/s (0.20.7,
-  potvrzeno beze změny v 0.22.0).
-- **Prefill (Strix Halo, výrobce):** 1 983 / 1 876 / 1 796 tok/s na
-  8k / 32k / 131k.
-- **Strix Halo 128 GB (Pondhouse, 0.23.4):** editace kódu 125,5 tok/s,
-  nový kód 94,7, německá próza 66,3; 4 uživatelé 107,1 celkem (29,1 na
-  stream), 8 uživatelů 130,9 (17,7 na stream); prefill 20k 1 839 tok/s
-  (TTFT 11,0 s), 131k 1 658 tok/s (TTFT 79,1 s).
-- **Gorgon Halo 192 GB (Petronella, 0.20.7):** 89,9 kód / 69,4 próza
-  tok/s, prefill 2 314 @9k a 2 257 @37k.
-- **Chybí nezávislé měření na 0.24.2** jak pro Strix Halo, tak pro
-  Gorgon Halo.
+- **Důvěryhodnost:** nízká (výrobcem udávaná čísla, jediný zdroj).
+  Benchmark je veřejný s commitem a datem a kvalitativní protokoly
+  výrobce (greedy DFlash2 = AR) jsou dostupné, ale nezávislý test třetí
+  strany pro 0.45.0 neexistuje. Starší LLMKube je nezávislý lab, ale
+  na verzi 0.5.0 (jiný engine, starší o 2 měsíce) a jen pro 262K kontext.
+- **Decode 51,4 tok/s @4K a 58,8 @252K (DFlash2):** výrobce, mix úloh
+  (ne čistá próza ani kód). AR bez drafteru 34,4 / 33,4 tok/s ukazuje
+  přínos DFlash2 (zhruba +50 %).
+- **Prefill 1 683 tok/s @8K a 1 742 @131K (AR):** výrobce; prefill je
+  plochý s hloubkou (pokles ~3 % z 8K na 131K), takže dlouhý prompt
+  nezpomaluje „kvadraticky“, ale 128K se stejně načítá ~75 s.
+- **8 uživatelů 181,5 tok/s celkem:** výrobce, DFlash2, mix úloh;
+  průměrně ~23 tok/s na stream.
+- **Nezávislé měření:** chybí pro 0.45.0 na Strix Halo i Gorgon Halo;
+  je to otevřená mezera v [registru mezer](/zdroje/co-nevime/).
 
 ## Normalizace a alternativy
 
 Raw čísla se nedají míchat s jinými enginy (llama.cpp, vLLM, Ollama,
-GGUF recepty apod.) — nejsou referenční a jejich čísla do katalogu
-nepatří. Srovnávat lze jen v rámci Halogenu se stejnou konfigurací.
+recepty apod.) — nejsou referenční a jejich čísla do katalogu nepatří.
+Srovnávat lze jen v rámci Gufa se stejnou konfigurací (stejný balík,
+kontext, drafter, teplota, verze).
 
-**`ht43`** je jen opt-in paměťová varianta výchozího checkpointu: zhruba
-o 8 GiB menší (~53,7 GiB) a prefill o 6–10 % pomalejší. Reference je
-`v2`; `ht43` se používá, když je potřeba ušetřit paměť, ne pro headline
-čísla. Kontext je nativně 262 144 tokenů, 1M s YaRN je jiná konfigurace
-(ne výchozí).
+- **DFlash2 (referenční, výchozí):** malý drafter navrhuje bloky tokenů,
+  model je ověřuje; greedy výstup je shodný s AR. `UD-Q4_K_XL` + DFlash2.
+- **MTP (volitelný):** `--speculative mtp`, `mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf`
+  (~2,8 GB). V benchmarku 24. 12. 2026 byl na novém textu pro 1 uživatele
+  o ~8 % rychlejší než DFlash2 a pro 4–8 uživatelů o 3–7 % rychlejší,
+  pro 2 uživatele o 2 % pomalejší. Není referenční.
+- **AR (bez drafteru):** `--speculative off`; výchozí jen pro srovnání.
+- **Kontext:** nativně 262 144 tokenů; 1M je s `--enable-yarn` jiná
+  konfigurace (opt-in), ne výchozí stav.
+- **Paměť:** UD-Q4_K_XL má ~111 GB vah, peak 86–91 GiB při 128K kontextu;
+  delší kontext a KV cache jdou nad tento peak.
 
 ## Kontrola roofline
 
 Strix Halo 128 GB má propustnost paměti **256 GB/s**. Qwen3.8 Flash Next
-aktivuje 6B parametrů; při průměrných 4,16 bitu na parametr v `v2` je to
-**~3,12 GB na token** (výpočet: 6e9 × 4,16 / 8). Roofline je kontrola
-historických čísel starších verzí (0.20.7/0.23.4):
+aktivuje 6B parametrů; při přibližně 4,8 bitu na parametr (Q4_K_XL) je to
+**~3,6 GB na token** (výpočet: 6e9 × 4,8 / 8). Roofline je jen kontrola
+řádu, ne prognóza:
 
 ```
-256 GB/s / 3,12 GB = ~82 tok/s teoreticky (jeden token na průchod)
-100 / 70 tok/s naměřeno (0.20.7) = 122 % / 85 % tohoto stropu
+256 GB/s / 3,6 GB = ~71 tok/s teoreticky (jeden token na průchod)
+51,4 tok/s naměřeno @4K (DFlash2) = 72 % tohoto stropu
+58,8 tok/s naměřeno @252K (DFlash2) = 83 % tohoto stropu
+34,4 tok/s naměřeno @4K (AR) = 48 % tohoto stropu
 ```
 
-- **70 tok/s próza** je ~85 % naivní roofline — dává smysl pro běžný
-  decode jednoho tokenu na průchod pamětí.
-- **100 tok/s kód** je nad ním, protože Halogen používá drafter a
-  ngram lookupy: jeden průchod pamětí ověří a přijme víc tokenů.
-  Roofline výše počítá jen jeden token na průchod, proto ho drafting
-  přesahuje.
-- **89,9 tok/s kód na Gorgon Halu** (Petronella, starší 0.20.7) je
-  nižší než výrobcem uváděných 100 na Strix Halu; jiný stroj, jiná
-  verze, jiný test.
-- **Nezávislý test na Strix Halu** (Pondhouse, 0.23.4) dává 125,5 tok/s
-  při editaci kódu (drafting pomáhá, protože většina textu zůstává) a
-  66,3 tok/s v německé próze — tedy stejný obraz: próza pod naivní
-  roofline, kód s draftingem nad ním.
+- **DFlash2** se dostává na 72–83 % naivního roofline (jeden token na
+  průchod pamětí); nad roofline ho nedostává — jen k němu přibližuje.
+- **AR (34,4 tok/s)** je hluboko pod roofline (~48 %): bez drafteru
+  nese každý token plnou aktivační a režijní cenu jednoho kroku; to je
+  důvod, proč je DFlash2 výchozí.
+- **Prefill** je plochý (1 683 → 1 742 tok/s), takže dlouhý prompt se
+  načítá lineárně, ne kvadraticky; tail zpoždění je v délce promptu.
 
-## Co z historických čísel plyne pro denní použití
+## Co z čísel plyne pro denní použití
 
-**Následující tabulka je výpočet z historického prefillu výrobce (verze
-0.20.7), ne z aktuální 0.24.2.**
+**Výpočet TTFT jen z prefillu (AR), ne samostatné měření TTFT:**
 
-| Prompt | Prefill (výrobce 0.20.7) | TTFT jen z prefillu (výpočet) |
+| Prompt | Prefill (AR) | TTFT jen z prefillu (výpočet) |
 |---|---|---|
-| 8k | 1 983 tok/s | ~4 s |
-| 32k | 1 876 tok/s | ~17 s |
-| 128k | 1 796 tok/s | ~73 s |
+| 8 192 | 1 683 tok/s | ~4,9 s |
+| 32 768 | 1 740 tok/s | ~18,8 s |
+| 131 072 | 1 742 tok/s | ~75,3 s |
+| 258 048 | 1 647 tok/s | ~156,6 s |
 
-**Pozor:** TTFT v tabulce je **výpočet z prefillu** (`tokeny / prefill`),
-ne měření; skutečný studený TTFT navíc obsahuje načtení a frontu.
-Nezávislý test Pondhouse naměřil studený prompt 20 259 tokenů za 11,04 s
-(TTFT) = 1 839 tok/s a 130 986 tokenů za 79,10 s = 1 658 tok/s; výpočet
-pro 128k (~73 s) je tedy optimistický, reálný studený TTFT je ~79 s.
-Výrobcem uváděný agentní tah má první token 1,2 s a medián 2,1 s na
-kontextu 30–96k — to je jiný režim (prompt cache na opakovaném
-předponovém kontextu), ne studený 96k prompt.
+**Pozor:** TTFT je **výpočet z prefillu** (`tokeny / prefill`), ne
+měření; skutečný studený TTFT navíc zahrnuje načtení kontextu a frontu.
+Gufo benchmark TTFT přímo neuvádí (LLMKube pro 262K uvádí 6,0 s pro dva
+souběžné streamy na starší 0.5.0).
 
-**Pro aktuální 0.24.2 tato čísla neplatí** — jsou to historická data starších
-verzí (0.20.6–0.23.4), ne aktuální doporučení.
-
-- **Chat (historicky 0.20.7/0.23.4):** 70–100 tok/s (výrobce) bylo pohodlné
-  čtení bez problému; nezávislý test dával 66,3 tok/s v německé próze a
-  125,5 při editaci kódu.
-- **Agent (historicky):** 100 tok/s na krátkém kontextu bylo velmi dobré;
-  na dlouhém studeném promptu počítejte s desítkami sekund před prvním
-  tokenem (131k ~79 s v nezávislém testu 0.23.4).
-- **Dlouhé dokumenty (historicky):** 32k prompt ~17 s, 128k prompt ~73–79 s
-  jen z prefillu. Prompt cache pomáhá, ale první dotaz je pomalý.
-- **Souběžnost (historicky):** 4 souběžné streamy dávaly ~113 tok/s celkem
-  (0.20.6) = ~28 tok/s na stream (výpočet); nezávislý test 0.23.4 dal
-  107,1 tok/s celkem / 29,1 na stream (4 uživatelé, TTFT 0,51 s) a
-  130,9 celkem / 17,7 na stream (8 uživatelů); 16 streamů na Gorgon Halu
-  163 tok/s = ~10 tok/s na stream (výpočet, jiný stroj a verze).
-- **Historické plánovací číslo (0.20.7/0.23.4, ne 0.24.2):** tehdy se pro
-  jednoho uživatele brala spodní hranice výrobcem uváděného rozsahu
-  **70 tok/s (próza)** a pro dlouhé studené vstupy tabulka prefillu;
-  100–125 tok/s kódu byla špička s draftingem, ne univerzální hodnota pro
-  kapacitní plánování. Pro aktuální 0.24.2 čísla chybí — neplánujte podle
-  nich.
+- **Chat a kód:** DFlash2 dává 51–59 tok/s na mixu; je to pohodlné čtení
+  pro 1–4 uživatele. Krátký kontext a opakovaný prefix jsou rychlejší
+  díky prompt cache.
+- **Agent:** 8 souběžných uživatelů ~182 tok/s celkem (~23 tok/s na
+  stream); na studené 128K prompty počítejte s ~75 s před prvním tokenem.
+  Prompt cache pro opakovaný kontext je potřeba; bez ní je první dotaz
+  pomalý.
+- **Dlouhé dokumenty:** 32K prompt ~19 s, 128K ~75 s jen z prefillu.
+  Tabulka říká, co čekat od prvního tokenu, ne kvalitu odpovědi.
+- **Plánovací číslo:** pro jednoho uživatele berte spodní hranici
+  naměřeného DFlash2 rozsahu **48 tok/s** (Gorgon) — na Strix Halu
+  51,4 @4K; pro více uživatelů ~23 tok/s na stream při 8 uživatelích.
+  AR 34,4 tok/s je dolní hranice bez drafteru; v produkci nepoužívejte
+  AR jako výchozí odhad.
 
 ## Kde je nejistota
 
-- Chybí nezávislé měření Halogenu 0.24.2 na Strix Halu 128 GB; nezávislý
-  test Pondhouse je z 0.23.4.
-- Na Gorgon Halu 192 GB je jen nezávislý test starší 0.20.7; výrobce
-  Gorgon Halo nejmenuje.
-- TTFT studeného promptu na jednotném vstupu výrobce neudává; tabulka
-  TTFT je výpočet z prefillu a liší se od naměřených hodnot Pondhouse
-  (jiné délky promptů, jiné carve-out).
-- Chybí měření na 128k+ kontextu a při 4+ souběžných uživatelích na
-  aktuální 0.24.2; Pondhouse měřil 4 a 8 uživatelů na 0.23.4.
-- Teplota, přesný power limit a chlazení nejsou u všech čísel uvedené
-  (výrobce uvádí ~85 W sustained; Pondhouse 98,9–114,1 W podle zátěže).
+- Nezávislé ověření Gufa 0.45.0 chybí (Strix Halo i Gorgon Halo); jediný
+  nezávislý lab LLMKube testoval starší 0.5.0 na Strix Halu (262K).
+- TTFT studeného promptu Gufo v benchmarku neuvádí; tabulka TTFT je
+  výpočet z prefillu.
+- Chybí měření na 64 GB Strix Halu (GMKtec EVO-X2), kde se Qwen3.8 Flash
+  Next nevejde (peak 86–91 GiB) — čeká na měření ostatních modelů.
+- Benchmark neuvádí power limit ani spotřebu; různé stroje měly 123–125 GiB
+  viditelné paměti (ROCm 7.2.3 / 10.1.0, různé kernely).
+- Chybí nezávislý test na Windows x86-64 (Gufo Windows je vývojový cíl).
 
 ## Co by změnilo závěr
 
-- Nezávislý test Halogenu 0.24.2 na Strix Halu i Gorgon Halu se stejnou
-  konfigurací (výchozí `v2`).
-- Měření TTFT a prefillu na stejném studeném promptu pro 8k a 32k.
-- Více reportů pro 128k+ kontext a pro 16+ souběžných uživatelů.
-- Srovnání `v2` a `ht43` na stejné úloze.
+- Nezávislý test Gufa 0.45.0 na Strix Halu i Gorgon Halu se stejnou
+  konfigurací (UD-Q4_K_XL + DFlash2).
+- Měření TTFT a prefillu na stejném studeném promptu pro 8K, 32K a 128K.
+- Měření na 64 GB Strix Halu (Qwen4-35B-A3B, Qwen3.8-27B, Inkling 2 Mini).
+- Srovnání DFlash2 a MTP na stejné úloze a verzi.
 
 ## Zdroje
 
-- [Halogen — měření a podmínky (docs/performance.md)](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
-- [Halogen — repozitář, README a dokumentace](https://github.com/peonist-ai/halogen-flash-server)
-- [Halogen — CHANGELOG](https://github.com/peonist-ai/halogen-flash-server/blob/main/CHANGELOG.md)
-- [Petronella Technology Group — benchmarky Ryzen AI Max+ 395 (Gorgon Halo, 21. 11. 2026, Halogen 0.20.7)](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/)
-- [Pondhouse Data — Qwen3.8 Flash Next na Strix Halo (Halogen 0.23.4, 22. 12. 2026)](https://www.pondhouse-data.com/blog/qwen38-flash-next-benchmark-strix-halo)
-- [Pondhouse Data — Halogen 0.23.4 update review (Qwen4, 13. 12. 2026)](https://www.pondhouse-data.com/blog/halogen-flash-server-0234-strix-halo-benchmark)
+- [Gufo — benchmark Qwen3.8 Flash Next](https://gufo.blog/benchmarks/qwen3-8-flash-next) (24. 12. 2026, Strix Halo a Gorgon Halo)
+- [Gufo — model page Qwen3.8 Flash Next](https://github.com/gufo-org/gufo/blob/main/docs/models/qwen3.8-flash-next.md)
+- [Gufo — repozitář a dokumentace](https://github.com/gufo-org/gufo) a [CHANGELOG](https://github.com/gufo-org/gufo/blob/main/CHANGELOG.md)
+- [LLMKube lab — Qwen3.8 Flash Next s Gufem 0.5.0 na Strix Halo (starší verze)](https://llmkube.com/docs/labs/qwen38-flash-next-gufo-on-strix-halo)
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)

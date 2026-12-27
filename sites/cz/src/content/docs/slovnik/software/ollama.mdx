@@ -14,7 +14,7 @@ mimo katalog je to rychlá cesta k lokálnímu modelu.
 
 > **Není referenční engine webu.** Od 26. 12. 2026 katalog stojí na
 > třech referenčních enginech: [Basalt](/enginy/basalt/) pro NVIDIA,
-> [Halogen](/enginy/halogen/) pro AMD gfx1151 a [oMLX](/enginy/omlx/)
+> [Gufo](/enginy/gufo/) pro AMD gfx1151 a [oMLX](/enginy/omlx/)
 > pro Apple Silicon. Ollama je jiná cesta se schovanou konfigurací; její
 > čísla a balíčky se do katalogu nepřenášejí.
 
@@ -25,7 +25,7 @@ mimo katalog je to rychlá cesta k lokálnímu modelu.
 - **Hodí se pro jednoho uživatele** a rychlé experimenty, ne pro
   produkční tým s frontou požadavků.
 - **Na zařízeních katalogu** místo ní používejte referenční engine
-  platformy s referenčním balíkem (NVFP4-DQ6_K, Halogen v2, oQ4e-mtp).
+  platformy s referenčním balíkem (NVFP4-DQ6_K, Gufo GGUF UD-Q4_K_XL + DFlash2, oQ4e-mtp).
 
 ## Co dělá pod kapotou
 
@@ -62,7 +62,7 @@ a přihlášení.
 - **Měření se hůř reprodukuje** — nevidíte přesně, co se nastavilo.
 - **Verze a tagy** se mohou chovat jinak, než čekáte.
 - **Bez autentizace** — výchozí API je pro localhost, ne pro tým.
-- **Balíčky nejsou referenční** — nejde o NVFP4-DQ6_K, Halogen v2 ani
+- **Balíčky nejsou referenční** - nejde o NVFP4-DQ6_K, Gufo GGUF UD-Q4_K_XL + DFlash2 ani
   oQ4e-mtp.
 
 ## Ollama, llama.cpp a vLLM
@@ -79,7 +79,7 @@ Všechny tři jsou starší enginy mimo referenční trojici. Pro výklad:
 | Měření a reprodukce | slabší | **dobrá** | **dobrá** |
 
 Tabulka není hodnocení referenční cesty. Pro zařízení katalogu platí
-Basalt / Halogen / oMLX.
+Basalt / Gufo / oMLX.
 
 ## Tagy a kvantizace
 
@@ -96,8 +96,8 @@ vycházejí.
 ## Jak přejít na referenční engine
 
 1. **Zjistěte, jaký model a kvantizaci Ollama použila.**
-2. **Vyberte referenční engine platformy** — Basalt (NVIDIA), Halogen
-   (AMD gfx1151, nativní Linux), oMLX (Apple Silicon).
+2. **Vyberte referenční engine platformy** — Basalt (NVIDIA), Gufo
+   (AMD gfx1151, Linux + nativní Windows (vývojový cíl)), oMLX (Apple Silicon).
 3. **Použijte referenční balík** podle [modelu](/modely/)
    a postup v [návodu](/navody/) pro své zařízení.
 4. **Změřte stejný prompt** jako dřív. Bez stejné konfigurace čísla
@@ -113,7 +113,7 @@ vycházejí.
 
 ## Kudy dál
 
-- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
+- [Basalt](/enginy/basalt/), [Gufo](/enginy/gufo/), [oMLX](/enginy/omlx/) — referenční enginy.
 - [Co je llama.cpp](/slovnik/software/llamacpp/) — co Ollama používá.
 - [Co je GGUF](/slovnik/software/gguf/) — formát modelu.
 - [Návody](/navody/) — první spuštění na referenčních enginech.

@@ -1,7 +1,7 @@
 ---
 title: "Changelog: what changed on this site"
 description: "What changed on LOCALinference: new pages, price updates, measurements and corrections, each with a date and a source."
-last_verified: 2026-12-26
+last_verified: 2026-12-27
 ---
 
 This edition keeps its own record of what changed here: new pages,
@@ -9,24 +9,27 @@ measurement updates and corrections, each with a date.
 
 ## What changed here
 
-- **December 2026** — moved the catalogue to three reference engines
-  (Basalt for NVIDIA, Halogen for AMD gfx1151, oMLX for Apple Silicon),
+- **December 2026** - moved the catalogue to three reference engines
+  (Basalt for NVIDIA, Gufo for AMD gfx1151, oMLX for Apple Silicon),
   a seven-model catalogue (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B,
   Muse Glimmer 1.5 30B and Inkling 2 Mini fit 64 GB; Qwen3.8 Flash Next
   is labelled legacy and, with Mistral 5 Nano, needs 128 GB) and removed
   video review links. The guides, model pages, device pages and topics
   were rewritten around the reference engines, and older-version or
   non-reference measurements are labelled as archive rather than current.
+  Each 64 GB configuration (Mac Studio 64 GB, MacBook Pro 64 GB, RTX Spark
+  mini 64 GB, RTX Spark notebook 64 GB and GMKtec EVO-X2 64 GB) now has
+  its own device page and sidebar link; the 64 GB overview links to them.
 - **November 2026** — English edition launched: devices, configurations,
   model, generation, guides, dictionary and topics.
 
 ## What changed in the strategy
 
 - **One reference engine per platform** — Basalt (upstream, v0.11.0,
-  MIT), Halogen (v0.24.2, proprietary EULA, native Linux only) and oMLX
+  MIT), Gufo (v0.45.0, MIT, Linux with a native Windows development target) and oMLX
   (v0.8.9, Apache-2.0, macOS 15+).
-- **Reference packs** — Basalt `NVFP4-DQ6_K` + `--kv int8`, Halogen
-  default `v2` (`ht43` opt-in), oMLX `oQ4e-mtp`.
+- **Reference packs** — Basalt `NVFP4-DQ6_K` + `--kv int8`, Gufo
+  GGUF `UD-Q4_K_XL` + DFlash2, oMLX `oQ4e-mtp`.
 - **No video review components** on device pages (the video queue was
   removed).
 - **Old engines** (vLLM, llama.cpp, Ollama, LM Studio, SGLang,

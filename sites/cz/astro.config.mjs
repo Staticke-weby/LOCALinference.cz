@@ -69,7 +69,7 @@ function rehypeAffiliate() {
 function rehypeSlovnik() {
   const TERMS = [
     { re: /\bBasalt\b/g, url: '/slovnik/software/basalt/', slug: 'software/basalt' },
-    { re: /\bHalogen\b/g, url: '/slovnik/software/halogen/', slug: 'software/halogen' },
+    { re: /\bGufo\b/g, url: '/slovnik/software/gufo/', slug: 'software/gufo' },
     { re: /\boMLX\b/g, url: '/slovnik/software/omlx/', slug: 'software/omlx' },
     { re: /\bCUDA\b/g, url: '/slovnik/software/cuda/', slug: 'software/cuda' },
     { re: /\bROCm\b/g, url: '/slovnik/software/rocm/', slug: 'software/rocm' },
@@ -227,6 +227,9 @@ export default defineConfig({
     '/zaciname/slovnik/': '/slovnik/',
     // Index konfigurací nemá vlastní stránku; Google ho zná jako 404.
     '/zarizeni/konfigurace/': '/zarizeni/srovnani/',
+    // Staré slugy: Halogen byl nahrazen Gufem (27. 12. 2026).
+    '/enginy/halogen/': '/enginy/gufo/',
+    '/slovnik/software/halogen/': '/slovnik/software/gufo/',
   },
   markdown: {
     processor: unified({
@@ -241,7 +244,7 @@ export default defineConfig({
     starlight({
       title: 'LOCALinference',
       description:
-        'Lokální AI na hotových 64GB a 128GB zařízeních. Tři referenční enginy (Basalt, Halogen, oMLX), modely a návody krok za krokem.',
+        'Lokální AI na hotových 64GB a 128GB zařízeních. Tři referenční enginy (Basalt, Gufo, oMLX), modely a návody krok za krokem.',
       favicon: '/favicon.svg',
       defaultLocale: 'root',
       locales: {
@@ -317,6 +320,9 @@ export default defineConfig({
             { label: 'Co je AI box', link: '/zarizeni/ai-boxy/' },
             { label: 'Srovnání', link: '/zarizeni/srovnani/' },
             { label: '64 GB zařízení', link: '/zarizeni/64gb/' },
+            { label: 'Mac Studio 64 GB', link: '/zarizeni/mac-studio-64/' },
+            { label: 'GMKtec EVO-X2 64 GB', link: '/zarizeni/strix-halo-64/' },
+            { label: 'RTX Spark mini 64 GB', link: '/zarizeni/rtx-spark-mini-64/' },
             { label: 'DGX Spark', link: '/zarizeni/dgx-spark/' },
             { label: 'Strix Halo', link: '/zarizeni/strix-halo/' },
             { label: 'Gorgon Halo 192 GB', link: '/zarizeni/gorgon-halo/' },
@@ -330,6 +336,8 @@ export default defineConfig({
             { label: 'Co je AI notebook', link: '/zarizeni/ai-notebooky/' },
             { label: 'RTX Spark notebook', link: '/zarizeni/rtx-spark-notebook/' },
             { label: 'MacBook Pro', link: '/zarizeni/macbook-pro/' },
+            { label: 'MacBook Pro 64 GB', link: '/zarizeni/macbook-pro-64/' },
+            { label: 'RTX Spark notebook 64 GB', link: '/zarizeni/rtx-spark-notebook-64/' },
           ],
         },
         {
@@ -345,7 +353,7 @@ export default defineConfig({
           items: [
             { label: 'Přehled', link: '/enginy/' },
             { label: 'Basalt (NVIDIA)', link: '/enginy/basalt/' },
-            { label: 'Halogen (AMD)', link: '/enginy/halogen/' },
+            { label: 'Gufo (AMD)', link: '/enginy/gufo/' },
             { label: 'oMLX (Mac)', link: '/enginy/omlx/' },
           ],
         },

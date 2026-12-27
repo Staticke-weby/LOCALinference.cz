@@ -30,7 +30,7 @@ pro maximální propustnost.
 - **Co od něj čekat:** na Macu (0.8.9) ~161–164 tok/s na 8k–16k a ~67
   tok/s na 32k s malým otiskem (~24,6 GB); na DGX Spark silný JSON
   (169,8 tok/s, starší 0.10.0), slabší próza.
-- **Kde nestačí:** AMD gfx1151 (Halogen model nepodporuje); maximální
+- **Kde nestačí:** AMD gfx1151 (Gufo model nepodporuje); maximální
   kvalita a propustnost — tam patří Qwen3.8 Flash Next nebo Qwen4-35B-A3B.
 
 ## Muse Glimmer 1.5 30B: specifikace a kontext
@@ -76,7 +76,7 @@ a forky) nejsou referenční cesta ani zdroj čísel v katalogu.
 | Platforma | Referenční engine | Referenční balík |
 |---|---|---|
 | NVIDIA (DGX Spark, RTX Spark) | [Basalt](/enginy/basalt/) | `Muse-Glimmer-1.5-30B-NVFP4` |
-| AMD gfx1151 (Strix Halo, Gorgon Halo) | [Halogen](/enginy/halogen/) | nepodporuje |
+| AMD gfx1151 (Strix Halo, Gorgon Halo) | [Gufo](/enginy/gufo/) | nepodporuje |
 | Apple Silicon (Mac Studio, MacBook Pro) | [oMLX](/enginy/omlx/) | `Muse-Glimmer-1.5-30B-oQ4e` |
 
 ### Matice podpory
@@ -84,7 +84,7 @@ a forky) nejsou referenční cesta ani zdroj čísel v katalogu.
 | Engine | Platforma | Podpora | Balík | Minimální verze / ověřeno |
 |---|---|---|---|---|
 | [Basalt](/enginy/basalt/) | NVIDIA | ano | `Muse-Glimmer-1.5-30B-NVFP4` | od 0.10.0 |
-| [Halogen](/enginy/halogen/) | AMD gfx1151, nativní Linux | ne | — | nepodporuje |
+| [Gufo](/enginy/gufo/) | AMD gfx1151, Linux + nativní Windows (vývojový cíl) | ne | — | nepodporuje |
 | [oMLX](/enginy/omlx/) | Apple Silicon, macOS 15+ | ano | `Muse-Glimmer-1.5-30B-oQ4e` | od 0.8.8 |
 
 ## Kolik paměti potřebuje Muse Glimmer 1.5 30B
@@ -104,9 +104,15 @@ které ji podporují: Basalt (`Muse-Glimmer-1.5-30B-NVFP4`, soubor
 17,98 GiB) a oMLX (`Muse-Glimmer-1.5-30B-oQ4e`, peak MLX ~23–25 GB).
 Veřejné měření na 64 GB je zatím jen komunitní oMLX session na M5 Max
 40c / 64 GB (0.8.9): **4K 91,6 tok/s**, peak paměti 23,9 GB. Měření
-Basaltu na RTX Sparku 64 GB chybí; Halogen model nepodporuje. Přehled
+Basaltu na RTX Sparku 64 GB chybí; Gufo model nepodporuje. Přehled
 64GB zařízení a cen je na
-[64 GB zařízeních](/zarizeni/64gb/).
+[64 GB zařízeních](/zarizeni/64gb/). Na 64 GB ji podporují
+[Mac Studio 64 GB](/zarizeni/mac-studio-64/),
+[MacBook Pro 16" M5 Max 64 GB](/zarizeni/macbook-pro-64/),
+[RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/) a
+[RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/);
+[GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/) s Gufem
+model nepodporuje.
 
 ## Jak rychle běží Muse Glimmer 1.5 30B
 
@@ -151,7 +157,7 @@ Basaltu na RTX Sparku 64 GB chybí; Halogen model nepodporuje. Přehled
 - **Dlouhý kontext na Macu:** ano, ale s poklesem na ~53 tok/s při 64k
   a nižším prefilmem (~0,8–1,4 tis. tok/s podle verze).
 - **Próza na DGX Spark:** spíš ne, ~33 tok/s je pod MoE modely (starší 0.10.0).
-- **AMD gfx1151 (Strix Halo):** ne, Halogen model nepodporuje.
+- **AMD gfx1151 (Strix Halo):** ne, Gufo model nepodporuje.
 - **Maximální kvalita:** ne, tam je Qwen3.8 Flash Next.
 
 ## Kudy dál
@@ -164,6 +170,7 @@ Basaltu na RTX Sparku 64 GB chybí; Halogen model nepodporuje. Přehled
 - [DGX Spark](/zarizeni/dgx-spark/) a [Mac Studio](/zarizeni/mac-studio/) —
   zařízení pro tento model.
 - [64 GB zařízení](/zarizeni/64gb/) — které stroje mají 64 GB a co na nich běží.
+- [Mac Studio 64 GB](/zarizeni/mac-studio-64/), [MacBook Pro 16" M5 Max 64 GB](/zarizeni/macbook-pro-64/), [RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/) a [RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/) — 64GB stroje s Basaltem nebo oMLX; [GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/) s Gufem model nepodporuje.
 - [Metodika](/o-webu/metodika/) — proč neodhadujeme.
 
 ## Zdroje

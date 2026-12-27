@@ -14,7 +14,12 @@ Qwen3.8 Flash Next (legacy) a Mistral 5 Nano. Qwen3.8 Flash Next má
 přes 100 GB vah a k tomu potřebuje místo na [KV cache](/slovnik/pamet/kv-cache/).
 **64 GB** je tier pro pět menších modelů katalogu (Qwen4-35B-A3B,
 Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B a Inkling 2 Mini) —
-viz [64 GB zařízení](/zarizeni/64gb/). Menší zařízení než 64 GB do
+viz [64 GB zařízení](/zarizeni/64gb/) —
+[Mac Studio 64 GB](/zarizeni/mac-studio-64/),
+[MacBook Pro 64 GB](/zarizeni/macbook-pro-64/),
+[RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/),
+[RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/) a
+[GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/). Menší zařízení než 64 GB do
 katalogu nebereme.
 
 ## Rychlá odpověď
@@ -47,7 +52,7 @@ model „vejde“.
 ## Co se do 128 GB vejde
 
 - **Qwen3.8 Flash Next (legacy)** v referenčním balíku platformy (Basalt
-  NVFP4-DQ6_K, Halogen v2, oMLX oQ4e-mtp) — ano, vejde se.
+  NVFP4-DQ6_K, Gufo GGUF `UD-Q4_K_XL` + DFlash2, oMLX oQ4e-mtp) - ano, vejde se.
 - **Mistral 5 Nano** v referenčním balíku platformy (Basalt MXFP4,
   oMLX oQ4e-mtp) — ano, ~55–60 GB vah.
 - **Menší modely** katalogu na 64 i 128 GB pro specializované úlohy —
@@ -102,7 +107,7 @@ ne doporučený provoz.
 
 | Zařízení | Od | Pro koho |
 |---|---|---|
-| [Strix Halo](/zarizeni/strix-halo/) | 119 990 Kč | nejnižší cena 128 GB, nativní Linux, Halogen |
+| [Strix Halo](/zarizeni/strix-halo/) | 119 990 Kč | nejnižší cena 128 GB, Gufo (Linux; nativní Windows vývojový cíl) |
 | [RTX Spark notebook](/zarizeni/rtx-spark-notebook/) | 144 989 Kč | mobilita, Windows, CUDA |
 | [DGX Spark](/zarizeni/dgx-spark/) | 179 990 Kč | CUDA, Linux, Basalt, tým |
 | [Mac Studio](/zarizeni/mac-studio/) | 147 990 Kč | oMLX, tiché studio, Apple |
@@ -195,9 +200,9 @@ Pro dokumentový RAG proto platí:
    další box.
 2. **Jaký kontext potřebujete?** 32k, 128k, nebo 262k? Maximum není
    denní provoz.
-3. **Jakou kvantizaci unesete?** NVFP4 (Basalt), Halogen v2/ht43,
+3. **Jakou kvantizaci unesete?** NVFP4 (Basalt), Gufo GGUF `UD-Q4_K_XL` + DFlash2,
    nebo oQ4e-mtp?
-4. **Jaký software potřebujete?** CUDA/Basalt, Halogen (nativní Linux),
+4. **Jaký software potřebujete?** CUDA/Basalt, Gufo (Linux; nativní Windows vývojový cíl),
    oMLX (macOS), nebo Windows?
 5. **Kdo to bude spravovat?** Bez správce se box za půl roku rozpadne.
 
@@ -226,7 +231,7 @@ Nedává smysl, když:
 | Zařízení | Paměť | Software | Kdy |
 |---|---|---|---|
 | DGX Spark | 128 GB, 273 GB/s | CUDA, DGX OS, Basalt | tým, ověřené běhy |
-| Strix Halo | 128 GB, 256 GB/s | Halogen, nativní Linux | nejnižší cena |
+| Strix Halo | 128 GB, 256 GB/s | Gufo, Linux (Windows vývojový cíl) | nejnižší cena |
 | RTX Spark | 128 GB, 300 GB/s | CUDA, Windows Arm64, Basalt | mobilita |
 | Mac Studio | 128 GB, 614 GB/s | oMLX, macOS 15+ | ticho, Apple |
 
@@ -251,6 +256,7 @@ v rámci platformy.
 ## Kudy dál
 
 - [Modely katalogu](/modely/) — všech sedm modelů a co potřebují.
+- [64 GB zařízení](/zarizeni/64gb/) — menší tier pro pět menších modelů: [Mac Studio 64 GB](/zarizeni/mac-studio-64/), [MacBook Pro 64 GB](/zarizeni/macbook-pro-64/), [RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/), [RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/) a [GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/).
 - [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — kolik potřebuje.
 - [Srovnání zařízení](/zarizeni/srovnani/) — všechny stroje vedle sebe.
 - [KV cache](/slovnik/pamet/kv-cache/) — co bere kontext.
@@ -262,7 +268,7 @@ v rámci platformy.
 
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
 - [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt)
-- [Halogen — GitHub (peonist-ai/halogen-flash-server)](https://github.com/peonist-ai/halogen-flash-server)
+- [Gufo — GitHub (gufo-org/gufo)](https://github.com/gufo-org/gufo)
 - [oMLX — GitHub (jundot/omlx)](https://github.com/jundot/omlx)
 - [NVIDIA — DGX Spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/)
 - [AMD — Ryzen AI Max+ 395](https://www.amd.com/en/products/processors/laptop/ryzen/ai-max-300-series/amd-ryzen-ai-max-plus-395.html)

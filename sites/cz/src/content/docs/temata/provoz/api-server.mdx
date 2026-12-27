@@ -18,21 +18,21 @@ pro každého v síti.
 - **Autentizace je povinná**, i v lokální síti.
 - **TLS** řeší odposlech; bez něj neposílejte citlivá data.
 - **Rate limit a health check** jsou součást provozu, ne bonus.
-- **Server dodává referenční engine platformy:** Basalt, Halogen, nebo
+- **Server dodává referenční engine platformy:** Basalt, Gufo, nebo
   oMLX — ne komunitní forky a staré enginy.
 
 ## Architektura
 
 | Vrstva | Co dělá | Příklad |
 |---|---|---|
-| **Model server** | inference a OpenAI API | [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) |
+| **Model server** | inference a OpenAI API | [Basalt](/enginy/basalt/), [Gufo](/enginy/gufo/), [oMLX](/enginy/omlx/) |
 | **Reverzní proxy** | TLS, auth, limit | Caddy, Nginx |
 | **Aplikace** | chat, RAG, agent | interní nástroj |
 | **Monitoring** | metriky a logy | Prometheus, logy |
 
 Model server poslouchejte na `localhost` nebo interní síti, ne na
-veřejné IP. Výchozí endpointy jsou u každého enginu jiné: Halogen
-poslouchá na `:8731`, oMLX na `:8000`, Basalt podle konfigurace
+veřejné IP. Výchozí endpointy jsou u každého enginu jiné: Gufo
+poslouchá na `:8080` (OpenAI i Anthropic kompatibilní, bez výchozí autentizace), oMLX na `:8000`, Basalt podle konfigurace
 `basalt serve` v příslušném návodu. Vždy je ověřte v
 [dokumentaci enginu](/navody/) a v konfiguraci.
 
@@ -77,7 +77,7 @@ Logy musí mít retenci a přístupová práva.
 
 ## Příklad: interní endpoint
 
-Model běží lokálně (např. Halogen na `:8731`, oMLX na `:8000`, Basalt
+Model běží lokálně (např. Gufo na `:8080`, oMLX na `:8000`, Basalt
 na svém portu podle konfigurace). Proxy na `ai.firma.local` řeší TLS
 a přihlášení. Klient dostane API klíč s limitem. Požadavky jdou na
 OpenAI-kompatibilní endpoint `/v1/chat/completions`. Port model serveru
@@ -86,7 +86,7 @@ a logy.
 
 ## Jak vypadá požadavek
 
-Klient posílá OpenAI-kompatibilní JSON (Basalt, Halogen i oMLX mají
+Klient posílá OpenAI-kompatibilní JSON (Basalt, Gufo i oMLX mají
 OpenAI-kompatibilní API). `"model"` níže je ukázkové ID Qwen3.8 Flash
 Next (legacy); katalog má sedm modelů, použijte ID z `/v1/models`
 ([přehled](/modely/)):
@@ -111,7 +111,7 @@ a jednodušší logování.
 
 Kapacita se počítá z agregátu, ne z počtu lidí. Ilustrativní
 **výpočet** při ~113 tok/s agregátu (historické měření 4 streamů kódu,
-Halogen 0.20.6 na Strix Halo; aktuální 0.24.2 zatím bez měření) a
+Gufo 0.45.0 na Strix Halo: 8 uživatelů 181,5 tok/s celkem na Flash Next; nezávislé ověření chybí)
 průměrné odpovědi 400 tokenů:
 
 ```
@@ -168,14 +168,14 @@ kapitola (autentizace, TLS, proxy).
 - [Monitoring](/temata/provoz/monitoring/) — metriky.
 - [Aktualizace](/temata/provoz/aktualizace/) — verze.
 - [Bezpečnost provozu](/temata/provoz/bezpecnost-provozu/) — obrana.
-- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
+- [Basalt](/enginy/basalt/), [Gufo](/enginy/gufo/), [oMLX](/enginy/omlx/) — referenční enginy.
 - [Lokální AI pro firmy](/temata/lokalni-ai-pro-firmy/) — provoz.
 - [Modely katalogu](/modely/) — všech sedm modelů a co který zvládne.
 
 ## Zdroje
 
 - [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt)
-- [Halogen — konfigurace a API](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/configuration.md)
+- [Gufo — konfigurace a API](https://github.com/gufo-org/gufo/blob/main/docs/configuration.md)
 - [oMLX — GitHub (jundot/omlx)](https://github.com/jundot/omlx)
 - [Caddy — dokumentace](https://caddyserver.com/docs/)
 - [Nginx — dokumentace](https://nginx.org/en/docs/)

@@ -24,14 +24,19 @@ a grafika k němu přistupuje přímo. Proto stačí 64 nebo 128 GB a nemusíte
 ## Kde ji potkáte
 
 - **DGX Spark** — 128 GB unified, GB10 Grace Blackwell.
-- **RTX Spark mini a notebook** — 64 nebo 128 GB unified, Blackwell.
-- **Strix Halo** — 64, 128 nebo 192 GB unified, Radeon 8060S.
-- **Apple Silicon** — Mac Studio a MacBook Pro (v katalogu) se 64 nebo 128 GB unified paměti.
+- **RTX Spark mini a notebook** — 64 nebo 128 GB unified, Blackwell;
+  64GB varianty jsou [RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/) a
+  [RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/).
+- **Strix Halo** — 64, 128 nebo 192 GB unified, Radeon 8060S; 64GB varianta je
+  [GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/).
+- **Apple Silicon** — Mac Studio a MacBook Pro (v katalogu) se 64 nebo 128 GB unified paměti;
+  64GB varianty jsou [Mac Studio 64 GB](/zarizeni/mac-studio-64/) a
+  [MacBook Pro 16" 64 GB](/zarizeni/macbook-pro-64/).
 
 ## Kde je limit
 
 - **Není to VRAM.** Grafika vidí jen část poolu, kterou jí povolí BIOS,
-  UMA carve-out a nastavení jádra (u Halogenu se carve-out drží na minimu,
+  UMA carve-out a nastavení jádra (u Gufa na Linuxu se carve-out drží na minimu, na Windows Variable Graphics Memory na maximum,
   viz [GTT](/slovnik/pamet/gtt/)). Zbytek drží systém.
 - **Propustnost je nižší** než u dedikované grafické paměti. Proto
   unified memory boxy nedosahují rychlostí velkých GPU.
@@ -49,7 +54,7 @@ to, co do katalogu nezařazujeme.
 ## Kudy dál
 
 - [128 GB unified memory](/temata/128gb-unified-memory/) — proč je to minimum pro větší modely.
-- [64 GB zařízení](/zarizeni/64gb/) — co běží na menším tieru.
+- [64 GB zařízení](/zarizeni/64gb/) — co běží na menším tieru: [Mac Studio 64 GB](/zarizeni/mac-studio-64/), [MacBook Pro 64 GB](/zarizeni/macbook-pro-64/), [RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/), [RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/) a [GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/).
 - [Modely katalogu](/modely/) — přehled všech sedmi modelů a kolik potřebují paměti.
 - [Co je propustnost paměti](/slovnik/vykon/propustnost-pameti/) — jak rychle se čte.
 - [Co je KV cache](/slovnik/pamet/kv-cache/) — co ještě paměť zabírá.

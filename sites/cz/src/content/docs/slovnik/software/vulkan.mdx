@@ -16,7 +16,7 @@ bez CUDA a bez ROCm.
 
 - **Starší nebo neznámé GPU** — CUDA nemá, Vulkan často ano.
 - **Komunitní běhy na Strix Halo s Windows** — jen mimo referenční
-  cestu; referenční Halogen je nativní Linux.
+  cestu; referenční Gufo běží na Linuxu (a na Windows jako vývojový cíl).
 - **Ověření, že hardware vůbec běží** — než začnete řešit ROCm.
 
 ## Jak se liší od CUDA a ROCm
@@ -24,7 +24,7 @@ bez CUDA a bez ROCm.
 - **[CUDA](/slovnik/software/cuda/)** — nejvyspělejší, ale jen NVIDIA;
   referenční Basalt na ní stojí.
 - **[ROCm](/slovnik/software/rocm/)** — AMD, hlavně Linux; na něm
-  stojí referenční Halogen.
+  stojí referenční Gufo.
 - **Metal / MLX** — Apple Silicon; na něm stojí referenční
   [oMLX](/enginy/omlx/).
 - **Vulkan** — nejnižší společný jmenovatel; funguje skoro všude,
@@ -37,18 +37,18 @@ Není to referenční engine ani balík katalogu.
 ## Kde je limit
 
 - **Výkon** — bez optimalizací pro konkrétní čip.
-- **Kvantizace** — jen to, co umí llama.cpp (GGUF); ne NVFP4-DQ6_K,
-  Halogen `.hgn` ani oQ4e-mtp.
+- **Kvantizace** — jen to, co umí llama.cpp (GGUF Q4_K_M apod.); ne
+  referenční balíky: NVFP4-DQ6_K (Basalt), GGUF UD-Q4_K_XL (Gufo) ani oQ4e-mtp (oMLX).
 - **[Prefill](/slovnik/vykon/prefill/)** bývá slabší než na CUDA.
 
-Pro referenční provoz na Strix Halo je potřeba **nativní Linux a
-Halogen**.
+Pro referenční provoz na Strix Halo je potřeba **Linux (nebo nativní
+Windows build jako vývojový cíl) a Gufo**.
 
 ## Kudy dál
 
 - [Co je llama.cpp](/slovnik/software/llamacpp/) — engine, který Vulkan používá.
 - [Co je ROCm](/slovnik/software/rocm/) — varianta pro Linux.
-- [Halogen](/enginy/halogen/) — referenční engine pro AMD gfx1151.
+- [Gufo](/enginy/gufo/) — referenční engine pro AMD gfx1151.
 - [Návod pro Strix Halo](/navody/strix-halo/) — první spuštění.
 - [Slovník](/slovnik/) — všechny pojmy na jednom místě.
 
@@ -56,4 +56,4 @@ Halogen**.
 
 - [Vulkan — Khronos](https://www.vulkan.org/)
 - [llama.cpp — build](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md)
-- [Halogen — GitHub (peonist-ai/halogen-flash-server)](https://github.com/peonist-ai/halogen-flash-server)
+- [Gufo — GitHub (gufo-org/gufo)](https://github.com/gufo-org/gufo)

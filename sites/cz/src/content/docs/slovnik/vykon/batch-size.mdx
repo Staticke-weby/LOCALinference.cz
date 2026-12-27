@@ -44,7 +44,7 @@ je na KV cache. Na 64 GB stačí menší modely (např. Qwen4-35B-A3B
 v NVFP4 ~20 GB), takže jim zbyde víc místa. Čím větší batch,
 tím víc cache. Proto se **u referenčních enginů** nastavují KV
 pool/slots a limity souběžnosti v jejich konfiguraci (Basalt: KV cache
-a `--kv int8`, Halogen: KV pool/slots, oMLX: nastavení paměti).
+a `--kv int8`, Gufo: KV pool/slots, oMLX: nastavení paměti).
 Ve starším vLLM to jsou `max-num-seqs`, `max-num-batched-tokens`
 a `gpu-memory-utilization`; vLLM není referenční engine webu.
 
@@ -70,11 +70,11 @@ Hodnoty závisí na kontextu a kvantizaci.
 - [Souběžnost](/slovnik/vykon/soubeznost/) — kolik lidí.
 - [PagedAttention](/slovnik/pamet/paged-attention/) — paměť.
 - [KV cache](/slovnik/pamet/kv-cache/) — limit.
-- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
+- [Basalt](/enginy/basalt/), [Gufo](/enginy/gufo/), [oMLX](/enginy/omlx/) — referenční enginy.
 - [Kolik uživatelů zvládne box](/vyber/kolik-uzivatelu/) — praxe.
 
 ## Zdroje
 
-- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy
+- [Basalt](/enginy/basalt/), [Gufo](/enginy/gufo/), [oMLX](/enginy/omlx/) — referenční enginy
 - [Qwen4-35B-A3B — model card](https://huggingface.co/Qwen/Qwen4-35B-A3B)
 - [Qwen3.8 Flash Next — model card (legacy)](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)

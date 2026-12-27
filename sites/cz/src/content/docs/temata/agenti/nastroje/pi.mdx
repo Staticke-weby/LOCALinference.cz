@@ -1,6 +1,6 @@
 ---
 title: "pi: minimální agent do terminálu s lokálním modelem"
-description: "pi je malý coding agent pro terminál. Připojíte ho k referenčnímu enginu platformy (Basalt, Halogen, oMLX) přes OpenAI endpoint. Instalace, config a limity."
+description: "pi je malý coding agent pro terminál. Připojíte ho k referenčnímu enginu platformy (Basalt, Gufo, oMLX) přes OpenAI endpoint. Instalace, config a limity."
 last_verified: 2026-12-26
 sidebar:
   hidden: true
@@ -14,7 +14,7 @@ snadno připojí k lokálnímu modelu a snadno se rozšíří.
 
 - **MIT, terminál, macOS/Linux/Windows.** Node 22.19+.
 - **Lokální model:** referenční engine platformy ([Basalt](/enginy/basalt/),
-  [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/)) přes `models.json`;
+  [Gufo](/enginy/gufo/), [oMLX](/enginy/omlx/)) přes `models.json`;
   v dokumentaci najdete i starší llama.cpp router, Ollamu nebo vLLM.
 - **Silná stránka:** jednoduchost a rozšiřitelnost.
 - **Slabina:** žádné GUI, žádná týmová správa, schvalování záleží
@@ -48,7 +48,7 @@ můžete použít kterýkoli podporovaný model ([přehled](/modely/)).
 ```
 
 Podle platformy zadejte endpoint referenčního enginu: **Basalt** podle
-konfigurace `basalt serve`, **Halogen** na `http://127.0.0.1:8731/v1`
+konfigurace `basalt serve`, **Gufo** na `http://127.0.0.1:8080/v1` (bez výchozí autentizace)
 (API klíč), **oMLX** na `http://127.0.0.1:8000/v1`.
 
 Starší enginy (llama.cpp router s `--jinja` a GGUF, Ollama na `:11434`,
@@ -131,7 +131,7 @@ Do promptu nedávejte tokeny a klíče.
   workspace.
 - [MausBot](/temata/agenti/nastroje/mausbot/) — desktop s kartami.
 - [OpenClaw](/temata/agenti/nastroje/openclaw/) — gateway.
-- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
+- [Basalt](/enginy/basalt/), [Gufo](/enginy/gufo/), [oMLX](/enginy/omlx/) — referenční enginy.
 - [Function calling](/slovnik/software/function-calling/) — nástroje.
 - [Modely katalogu](/modely/) — všech sedm modelů a co který zvládne.
 

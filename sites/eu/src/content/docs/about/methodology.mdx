@@ -10,16 +10,16 @@ rules behind every number.
 ## Three reference engines
 
 Every platform has **one reference engine**: **Basalt** for NVIDIA
-(DGX Spark, RTX Spark), **Halogen** for AMD gfx1151 (Strix Halo,
+(DGX Spark, RTX Spark), **Gufo** for AMD gfx1151 (Strix Halo,
 Gorgon Halo) and **oMLX** for Apple Silicon (Mac Studio, MacBook Pro).
 Numbers in the catalogue come only from the reference engine of the
 device, with its version, model version, pack and settings. The
 catalogue is multi-model: seven models in total. On Basalt and oMLX,
 five smaller models fit 64 GB and two models need 128 GB (legacy
-Qwen3.8 Flash Next and Mistral 5 Nano); Halogen on AMD gfx1151 supports
-only Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B and Qwen3.8-27B, of
-which Qwen4-35B-A3B and Qwen3.8-27B fit 64 GB. Image, video and 3D
-generation uses ComfyUI and diffusion models, not Halogen.
+Qwen3.8 Flash Next and Mistral 5 Nano); Gufo on AMD gfx1151 supports
+only Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini, of
+which Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini fit 64 GB. Image, video and 3D
+generation uses ComfyUI and diffusion models, not Gufo.
 
 Other engines (vLLM, llama.cpp, Ollama, LM Studio, SGLang, TensorFold,
 forks) are not a recommendation for catalogue devices and their numbers
@@ -27,7 +27,7 @@ are not in the catalogue. They can appear only as an explanation of
 what is different or why the reference route was chosen.
 
 Each platform uses its own weight format and quantization — Basalt
-`NVFP4-DQ6_K`, Halogen `.hgn` v2, oMLX MLX `oQ4e-mtp`. Comparing them
+`NVFP4-DQ6_K`, Gufo GGUF `UD-Q4_K_XL` + DFlash2, oMLX MLX `oQ4e-mtp`. Comparing them
 is therefore “what the device gives with its recommended engine”, not a
 laboratory comparison of the same software on different hardware.
 
@@ -84,7 +84,7 @@ different quantization).
 ## Where next
 
 - [How we write](/about/how-we-write/) — editorial rules.
-- [Engines](/engines/) — Basalt, Halogen and oMLX.
+- [Engines](/engines/) — Basalt, Gufo and oMLX.
 - [What we do not know](/sources/what-we-dont-know/) — gaps.
 - [Measurements](/sources/measurements/) — the data.
 
@@ -94,5 +94,5 @@ different quantization).
 - [Sources](/sources/sources/) — the registry and monitoring
 - [What we do not know](/sources/what-we-dont-know/) — open gaps
 - [Basalt — community runs](https://github.com/jesdga95/basalt/tree/main/docs/community/runs)
-- [Halogen — performance](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
+- [Gufo — performance](https://gufo.blog/benchmarks)
 - [oMLX — benchmarks](https://omlx.ai/benchmarks/performance)

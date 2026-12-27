@@ -45,8 +45,8 @@ for an agent; it is a layer underneath it.
 
 ## What you need
 
-- **Model:** a catalogue model with tool calling. Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B and Qwen3.8-27B are supported by all three reference engines; the other four by Basalt and oMLX only. On Basalt and oMLX five smaller models fit 64 GB (on the 64 GB Halogen machine only Qwen4-35B-A3B and Qwen3.8-27B); legacy Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB. See [models](/models/).
-- **Engine:** the reference engine for your platform — Basalt, Halogen or oMLX — with tool support.
+- **Model:** a catalogue model with tool calling. Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini are supported by all three reference engines; the other three by Basalt and oMLX only. On Basalt and oMLX five smaller models fit 64 GB (on the 64 GB Gufo machine, [GMKtec EVO-X2](/devices/strix-halo-64/), Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini); legacy Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB. See [models](/models/) and the [64 GB devices](/devices/64gb/): the [Mac Studio 64 GB](/devices/mac-studio-64/), [MacBook Pro 64 GB](/devices/macbook-pro-64/), [RTX Spark mini 64 GB](/devices/rtx-spark-mini-64/), [RTX Spark notebook 64 GB](/devices/rtx-spark-notebook-64/) and [GMKtec EVO-X2 64 GB](/devices/strix-halo-64/).
+- **Engine:** the reference engine for your platform — Basalt, Gufo or oMLX — with tool support.
 - **Tools:** files, git, databases, email, APIs.
 - **Permissions:** what the agent may and may not do.
 - **Control:** logs, confirmations, a kill switch.
@@ -138,7 +138,7 @@ behaviour, licensing and limits.
 
 | Tool | Layer | Licence | What it is |
 |---|---|---|---|
-| [pi](/topics/agents/tools/pi/) | terminal | MIT | minimalist harness; any OpenAI-compatible endpoint (Basalt, Halogen, oMLX) via `models.json` |
+| [pi](/topics/agents/tools/pi/) | terminal | MIT | minimalist harness; any OpenAI-compatible endpoint (Basalt, Gufo, oMLX) via `models.json` |
 | [omp](/topics/agents/tools/omp/) | terminal | MIT | fork of pi with a Rust core; LSP, debugger, subagents; local OpenAI-compatible endpoints |
 | [OpenCode](/topics/agents/tools/opencode-and-openchamber/) | terminal | MIT | open-source terminal coding agent with local endpoints |
 | [OpenChamber](/topics/agents/tools/opencode-and-openchamber/) | desktop | MIT | workspace over OpenCode; multi-run, worktrees, diff review |
@@ -153,7 +153,7 @@ A **harness** is the program that drives the loop; the model only
 decides. [Where to run agents](/topics/agents/where-to-run-agents/)
 explains the layers and what each one is good for. The local model
 server is the reference engine for the platform:
-[Basalt](/engines/basalt/), [Halogen](/engines/halogen/) or
+[Basalt](/engines/basalt/), [Gufo](/engines/gufo/) or
 [oMLX](/engines/omlx/). Other engines (vLLM, llama.cpp, Ollama,
 LM Studio, SGLang) are not the reference route on this site.
 
@@ -217,7 +217,7 @@ one link and compute on the home box. It works with Basalt.
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
 - [OWASP — LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 - [Basalt — documentation](https://github.com/jesdga95/basalt/tree/main/docs)
-- [Halogen — documentation](https://github.com/peonist-ai/halogen-flash-server)
+- [Gufo — documentation](https://github.com/gufo-org/gufo)
 - [oMLX — repository](https://github.com/jundot/omlx)
 - [MausBot](https://mausbot.com/) — 11 November 2026
 - [MausBot — the AI agent that controls your computer](https://mausbot.com/blog/ai-agent-that-controls-your-computer) — 11 November 2026

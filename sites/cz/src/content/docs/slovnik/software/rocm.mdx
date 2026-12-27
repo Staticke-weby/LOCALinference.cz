@@ -1,7 +1,7 @@
 ---
-title: "ROCm: co to je a proč je na Strix Halo základ referenčního Halogenu"
-description: "ROCm je AMD platforma pro výpočty na GPU. Vysvětlíme, co zvládne na Strix Halo 128 GB, kde narazí a proč je referenční engine Halogen jen nativní Linux."
-last_verified: 2026-12-26
+title: "ROCm: co to je a proč je na Strix Halo základ referenčního Gufa"
+description: "ROCm je AMD platforma pro výpočty na GPU. Vysvětlíme, co zvládne na Strix Halo 128 GB, kde narazí a jak na něm běží referenční engine Gufo 0.45.0."
+last_verified: 2026-12-27
 sidebar:
   label: ROCm
   order: 2
@@ -15,36 +15,39 @@ o kompromisu.
 ## K čemu to je
 
 Na Strix Halo (Ryzen AI Max+ 395) je referenční engine
-[Halogen](/enginy/halogen/) 0.24.2, který běží na **nativním Linuxu**
-nad ROCm a gfx1151. ROCm zprostředkuje výpočet na integrovaném
+[Gufo](/enginy/gufo/) 0.45.0, který běží na **Linuxu** nad ROCm/HIP
+a gfx1151. Gufo má i nativní Windows x86-64 build (vývojový cíl), ale
+Linux je plně testovaná cesta. ROCm zprostředkuje výpočet na integrovaném
 Radeonu 8060S, který sdílí paměť s procesorem.
 
-V praxi to funguje: Halogen 0.24.2 obsluhuje balíky podle modelu —
-Qwen3.8 Flash Next (legacy) výchozí checkpoint v2, Qwen4-35B-A3B
-`ht4`/`ht5` a Qwen3.8-27B `ht4`. Čísla výkonu jsou vázaná na verzi
-enginu: výrobcem publikované hodnoty ~100 tok/s kód / ~70 tok/s próza
-a prefill 1 983 / 1 876 / 1 796 tok/s @8k/32k/131k platí pro starší
-**0.20.7**, ne pro 0.24.2 — aktuální verze čeká na přeměření. Rozdíl
-proti CUDA je jinde než v decode — **prefill je slabší**, takže dlouhý
-dokument se načítá déle.
+V praxi to funguje: Gufo 0.45.0 servíruje modely v referenčních balících
+GGUF `UD-Q4_K_XL` s DFlash2 drafterem — Qwen3.8 Flash Next (legacy),
+Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini. Čísla výkonu jsou vázaná na
+verzi enginu: benchmark 0.45.0 (24. 12. 2026) dává na Strix Halu 128 GB
+decode 51,4 tok/s na mixu @4K pro Qwen3.8 Flash Next (DFlash2), prefill
+AR 1 683 / 1 742 tok/s @8K / @131K a 96,6 tok/s pro Qwen4-35B-A3B.
+Rozdíl proti CUDA je jinde než v decode — **prefill je slabší**, takže
+dlouhý dokument se načítá déle.
 
 ## Kde ROCm narazí
 
-- **Linux první.** Halogen je jen nativní Linux — ne Windows, ne WSL2.
-  Na Windows existují jen komunitní cesty (llama.cpp/ROCm, Lemonade),
-  které nejsou referenční a jejich čísla se do katalogu nepřenášejí.
+- **Linux je plně testovaný, Windows je vývojový cíl.** Gufo na Windows
+  x86-64 existuje jako release ZIP, ale nemá měření katalogu; WSL2 není
+  referenční cesta. Komunitní cesty (llama.cpp/ROCm, Lemonade) nejsou
+  referenční a jejich čísla se do katalogu nepřenášejí.
 - **Méně hotových receptů.** Kde pro CUDA existuje oficiální návod,
   pro ROCm se často skládá z diskusí a komunitních měření.
-- **Kvantizace.** NVFP4 je záležitost NVIDIA; Halogen používá vlastní
-  `.hgn` balíky (v2, `ht43` opt-in).
+- **Kvantizace.** NVFP4 je záležitost NVIDIA; Gufo používá GGUF
+`UD-Q4_K_XL` (Q4) s DFlash2, ne vlastní proprietární formát.
 - **Aktualizace.** Nová verze ovladače může změnit chování. Počítejte
-  s tím, že se občas něco rozbije.
+  s tím, že se občas něco rozbije; Gufo na Linuxu potřebuje kernel
+  6.18.4+, firmware 20260110+, GTT a `memlock unlimited`.
 
 ## Kdy ROCm dává smysl
 
 - Chcete **velkou unified paměť za rozumnou cenu** a CUDA nepotřebujete.
-- Umíte provozovat **nativní Linux** s Halogenem.
-- Provozujete jeden model pro 1–4 lidi, ne produkční cluster.
+- Umíte provozovat **Linux** s Gufem (nebo s výhradou nativní Windows).
+- Provozujete jeden model pro 1–4 lidi (8 souběžných zvládne Gufo na Qwen4 ~364 tok/s celkem), ne produkční cluster.
 
 Když potřebujete jistotu, že ráno nastoupí kolega a všechno funguje bez
 zásahu, je CUDA bezpečnější volba. Nejde o výkon, jde o to, kolik času
@@ -53,13 +56,14 @@ strávíte laděním.
 ## Kudy dál
 
 - [Co je CUDA](/slovnik/software/cuda/) — varianta od NVIDIA.
-- [Halogen](/enginy/halogen/) — referenční engine pro gfx1151.
+- [Gufo](/enginy/gufo/) — referenční engine pro gfx1151.
 - [Strix Halo](/zarizeni/strix-halo/) — zařízení a jeho limity.
-- [Co je WSL2](/slovnik/software/wsl2/) — proč Halogen ve WSL2 neběží.
+- [Co je WSL2](/slovnik/software/wsl2/) — proč referenční cesta není WSL2.
 - [Slovník](/slovnik/) — všechny pojmy na jednom místě.
 
 ## Zdroje
 
 - [AMD — ROCm documentation](https://rocm.docs.amd.com/)
-- [Halogen — GitHub (peonist-ai/halogen-flash-server)](https://github.com/peonist-ai/halogen-flash-server)
+- [Gufo — GitHub (gufo-org/gufo)](https://github.com/gufo-org/gufo)
+- [Gufo — příprava hostitele na Linuxu](https://github.com/gufo-org/gufo/blob/main/docs/install/host.md)
 - [AMD — Ryzen AI Max+ 395](https://www.amd.com/en/products/processors/laptop/ryzen/ai-max-300-series/amd-ryzen-ai-max-plus-395.html)

@@ -5,6 +5,10 @@ import rehypeExternalLinks from 'rehype-external-links';
 
 export default defineConfig({
   site: 'https://www.localinference.eu',
+  redirects: {
+    '/engines/halogen/': '/engines/gufo/',
+    '/dictionary/software/halogen/': '/dictionary/software/gufo/',
+  },
   markdown: {
     rehypePlugins: [
       [rehypeExternalLinks, { target: '_blank', rel: ['noopener', 'noreferrer'] }],
@@ -14,7 +18,7 @@ export default defineConfig({
     starlight({
       title: 'LOCALinference',
       description:
-        'Local AI on turnkey 64GB and 128GB+ devices. Three reference engines (Basalt, Halogen, oMLX), models, what runs, how fast and what it costs.',
+        'Local AI on turnkey 64GB and 128GB+ devices. Three reference engines (Basalt, Gufo, oMLX), models, what runs, how fast and what it costs.',
       favicon: '/favicon.svg',
       defaultLocale: 'root',
       locales: {
@@ -104,6 +108,11 @@ export default defineConfig({
             { label: 'RTX Spark notebook', link: '/devices/rtx-spark-notebook/' },
             { label: 'Mac Studio', link: '/devices/mac-studio/' },
             { label: 'MacBook Pro', link: '/devices/macbook-pro/' },
+            { label: 'Mac Studio 64 GB', link: '/devices/mac-studio-64/' },
+            { label: 'MacBook Pro 64 GB', link: '/devices/macbook-pro-64/' },
+            { label: 'RTX Spark mini 64 GB', link: '/devices/rtx-spark-mini-64/' },
+            { label: 'RTX Spark notebook 64 GB', link: '/devices/rtx-spark-notebook-64/' },
+            { label: 'GMKtec EVO-X2 64 GB', link: '/devices/strix-halo-64/' },
             { label: 'OEM configurations', link: '/devices/configurations/' },
           ],
         },
@@ -112,7 +121,7 @@ export default defineConfig({
           items: [
             { label: 'Overview', link: '/engines/' },
             { label: 'Basalt (NVIDIA)', link: '/engines/basalt/' },
-            { label: 'Halogen (AMD)', link: '/engines/halogen/' },
+            { label: 'Gufo (AMD)', link: '/engines/gufo/' },
             { label: 'oMLX (Mac)', link: '/engines/omlx/' },
           ],
         },

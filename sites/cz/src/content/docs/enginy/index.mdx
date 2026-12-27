@@ -1,11 +1,11 @@
 ---
-title: "Tři referenční enginy: Basalt, Halogen a oMLX"
-description: "Jeden referenční inference engine na platformu: Basalt pro NVIDIA, Halogen pro AMD Strix a Gorgon Halo, oMLX pro Apple Silicon. Proč a s jakými balíky."
-last_verified: 2026-12-26
+title: "Tři referenční enginy: Basalt, Gufo a oMLX"
+description: "Jeden referenční inference engine na platformu: Basalt pro NVIDIA, Gufo pro AMD Strix a Gorgon Halo, oMLX pro Apple Silicon. Proč a s jakými balíky."
+last_verified: 2026-12-27
 ---
 
 **Verdikt:** web srovnává zařízení s **jedním referenčním enginem na platformu**:
-**Basalt** na NVIDIA (DGX Spark, RTX Spark), **Halogen** na AMD gfx1151
+**Basalt** na NVIDIA (DGX Spark, RTX Spark), **Gufo** na AMD gfx1151
 (Strix Halo, Gorgon Halo) a **oMLX** na Apple Silicon (Mac Studio, MacBook Pro).
 Čísla v katalogu pocházejí vždy z tohoto enginu a jsou vázaná na jeho verzi,
 verzi modelu a balík. Jiné enginy (Ollama, LM Studio, vLLM, llama.cpp, SGLang,
@@ -20,16 +20,16 @@ TensorFold, forky…) se nedoporučují a jejich čísla v katalogu nejsou.
 | Platforma | Zařízení v katalogu | Referenční engine | Licence | Výchozí balík Qwen3.8 Flash Next |
 |---|---|---|---|---|
 | NVIDIA | DGX Spark, RTX Spark mini, RTX Spark notebook | [Basalt](/enginy/basalt/) | MIT (upstream) | `NVFP4-DQ6_K` + `--kv int8` |
-| AMD gfx1151 | Strix Halo, Gorgon Halo | [Halogen](/enginy/halogen/) | proprietární EULA (zdarma) | v2 `.hgn` checkpoint (4,16 bpw) |
+| AMD gfx1151 | Strix Halo, Gorgon Halo | [Gufo](/enginy/gufo/) | MIT | GGUF `UD-Q4_K_XL` + DFlash2 |
 | Apple Silicon | Mac Studio, MacBook Pro | [oMLX](/enginy/omlx/) | Apache-2.0 | `Qwen3.8-Flash-Next-oQ4e-mtp` |
 
 - **Basalt** je nejširší kurátorovaný seznam modelů mezi třemi enginy; nová
   vydání ale mění výkon modelů i o desítky procent, proto je u každého čísla
   verze enginu.
-- **Halogen** je jen nativní Linux na gfx1151 (žádné Windows ani WSL2);
-  kde model podporuje, je nejrychlejší. Podporuje tři modely katalogu:
-  Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B a Qwen3.8-27B; ostatní
-  čtyři modely katalogu ne (Basalt a oMLX podporují všech sedm).
+- **Gufo** je otevřený engine (MIT) pro AMD gfx1151; běží na Linuxu a nativně
+  na Windows (Windows je vývojový cíl). Z katalogu podporuje Qwen3.8 Flash
+  Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini; Gemma 4,
+  Mistral 5 Nano a Muse Glimmer ne (Basalt a oMLX podporují všech sedm).
 - **oMLX** zvládne modely z MLX ekosystému (mlx-lm/mlx-vlm) a vlastní
   kvantizaci oQ/oQe/oQh; referenční je standardní oQe 4bit (`oQ4e-mtp`),
   protože je v oMLX výchozí a doporučený.
@@ -43,17 +43,17 @@ TensorFold, forky…) se nedoporučují a jejich čísla v katalogu nejsou.
   jednotlivé fixtury zvlášť.
 - Srovnávat lze čísla v rámci jedné platformy a stejné konfigurace; napříč
   platformami je to „doporučená sestava platformy“, ne stejný software na
-  různém železe. Kvantizace se mezi enginy liší (NVFP4, .hgn, MLX oQ4e).
+  různém železe. Kvantizace se mezi enginy liší (NVFP4, GGUF UD-Q4_K_XL, MLX oQ4e).
 
 ## Kudy dál
 
-- [Basalt](/enginy/basalt/) · [Halogen](/enginy/halogen/) · [oMLX](/enginy/omlx/)
+- [Basalt](/enginy/basalt/) · [Gufo](/enginy/gufo/) · [oMLX](/enginy/omlx/)
 - [Modely katalogu](/modely/) — všech sedm modelů a jejich balíky
 - [Zařízení](/zarizeni/srovnani/) · [Návody](/navody/) · [Data](/data/)
 
 ## Zdroje
 
 - [Basalt](https://basaltllm.com/) a [GitHub](https://github.com/jesdga95/basalt)
-- [Halogen](https://github.com/peonist-ai/halogen-flash-server)
+- [Gufo](https://gufo.blog/) a [GitHub](https://github.com/gufo-org/gufo)
 - [oMLX](https://github.com/jundot/omlx) a [oQ kvantizace](https://github.com/jundot/omlx/blob/main/docs/oQ_Quantization.md)
 - [Metodika](/o-webu/metodika/)

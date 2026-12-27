@@ -25,7 +25,7 @@ hand in a browser. The watcher only reports, never edits content.
 - Device prices and availability.
 - Independent measurements.
 - Reference engine releases and changes:
-  [Basalt](/engines/basalt/) releases, [Halogen](/engines/halogen/)
+  [Basalt](/engines/basalt/) releases, [Gufo](/engines/gufo/)
   tags/changelog and [oMLX](/engines/omlx/) releases.
 - **Dropcord** (our own tool): GitHub releases, version, supported
   engines and platforms, and security page.
@@ -41,12 +41,12 @@ documentation, reference engines and independent inference benchmarks.
 
 The [64 GB tier](/devices/64gb/) is covered by community oMLX sessions
 on M5 Max 40c / 64 GB only. Still missing: a public Basalt measurement
-on RTX Spark 64 GB, a Halogen measurement on Strix Halo 64 GB, a separate
-MacBook Pro 64 GB measurement (same M5 Max 40c chip as the Mac Studio
-64 GB) and a Gemma 4 26B A4B session on oMLX 0.8.9. On Basalt and oMLX
-the 64 GB tier fits the five smaller models; on the 64 GB Halogen
-machine only Qwen4-35B-A3B and Qwen3.8-27B fit. Legacy Qwen3.8 Flash
-Next needs 128 GB and Mistral 5 Nano needs 128 GB with no Halogen
+on RTX Spark 64 GB (the [RTX Spark mini 64 GB](/devices/rtx-spark-mini-64/) and [RTX Spark notebook 64 GB](/devices/rtx-spark-notebook-64/)), a Gufo measurement on Strix Halo 64 GB ([GMKtec EVO-X2 64 GB](/devices/strix-halo-64/)), a separate
+MacBook Pro 64 GB measurement ([MacBook Pro 16" M5 Max 64 GB](/devices/macbook-pro-64/), same M5 Max 40c chip as the [Mac Studio
+64 GB](/devices/mac-studio-64/)) and a Gemma 4 26B A4B session on oMLX 0.8.9. On Basalt and oMLX
+the 64 GB tier fits the five smaller models; on the 64 GB Gufo
+machine Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini fit. Legacy Qwen3.8 Flash
+Next needs 128 GB and Mistral 5 Nano needs 128 GB with no Gufo
 support. Details are in [what we do not know](/sources/what-we-dont-know/).
 
 ## How to verify a number
@@ -60,7 +60,7 @@ no source, it is marked as missing, not guessed.
 - [Measurements](/sources/measurements/) — the data table.
 - [What we do not know](/sources/what-we-dont-know/) — open gaps.
 - [Open gaps registry (`data/chybi.yaml`)](https://github.com/Staticke-weby/LOCALinference.cz/blob/main/data/chybi.yaml) — every open and closed gap.
-- [Engines](/engines/) — Basalt, Halogen and oMLX.
+- [Engines](/engines/) — Basalt, Gufo and oMLX.
 - [Methodology](/about/methodology/) — how we read data.
 
 ## Sources
@@ -68,4 +68,4 @@ no source, it is marked as missing, not guessed.
 - [Measurements](/sources/measurements/) — third-party data with conditions
 - [Sources registry (`data/zdroje.yaml`)](https://github.com/Staticke-weby/LOCALinference.cz/blob/main/data/zdroje.yaml)
 - [Open gaps registry (`data/chybi.yaml`)](https://github.com/Staticke-weby/LOCALinference.cz/blob/main/data/chybi.yaml)
-- [Basalt — repository](https://github.com/jesdga95/basalt), [Halogen — performance](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md), [oMLX — benchmarks](https://omlx.ai/benchmarks/performance)
+- [Basalt — repository](https://github.com/jesdga95/basalt), [Gufo — performance](https://gufo.blog/benchmarks), [oMLX — benchmarks](https://omlx.ai/benchmarks/performance)

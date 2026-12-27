@@ -17,7 +17,8 @@ cenu neznáme, je přepočet z USD označený jako **odhad** (kurz ČNB
 22,815 k 15. 12. 2026). Katalog je **multi-modelový (sedm modelů)**: na
 **64 GB** se vejdou menší modely, [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/)
 (legacy) a [Mistral 5 Nano](/modely/mistral-5-nano/) potřebují **128 GB**.
-Přehled všech modelů je v [katalogu modelů](/modely/).
+Přehled všech modelů je v [katalogu modelů](/modely/);
+64GB tier shrnuje stránka [64 GB zařízení](/zarizeni/64gb/).
 
 <TabulkaZarizeni />
 
@@ -33,9 +34,11 @@ Podrobnosti v [Strix Halo OEM](/zarizeni/strix-halo/).
 ## Kolem 120 000 Kč: Strix Halo 128 GB
 
 Nejlevnější cesta k 128 GB. Acemagic A10A a Acer Veriton RA110 stojí
-**119 990 Kč vč. DPH**; V USA cena začíná na 3 449 USD (79 tis. Kč, odhad). Na 128 GB s Halogenem poběží
-Qwen3.8 Flash Next, Qwen4-35B-A3B a Qwen3.8-27B (ostatní modely katalogu Halogen nepodporuje);
-prefill je slabší a referenční Halogen běží jen na nativním Linuxu (ne Windows/WSL2).
+**119 990 Kč vč. DPH**; V USA cena začíná na 3 449 USD (79 tis. Kč, odhad). Na 128 GB s Gufem poběží
+Qwen3.8 Flash Next, Qwen4-35B-A3B a Qwen3.8-27B (ostatní modely katalogu Gufo nepodporuje);
+prefill je slabší a referenční Gufo běží jen na nativním Linuxu (ne Windows/WSL2).
+Levnější 64 GB varianta [GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/)
+zvládne s Gufem Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini.
 
 ## Kolem 145 000–180 000 Kč: RTX Spark notebook 128 GB
 
@@ -44,7 +47,8 @@ a 36 měsíců servisu a je skladem u dodavatele. ASUS ProArt P14
 128GB/1TB je za 147 990 Kč. Surface Laptop Ultra je až za
 168 990–170 990 Kč. V USA je cena
 5 899,99–6 999 USD (135–160 tis. Kč, odhad). Podrobnosti v
-[RTX Spark notebook OEM](/zarizeni/rtx-spark-notebook/).
+[RTX Spark notebook OEM](/zarizeni/rtx-spark-notebook/); 64 GB varianta je
+[RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/).
 
 ## Kolem 180 000–250 000 Kč: DGX Spark 128 GB
 
@@ -61,7 +65,8 @@ Nejchladnější stolní varianta s Windows a CUDA. ASUS ProArt GR1X
 128GB/2TB stojí **194 990 Kč vč. DPH**, MSI EdgeMesa N AI+ je zatím
 v nabídce bez ceny. Drží výkon i po půl hodině zátěže, ale v Česku je
 dražší než DGX Spark — platíte za Windows a stolní formu, ne za víc
-tok/s. Podrobnosti v [RTX Spark mini](/zarizeni/rtx-spark-mini/).
+tok/s. Podrobnosti v [RTX Spark mini](/zarizeni/rtx-spark-mini/);
+64 GB varianta je [RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/).
 
 ## Dražší zařízení nezařazujeme
 
@@ -70,7 +75,12 @@ větší stroje do katalogu nepatří — pro víc uživatelů se škáluje poč
 boxů, ne dražším strojem. 64GB konfigurace zařazujeme jen pro menší
 modely katalogu (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse
 Glimmer 1.5 30B, Inkling 2 Mini); Qwen3.8 Flash Next a Mistral 5 Nano
-potřebují 128 GB. Podrobnosti jsou na stránce [64 GB zařízení](/zarizeni/64gb/).
+potřebují 128 GB. Podrobnosti jsou na stránce [64 GB zařízení](/zarizeni/64gb/):
+[Mac Studio 64 GB](/zarizeni/mac-studio-64/),
+[MacBook Pro 16" M5 Max 64 GB](/zarizeni/macbook-pro-64/),
+[RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/),
+[RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/) a
+[GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/).
 
 ## Minimum pro lokální AI: 64 GB na pět menších, 128 GB na Flash Next a Mistral 5 Nano
 
@@ -78,7 +88,12 @@ potřebují 128 GB. Podrobnosti jsou na stránce [64 GB zařízení](/zarizeni/6
 Na **64 GB** funguje pět menších modelů katalogu (Qwen4-35B-A3B, Qwen3.8-27B,
 Gemma 4 26B A4B, Muse Glimmer 1.5 30B, Inkling 2 Mini) s referenčními balíky
 a rozumným kontextem (měření na 64 GB jsou zatím hlavně oMLX); konfigurace
-pod 64 GB do katalogu nebereme. Větší stroje než 128 GB jsou o
+pod 64 GB do katalogu nebereme. Konkrétní 64GB stroje jsou
+[Mac Studio 64 GB](/zarizeni/mac-studio-64/),
+[MacBook Pro 16" M5 Max 64 GB](/zarizeni/macbook-pro-64/),
+[RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/),
+[RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/) a
+[GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/). Větší stroje než 128 GB jsou o
 kompromisech (delší kontext, víc souběžnosti), ne o magii.
 
 ## Než koupíte AI box: rozhodovací checklist
@@ -97,8 +112,10 @@ kompromisech (delší kontext, víc souběžnosti), ne o magii.
 
 ## Kudy dál
 
-- [Strix Halo](/zarizeni/strix-halo/) — nejlevnější 128GB varianta.
-- [RTX Spark mini](/zarizeni/rtx-spark-mini/) — stolní Windows s CUDA.
+- [Strix Halo](/zarizeni/strix-halo/) — nejlevnější 128GB varianta; 64 GB je [GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/).
+- [RTX Spark mini](/zarizeni/rtx-spark-mini/) — stolní Windows s CUDA; 64 GB je [RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/).
+- [Mac Studio 64 GB](/zarizeni/mac-studio-64/), [MacBook Pro 16" 64 GB](/zarizeni/macbook-pro-64/) a [RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/) — ostatní 64GB stroje.
+- [64 GB zařízení](/zarizeni/64gb/) — celý 64GB tier a co na něm běží.
 - [Strix Halo OEM](/zarizeni/strix-halo/) — české ceny.
 - [DGX Spark OEM](/zarizeni/dgx-spark/) — české ceny GB10 strojů.
 - [Modely katalogu](/modely/) — všech sedm modelů; [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) je legacy jeden ze sedmi.

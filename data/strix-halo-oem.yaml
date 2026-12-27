@@ -17,15 +17,15 @@
   zdroj: https://www.alza.cz/ai-pc/18907789.htm
   overeno: 2026-12-21
   titulek: "Acemagic A10A 128GB: cena, modely a co zvládne"
-  description: "Acemagic A10A s Ryzen AI Max+ 395, 128 GB a 2 TB. Cena 119 990 Kč vč. DPH, dostupnost a co na něm poběží s Halogenem: Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B a Qwen3.8-27B."
-  popis: "Nejlevnější 128GB box v katalogu. Acemagic A10A je malý stroj s Ryzen AI Max+ 395, 128 GB unified paměti a 2 TB SSD. Dodává se s Windows 11 Pro, ale referenční engine Halogen 0.24.2 vyžaduje nativní Linux (ne Windows ani WSL2) a umí Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B a Qwen3.8-27B; ostatní modely katalogu Halogen nepodporuje. Pro 1–4 uživatele počítejte se slabším prefillem."
-  pro_koho: "Pro firmu nebo živnostníka, který chce nejnižší cenu za 128 GB a je ochoten provozovat referenční Halogen na nativním Linuxu. Pro toho, kdo nepotřebuje CUDA ani DGX OS."
+  description: "Acemagic A10A s Ryzen AI Max+ 395, 128 GB a 2 TB. Cena 119 990 Kč vč. DPH, dostupnost a co na něm poběží s Gufem: Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini."
+  popis: "Nejlevnější 128GB box v katalogu. Acemagic A10A je malý stroj s Ryzen AI Max+ 395, 128 GB unified paměti a 2 TB SSD. Dodává se s Windows 11 Pro, ale referenční engine Gufo 0.45.0 (MIT) běží na Linuxu i nativně na Windows (Windows je vývojový cíl) a umí Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini; Gemma 4, Mistral 5 Nano a Muse Glimmer Gufo nepodporuje. Pro 1–4 uživatele počítejte se slabším prefillem."
+  pro_koho: "Pro firmu nebo živnostníka, který chce nejnižší cenu za 128 GB a je ochoten provozovat referenční Gufo (nejlépe na Linuxu, Windows jako vývojový cíl). Pro toho, kdo nepotřebuje CUDA ani DGX OS."
   silne:
     - "Nejnižší cena 128 GB v katalogu"
     - "128 GB + 2 TB v ceně"
     - "Malé provedení"
   slabe:
-    - "Halogen jen nativní Linux (ne Windows/WSL2)"
+    - "Windows je u Gufa vývojový cíl; plně testovaný je Linux"
     - "Slabší prefill než u CUDA strojů"
     - "Pro 1–4 uživatele, ne pro tým"
   kdy_ne: "Pokud potřebujete CUDA, NVFP4 nebo server pro víc lidí, sáhněte po DGX Spark nebo RTX Spark. Pokud chcete nejvyšší kvalitu za každou cenu, tento box ji nedodá."
@@ -45,16 +45,16 @@
   zdroj: https://www.alza.cz/ai-pc/18907789.htm
   overeno: 2026-12-21
   titulek: "Acer Veriton RA110 128GB: cena, modely a co zvládne"
-  description: "Acer Veriton RA110 s Ryzen AI Max+ 395, 128 GB a 2 TB. Cena 119 990 Kč vč. DPH, dostupnost a co na něm poběží s Halogenem: Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B a Qwen3.8-27B."
-  popis: "Stejně levný 128GB box jako Acemagic, ale od Aceru. Acer Veriton RA110 je pracovní stanice s Windows 11 Pro, 128 GB unified paměti a 2 TB SSD; referenční Halogen 0.24.2 ale vyžaduje nativní Linux (ne Windows/WSL2) a podporuje jen Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B a Qwen3.8-27B. Liší se značkou, zárukou a dostupností."
-  pro_koho: "Pro firmu, která preferuje Acer a firemní záruku nebo servis, chce nejnižší cenu za 128 GB a je ochotna provozovat referenční Halogen na nativním Linuxu."
+  description: "Acer Veriton RA110 s Ryzen AI Max+ 395, 128 GB a 2 TB. Cena 119 990 Kč vč. DPH, dostupnost a co na něm poběží s Gufem: Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini."
+  popis: "Stejně levný 128GB box jako Acemagic, ale od Aceru. Acer Veriton RA110 je pracovní stanice s Windows 11 Pro, 128 GB unified paměti a 2 TB SSD; referenční Gufo 0.45.0 ale na Windows běží jako vývojový cíl (plně testovaný je Linux) a podporuje Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini. Liší se značkou, zárukou a dostupností."
+  pro_koho: "Pro firmu, která preferuje Acer a firemní záruku nebo servis, chce nejnižší cenu za 128 GB a je ochotna provozovat referenční Gufo (nejlépe na Linuxu, Windows jako vývojový cíl)."
   silne:
     - "Firemní značka a servis"
     - "128 GB + 2 TB"
     - "Stejná cena jako Acemagic"
   slabe:
     - "Na cestě, termín neuveden"
-    - "Halogen jen nativní Linux (ne Windows/WSL2)"
+    - "Windows je u Gufa vývojový cíl; plně testovaný je Linux"
     - "Stejný výkon jako Acemagic"
   kdy_ne: "Pokud potřebujete stroj hned nebo CUDA, sáhněte po Acemagic, DGX Spark nebo RTX Spark."
   poznamka: "Windows 11 Pro; Wi-Fi; 2TB SSD."

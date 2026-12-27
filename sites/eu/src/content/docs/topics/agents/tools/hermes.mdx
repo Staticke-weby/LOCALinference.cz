@@ -1,6 +1,6 @@
 ---
 title: "Hermes: a self-hosted agent and gateway with a local model"
-description: "Hermes Agent from Nous Research is a self-hosted assistant with channels and approvals. Connect it to Basalt, Halogen or oMLX over an OpenAI-compatible endpoint; it requires 64k context."
+description: "Hermes Agent from Nous Research is a self-hosted assistant with channels and approvals. Connect it to Basalt, Gufo or oMLX over an OpenAI-compatible endpoint; it requires 64k context."
 last_verified: 2026-12-26
 ---
 
@@ -15,7 +15,7 @@ citizen.
 - **MIT, self-hosted, macOS/Linux/WSL2.**
 - **Local model:** the OpenAI-compatible endpoint of the reference
   engine for your platform — [Basalt](/engines/basalt/),
-  [Halogen](/engines/halogen/) or [oMLX](/engines/omlx/).
+  [Gufo](/engines/gufo/) or [oMLX](/engines/omlx/).
 - **Minimum [64k context](/dictionary/memory/context/)** for agentic
   work with tools.
 - **Channels:** Telegram, Discord, Slack, WhatsApp, Signal, email.
@@ -47,7 +47,7 @@ model:
   base_url: "http://127.0.0.1:<port>/v1"
 ```
 
-Use the port and model ID from your engine: Halogen serves on port 8731
+Use the port and model ID from your engine: Gufo serves on port 8080
 with an API key, oMLX on port 8000, and Basalt uses the port in its
 configuration. If the engine requires a key, put it in the provider
 settings, not in the prompt.
@@ -128,7 +128,7 @@ a path for prompt injection from incoming messages.
 ## Where next
 
 - [Agents](/topics/agents/) — the hub for everything an agent needs.
-- [Engines](/engines/) — Basalt, Halogen and oMLX.
+- [Engines](/engines/) — Basalt, Gufo and oMLX.
 - [Hermes Desktop](/topics/agents/tools/hermes-desktop/) — a desktop
   GUI for Hermes that is not a reference engine.
 - [OpenClaw](/topics/agents/tools/openclaw/) — the alternative gateway.

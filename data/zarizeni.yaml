@@ -1,8 +1,3 @@
-# Katalog hotových zařízení. Ceny jsou bez DPH a dopravy, k uvedenému datu.
-# `kategorie`: mini-pc | notebook | desktop | station
-# `cena`: buď `usd`, nebo `od_usd` + `do_usd`.
-# `overeno`: datum poslední kontroly záznamu.
-
 - id: dgx-spark
   nazev: NVIDIA DGX Spark 128 GB
   vyrobce: NVIDIA
@@ -15,33 +10,47 @@
     usd: 6950
     overeno: 2026-10-02
     zdroj: https://www.nvidia.com/en-us/products/workstations/dgx-spark/
-    poznamka: "128GB 6 950 USD; bez DPH a dopravy."
+    poznamka: 128GB 6 950 USD; bez DPH a dopravy.
   cena_czk:
     od: 179990
     do: 249990
     s_dph: true
     overeno: 2026-12-21
     zdroj: https://www.alza.cz/ai-pc/18907789.htm
-    poznamka: "Nejlevnější GB10 OEM 179 990 Kč (Lenovo ThinkStation PGX 1TB); ASUS GX10 1TB 181 990 Kč; GIGABYTE ATOM 4TB 184 990 Kč; ASUS GX10 2TB 204 990 Kč; Lenovo 4TB 249 990 Kč; NVIDIA DGX Spark 4TB 219 990 Kč; ASUS GX10 4TB 229 990 Kč (na objednávku); HP ZGX Nano bez ceny a nedostupné; vč. DPH. Dell Pro Max s GB10 4TB je skladem 1 ks u dodavatele (249 990 Kč), 2TB je momentálně nedostupné (188 990 Kč)."
+    poznamka: Nejlevnější GB10 OEM 179 990 Kč (Lenovo ThinkStation PGX 1TB); ASUS GX10 1TB 181 990 Kč; GIGABYTE ATOM 4TB 184 990 Kč; ASUS GX10 2TB 204 990 Kč; Lenovo 4TB 249 990 Kč; NVIDIA DGX Spark 4TB 219 990 Kč; ASUS GX10 4TB 229 990 Kč (na objednávku); HP ZGX Nano bez ceny a nedostupné; vč. DPH. Dell Pro Max s GB10 4TB je skladem 1 ks u dodavatele (249 990 Kč), 2TB je momentálně nedostupné (188 990 Kč).
   cpu: GB10 Grace Blackwell
   gpu: Blackwell
   platforma: nvidia
   engine: basalt
   hw_skupina: nvidia-gb10-128
-  hw_pozn: "GB10 (DGX Spark a OEM GX10/PGX/AI TOP ATOM): stejný čip, 273 GB/s, 128 GB; měření Basaltu platí pro celou řadu GB10, liší se chlazení a porty."
-  os: [DGX OS, Ubuntu]
-  software: [Basalt, CUDA 13]
+  hw_pozn: 'GB10 (DGX Spark a OEM GX10/PGX/AI TOP ATOM): stejný čip, 273 GB/s, 128 GB; měření Basaltu platí pro celou řadu GB10, liší se chlazení a porty.'
+  os:
+  - DGX OS
+  - Ubuntu
+  software:
+  - Basalt
+  - CUDA 13
   prikon_w: 140
-  prikon_pozn: "140 W čip, 240 W napájení"
+  prikon_pozn: 140 W čip, 240 W napájení
   hmotnost_kg: null
-  prodejce: [NVIDIA, Acer, ASUS, Dell, HP, MSI]
-  silne: [CUDA, enterprise management, clustering 200 Gb/s]
-  slabe: [vysoká cena, uzavřený stack]
+  prodejce:
+  - NVIDIA
+  - Acer
+  - ASUS
+  - Dell
+  - HP
+  - MSI
+  silne:
+  - CUDA
+  - enterprise management
+  - clustering 200 Gb/s
+  slabe:
+  - vysoká cena
+  - uzavřený stack
   zdroje:
-    - https://www.nvidia.com/en-us/products/workstations/dgx-spark/
-    - https://github.com/jesdga95/basalt
+  - https://www.nvidia.com/en-us/products/workstations/dgx-spark/
+  - https://github.com/jesdga95/basalt
   overeno: 2026-12-26
-
 - id: rtx-spark-mini
   nazev: NVIDIA RTX Spark mini 128 GB
   vyrobce: NVIDIA
@@ -54,32 +63,43 @@
     usd: 5999
     overeno: 2026-10-01
     zdroj: https://www.nvidia.com/en-us/products/rtx-spark/
-    poznamka: "128GB 5 999 USD; bez DPH a dopravy. Stolní RTX Spark v USA začínají na 4 399 USD (NVIDIA); 128GB MSI EdgeMesa má MSRP 7 499 USD."
+    poznamka: 128GB 5 999 USD; bez DPH a dopravy. Stolní RTX Spark v USA začínají na 4 399 USD (NVIDIA); 128GB MSI EdgeMesa má MSRP 7 499 USD.
   cena_czk:
     od: 194990
     s_dph: true
     overeno: 2026-12-21
     zdroj: https://www.alza.cz/pocitace-s-nvidia-rtx-spark/18925089.htm
-    poznamka: "ASUS ProArt GR1X 128GB/2TB 194 990 Kč vč. DPH (skladem > 5 ks). 64GB varianta 129 990 Kč; MSI EdgeMesa N AI+ 128 GB je v nabídce bez ceny a nedostupná."
+    poznamka: ASUS ProArt GR1X 128GB/2TB 194 990 Kč vč. DPH (skladem > 5 ks). 64GB varianta 129 990 Kč; MSI EdgeMesa N AI+ 128 GB je v nabídce bez ceny a nedostupná.
   cpu: NVIDIA Arm SoC
   gpu: Blackwell
   platforma: nvidia
   engine: basalt
   hw_skupina: nvidia-n1x-128
-  hw_pozn: "N1X, 128 GB unified, 300 GB/s, stolní 140 W. Stejný čip jako RTX Spark notebook, ale vyšší trvalý výkon."
-  os: [Windows 11]
-  software: [Basalt, CUDA 13]
+  hw_pozn: N1X, 128 GB unified, 300 GB/s, stolní 140 W. Stejný čip jako RTX Spark notebook, ale vyšší trvalý výkon.
+  os:
+  - Windows 11
+  software:
+  - Basalt
+  - CUDA 13
   prikon_w: 140
-  prikon_pozn: "140 W"
+  prikon_pozn: 140 W
   hmotnost_kg: null
-  prodejce: [Alza.cz, NVIDIA, OEM]
-  silne: [stejná paměť jako DGX Spark, vyšší bandwidth, stolní chlazení bez throttlingu]
-  slabe: [Windows on Arm, v ČR dražší než DGX Spark, málo veřejných měření]
+  prodejce:
+  - Alza.cz
+  - NVIDIA
+  - OEM
+  silne:
+  - stejná paměť jako DGX Spark
+  - vyšší bandwidth
+  - stolní chlazení bez throttlingu
+  slabe:
+  - Windows on Arm
+  - v ČR dražší než DGX Spark
+  - málo veřejných měření
   zdroje:
-    - https://www.nvidia.com/en-us/products/rtx-spark/
-    - https://www.tomshardware.com/laptops/nvidia-rtx-spark-devices-are-now-officially-on-sale-secure-the-surface-laptop-ultra-or-other-rtx-spark-laptops-here-starting-at-usd2-599-where-to-buy-pricing-and-availability-revealed-on-several-models
+  - https://www.nvidia.com/en-us/products/rtx-spark/
+  - https://www.tomshardware.com/laptops/nvidia-rtx-spark-devices-are-now-officially-on-sale-secure-the-surface-laptop-ultra-or-other-rtx-spark-laptops-here-starting-at-usd2-599-where-to-buy-pricing-and-availability-revealed-on-several-models
   overeno: 2026-11-21
-
 - id: rtx-spark-notebook
   nazev: NVIDIA RTX Spark notebook 128 GB
   vyrobce: NVIDIA
@@ -93,37 +113,55 @@
     do_usd: 6999
     overeno: 2026-10-16
     zdroj: https://www.microsoft.com/en-us/store/configure/surface-laptop-ultra/8wg5vqp0x4b8
-    poznamka: "128GB 5 899,99–6 999 USD; bez DPH a dopravy. Nižší ceny jsou 24GB modely."
+    poznamka: 128GB 5 899,99–6 999 USD; bez DPH a dopravy. Nižší ceny jsou 24GB modely.
   cena_czk:
     od: 144989
     do: 170990
     s_dph: true
     overeno: 2026-12-21
     zdroj: https://www.alza.cz/notebooky-rtx-spark/18924563.htm
-    poznamka: "Lenovo Yoga Pro 9 128GB/2TB 144 989 Kč (skladem > 5 ks u dodavatele); ASUS ProArt P14 128GB/1TB 147 990 Kč (skladem > 5 ks); MSI Prestige N16 Flip 128GB/2TB 149 990 Kč (skladem 1 ks); ASUS ProArt P16 128GB/1TB 153 990 Kč (skladem 5 ks); Surface Laptop Ultra 168 990 Kč (na objednávku) a 170 990 Kč (skladem 2 ks u dodavatele); vč. DPH."
+    poznamka: Lenovo Yoga Pro 9 128GB/2TB 144 989 Kč (skladem > 5 ks u dodavatele); ASUS ProArt P14 128GB/1TB 147 990 Kč (skladem > 5 ks); MSI Prestige N16 Flip 128GB/2TB 149 990 Kč (skladem 1 ks); ASUS ProArt P16 128GB/1TB 153 990 Kč (skladem 5 ks); Surface Laptop Ultra 168 990 Kč (na objednávku) a 170 990 Kč (skladem 2 ks u dodavatele); vč. DPH.
   cpu: NVIDIA Grace 20 jader
   gpu: Blackwell RTX
   platforma: nvidia
   engine: basalt
   hw_skupina: nvidia-n1x-128
-  hw_pozn: "Stejný N1X a 128 GB/300 GB/s jako RTX Spark mini; v notebooku výkon omezuje teplo a baterie (throttling)."
-  os: [Windows 11]
-  software: [Basalt, CUDA 13]
+  hw_pozn: Stejný N1X a 128 GB/300 GB/s jako RTX Spark mini; v notebooku výkon omezuje teplo a baterie (throttling).
+  os:
+  - Windows 11
+  software:
+  - Basalt
+  - CUDA 13
   prikon_w: 80
-  prikon_pozn: "45–80 W"
+  prikon_pozn: 45–80 W
   hmotnost_kg: null
-  prodejce: [NVIDIA, ASUS, Dell, HP, Lenovo, Microsoft, MSI]
-  silne: [dedikovaný výkon na cesty, baterie jako UPS, data u sebe, Basalt na Windows 11 Arm64]
-  slabe: [throttling, spánek, hluk, bez auditu, Windows/Arm runtime]
+  prodejce:
+  - NVIDIA
+  - ASUS
+  - Dell
+  - HP
+  - Lenovo
+  - Microsoft
+  - MSI
+  silne:
+  - dedikovaný výkon na cesty
+  - baterie jako UPS
+  - data u sebe
+  - Basalt na Windows 11 Arm64
+  slabe:
+  - throttling
+  - spánek
+  - hluk
+  - bez auditu
+  - Windows/Arm runtime
   zdroje:
-    - https://www.nvidia.com/en-us/products/rtx-spark/
-    - https://docs.nvidia.com/rtx-spark/rtx-spark-porting-guide/latest/overview.html
-    - https://github.com/jesdga95/basalt
-    - https://www.betterclaw.io/blog/rtx-spark-vs-dgx-spark
-    - https://news.qq.com/rain/a/20261008A04Z5W00
-    - https://www.tomshardware.com/laptops/nvidia-rtx-spark-devices-are-now-officially-on-sale-secure-the-surface-laptop-ultra-or-other-rtx-spark-laptops-here-starting-at-usd2-599-where-to-buy-pricing-and-availability-revealed-on-several-models
+  - https://www.nvidia.com/en-us/products/rtx-spark/
+  - https://docs.nvidia.com/rtx-spark/rtx-spark-porting-guide/latest/overview.html
+  - https://github.com/jesdga95/basalt
+  - https://www.betterclaw.io/blog/rtx-spark-vs-dgx-spark
+  - https://news.qq.com/rain/a/20261008A04Z5W00
+  - https://www.tomshardware.com/laptops/nvidia-rtx-spark-devices-are-now-officially-on-sale-secure-the-surface-laptop-ultra-or-other-rtx-spark-laptops-here-starting-at-usd2-599-where-to-buy-pricing-and-availability-revealed-on-several-models
   overeno: 2026-12-26
-
 - id: strix-halo
   nazev: Strix Halo 128 GB (OEM)
   vyrobce: AMD / OEM
@@ -137,33 +175,46 @@
     do_usd: 5349
     overeno: 2026-09-22
     zdroj: https://www.compute-market.com/blog/strix-halo-mini-pc-local-ai-2026
-    poznamka: "128GB od 3 449 USD; HP až 5 349 USD; bez DPH a dopravy."
+    poznamka: 128GB od 3 449 USD; HP až 5 349 USD; bez DPH a dopravy.
   cena_czk:
     od: 119990
     do: 119990
     s_dph: true
     overeno: 2026-12-21
     zdroj: https://www.alza.cz/ai-pc/18907789.htm
-    poznamka: "Acemagic A10A a Acer Veriton RA110, 128GB/2TB, 119 990 Kč, vč. DPH. Oba jsou na cestě (> 5 ks); termín dodání Alza neuvádí."
+    poznamka: Acemagic A10A a Acer Veriton RA110, 128GB/2TB, 119 990 Kč, vč. DPH. Oba jsou na cestě (> 5 ks); termín dodání Alza neuvádí.
   cpu: Ryzen AI Max+ 395
   gpu: Radeon 8060S
   platforma: amd-gfx1151
-  engine: halogen
+  engine: gufo
   hw_skupina: amd-gfx1151-128
-  hw_pozn: "Strix Halo 128 GB (Acemagic, Acer a další OEM): stejný APU Ryzen AI Max+ 395, 256 GB/s; měření Halogenu platí pro řadu, liší se chlazení a UMA carve-out."
-  os: [Linux]
-  software: [Halogen]
+  hw_pozn: 'Strix Halo 128 GB (Acemagic, Acer a další OEM): stejný APU Ryzen AI Max+ 395, 256 GB/s; měření Gufa na Strix Halu platí pro řadu, liší se chlazení a nastavení UMA/GTT.'
+  os:
+  - Linux
+  - Windows 11
+  software:
+  - Gufo
   prikon_w: null
   hmotnost_kg: null
-  prodejce: [GMKtec, Minisforum, Beelink, HP]
-  silne: [nejlevnější cesta k 128 GB, x86, otevřenost]
-  slabe: [jen nativní Linux, slabší prefill, dostupnost]
+  prodejce:
+  - GMKtec
+  - Minisforum
+  - Beelink
+  - HP
+  silne:
+  - nejlevnější cesta k 128 GB
+  - x86
+  - otevřený engine Gufo (MIT) a Windows i Linux
+  slabe:
+  - prefill je slabší než u CUDA
+  - Windows je u Gufa vývojový cíl (Linux je plně testovaný)
+  - dostupnost
   zdroje:
-    - https://www.gmktec.com/
-    - https://www.amd.com/en/products/processors/laptop/ryzen/ai-300-series/amd-ryzen-ai-max-plus-395.html
-    - https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md
+  - https://www.gmktec.com/
+  - https://www.amd.com/en/products/processors/laptop/ryzen/ai-300-series/amd-ryzen-ai-max-plus-395.html
+  - https://github.com/gufo-org/gufo
+  - https://gufo.blog/benchmarks/qwen3-8-flash-next
   overeno: 2026-12-26
-
 - id: mac-studio
   nazev: Apple Mac Studio 128 GB
   vyrobce: Apple
@@ -171,50 +222,61 @@
   pamet_gb: 128
   pamet_typ: unified
   bandwidth_gbs: 614
-  bandwidth_pozn: "M5 Ultra 1,2 TB/s"
+  bandwidth_pozn: M5 Ultra 1,2 TB/s
   stranka: /zarizeni/mac-studio/
   cpu: Apple M5 Max (18 jader)
   gpu: Apple M5 Max (40 jader)
   platforma: apple-silicon
   engine: omlx
   hw_skupina: apple-m5max40c-128
-  hw_pozn: "M5 Max 40c, 128 GB unified, 614 GB/s. Stejný čip jako MacBook Pro 128 GB; stolní Mac Studio drží výkon bez throttlingu."
-  os: [macOS]
-  software: [oMLX, MLX]
+  hw_pozn: M5 Max 40c, 128 GB unified, 614 GB/s. Stejný čip jako MacBook Pro 128 GB; stolní Mac Studio drží výkon bez throttlingu.
+  os:
+  - macOS
+  software:
+  - oMLX
+  - MLX
   prikon_w: null
-  prikon_pozn: "max. 480 W"
+  prikon_pozn: max. 480 W
   hmotnost_kg: 2.7
-  prodejce: [Apple, Alza]
-  silne: [unified pamet, tichy provoz, MLX, nizka spotreba]
-  slabe: [zadna CUDA, macOS only, cena]
+  prodejce:
+  - Apple
+  - Alza
+  silne:
+  - unified pamet
+  - tichy provoz
+  - MLX
+  - nizka spotreba
+  slabe:
+  - zadna CUDA
+  - macOS only
+  - cena
   cena_czk:
     od: 147990
     do: 171990
     s_dph: true
     overeno: 2026-12-21
     zdroj: https://www.alza.cz/mac-studio/18894763.htm
-    poznamka: "128GB/512GB 147 990 Kč; 128GB/2TB 171 990 Kč; vč. DPH."
+    poznamka: 128GB/512GB 147 990 Kč; 128GB/2TB 171 990 Kč; vč. DPH.
   konfigurace:
-    - nazev: "128 GB / 512 GB"
-      cena_czk_s_dph: 147990
-      dostupnost: "Skladem > 5 ks"
-      objednaci_kod: TL020a7i
-      overeno: 2026-12-21
-    - nazev: "128 GB / 1 TB"
-      cena_czk_s_dph: 156990
-      dostupnost: "Skladem > 5 ks"
-      objednaci_kod: TL020a7j
-      overeno: 2026-12-21
-    - nazev: "128 GB / 2 TB"
-      cena_czk_s_dph: 171990
-      dostupnost: "Skladem > 5 ks"
-      objednaci_kod: TL020a7k
-      overeno: 2026-12-21
+  - nazev: 128 GB / 512 GB
+    cena_czk_s_dph: 147990
+    dostupnost: Skladem > 5 ks
+    objednaci_kod: TL020a7i
+    overeno: 2026-12-21
+  - nazev: 128 GB / 1 TB
+    cena_czk_s_dph: 156990
+    dostupnost: Skladem > 5 ks
+    objednaci_kod: TL020a7j
+    overeno: 2026-12-21
+  - nazev: 128 GB / 2 TB
+    cena_czk_s_dph: 171990
+    dostupnost: Skladem > 5 ks
+    objednaci_kod: TL020a7k
+    overeno: 2026-12-21
   zdroje:
-    - https://www.apple.com/mac-studio/specs/
-    - https://github.com/jundot/omlx
+  - https://www.apple.com/mac-studio/specs/
+  - https://github.com/jundot/omlx
   overeno: 2026-12-26
-
 - id: macbook-pro
   nazev: Apple MacBook Pro 16" 128 GB
   vyrobce: Apple
@@ -222,44 +284,56 @@
   pamet_gb: 128
   pamet_typ: unified
   bandwidth_gbs: 614
-  bandwidth_pozn: "M5 Max 40jádrová GPU"
+  bandwidth_pozn: M5 Max 40jádrová GPU
   stranka: /zarizeni/macbook-pro/
   cpu: Apple M5 Max (18 jader)
   gpu: Apple M5 Max (40 jader)
   platforma: apple-silicon
   engine: omlx
   hw_skupina: apple-m5max40c-128
-  hw_pozn: "Stejný M5 Max 40c a 128 GB/614 GB/s jako Mac Studio; v notebooku výkon při delší zátěži omezuje teplo."
-  os: [macOS]
-  software: [oMLX, MLX]
+  hw_pozn: Stejný M5 Max 40c a 128 GB/614 GB/s jako Mac Studio; v notebooku výkon při delší zátěži omezuje teplo.
+  os:
+  - macOS
+  software:
+  - oMLX
+  - MLX
   prikon_w: null
   hmotnost_kg: 2.15
-  prodejce: [Apple, Alza]
-  silne: [128 GB v notebooku, MLX, tichy chod, vydrz]
-  slabe: [throttling, zadna CUDA, macOS only, cena]
+  prodejce:
+  - Apple
+  - Alza
+  silne:
+  - 128 GB v notebooku
+  - MLX
+  - tichy chod
+  - vydrz
+  slabe:
+  - throttling
+  - zadna CUDA
+  - macOS only
+  - cena
   cena_czk:
     od: 197490
     do: 300490
     s_dph: true
     overeno: 2026-12-21
     zdroj: https://www.alza.cz/macbook-pro/18900520.htm
-    poznamka: "14\" 128GB/2TB 197 490 Kč (na objednávku; s výkupním bonusem 194 990 Kč); 16\" 128GB/8TB 300 490 Kč (na objednávku; s výkupním bonusem 297 990 Kč); vč. DPH. 128 GB je jen u M5 Max, M5 Pro končí na 48 GB. Ceny se rychle mění."
+    poznamka: 14" 128GB/2TB 197 490 Kč (na objednávku; s výkupním bonusem 194 990 Kč); 16" 128GB/8TB 300 490 Kč (na objednávku; s výkupním bonusem 297 990 Kč); vč. DPH. 128 GB je jen u M5 Max, M5 Pro končí na 48 GB. Ceny se rychle mění.
   konfigurace:
-    - nazev: "14\" 128 GB / 2 TB"
-      cena_czk_s_dph: 197490
-      dostupnost: "Na objednávku - termín upřesníme"
-      objednaci_kod: NL271e1jn
-      overeno: 2026-12-21
-    - nazev: "16\" 128 GB / 8 TB"
-      cena_czk_s_dph: 300490
-      dostupnost: "Na objednávku - termín upřesníme (s výkupním bonusem 297 990 Kč)"
-      objednaci_kod: NL271f2l4n
-      overeno: 2026-12-21
+  - nazev: 14" 128 GB / 2 TB
+    cena_czk_s_dph: 197490
+    dostupnost: Na objednávku - termín upřesníme
+    objednaci_kod: NL271e1jn
+    overeno: 2026-12-21
+  - nazev: 16" 128 GB / 8 TB
+    cena_czk_s_dph: 300490
+    dostupnost: Na objednávku - termín upřesníme (s výkupním bonusem 297 990 Kč)
+    objednaci_kod: NL271f2l4n
+    overeno: 2026-12-21
   zdroje:
-    - https://www.apple.com/macbook-pro/specs/
-    - https://github.com/jundot/omlx
+  - https://www.apple.com/macbook-pro/specs/
+  - https://github.com/jundot/omlx
   overeno: 2026-12-26
-
 - id: gorgon-halo
   nazev: Gorgon Halo 192 GB
   vyrobce: AMD / OEM
@@ -274,265 +348,293 @@
     do_usd: 7499
     overeno: 2026-11-04
     zdroj: https://videocardz.com/newz/bosgame-m5-max-with-192gb-ram-launches-at-6199-over-1100-cheaper-than-amd-ryzen-ai-halo
-    poznamka: "192 GB od 6 199 USD (BOSGAME), HP ZBook Ultra G3a 7 449 USD; bez DPH a dopravy."
+    poznamka: 192 GB od 6 199 USD (BOSGAME), HP ZBook Ultra G3a 7 449 USD; bez DPH a dopravy.
   cpu: Ryzen AI Max+ PRO 495
   gpu: Radeon 8065S
   platforma: amd-gfx1151
-  engine: halogen
+  engine: gufo
   hw_skupina: amd-gfx1151-192
-  hw_pozn: "Gorgon Halo 192 GB (Ryzen AI Max+ PRO 495): stejná platforma gfx1151, 256 GB/s; 192 GB dává prostor pro delší kontext, ne vyšší rychlost."
+  hw_pozn: 'Gorgon Halo 192 GB (Ryzen AI Max+ PRO 495): stejná platforma gfx1151, 256 GB/s; 192 GB dává prostor pro delší kontext, ne vyšší rychlost.'
   os:
-    - Windows 11
-    - Linux
+  - Windows 11
+  - Linux
   software:
-    - Halogen
-    - ROCm
+  - Gufo
   prikon_w: 120
   prikon_pozn: 120 W provozní režim, až 160 W špička
   hmotnost_kg: null
   prodejce:
-    - MINISFORUM
-    - Framework
-    - BOSGAME
-    - HP
-    - PELADN
+  - MINISFORUM
+  - Framework
+  - BOSGAME
+  - HP
+  - PELADN
   silne:
-    - 192 GB pro delší kontext
-    - až 160 GB pro GPU
-    - víc souběžných požadavků
+  - 192 GB pro delší kontext
+  - až 160 GB pro GPU
+  - víc souběžných požadavků
   slabe:
-    - jen +6,7 % propustnosti proti Strix Halo
-    - obří modely jsou pomalé a v Q2 horší
-    - cena 6 199–7 499 USD
+  - jen +6,7 % propustnosti proti Strix Halo
+  - obří modely jsou pomalé a v Q2 horší
+  - cena 6 199–7 499 USD
   zdroje:
-    - https://www.amd.com/en/products/processors/laptop/ryzen-pro/ai-max-pro-400-series/amd-ryzen-ai-max-plus-pro-495.html
-    - https://frame.work/blog/what-192gb-changes-for-local-ai-on-the-framework-desktop
-    - https://videocardz.com/newz/first-amd-gorgon-halo-pc-with-max-pro-495-launches-at-7399-comes-with-192gb-of-memory
-  overeno: 2026-11-06
-
-
-# --- 64 GB tier (doplneno 26. 12. 2026; plati pro mensi modely katalogu) ---
-
+  - https://www.amd.com/en/products/processors/laptop/ryzen-pro/ai-max-pro-400-series/amd-ryzen-ai-max-plus-pro-495.html
+  - https://frame.work/blog/what-192gb-changes-for-local-ai-on-the-framework-desktop
+  - https://videocardz.com/newz/first-amd-gorgon-halo-pc-with-max-pro-495-launches-at-7399-comes-with-192gb-of-memory
+  - https://github.com/gufo-org/gufo
+  - https://gufo.blog/benchmarks/qwen3-8-flash-next
+  overeno: 2026-12-26
 - id: mac-studio-64
-  nazev: "Apple Mac Studio M5 Max 64 GB"
+  nazev: Apple Mac Studio M5 Max 64 GB
   vyrobce: Apple
   kategorie: mini-pc
   pamet_gb: 64
   pamet_typ: unified
   bandwidth_gbs: 614
-  bandwidth_pozn: "M5 Max; 64 GB unified"
-  stranka: /zarizeni/64gb/#mac-studio-64
-  cpu: "Apple M5 Max (18 jader)"
-  gpu: "Apple M5 Max (40 jader)"
+  bandwidth_pozn: M5 Max; 64 GB unified
+  stranka: /zarizeni/mac-studio-64/
+  cpu: Apple M5 Max (18 jader)
+  gpu: Apple M5 Max (40 jader)
   platforma: apple-silicon
   engine: omlx
   hw_skupina: apple-m5max40c-64
-  hw_pozn: "M5 Max 40c, 64 GB unified, 614 GB/s. Naměřené oMLX session na Mac Studiu 64 GB jsou orientační i pro MacBook Pro 64 GB se stejným čipem; notebook může throttlovat."
-  os: [macOS]
-  software: [oMLX, MLX]
+  hw_pozn: M5 Max 40c, 64 GB unified, 614 GB/s. Naměřené oMLX session na Mac Studiu 64 GB jsou orientační i pro MacBook Pro 64 GB se stejným čipem; notebook může throttlovat.
+  os:
+  - macOS
+  software:
+  - oMLX
+  - MLX
   prikon_w: null
-  prikon_pozn: "max. 480 W"
+  prikon_pozn: max. 480 W
   hmotnost_kg: 2.7
-  prodejce: [Apple, Alza]
+  prodejce:
+  - Apple
+  - Alza
   silne:
-    - "64 GB unified paměti za výrazně nižší cenu nez 128 GB"
-    - "tichý provoz a MLX"
-    - "Qwen4, Qwen3.8-27B, Gemma 4, Muse Glimmer i Inkling 2 Mini se vejdou"
+  - 64 GB unified paměti za výrazně nižší cenu nez 128 GB
+  - tichý provoz a MLX
+  - Qwen4, Qwen3.8-27B, Gemma 4, Muse Glimmer i Inkling 2 Mini se vejdou
   slabe:
-    - "Qwen3.8 Flash Next a Mistral 5 Nano se nevejdou"
-    - "žádná CUDA"
-    - "macOS only"
+  - Qwen3.8 Flash Next a Mistral 5 Nano se nevejdou
+  - žádná CUDA
+  - macOS only
   cena_czk:
     od: 108990
     s_dph: true
     overeno: 2026-12-26
     zdroj: https://www.alza.cz/mac-studio/18894763.htm
-    poznamka: "Mac Studio M5 Max 18j/40j GPU, 64 GB / 1 TB, 108 990 Kč vč. DPH (Alza.cz, skladem > 5 ks, kód TL020a7g, 26. 12. 2026)."
+    poznamka: Mac Studio M5 Max 18j/40j GPU, 64 GB / 1 TB, 108 990 Kč vč. DPH (Alza.cz, skladem > 5 ks, kód TL020a7g, 26. 12. 2026).
   konfigurace:
-    - nazev: "64 GB / 1 TB"
-      cena_czk_s_dph: 108990
-      dostupnost: "Skladem > 5 ks"
-      objednaci_kod: TL020a7g
-      overeno: 2026-12-26
+  - nazev: 64 GB / 1 TB
+    cena_czk_s_dph: 108990
+    dostupnost: Skladem > 5 ks
+    objednaci_kod: TL020a7g
+    overeno: 2026-12-26
   zdroje:
-    - https://www.apple.com/cz/shop/buy-mac/mac-studio
+  - https://www.apple.com/cz/shop/buy-mac/mac-studio
+  - https://www.apple.com/mac-studio/specs/
+  - https://github.com/jundot/omlx
   overeno: 2026-12-26
-
 - id: macbook-pro-64
-  nazev: "Apple MacBook Pro 16\" M5 Max 64 GB"
+  nazev: Apple MacBook Pro 16" M5 Max 64 GB
   vyrobce: Apple
   kategorie: notebook
   pamet_gb: 64
   pamet_typ: unified
   bandwidth_gbs: 614
-  bandwidth_pozn: "M5 Max 40jadrova GPU; 64 GB unified"
-  stranka: /zarizeni/64gb/#macbook-pro-64
-  cpu: "Apple M5 Max (18 jader)"
-  gpu: "Apple M5 Max (40 jader)"
+  bandwidth_pozn: M5 Max 40jadrova GPU; 64 GB unified
+  stranka: /zarizeni/macbook-pro-64/
+  cpu: Apple M5 Max (18 jader)
+  gpu: Apple M5 Max (40 jader)
   platforma: apple-silicon
   engine: omlx
   hw_skupina: apple-m5max40c-64
-  hw_pozn: "Stejný M5 Max 40c a 64 GB/614 GB/s jako Mac Studio 64 GB; vlastní měření v notebooku chybí, použijte orientačně session z Mac Studia 64 GB."
-  os: [macOS]
-  software: [oMLX, MLX]
+  hw_pozn: Stejný M5 Max 40c a 64 GB/614 GB/s jako Mac Studio 64 GB; vlastní měření v notebooku chybí, použijte orientačně session z Mac Studia 64 GB.
+  os:
+  - macOS
+  software:
+  - oMLX
+  - MLX
   prikon_w: null
-  prikon_pozn: "140 W adapter"
+  prikon_pozn: 140 W adapter
   hmotnost_kg: 2.15
-  prodejce: [Apple, Alza]
+  prodejce:
+  - Apple
+  - Alza
   silne:
-    - "64 GB unified paměti v prenosnem MacBooku Pro"
-    - "stejny cip M5 Max 40c jako Mac Studio 64 GB"
-    - "MLX a oMLX v terénu"
+  - 64 GB unified paměti v prenosnem MacBooku Pro
+  - stejny cip M5 Max 40c jako Mac Studio 64 GB
+  - MLX a oMLX v terénu
   slabe:
-    - "Qwen3.8 Flash Next a Mistral 5 Nano se nevejdou"
-    - "throttling při dlouhé zátěži"
-    - "64GB konfigurace v Alza.cz je jen s 8 TB SSD (vyšší cena)"
+  - Qwen3.8 Flash Next a Mistral 5 Nano se nevejdou
+  - throttling při dlouhé zátěži
+  - 64GB konfigurace v Alza.cz je jen s 8 TB SSD (vyšší cena)
   cena_czk:
     od: 247990
     s_dph: true
     overeno: 2026-12-26
     zdroj: https://www.alza.cz/macbook-pro/18900520.htm
-    poznamka: "MacBook Pro 16\" M5 Max 18j/40j GPU, 64 GB / 8 TB, 247 990 Kč vč. DPH (s vykupnim bonusem 245 490 Kč); Alza.cz, na objednavku, kód NL271f2i. Jinou 64GB konfiguraci Alza.cz k 26. 12. 2026 neuvádí."
+    poznamka: MacBook Pro 16" M5 Max 18j/40j GPU, 64 GB / 8 TB, 247 990 Kč vč. DPH (s vykupnim bonusem 245 490 Kč); Alza.cz, na objednavku, kód NL271f2i. Jinou 64GB konfiguraci Alza.cz k 26. 12. 2026 neuvádí.
   konfigurace:
-    - nazev: "16\" 64 GB / 8 TB"
-      cena_czk_s_dph: 247990
-      dostupnost: "Na objednávku – termín upřesníme"
-      objednaci_kod: NL271f2i
-      overeno: 2026-12-26
+  - nazev: 16" 64 GB / 8 TB
+    cena_czk_s_dph: 247990
+    dostupnost: Na objednávku – termín upřesníme
+    objednaci_kod: NL271f2i
+    overeno: 2026-12-26
   zdroje:
-    - https://www.apple.com/macbook-pro/specs/
+  - https://www.apple.com/macbook-pro/specs/
+  - https://github.com/jundot/omlx
   overeno: 2026-12-26
-
 - id: rtx-spark-mini-64
-  nazev: "NVIDIA RTX Spark mini 64 GB"
+  nazev: NVIDIA RTX Spark mini 64 GB
   vyrobce: NVIDIA
   kategorie: mini-pc
   pamet_gb: 64
   pamet_typ: unified
   bandwidth_gbs: 300
-  stranka: /zarizeni/64gb/#rtx-spark-mini-64
-  cpu: "NVIDIA Arm SoC"
+  stranka: /zarizeni/rtx-spark-mini-64/
+  cpu: NVIDIA Arm SoC
   gpu: Blackwell
   platforma: nvidia
   engine: basalt
   hw_skupina: nvidia-n1x-64
-  hw_pozn: "N1X, 64 GB unified, 300 GB/s, stolní 140 W. Stejný čip jako RTX Spark notebook 64 GB."
-  os: [Windows 11]
-  software: [Basalt, CUDA 13]
+  hw_pozn: N1X, 64 GB unified, 300 GB/s, stolní 140 W. Stejný čip jako RTX Spark notebook 64 GB.
+  os:
+  - Windows 11
+  software:
+  - Basalt
+  - CUDA 13
   prikon_w: 140
-  prikon_pozn: "140 W TDP"
+  prikon_pozn: 140 W TDP
   hmotnost_kg: 1.48
-  prodejce: [Alza.cz, ASUS, NVIDIA]
+  prodejce:
+  - Alza.cz
+  - ASUS
+  - NVIDIA
   silne:
-    - "64 GB unified paměti s Windows 11 a CUDA"
-    - "stejny cip N1X jako 128GB RTX Spark mini"
-    - "Qwen4, Qwen3.8-27B, Gemma 4, Muse Glimmer a Inkling 2 Mini se vejdou"
+  - 64 GB unified paměti s Windows 11 a CUDA
+  - stejny cip N1X jako 128GB RTX Spark mini
+  - Qwen4, Qwen3.8-27B, Gemma 4, Muse Glimmer a Inkling 2 Mini se vejdou
   slabe:
-    - "Qwen3.8 Flash Next a Mistral 5 Nano se nevejdou"
-    - "Windows on Arm a málo veřejných měření na 64 GB"
-    - "bez NVLink-C2C clusteru"
+  - Qwen3.8 Flash Next a Mistral 5 Nano se nevejdou
+  - Windows on Arm a málo veřejných měření na 64 GB
+  - bez NVLink-C2C clusteru
   cena:
     usd: 4499
     overeno: 2026-12-26
     zdroj: https://www.asus.com/us/displays-desktops/mini-pcs/proart-mini-pc-series/proart-gr1x-mini-pc/
-    poznamka: "ASUS ProArt GR1X 64 GB / 1 TB, US cena 4 499 USD; bez DPH a dopravy. MSI EdgeMesa N AI+ 64+1TB uvadi 4 399 USD."
+    poznamka: ASUS ProArt GR1X 64 GB / 1 TB, US cena 4 499 USD; bez DPH a dopravy. MSI EdgeMesa N AI+ 64+1TB uvadi 4 399 USD.
   cena_czk:
     od: 129990
     s_dph: true
     overeno: 2026-12-26
     zdroj: https://www.alza.cz/pocitace-s-nvidia-rtx-spark/18925089.htm
-    poznamka: "ASUS ProArt GR1X-VG0072AN 64 GB / 1 TB, 129 990 Kč vč. DPH (Alza.cz, skladem > 5 ks, kód NRn14pdi002, 26. 12. 2026). MSI EdgeMesa N AI+ 64+1TB je na Alza.cz uvedena za 129 990 Kč, momentalne nedostupna."
+    poznamka: ASUS ProArt GR1X-VG0072AN 64 GB / 1 TB, 129 990 Kč vč. DPH (Alza.cz, skladem > 5 ks, kód NRn14pdi002, 26. 12. 2026). MSI EdgeMesa N AI+ 64+1TB je na Alza.cz uvedena za 129 990 Kč, momentalne nedostupna.
   konfigurace:
-    - nazev: "ASUS ProArt GR1X 64 GB / 1 TB"
-      cena_czk_s_dph: 129990
-      dostupnost: "Skladem > 5 ks"
-      objednaci_kod: NRn14pdi002
-      overeno: 2026-12-26
+  - nazev: ASUS ProArt GR1X 64 GB / 1 TB
+    cena_czk_s_dph: 129990
+    dostupnost: Skladem > 5 ks
+    objednaci_kod: NRn14pdi002
+    overeno: 2026-12-26
   zdroje:
-    - https://www.asus.com/us/displays-desktops/mini-pcs/proart-mini-pc-series/proart-gr1x-mini-pc/
-    - https://www.nvidia.com/en-us/products/rtx-spark/
+  - https://www.asus.com/us/displays-desktops/mini-pcs/proart-mini-pc-series/proart-gr1x-mini-pc/
+  - https://www.nvidia.com/en-us/products/rtx-spark/
+  - https://docs.nvidia.com/rtx-spark/rtx-spark-porting-guide/latest/overview.html
+  - https://github.com/jesdga95/basalt
   overeno: 2026-12-26
-
 - id: rtx-spark-notebook-64
-  nazev: "NVIDIA RTX Spark notebook 64 GB"
+  nazev: NVIDIA RTX Spark notebook 64 GB
   vyrobce: NVIDIA
   kategorie: notebook
   pamet_gb: 64
   pamet_typ: unified
   bandwidth_gbs: 300
-  stranka: /zarizeni/64gb/#rtx-spark-notebook-64
-  cpu: "NVIDIA Grace 20 jader"
-  gpu: "Blackwell RTX"
+  stranka: /zarizeni/rtx-spark-notebook-64/
+  cpu: NVIDIA Grace 20 jader
+  gpu: Blackwell RTX
   platforma: nvidia
   engine: basalt
   hw_skupina: nvidia-n1x-64
-  hw_pozn: "Stejný N1X a 64 GB/300 GB/s jako RTX Spark mini 64 GB; v notebooku výkon omezuje teplo a baterie."
-  os: [Windows 11]
-  software: [Basalt, CUDA 13]
+  hw_pozn: Stejný N1X a 64 GB/300 GB/s jako RTX Spark mini 64 GB; v notebooku výkon omezuje teplo a baterie.
+  os:
+  - Windows 11
+  software:
+  - Basalt
+  - CUDA 13
   prikon_w: 80
-  prikon_pozn: "45-80 W SoC"
+  prikon_pozn: 45-80 W SoC
   hmotnost_kg: 2
-  prodejce: [Alza.cz, Microsoft]
+  prodejce:
+  - Alza.cz
+  - Microsoft
   silne:
-    - "64 GB unified paměti na cesty s CUDA"
-    - "stejny cip N1X jako 128GB RTX Spark notebook"
-    - "Qwen4, Qwen3.8-27B, Gemma 4, Muse Glimmer a Inkling 2 Mini se vejdou"
+  - 64 GB unified paměti na cesty s CUDA
+  - stejny cip N1X jako 128GB RTX Spark notebook
+  - Qwen4, Qwen3.8-27B, Gemma 4, Muse Glimmer a Inkling 2 Mini se vejdou
   slabe:
-    - "Qwen3.8 Flash Next a Mistral 5 Nano se nevejdou"
-    - "Windows on Arm a málo měření na 64 GB"
-    - "throttling a cena"
+  - Qwen3.8 Flash Next a Mistral 5 Nano se nevejdou
+  - Windows on Arm a málo měření na 64 GB
+  - throttling a cena
   cena_czk:
     od: 133990
     s_dph: true
     overeno: 2026-12-26
     zdroj: https://www.alza.cz/notebooky-rtx-spark/18924563.htm
-    poznamka: "Microsoft Surface Laptop Ultra 64 GB / 2 TB, 133 990 Kč vč. DPH (Alza.cz, na objednavku, kód MCS266a24, bez adapteru, 26. 12. 2026)."
+    poznamka: Microsoft Surface Laptop Ultra 64 GB / 2 TB, 133 990 Kč vč. DPH (Alza.cz, na objednavku, kód MCS266a24, bez adapteru, 26. 12. 2026).
   konfigurace:
-    - nazev: "Microsoft Surface Laptop Ultra 64 GB / 2 TB"
-      cena_czk_s_dph: 133990
-      dostupnost: "Na objednávku – termín upřesníme"
-      objednaci_kod: MCS266a24
-      overeno: 2026-12-26
+  - nazev: Microsoft Surface Laptop Ultra 64 GB / 2 TB
+    cena_czk_s_dph: 133990
+    dostupnost: Na objednávku – termín upřesníme
+    objednaci_kod: MCS266a24
+    overeno: 2026-12-26
   zdroje:
-    - https://www.microsoft.com/en-us/store/configure/surface-laptop-ultra/8wg5vqp0x4b8
-    - https://www.nvidia.com/en-us/products/rtx-spark/
+  - https://www.microsoft.com/en-us/store/configure/surface-laptop-ultra/8wg5vqp0x4b8
+  - https://www.nvidia.com/en-us/products/rtx-spark/
+  - https://docs.nvidia.com/rtx-spark/rtx-spark-porting-guide/latest/overview.html
+  - https://github.com/jesdga95/basalt
   overeno: 2026-12-26
-
 - id: strix-halo-64
-  nazev: "GMKtec EVO-X2 64 GB (Strix Halo)"
+  nazev: GMKtec EVO-X2 64 GB (Strix Halo)
   vyrobce: GMKtec
   kategorie: mini-pc
   pamet_gb: 64
   pamet_typ: unified
   bandwidth_gbs: 256
-  bandwidth_pozn: "Ryzen AI Max+ 395, LPDDR5X-8000, 256 GB/s"
-  stranka: /zarizeni/64gb/#strix-halo-64
-  cpu: "AMD Ryzen AI Max+ 395 (16 jader)"
-  gpu: "AMD Radeon 8060S (40 CU)"
+  bandwidth_pozn: Ryzen AI Max+ 395, LPDDR5X-8000, 256 GB/s
+  stranka: /zarizeni/strix-halo-64/
+  cpu: AMD Ryzen AI Max+ 395 (16 jader)
+  gpu: AMD Radeon 8060S (40 CU)
   platforma: amd-gfx1151
-  engine: halogen
+  engine: gufo
   hw_skupina: amd-gfx1151-64
-  hw_pozn: "GMKtec EVO-X2 64 GB: stejný APU a 256 GB/s jako Strix Halo 128 GB, ale poloviční paměť; rychlost modelu je podobná, pokud se vejde, kontext a souběžnost jsou omezené. Měření Halogenu na 64 GB chybí."
-  os: ["Windows 11", "Linux (nativní, referenční cesta)"]
-  software: [Halogen, ROCm]
+  hw_pozn: 'GMKtec EVO-X2 64 GB: stejný APU a 256 GB/s jako Strix Halo 128 GB, ale poloviční paměť; rychlost modelu je podobná, pokud se vejde. S Gufem se vejdou Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini (peak 32–39 GiB), Qwen3.8 Flash Next (peak 86–91 GiB) ne. Měření Gufa na 64 GB chybí.'
+  os:
+  - Windows 11
+  - Linux (nativní, referenční cesta)
+  software:
+  - Gufo
   prikon_w: 140
-  prikon_pozn: "140 W peak, 120 W sustained"
+  prikon_pozn: 140 W peak, 120 W sustained
   hmotnost_kg: null
-  prodejce: [GMKtec]
+  prodejce:
+  - GMKtec
   silne:
-    - "nejlevnější 64 GB unified pamet pro Qwen4 a Qwen3.8-27B"
-    - "Halogen na nativnim Linuxu (jen gfx1151)"
-    - "Qwen4-35B-A3B a Qwen3.8-27B se vejdou s referencnimi baliky"
+  - nejlevnější 64 GB unified paměť pro Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini
+  - otevřený Gufo (MIT) na Linuxu i nativně na Windows (vývojový cíl)
+  - Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini se vejdou s referenčními balíky Gufa
   slabe:
-    - "Qwen3.8 Flash Next (62,1 GiB váhy) i Mistral 5 Nano se nevejdou"
-    - "Halogen je jen nativni Linux a neni na 64 GB zmereny"
-    - "česká cena není doložená; prepocet z USD je odhad"
+  - Qwen3.8 Flash Next (peak 86–91 GiB) i Mistral 5 Nano se nevejdou
+  - Gufo nemá veřejné měření na 64 GB Strix Halu
+  - Gemma 4, Mistral 5 Nano ani Muse Glimmer Gufo nepodporuje
+  - česká cena není doložená; přepočet z USD je odhad
   cena:
     usd: 2199.99
     overeno: 2026-12-26
     zdroj: https://www.gmktec.com/products/amd-ryzen%E2%84%A2-ai-max-395-evo-x2-ai-mini-pc
-    poznamka: "GMKtec EVO-X2, 64 GB RAM + 1 TB SSD, oficiální US cena 2 199,99 USD; bez DPH a dopravy. Ceska cena neni dolozene; přepočet ČNB je odhad."
+    poznamka: GMKtec EVO-X2, 64 GB RAM + 1 TB SSD, oficiální US cena 2 199,99 USD; bez DPH a dopravy. Ceska cena neni dolozene; přepočet ČNB je odhad.
   zdroje:
-    - https://www.gmktec.com/products/amd-ryzen%E2%84%A2-ai-max-395-evo-x2-ai-mini-pc
-    - https://www.amd.com/en/products/processors/laptop/ryzen/ai-max-300-series/amd-ryzen-ai-max-plus-395.html
+  - https://www.gmktec.com/products/amd-ryzen%E2%84%A2-ai-max-395-evo-x2-ai-mini-pc
+  - https://www.amd.com/en/products/processors/laptop/ryzen/ai-max-300-series/amd-ryzen-ai-max-plus-395.html
+  - https://github.com/gufo-org/gufo
+  - https://github.com/gufo-org/gufo/blob/main/docs/models/README.md
   overeno: 2026-12-26

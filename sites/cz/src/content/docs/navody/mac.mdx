@@ -12,13 +12,16 @@ engine pro Apple Silicon. Není potřeba CUDA ani Linux. Návod platí pro
 Mac Studio i MacBook Pro; ukázkový model je **Qwen3.8 Flash Next (legacy)**,
 jeden ze sedmi modelů katalogu ([přehled](/modely/)). Plný balík potřebuje
 **128 GB** unified paměti (doporučená konfigurace M5 Max 40jádrový); na
-**64 GB** (M5 Max 64 GB) běží pět menších modelů katalogu.
+**64 GB** ([Mac Studio 64 GB](/zarizeni/mac-studio-64/),
+[MacBook Pro 16" 64 GB](/zarizeni/macbook-pro-64/)) běží pět menších modelů katalogu.
 
 ## Co budete potřebovat
 
 - Mac s **Apple Silicon** (M1–M5), **macOS 15** nebo novější.
 - Pro Qwen3.8 Flash Next (legacy) **128 GB unified paměti** (M5 Max 40jádrový);
-  na **64 GB** stačí pět menších modelů katalogu.
+  na **64 GB** stačí pět menších modelů katalogu
+  ([Mac Studio 64 GB](/zarizeni/mac-studio-64/),
+  [MacBook Pro 16" 64 GB](/zarizeni/macbook-pro-64/)).
 - **~110 GB volného disku** na balík modelu.
 - [oMLX](/enginy/omlx/) v0.8.9 (Apache-2.0) a případně účet na
   [Hugging Face](/slovnik/software/huggingface/) a token.
@@ -62,7 +65,8 @@ Administrace a dashboard běží na `http://localhost:8000/admin`, API na
 V administraci (`/admin`) otevřete dashboard/downloader a stáhněte
 **ukázkový referenční balík `Jundot/Qwen3.8-Flash-Next-oQ4e-mtp`**
 (pro ostatní modely katalogu použijte jejich referenční balíky, viz
-[modely](/modely/)):
+[modely](/modely/); na 64 GB použijte některý z pěti menších modelů,
+viz [64 GB zařízení](/zarizeni/64gb/)):
 
 - formát **oQ4e-mtp**, 4bit, **4,785 bpw** včetně n-gram tabulky,
 - velikost **100,3 GiB** (107,7 GB).
@@ -133,6 +137,10 @@ Pro se přidává tepelný throttling — při dlouhé zátěži udrží nižš�
 Mac Studio se stejným čipem a vlastní měření notebooku chybí. Všechna měření
 najdete v [měřeních](/zdroje/mereni/).
 
+Měření na 64GB Macu jsou komunitní oMLX session na M5 Max 40c / 64 GB;
+jejich rozpis najdete na stránkách [Mac Studio 64 GB](/zarizeni/mac-studio-64/)
+a [MacBook Pro 16" 64 GB](/zarizeni/macbook-pro-64/).
+
 *Zdroj: [oMLX — benchmarky](https://omlx.ai/benchmarks/performance).*
 
 ## Když to nefunguje
@@ -156,6 +164,8 @@ všechny platformy.
 - [oMLX](/enginy/omlx/) — engine, licence, kvantizace a verze.
 - [Mac Studio](/zarizeni/mac-studio/) — stolní varianta.
 - [MacBook Pro](/zarizeni/macbook-pro/) — přenosná varianta.
+- [Mac Studio 64 GB](/zarizeni/mac-studio-64/) a [MacBook Pro 16" 64 GB](/zarizeni/macbook-pro-64/) — 64GB varianty pro pět menších modelů.
+- [64 GB zařízení](/zarizeni/64gb/) — přehled všech 64GB strojů.
 - [Modely katalogu](/modely/) — všech sedm modelů a co který zvládne
   (ukázka v návodu je Qwen3.8 Flash Next legacy).
 

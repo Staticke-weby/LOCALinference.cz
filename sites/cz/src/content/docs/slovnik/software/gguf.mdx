@@ -1,17 +1,17 @@
 ---
 title: "Co je GGUF a proč ho používá llama.cpp"
-description: "GGUF je formát souboru s kvantizovaným modelem pro llama.cpp. Vysvětlíme, co obsahuje, jak se liší od NVFP4 a proč není referenčním formátem katalogu."
-last_verified: 2026-12-26
+description: "GGUF je formát souboru s kvantizovaným modelem. Vysvětlíme, co obsahuje, jak se liší od NVFP4 a proč ho používá Gufo i llama.cpp."
+last_verified: 2026-12-27
 sidebar:
   label: GGUF
   order: 6
 ---
 
 **GGUF** je formát souboru, ve kterém se distribuují modely pro
-[llama.cpp](/slovnik/software/llamacpp/). Je to jeden soubor s vahami,
-metadaty a informací o [kvantizaci](/slovnik/software/kvantizace/).
-Není to referenční balík žádného ze tří referenčních enginů webu
-(Basalt, Halogen, oMLX).
+[llama.cpp](/slovnik/software/llamacpp/) a další nástroje. Je to jeden
+soubor s vahami, metadaty a informací o [kvantizaci](/slovnik/software/kvantizace/).
+Pro **Gufo** je to referenční formát balíků (GGUF `UD-Q4_K_XL` + DFlash2);
+pro Basalt a oMLX referenční formát není (Basalt používá NVFP4, oMLX MLX).
 
 ## Co v souboru je
 
@@ -24,17 +24,17 @@ Když si stáhnete „model.gguf“, máte všechno, co llama.cpp potřebuje.
 ## Jak se liší od referenčních balíků
 
 - **GGUF** je přenosný mezi platformami: CPU, Vulkan, CUDA, ROCm, Metal;
-  používá ho llama.cpp a starší enginy — není referenční.
+  používá ho llama.cpp i **Gufo** (referenční balíky `UD-Q4_K_XL`).
 - **Basalt** používá vlastní balík `NVFP4-DQ6_K` (+ int8 KV) na NVIDIA.
-- **Halogen** používá vlastní `.hgn` checkpoint (v2 pro legacy Qwen3.8
-  Flash Next, `ht4`/`ht5` pro Qwen4-35B-A3B, `ht4` pro Qwen3.8-27B) na
-  AMD gfx1151.
+- **Gufo** používá GGUF `UD-Q4_K_XL` + DFlash2 (Qwen3.8 Flash Next,
+  Qwen4-35B-A3B, Qwen3.8-27B, Inkling 2 Mini) na AMD gfx1151; MTP je
+  volitelný, Q8 je alternativní.
 - **oMLX** používá MLX `oQ4e-mtp` na Apple Silicon.
 - **Kvalita** závisí na zvolené kvantizaci, ne na formátu samotném.
 
-Pro Strix Halo je referenční Halogen, pro DGX/RTX Spark Basalt a pro
-Mac oMLX. GGUF je jiná cesta — lze ho zmínit jako výklad, ne jako
-doporučení pro katalog.
+Pro Strix Halo je referenční Gufo, pro DGX/RTX Spark Basalt a pro
+Mac oMLX. Čísla z GGUF běhů llama.cpp nejsou čísla referenčního balíku
+Gufa, i když jde o stejný formát.
 
 ## Kde ho potkáte
 
@@ -48,7 +48,7 @@ doporučení pro katalog.
 
 - [Co je llama.cpp](/slovnik/software/llamacpp/) — engine, který ho čte.
 - [Co je kvantizace](/slovnik/software/kvantizace/) — co znamená Q4_K_M.
-- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy a jejich formáty.
+- [Basalt](/enginy/basalt/), [Gufo](/enginy/gufo/), [oMLX](/enginy/omlx/) — referenční enginy a jejich formáty.
 - [Modely](/modely/) — velikosti balíků a paměťové nároky.
 - [Slovník](/slovnik/) — všechny pojmy na jednom místě.
 

@@ -22,7 +22,7 @@ Od 26. 12. 2026 má každá platforma **jeden referenční engine** a k němu
 vázaná čísla:
 
 - **[Basalt](/enginy/basalt/)** pro NVIDIA (DGX Spark, RTX Spark),
-- **[Halogen](/enginy/halogen/)** pro AMD gfx1151 (Strix Halo, Gorgon Halo),
+- **[Gufo](/enginy/gufo/)** pro AMD gfx1151 (Strix Halo, Gorgon Halo),
 - **[oMLX](/enginy/omlx/)** pro Apple Silicon (Mac Studio, MacBook Pro).
 
 Číslo bez **verze enginu, verze nebo revize modelu, balíku a nastavení**
@@ -104,8 +104,8 @@ Konkrétní čísla pro zařízení jsou `[DOPLNIT]`, dokud nejsou veřejná mě
 
 Když dva zdroje tvrdí něco jiného, obvykle nejde o chybu. Rozdíl dělá:
 
-- kvantizace a balík (Basalt NVFP4-DQ6_K, Halogen v2/ht43, oMLX oQ4e/oQ4h/oQ5e),
-- engine a jeho verze (Basalt / Halogen / oMLX),
+- kvantizace a balík (Basalt NVFP4-DQ6_K, Gufo UD-Q4_K_XL + DFlash2, oMLX oQ4e/oQ4h/oQ5e),
+- engine a jeho verze (Basalt / Gufo / oMLX),
 - MTP/drafter a počet draft tokenů,
 - KV cache (int8, FP8, BF16),
 - délka kontextu a souběžnost,
@@ -133,7 +133,7 @@ Pokud chcete vlastní číslo:
 3. Uveďte engine, verzi, kontext, souběžnost a MTP.
 4. Opakujte alespoň třikrát a berte medián.
 5. Pro skripty použijte Python 3.12+ a oficiální nástroje
-   (`basalt-bench` u Basaltu, vestavěné měření Halogenu a oMLX).
+   (`basalt-bench` u Basaltu, vestavěné měření Gufa a oMLX).
 
 ## Kudy dál
 
@@ -146,7 +146,7 @@ Pokud chcete vlastní číslo:
 ## Zdroje
 
 - [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt)
-- [Halogen — výkonové parametry](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
+- [Gufo — výkonové parametry](https://gufo.blog/benchmarks)
 - [oMLX — benchmarky](https://omlx.ai/benchmarks/performance)
 - [NVIDIA DGX Spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/) —
   specifikace.

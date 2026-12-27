@@ -1,7 +1,7 @@
 ---
 title: "Inkling 2 Mini: loopovaný MoE s 1M kontextem a vision"
-description: "Loopovaný MoE model od Thinking Machines Lab s 26,4B celkem a 5,4B aktivními parametry, 1 048 576 kontextem a vision. Balíky pro Basalt a oMLX, rychlost na 64 a 128 GB, batch a limity."
-last_verified: 2026-12-26
+description: "Loopovaný MoE model od Thinking Machines Lab s 26,4B celkem a 5,4B aktivními parametry, 1 048 576 kontextem a vision. Balíky pro Basalt, Gufo a oMLX, rychlost na 64 a 128 GB, batch a limity."
+last_verified: 2026-12-27
 sidebar:
   label: Inkling 2 Mini
   order: 7
@@ -30,8 +30,9 @@ na 4k 97,4 tok/s a na 64GB stroji 107,4 tok/s s malou paměťovou rezervou.
 - **Co od něj čekat:** na Macu oMLX 0.8.9 97,4 tok/s při 4k (64GB stroj
   107,4) a peak paměti ~19,6 GB; starší 0.8.3 dávala ~69 tok/s při 32k,
   ~80,6 při 16k a ~34,6 na 128k. Vejde se do ~19–22 GB.
-- **Kde nestačí:** AMD gfx1151 — Halogen model oficiálně nepodporuje,
-  existuje jen starý preview image mimo referenční cestu; chybí video.
+- **Kde nestačí:** na Strix Halu s Gufem je to ~69 tok/s s DFlash2 a ~198
+  tok/s pro 8 uživatelů, ale prefill klesá s délkou (~1 237 tok/s na 128K);
+  video model nepodporuje.
 
 ## Inkling 2 Mini: specifikace a kontext
 
@@ -62,8 +63,8 @@ má veřejné měření zatím jen na 4k (97,4 tok/s; 64GB stroj 107,4).
   12 se opakuje třikrát, 128 expertů na vrstvu, top-8 routing, aktivních
   je 5,4B parametrů na token.
 - **Dlouhý kontext:** nativně až 1 048 576 tokenů.
-- **Vision:** obrázky podporuje Basalt (`DSpark` drafter, vision v balíku)
-  i oMLX; video model nepodporuje.
+- **Vision:** obrázky podporuje Basalt (`DSpark` drafter, vision v balíku),
+  Gufo (`mmproj-BF16.gguf` v balíku) i oMLX; video model nepodporuje.
 - **Kvalita:** veřejné nezávislé srovnání kvality k 26. 12. 2026 nemáme
   doložené; benchmarky z model cardu jsou měření výrobce, berte je jako
   orientaci.
@@ -76,7 +77,7 @@ a forky) nejsou referenční cesta ani zdroj čísel v katalogu.
 | Platforma | Referenční engine | Referenční balík |
 |---|---|---|
 | NVIDIA (DGX Spark, RTX Spark) | [Basalt](/enginy/basalt/) | `Inkling-2-Mini-NVFP4-MX8` |
-| AMD gfx1151 (Strix Halo, Gorgon Halo) | [Halogen](/enginy/halogen/) | nepodporuje (jen starý preview, non-referenční) |
+| AMD gfx1151 (Strix Halo, Gorgon Halo) | [Gufo](/enginy/gufo/) | GGUF `UD-Q4_K_XL` + DFlash2 |
 | Apple Silicon (Mac Studio, MacBook Pro) | [oMLX](/enginy/omlx/) | `Inkling-2-Mini-oQ4e-mtp` |
 
 ### Matice podpory
@@ -84,33 +85,38 @@ a forky) nejsou referenční cesta ani zdroj čísel v katalogu.
 | Engine | Platforma | Podpora | Balík | Minimální verze / ověřeno |
 |---|---|---|---|---|
 | [Basalt](/enginy/basalt/) | NVIDIA | ano | `Inkling-2-Mini-NVFP4-MX8` | od 0.5.5 |
-| [Halogen](/enginy/halogen/) | AMD gfx1151, nativní Linux | ne | — | jen starý preview `0.20.7-inkling-preview` (`/v1/chat/completions`, bez nástrojů), není referenční |
+| [Gufo](/enginy/gufo/) | AMD gfx1151, Linux + Windows (vývojový cíl) | ano | `UD-Q4_K_XL` + DFlash2 | od 0.37.0, ověřeno 0.45.0 |
 | [oMLX](/enginy/omlx/) | Apple Silicon, macOS 15+ | ano | `Inkling-2-Mini-oQ4e-mtp` | od 0.8.3 |
 
-**Halogen:** pro Inkling 2 Mini existuje jen starý preview image
-`0.20.7-inkling-preview` s `/v1/chat/completions` a bez nástrojů. Není to
-referenční cesta ani zdroj čísel v katalogu.
+**Gufo:** Inkling 2 Mini přidal Gufo v 0.37.0; referenční balík je Unsloth
+UD-Q4_K_XL s DFlash2 drafterem a `mmproj` pro obrázky. V benchmarku
+24. 12. 2026 na Strix Halu dává 69,1 tok/s @4K a prefill 2 593 tok/s.
 
 ## Kolik paměti potřebuje Inkling 2 Mini
 
 | Engine | Balík | Váhy a paměť | Minimální zařízení | Poznámka |
 |---|---|---|---|---|
 | [Basalt](/enginy/basalt/) | `Inkling-2-Mini-NVFP4-MX8` | 19,6 GB (alternativa NVFP4-DQ8 19,7 GB) | 64 GB | referenční; NVFP4 experti + MXFP8 část + Q8_0 projekce, DSpark drafter, vision |
+| [Gufo](/enginy/gufo/) | `UD-Q4_K_XL` + DFlash2 | peak 32–34 GiB při 128K kontextu (`mmproj` v balíku) | 64 GB | referenční; UD-Q4_K_XL + DFlash2, MTP volitelný |
 | [oMLX](/enginy/omlx/) | `Inkling-2-Mini-oQ4e-mtp` | peak MLX ~18–25 GB | 64 GB | referenční; oQ4e-mtp, Lightning MTP, vision |
 
-**Vision:** Basalt balík nese vision; oMLX má vision v balíku. Video
-model nepodporuje.
+**Vision:** Basalt balík nese vision; Gufo načítá `mmproj-BF16.gguf` s modelem;
+oMLX má vision v balíku. Video model nepodporuje.
 
 ### Na 64 GB
 
-Inkling 2 Mini se vejde na **64 GB** v obou referenčních enginech, které
-ji podporují: Basalt (`Inkling-2-Mini-NVFP4-MX8`, 19,6 GB) a oMLX
-(`Inkling-2-Mini-oQ4e-mtp`, peak MLX ~18–25 GB). Veřejné měření na
+Inkling 2 Mini se vejde na **64 GB** ve všech třech referenčních enginech:
+Basalt (`Inkling-2-Mini-NVFP4-MX8`, 19,6 GB), Gufo (UD-Q4_K_XL, peak 32–34 GiB)
+a oMLX (`Inkling-2-Mini-oQ4e-mtp`, peak ~18–25 GB). Veřejné měření na
 64 GB je zatím jen komunitní oMLX session na M5 Max 40c / 64 GB (0.8.9):
 **4K 107,4 tok/s**, peak paměti 19,5 GB. Měření Basaltu na RTX Sparku
-64 GB chybí; Halogen model oficiálně nepodporuje (jen starý preview
-mimo referenční cestu). Přehled 64GB zařízení a cen je na
-[64 GB zařízeních](/zarizeni/64gb/).
+64 GB a Gufa na Strix Halu 64 GB chybí — jsou to otevřené mezery. Přehled
+64GB zařízení a cen je na [64 GB zařízeních](/zarizeni/64gb/). Konkrétně
+jde o [Mac Studio 64 GB](/zarizeni/mac-studio-64/),
+[MacBook Pro 16" M5 Max 64 GB](/zarizeni/macbook-pro-64/),
+[RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/),
+[RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/) a
+[GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/).
 
 ## Jak rychle běží Inkling 2 Mini
 
@@ -122,6 +128,11 @@ mimo referenční cestu). Přehled 64GB zařízení a cen je na
   99,2 tok/s, próza 51,5, konverzace 63,4, JSON 121,6 tok/s; prefill
   4 042,8 tok/s na 16k a 3 605,3 na 64k. Je to starší verze enginu; pro
   aktuální 0.11.0 čísla chybí a jsou otevřenou mezerou.
+- **Gufo / Strix Halo 128 GB (benchmark 0.45.0, 24. 12. 2026, UD-Q4_K_XL
+  + DFlash2):** 69,1 tok/s @4K na mixu úloh (AR bez drafteru 48,2 tok/s);
+  prefill AR 2 550 tok/s @8K a 1 237 tok/s @131K; 8 uživatelů 198,4 tok/s
+  celkem. Na Gorgon Halu je AR tabulka: 49,6 tok/s @4K, prefill 2 655 tok/s
+  @8K a 1 335 tok/s @131K (bez DFlash2).
 - **oMLX / M5 Max 40c, 128 GB, starší 0.8.3:** na 32k prefill 1 721 tok/s,
   decode 68,6 tok/s, TTFT 19,04 s, peak paměti 21,8 GB; na 16k 80,6,
   na 128k 34,6 tok/s; batch 4× 100,8 tok/s celkem.
@@ -152,8 +163,8 @@ mimo referenční cestu). Přehled 64GB zařízení a cen je na
 - **Souběžnost na Macu:** ano, oMLX 0.8.9 batch 4× 94,7 tok/s celkem
   (64GB stroj 4× 95,1; starší 0.8.3 4× 100,8).
 - **Video:** ne, model podporuje jen obrázky.
-- **AMD gfx1151 (Strix Halo):** ne v referenční cestě, Halogen má jen
-  starý preview bez nástrojů.
+- **AMD gfx1151 (Strix Halo, Gorgon Halo):** ano, s Gufem 0.45.0 (od
+  0.37.0); na 8 uživatelů ~198 tok/s celkem.
 - **Maximální kvalita:** ne, tam je Qwen3.8 Flash Next.
 
 ## Kudy dál
@@ -161,16 +172,19 @@ mimo referenční cestu). Přehled 64GB zařízení a cen je na
 - [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) — rychlý MoE s 1M kontextem.
 - [Muse Glimmer 1.5 30B](/modely/muse-glimmer-1-5-30b/) — dense 30B
   s vision a videem.
-- [Basalt](/enginy/basalt/) a [oMLX](/enginy/omlx/) — referenční enginy.
-- [DGX Spark](/zarizeni/dgx-spark/) a [Mac Studio](/zarizeni/mac-studio/) —
+- [Gufo](/enginy/gufo/), [Basalt](/enginy/basalt/) a [oMLX](/enginy/omlx/) — referenční enginy.
+- [DGX Spark](/zarizeni/dgx-spark/), [Strix Halo](/zarizeni/strix-halo/) a [Mac Studio](/zarizeni/mac-studio/) —
   zařízení pro tento model.
 - [64 GB zařízení](/zarizeni/64gb/) — které stroje mají 64 GB a co na nich běží.
+- [Mac Studio 64 GB](/zarizeni/mac-studio-64/), [MacBook Pro 16" M5 Max 64 GB](/zarizeni/macbook-pro-64/), [RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/), [RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/) a [GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/) — pět 64GB strojů pro tento model.
 - [Metodika](/o-webu/metodika/) — proč neodhadujeme.
 
 ## Zdroje
 
 - [Inkling 2 Mini — model card](https://huggingface.co/thinkingmachines/Inkling-2-Mini)
 - [Basalt — Inkling 2 (dokumentace)](https://github.com/jesdga95/basalt/blob/main/docs/models/inkling2.md)
+- [Gufo — Inkling 2 Mini (dokumentace)](https://github.com/gufo-org/gufo/blob/main/docs/models/inkling-2-mini.md)
+- [Gufo — benchmark Inkling 2 Mini](https://gufo.blog/benchmarks/inkling-2-mini)
 - [oMLX - benchmarky Inkling 2 Mini (6esjo6oc)](https://omlx.ai/benchmarks/performance/6esjo6oc)
 - [oMLX - benchmarky Inkling 2 Mini (qa7azddj, 0.8.9)](https://omlx.ai/benchmarks/performance/qa7azddj)
 - [oMLX - benchmark Inkling 2 Mini (64 GB, 4k, 0.8.9)](https://omlx.ai/benchmarks/performance/fumi6ar0)

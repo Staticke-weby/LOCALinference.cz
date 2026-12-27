@@ -61,7 +61,7 @@ export const zarizeni = z.object({
   cpu: z.string().min(1),
   gpu: z.string().min(1),
   platforma: z.enum(['nvidia', 'amd-gfx1151', 'apple-silicon']),
-  engine: z.enum(['basalt', 'halogen', 'omlx']),
+  engine: z.enum(['basalt', 'gufo', 'omlx']),
   hw_skupina: z.string().min(1).optional(),
   hw_pozn: z.string().min(1).optional(),
   os: z.array(z.string().min(1)).min(1),
@@ -141,7 +141,7 @@ export const rtxNotebookOem = strixHaloOem;
 
 export const rtxMiniOem = strixHaloOem;
 
-export const engineId = z.enum(['basalt', 'halogen', 'omlx']);
+export const engineId = z.enum(['basalt', 'gufo', 'omlx']);
 
 export const engineZaznam = z.object({
   id: engineId,
@@ -209,7 +209,7 @@ export const model = z.object({
   baliky: z.array(balik).min(1),
   podpora: z.object({
     basalt: podporaEnginu,
-    halogen: podporaEnginu,
+    gufo: podporaEnginu,
     omlx: podporaEnginu,
   }),
   role: z.enum(['minimum', 'legacy', 'vyssi', 'special']),

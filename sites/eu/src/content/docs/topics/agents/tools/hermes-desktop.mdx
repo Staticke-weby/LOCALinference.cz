@@ -1,6 +1,6 @@
 ---
 title: "Hermes Desktop: a desktop GUI for Hermes, not a reference engine"
-description: "Hermes Desktop manages a bundled llama.cpp runtime for the Hermes agent. It is not the reference engine on this site; for catalogue devices use Basalt, Halogen or oMLX."
+description: "Hermes Desktop manages a bundled llama.cpp runtime for the Hermes agent. It is not the reference engine on this site; for catalogue devices use Basalt, Gufo or oMLX."
 last_verified: 2026-12-26
 ---
 
@@ -12,7 +12,7 @@ agent; it is **not a reference engine** on this site.
 > **Not the reference route.** Hermes Desktop's one-click local
 > runtime is built on llama.cpp, with a catalogue of smaller models. On
 > the 64 GB and 128 GB devices in this catalogue the reference engines are
-> [Basalt](/engines/basalt/), [Halogen](/engines/halogen/) and
+> [Basalt](/engines/basalt/), [Gufo](/engines/gufo/) and
 > [oMLX](/engines/omlx/). Connect Hermes to their OpenAI-compatible
 > endpoint instead of letting the desktop app manage its own runtime.
 
@@ -73,7 +73,7 @@ while it fits; then the history is compressed.
 
 If you already run the reference engine for your platform, point
 Hermes at its OpenAI-compatible endpoint instead: Basalt on NVIDIA,
-Halogen on AMD gfx1151 (port 8731) or oMLX on Apple Silicon
+Gufo on AMD gfx1151 (port 8080) or oMLX on Apple Silicon
 (port 8000). See [Hermes](/topics/agents/tools/hermes/) for the custom
 provider configuration.
 
@@ -107,7 +107,7 @@ If you want truly offline, turn those tools off.
 ## When not to use it
 
 - When you want the reference engine for a catalogue device; use
-  [Basalt](/engines/basalt/), [Halogen](/engines/halogen/) or
+  [Basalt](/engines/basalt/), [Gufo](/engines/gufo/) or
   [oMLX](/engines/omlx/) and connect Hermes to its endpoint.
 - When you need to tune quantization and KV cache precisely.
 - When you run an agent for a team on a server.
@@ -116,7 +116,7 @@ If you want truly offline, turn those tools off.
 ## Where next
 
 - [Hermes](/topics/agents/tools/hermes/) — the agent and gateway.
-- [Engines](/engines/) — Basalt, Halogen and oMLX.
+- [Engines](/engines/) — Basalt, Gufo and oMLX.
 - [pi](/topics/agents/tools/pi/) — a terminal agent.
 - [OpenCode and OpenChamber](/topics/agents/tools/opencode-and-openchamber/) —
   a harness and a workspace.

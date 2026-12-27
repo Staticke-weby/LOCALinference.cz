@@ -1,7 +1,7 @@
 ---
 title: "Qwen4-35B-A3B: rychlý MoE s 1M kontextem na 64 GB i 128 GB"
-description: "MoE model s 35B celkem a ~3B aktivními parametry, 1 048 576 kontextem a vision. Balíky, matice podpory Basalt / Halogen / oMLX, rychlost na 64 a 128 GB a limity."
-last_verified: 2026-12-26
+description: "MoE model s 35B celkem a ~3B aktivními parametry, 1 048 576 kontextem a vision. Balíky, matice podpory Basalt / Gufo / oMLX, rychlost na 64 a 128 GB a limity."
+last_verified: 2026-12-27
 sidebar:
   label: Qwen4-35B-A3B
   order: 2
@@ -23,9 +23,9 @@ Flash Next se 180B celkových parametrů.
 - **K čemu je:** rychlý chat, kód, agentní smyčky, dlouhé vstupy do 1M
   kontextu a úlohy, kde rozhoduje čas do prvního tokenu a propustnost.
 - **Kolik lidí obslouží:** díky malým aktivním parametrům zvládne víc
-  souběžných streamů než Qwen3.8 Flash Next; starší měření Halogenu 0.22.0
-  uvádí 8 streamů ~238–243 tok/s celkem a 64 streamů 436–449 tok/s
-  (aktuální 0.24.2 zatím bez veřejného měření).
+  souběžných streamů než Qwen3.8 Flash Next; benchmark Gufa 0.45.0
+  (24. 12. 2026) uvádí 8 souběžných uživatelů **363,5 tok/s celkem**
+  (~45 tok/s na stream) a jednoho uživatele 96,6 tok/s na mixu úloh.
 - **Co od něj čekat:** velmi rychlé odpovědi a rezervu paměti na KV cache;
   kvalitu na úrovni menšího modelu, ne 180B modelu.
 - **Kde nestačí:** nejsložitější reasoning a úlohy, kde je potřeba
@@ -36,30 +36,27 @@ Flash Next se 180B celkových parametrů.
 | Parametr | Hodnota | Zdroj |
 |---|---|---|
 | Architektura | `qwen4exp`, MoE, 40 vrstev (30 GDN + 10 QSA) | [model card](https://huggingface.co/Qwen/Qwen4-35B-A3B), [Basalt](https://github.com/jesdga95/basalt/blob/main/docs/models/qwen4-35b-a3b.md) |
-| Experti | 256 expertů na vrstvu, top-8 routed + 1 shared | Basalt, Halogen |
+| Experti | 256 expertů na vrstvu, top-8 routed + 1 shared | Basalt, Gufo |
 | Celkové parametry | 35B | model card |
 | Aktivní parametry | ~3B na token | model card |
-| Nativní maximum kontextu | 1 048 576 (Basalt, Halogen) | Basalt, Halogen |
+| Nativní maximum kontextu | 1 048 576 (Basalt, Gufo, oMLX) | Basalt, Gufo, oMLX |
 | Kontext v oMLX | `max_context_window` 1 048 576 | oMLX |
-| Vision | ano (Basalt `--vision dynamic`, Halogen od 0.22.2, oMLX vision) | dokumentace enginů |
+| Vision | ano (Basalt `--vision dynamic`, Gufo `mmproj` v balíku, oMLX vision) | dokumentace enginů |
 | Licence | Qwen Community License 1.0 | [model card](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
 
 **Verze a revize modelu:** údaje platí pro checkpoint `Qwen/Qwen4-35B-A3B`
-zkontrolovaný k 26. 12. 2026 a pro uvedené verze enginů. Čísla rychlosti
+z 26. 12. 2026 a pro uvedené verze enginů. Čísla rychlosti
 jsou vázaná na verzi modelu, verzi enginu a balík.
 
-**Pozor k licenci:** základní model Qwen4-35B-A3B je pod **Qwen Community
-License 1.0**. Halogen ve své dokumentaci u svých odvozených `.hgn` vah
-uvádí Apache-2.0 a odkazuje na `LICENSE` v repozitáři vah. Zdrojové texty
-se v tom rozcházejí; kdo model nasazuje komerčně, musí si licenci ověřit
-sám. Nevybíráme „lepší“ variantu.
+**Licence:** Qwen4-35B-A3B je pod **Qwen Community License 1.0**; váhy v balících
+Gufa a Basaltu (Unsloth UD-Q4_K_XL) vychází z původního checkpointu a zůstávají
+pod licencí vydavatele.
 
 **Kontext:** 1M tokenů je nativní strop, ne doporučený provozní bod.
-Delší kontext znamená větší KV cache a nižší rychlost; na 64 GB
-či 128 GB se rozumný provozní bod pohybuje podle enginu
-a souběžnosti výrazně níž
-(např. Halogen s 64 sloty a pool 393 216 tokenů udrží 6 144 tokenů na
-session, pool 1 048 576 tokenů 16 384 na session).
+Delší kontext znamená větší KV cache a nižší rychlost. Gufo drží KV cache
+podle `--context` a počtu souběžných session (`--sessions`); v benchmarku
+Gufa se měřilo od 4K do 1M hloubky. Na 64 GB se rozumný provozní bod
+pohybuje podle kontextu a souběžnosti níž.
 
 ## Co umí Qwen4-35B-A3B
 
@@ -68,10 +65,10 @@ session, pool 1 048 576 tokenů 16 384 na session).
   parametrů na token.
 - **Dlouhý kontext:** nativně až 1 048 576 tokenů ve všech třech
   referenčních enginech.
-- **Vision:** obrázky podporuje Basalt (`--vision dynamic`), Halogen
-  (samostatný `qwen4-35b-a3b-vision.hgn` od 0.22.2) i oMLX.
+- **Vision:** obrázky podporuje Basalt (`--vision dynamic`), Gufo
+  (`mmproj-BF16.gguf` se načte s modelem) i oMLX.
 - **Nástroje a režimy:** tool calling; thinking i non-thinking, šablona
-  bere reasoning effort `low`, `high`, `xhigh` a `off` (Halogen).
+  bere reasoning effort `low`, `high`, `xhigh` a `off` (Gufo).
 - **Kvalita:** veřejné nezávislé srovnání kvality k 26. 12. 2026 nemáme
   doložené. Benchmarky z model cardu jsou měření výrobce; berte je jako
   orientaci, nezávislý test to není.
@@ -84,7 +81,7 @@ a forky) nejsou referenční cesta ani zdroj čísel v katalogu.
 | Platforma | Referenční engine | Referenční balík |
 |---|---|---|
 | NVIDIA (DGX Spark, RTX Spark) | [Basalt](/enginy/basalt/) | `Qwen4-35B-A3B-NVFP4` |
-| AMD gfx1151 (Strix Halo, Gorgon Halo) | [Halogen](/enginy/halogen/) | `qwen4-35b-a3b-ht4.hgn` (4bit); `ht5` od 0.24.0 |
+| AMD gfx1151 (Strix Halo, Gorgon Halo) | [Gufo](/enginy/gufo/) | GGUF `UD-Q4_K_XL` + DFlash2 (Q8 volitelně, ~63 GB) |
 | Apple Silicon (Mac Studio, MacBook Pro) | [oMLX](/enginy/omlx/) | `oQ4e-mtp` |
 
 ### Matice podpory
@@ -92,7 +89,7 @@ a forky) nejsou referenční cesta ani zdroj čísel v katalogu.
 | Engine | Platforma | Podpora | Balík | Minimální verze / ověřeno |
 |---|---|---|---|---|
 | [Basalt](/enginy/basalt/) | NVIDIA | ano | `Qwen4-35B-A3B-NVFP4` | ověřeno 0.7.3–0.11.0 |
-| [Halogen](/enginy/halogen/) | AMD gfx1151, nativní Linux | ano | `ht4` (od 0.22.0), `ht5` (od 0.24.0), vision od 0.22.2 | 0.22.0 / ht5 0.24.0 |
+| [Gufo](/enginy/gufo/) | AMD gfx1151, Linux + Windows (vývojový cíl) | ano | `UD-Q4_K_XL` + DFlash2 (Q8 alternativa) | od 0.40.0, ověřeno 0.45.0 |
 | [oMLX](/enginy/omlx/) | Apple Silicon, macOS 15+ | ano | `oQ4e-mtp` | ověřeno 0.8.5, aktuální 0.8.9 |
 
 ## Kolik paměti potřebuje Qwen4-35B-A3B
@@ -100,28 +97,33 @@ a forky) nejsou referenční cesta ani zdroj čísel v katalogu.
 | Engine | Balík | Váhy a paměť | Minimální zařízení | Poznámka |
 |---|---|---|---|---|
 | [Basalt](/enginy/basalt/) | `Qwen4-35B-A3B-NVFP4` | velikost podle karty balíku | 64 GB | referenční; příp. STQ varianta pro 12/16 GB karty |
-| [Halogen](/enginy/halogen/) | `qwen4-35b-a3b-ht4.hgn` | 18,4 GB (4bit) + ngram tabulka 20,5 GB (z disku) + drafter v2 510 MB | 64 GB | referenční 4bit; v defaultu ~17 GiB vah a ~25 GiB KV pool |
-| [Halogen](/enginy/halogen/) | `qwen4-35b-a3b-ht5.hgn` | 23,4 GB (5bit) + ngram tabulka 20,5 GB (z disku) | 64 GB | od 0.24.0; bližší originálu (KL 0,035 / top-1 92,3 %); na 64 GB s menší rezervou |
+| [Gufo](/enginy/gufo/) | `UD-Q4_K_XL` + DFlash2 | Q4 ~37 GB na disku (2 shardy) + DFlash2 a `mmproj`; peak 35–39 GiB při 128K kontextu | 64 GB | referenční; DFlash2 výchozí, MTP volitelný |
 | [oMLX](/enginy/omlx/) | `oQ4e-mtp` | ~22–40 GB podle kontextu | 64 GB | referenční; standardní MLX formát |
 
-**Vision:** Halogen vyžaduje samostatný soubor `qwen4-35b-a3b-vision.hgn`
-(893 MB) a zapnutí `HALOGEN_VISION_TOWER=1`; bez něj server obrázky
-odmítne. Basalt používá `--vision dynamic` (příp. GPU/CPU).
+**Vision:** Gufo načítá `mmproj-BF16.gguf` automaticky s modelem (při
+`gufo serve llm --model qwen4-35b-a3b-q4`); Basalt používá
+`--vision dynamic` (příp. GPU/CPU). Bez projektoru server obrázky odmítne.
 
 **Alternativy:** STQ balíky Basaltu pro 12/16 GB karty nejsou referenční
-cesta pro zařízení katalogu. U Halogenu je `ht4` referenční 4bitový
-balík a `ht5` kvalitnější 5bitová varianta; oba se vejdou na 128 GB
-a `ht4` i na 64 GB, `ht5` ale spotřebuje zhruba o 5 GB víc paměti na váhy.
+cesta pro zařízení katalogu. U Gufa je `Q8` (`UD-Q8_K_XL`, ~63 GB na disku)
+zhruba 2× pomalejší a není referenční; `MTP` (`--speculative mtp`) je
+volitelná alternativa k DFlash2 a na dlouhém dokumentu (30K+ tokenů) je
+o ~15 % rychlejší.
 
 ### Na 64 GB
 
 Qwen4-35B-A3B se vejde na **64 GB** ve všech třech referenčních enginech:
-Basalt (`Qwen4-35B-A3B-NVFP4`), Halogen (`ht4`; `ht5` s menší rezervou)
-i oMLX (`oQ4e-mtp`). Veřejné měření na 64 GB je zatím jen komunitní
-oMLX session na M5 Max 40c / 64 GB (0.8.9): **4K 124,7 tok/s**, peak
-paměti 22,3 GB. Měření Basaltu na RTX Sparku 64 GB a Halogenu na
-Strix Halu 64 GB chybí — jsou to otevřené mezery. Přehled 64GB zařízení
-a cen je na [64 GB zařízeních](/zarizeni/64gb/).
+Basalt (`Qwen4-35B-A3B-NVFP4`), Gufo (`UD-Q4_K_XL`, peak 35–39 GiB) i oMLX
+(`oQ4e-mtp`). Veřejné měření na 64 GB je zatím jen komunitní oMLX session
+na M5 Max 40c / 64 GB (0.8.9): **4K 124,7 tok/s**, peak paměti 22,3 GB.
+Měření Basaltu na RTX Sparku 64 GB a Gufa na Strix Halu 64 GB chybí — jsou
+to otevřené mezery. Přehled 64GB zařízení a cen je na
+[64 GB zařízeních](/zarizeni/64gb/). Konkrétně jde o
+[Mac Studio 64 GB](/zarizeni/mac-studio-64/),
+[MacBook Pro 16" M5 Max 64 GB](/zarizeni/macbook-pro-64/),
+[RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/),
+[RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/) a
+[GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/).
 
 ## Jak rychle běží Qwen4-35B-A3B
 
@@ -134,15 +136,16 @@ a cen je na [64 GB zařízeních](/zarizeni/64gb/).
   77,6–105,6, JSON 178,8–290,1; prefill 16k 4 355–7 363 a 64k 4 444–7 182
   tok/s). Pro aktuální 0.11.0 veřejné měření chybí. Vážený decode není
   próza; pro plánování berte spodní hranici prózy.
-- **Halogen / Strix Halo:** měření jsou ze starších verzí 0.22.0 a 0.23.4;
-  aktuální 0.24.2 zatím bez veřejného měření. Výrobce pro 0.22.0 uvádí
-  greedy jednoho streamu 161–163 tok/s, 8 streamů 238–243 tok/s celkem,
-  64 streamů 436–449 tok/s; prefill 3 417–3 856 tok/s na 8k a 3 353–3 601
-  na 32k. Drafting je zapnutý, čísla jsou bez HTTP fronty.
-- **Halogen / Strix Halo, nezávislý test (0.23.4):** Pondhouse Data
-  22. 12. 2026 naměřili 4 uživatelům 190,2 tok/s celkem (52,4 na stream),
-  16 streamům 465,6 tok/s, 32 streamům 511,0 tok/s; 126 tisíc tokenů
-  přečteno za 40,17 s (~3 138 tok/s). Bez `strict` prošel 5/6 úloh.
+- **Gufo / Strix Halo 128 GB (benchmark 24. 12. 2026):** výrobce pro 0.45.0
+  (UD-Q4_K_XL, DFlash2, prompt 2 048 tokenů, teplota 0, thinking off) uvádí
+  decode **96,6 tok/s** na mixu úloh @4K a 78,1 tok/s @1M; AR bez drafteru
+  63,1 tok/s @4K; prefill 3 537 tok/s @8K a 2 949 tok/s @131K (AR);
+  8 souběžných uživatelů **363,5 tok/s celkem**. Je to rychlejší než Flash
+  Next i 27B.
+- **Gufo / Gorgon Halo 192 GB (benchmark 18. 12. 2026):** AR tabulka (bez
+  DFlash2) dává 55,4 tok/s @4K (prefill 3 432 tok/s @8K, 2 936 tok/s @131K)
+  a 50,0 tok/s @1M (prefill 1 473 tok/s). DFlash2 čísla pro Gorgon Halo
+  v benchmarku nejsou.
 - **oMLX / M5 Max 40c, 128 GB, `oQ4e-mtp`:** aktuální 0.8.9 dává na 16k
   223,1 tok/s (DFlash + INT8 Activation Prefill; prefill 6 575, TTFT
   2,49 s, peak 34,9 GB), na 1k 154,0 a 4k 122,6. Jiná session 0.8.9
@@ -160,11 +163,11 @@ a cen je na [64 GB zařízeních](/zarizeni/64gb/).
 ## Kontext: maximum není doporučení
 
 - **Nativní strop:** 1 048 576 tokenů ve všech třech referenčních enginech.
-- **Provozní bod:** záleží na KV cache a počtu session. Halogen počítá
-  KV pool podle vzorce `pool >= sessions × (prompt + max_tokens)`;
-  pozice na tomto modelu stojí ~24,7 KiB (s `HALOGEN_KV8=1` ~14,1 KiB).
-- **Paměť:** oMLX se vejde do ~22–40 GB podle kontextu, Halogen drží
-  váhy ~17 GiB (ht4) / ~22 GiB (ht5) + ~25 GiB KV pool, Basalt má
+- **Provozní bod:** záleží na KV cache a počtu session. Gufo drží KV cache
+  podle `--context` a `--sessions` (benchmark měřil 4K–1M hloubky); Basalt
+  ji kvantuje přes `--kv` a oMLX podle nastavení KV a MTP.
+- **Paměť:** oMLX se vejde do ~22–40 GB podle kontextu, Gufo drží Q4 balík
+  s peakem 35–39 GiB při 128K kontextu (Q8 ~63 GB na disku), Basalt má
   NVFP4 balík a KV cache podle `--kv`.
 - **Kvalita na dlouhém kontextu:** veřejné nezávislé měření kvality na
   128k–1M nemáme doložené; ověřte vlastní sadou.
@@ -176,7 +179,7 @@ a cen je na [64 GB zařízeních](/zarizeni/64gb/).
   parametrům a malé paměti na váhy.
 - **Dlouhé vstupy do 1M:** ano, nativní kontext 1 048 576 tokenů, ale
   s rostoucí délkou klesá rychlost a roste KV cache.
-- **Vision:** ano na všech třech enginech (u Halogenu od 0.22.2).
+- **Vision:** ano na všech třech enginech (u Gufa `mmproj-BF16.gguf` v balíku).
 - **Nejvyšší kvalita u složitých úloh:** ne, tam je vhodnější
   Qwen3.8 Flash Next.
 - **Zařízení pod 64 GB:** mimo katalog.
@@ -187,10 +190,11 @@ a cen je na [64 GB zařízeních](/zarizeni/64gb/).
 - [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — starší MoE model
   (legacy) se 180B celkem.
 - [Qwen3.8-27B](/modely/qwen3-8-27b/) — dense kompromis.
-- [Enginy: Basalt, Halogen, oMLX](/enginy/) — referenční enginy.
+- [Enginy: Basalt, Gufo, oMLX](/enginy/) — referenční enginy.
 - [Proč MoE](/modely/proc-moe/) — proč rozhodují aktivní parametry.
 - [Jak čteme data](/zaciname/jak-cteme-data/) — TTFT, prefill a rozpětí.
 - [64 GB zařízení](/zarizeni/64gb/) — které stroje mají 64 GB a co na nich běží.
+- [Mac Studio 64 GB](/zarizeni/mac-studio-64/), [MacBook Pro 16" M5 Max 64 GB](/zarizeni/macbook-pro-64/), [RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/), [RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/) a [GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/) — pět 64GB strojů pro tento model.
 - [Metodika](/o-webu/metodika/) — proč neodhadujeme.
 
 ## Zdroje
@@ -199,14 +203,13 @@ a cen je na [64 GB zařízeních](/zarizeni/64gb/).
 - [Basalt — Qwen4-35B-A3B (dokumentace)](https://github.com/jesdga95/basalt/blob/main/docs/models/qwen4-35b-a3b.md)
 - [Basalt — seznam modelů](https://github.com/jesdga95/basalt/blob/main/docs/models/index.md)
 - [Basalt — komunitní běhy](https://github.com/jesdga95/basalt/tree/main/docs/community/runs)
-- [Halogen — Qwen4-35B-A3B (dokumentace balíků)](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/qwen4-35b-a3b.md)
-- [Halogen — README](https://github.com/peonist-ai/halogen-flash-server)
-- [Halogen — CHANGELOG](https://github.com/peonist-ai/halogen-flash-server/blob/main/CHANGELOG.md)
+- [Gufo — Qwen4-35B-A3B (dokumentace a paměť)](https://github.com/gufo-org/gufo/blob/main/docs/models/qwen4-35b-a3b.md)
+- [Gufo — benchmark Qwen4-35B-A3B](https://gufo.blog/benchmarks/qwen4-35b-a3b)
+- [Gufo — releases](https://github.com/gufo-org/gufo/releases)
 - [oMLX — benchmarky Qwen4-35B-A3B (egdoz225)](https://omlx.ai/benchmarks/performance/egdoz225)
 - [oMLX — benchmarky Qwen4-35B-A3B (vy02hnmq)](https://omlx.ai/benchmarks/performance/vy02hnmq)
 - [oMLX — benchmark Qwen4-35B-A3B (0.8.9, 16k DFlash)](https://omlx.ai/benchmarks/performance/zwh0fi7s)
 - [oMLX — benchmark Qwen4-35B-A3B (0.8.9, 64k TurboQuant KV8)](https://omlx.ai/benchmarks/performance/jqcipxfb)
 - [oMLX — benchmark Qwen4-35B-A3B (64 GB, 4k, 0.8.9)](https://omlx.ai/benchmarks/performance/p21yw112)
 - [Jacar — Local LLM benchmarks on Apple Silicon (16. 12. 2026)](https://jacar.es/en/local-llm-benchmarks-apple-silicon/)
-- [Pondhouse Data — Qwen3.8 Flash Next na Strix Halo (Qwen4, 0.23.4)](https://www.pondhouse-data.com/blog/qwen38-flash-next-benchmark-strix-halo)
-- [Pondhouse Data — Halogen 0.23.4 update review (Qwen4)](https://www.pondhouse-data.com/blog/halogen-flash-server-0234-strix-halo-benchmark)
+- [Jacar — Local LLM benchmarks on Apple Silicon (16. 12. 2026)](https://jacar.es/en/local-llm-benchmarks-apple-silicon/)

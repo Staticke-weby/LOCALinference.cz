@@ -1,6 +1,6 @@
 ---
 title: "Zdroje: odkud bereme data"
-description: "Registr zdrojů pro lokální AI: referenční enginy Basalt, Halogen a oMLX, model cards, nezávislá měření a oficiální specifikace. Co sledujeme a proč."
+description: "Registr zdrojů pro lokální AI: referenční enginy Basalt, Gufo a oMLX, model cards, nezávislá měření a oficiální specifikace. Co sledujeme a proč."
 last_verified: 2026-12-26
 sidebar:
   order: 1
@@ -42,7 +42,7 @@ kde oficiální data chybí, a vždy u nich uvádíme konfiguraci.
   Mistral 5 Nano, Qwen3.8 Flash Next legacy; a další podle matice podpory),
 - ceny a dostupnost zařízení,
 - vydání referenčních enginů: **Basalt** (GitHub releases, v0.11.0),
-  **Halogen** (tagy / `CHANGELOG.md`, v0.24.2) a **oMLX** (GitHub
+  **Gufo** (tagy / `CHANGELOG.md`, v0.45.0) a **oMLX** (GitHub
   releases, v0.8.9),
 - vlastní nástroj **Dropcord**: release na GitHubu, verze, podporované
   enginy a platformy, bezpečnost,
@@ -70,15 +70,17 @@ mohou zůstat jen u výkladu nebo historie.
 - **Basalt 0.11.0 na DGX Spark** — referenční NVFP4-DQ6_K běh; první
   běh 0.11.0 je jen v IQ2_XS, chybí i 0.11 pro Qwen4-35B-A3B, Qwen3.8-27B
   a další modely.
-- **Halogen 0.24.2** — potvrzení čísel na Strix Halo (nezávislý test je
-  z 0.23.4), nezávislé měření na Gorgon Halo.
+- **Gufo 0.45.0** — výrobcem publikované benchmarky na Strix Halo i Gorgon Halo
+  (24. 12. 2026); nezávislé ověření 0.45.0 chybí.
 - **Gemma 4 26B A4B** — Basalt na DGX Sparku a aktuální oMLX 0.8.9 na
   128 GB (existuje jen starší 0.8.6rc2); u ostatních modelů jsou oMLX
   0.8.9 session doplněné.
-- **64 GB tier** — Basalt na RTX Sparku 64 GB, Halogen na Strix Halu
-  64 GB a vlastní měření MacBook Pro 64 GB; 64 GB je jen pro pět menších
+- **64 GB tier** — Basalt na [RTX Sparku mini 64 GB](/zarizeni/rtx-spark-mini-64/)
+  a [notebooku 64 GB](/zarizeni/rtx-spark-notebook-64/), Gufo na
+  [Strix Halu 64 GB](/zarizeni/strix-halo-64/) a vlastní měření
+  [MacBook Pro 64 GB](/zarizeni/macbook-pro-64/); 64 GB je jen pro pět menších
   modelů, Qwen3.8 Flash Next a Mistral 5 Nano zůstávají na 128 GB
-  ([64 GB zařízení](/zarizeni/64gb/)).
+  ([64 GB zařízení](/zarizeni/64gb/), včetně [Mac Studia 64 GB](/zarizeni/mac-studio-64/)).
 - **Další modely** — kandidáti Hy4-flash, Hy4.1-flash, ERNIE-5.5-Flash,
   GLM-5.3-Flash, DeepSeek-V4.1-Flash a MiniMax M3 v `data/objevy.yaml`
   (sleduje se podpora v enginech a rychlosti na cílových zařízeních);
@@ -97,7 +99,7 @@ a jeho veřejný výběr v [Co nevíme](/zdroje/co-nevime/).
 - [Qwen blog](https://qwen.ai/blog)
 - [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt)
 - [Basalt — web](https://basaltllm.com/)
-- [Halogen — GitHub (peonist-ai/halogen-flash-server)](https://github.com/peonist-ai/halogen-flash-server)
+- [Gufo — GitHub (gufo-org/gufo)](https://github.com/gufo-org/gufo)
 - [oMLX — GitHub (jundot/omlx)](https://github.com/jundot/omlx)
 - [oMLX — benchmarky](https://omlx.ai/benchmarks/performance)
 - [Registr mezer a objevů](https://github.com/Staticke-weby/LOCALinference.cz/blob/main/data/chybi.yaml)

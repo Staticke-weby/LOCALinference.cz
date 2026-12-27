@@ -1,7 +1,7 @@
 ---
 title: "Proč jsou MoE modely rychlejší na 64 a 128 GB"
-description: "Dense model se 27B dá na 128 GB desítky tok/s. MoE Qwen4-35B-A3B se ~3B aktivními stovky (oMLX 0.8.9: 223 tok/s @16k). Vysvětlení, proč rozhodují aktivní parametry."
-last_verified: 2026-12-26
+description: "Dense model se 27B dá na 128 GB desítky tok/s. MoE Qwen4-35B-A3B se ~3B aktivními stovky (Gufo 0.45.0: 96,6 tok/s @4K; oMLX 0.8.9: 223 tok/s @16k). Vysvětlení, proč rozhodují aktivní parametry."
+last_verified: 2026-12-27
 sidebar:
   label: Proč MoE
   order: 4
@@ -9,11 +9,11 @@ sidebar:
 
 Na hotovém zařízení s 64 nebo 128 GB paměti se vejde i dense model
 s desítkami miliard parametrů. Jenže se vejde a **běží řádově pomaleji**
-než MoE model podobné velikosti — často jen desítky tok/s místo stovek.
+než MoE model podobné velikosti - často jen desítky tok/s místo stovek.
 Rozhoduje počet **aktivních** parametrů, ne celkových.
 
 > **Toto jsou převzatá data, ne naše měření.** Čísla pocházejí z veřejných
-> měření referenčních enginů (Basalt, Halogen, oMLX); konfigurace je u
+> měření referenčních enginů (Basalt, Gufo, oMLX); konfigurace je u
 > zdrojů. Podrobnosti v [metodice](/o-webu/metodika/).
 
 <figure style="margin:1.2rem 0">
@@ -36,7 +36,7 @@ Rozhoduje počet **aktivních** parametrů, ne celkových.
   <figcaption style="color:var(--sl-color-gray-3);font-size:var(--sl-text-sm);margin-top:0.35rem">Paměť drží všechny experty, ale výpočet jen aktivní část. Příklad: Qwen3.8 Flash Next (512 expertů, 10 routed + 1 shared).</figcaption>
 </figure>
 
-## Dense model: proč je na 64–128 GB pomalý
+## Dense model: proč je na 64-128 GB pomalý
 
 **Dense model** používá při každém tokenu všechny parametry. Když má
 70 miliard parametrů v 4bitové kvantizaci, znamená to zhruba 35 GB
@@ -45,10 +45,10 @@ přečtených z paměti na každý token.
 Na zařízení s propustností 273 GB/s je teoretický strop
 `273 / 35 = 7,8 tok/s` (výpočet z propustnosti a velikosti vah). Model se
 do paměti vejde, ale provozovat se nedá. Reálný dense model katalogu,
-**Qwen3.8-27B**, má při 26,75 miliardy parametrů a 4bitovém balení
-menší stopu. Na Strix Halu s Halogenem starší 0.21.0 dával 15,1 tok/s
-bez draftingu a 37,9 tok/s s draftingem; na Macu s oMLX 0.8.9 dává
-68,3 tok/s na 4k (starší 0.7.0 dávala ~50–73 tok/s podle kontextu).
+**Qwen3.8-27B**, má při 27 miliardách parametrů a 4bitovém balení
+menší stopu. Na Strix Halu s Gufem 0.45.0 (UD-Q4_K_XL + DFlash2) dává
+**25,6 tok/s** na mixu @4K a AR bez drafteru 12,1 tok/s; na Macu s oMLX
+0.8.9 dává 68,3 tok/s na 4k (starší 0.7.0 dávala ~50–73 tok/s podle kontextu).
 
 ## MoE model: proč je rychlejší
 
@@ -61,48 +61,47 @@ parametry určují rychlost.
   veřejný jen komunitní běh v ne-referenční kvantizaci IQ2_XS (próza
   61,4 tok/s); starší běhy 0.6.1–0.10.0 v referenčním `NVFP4-DQ6_K` dávaly
   prózu 58,9–62,7 tok/s a vážený decode 90,3–101,6 tok/s. Na Strix Halu
-  s Halogenem starší měření 0.20.7–0.23.4 udávají kód 100–125,5 a prózu
-  66,3–70 tok/s (aktuální 0.24.2 zatím bez veřejného měření); na M5 Max
-  40c 128 GB s oMLX 0.8.9 97,5 tok/s na 16k.
+  s Gufem 0.45.0 (UD-Q4_K_XL + DFlash2, 24. 12. 2026) je to **51,4 tok/s**
+  na mixu @4K (AR 34,4), 58,8 tok/s @252K a 8 uživatelů 181,5 tok/s celkem.
 - **Qwen4-35B-A3B** má 35 miliard parametrů celkem, ale jen **~3 miliardy
   aktivní** na token (256 expertů na vrstvu, top-8 + 1 shared). Na Strix
-  Halu s Halogenem starší 0.22.0 dávala 161–163 tok/s na jednom streamu
-  a 436–449 tok/s při 64 streamech; nezávislý test 0.23.4 naměřil
-  190,2 tok/s celkem při 4 uživatelích (52,4 na stream). Na M5 Max s oMLX
-  0.8.9 dává 223,1 tok/s na 16k; na DGX Sparku s Basaltem starší běhy
-  0.7.3–0.10.0 vážený decode 158,8–216,8 tok/s. Aktuální Halogen 0.24.2
-  a Basalt 0.11.0 zatím nemají veřejné měření.
+  Halu s Gufem 0.45.0 dává **96,6 tok/s** s DFlash2 @4K (AR 63,1),
+  prefill 3 537 tok/s @8K a 8 uživatelů 363,5 tok/s celkem. Na M5 Max
+  s oMLX 0.8.9 dává 223,1 tok/s na 16k; na DGX Sparku s Basaltem starší běhy
+  0.7.3–0.10.0 vážený decode 158,8–216,8 tok/s. Aktuální Basalt 0.11.0
+  a oMLX 0.8.9 pro Qwen4 na DGX Sparku mají data podle katalogu; Gufo 0.45.0
+  je měřený výrobcem.
 
 ## Srovnání MoE a dense modelů
 
 | Model | Typ | Aktivní parametry | Engine / zařízení | Decode (1 stream) |
 |---|---|---|---|---|
 | Qwen3.8 Flash Next (legacy) | MoE | 6B z 180B | [oMLX](/enginy/omlx/) 0.8.9 / M5 Max 128 GB | 97,5 tok/s @16k |
-| Qwen3.8 Flash Next (legacy) | MoE | 6B z 180B | [Halogen](/enginy/halogen/) 0.23.4 (starší než 0.24.2) / Strix Halo | kód 125,5 / próza 66,3 tok/s (nezávislý test) |
+| Qwen3.8 Flash Next (legacy) | MoE | 6B z 180B | [Gufo](/enginy/gufo/) 0.45.0 / Strix Halo | 51,4 tok/s @4K (DFlash2, mix); AR 34,4 |
 | Qwen3.8 Flash Next (legacy) | MoE | 6B z 180B | [Basalt](/enginy/basalt/) 0.11.0 / DGX Spark | próza 61,4 tok/s (IQ2_XS, ne referenční balík) |
 | Qwen4-35B-A3B | MoE | ~3B z 35B | [oMLX](/enginy/omlx/) 0.8.9 / M5 Max 128 GB | 223,1 tok/s @16k |
-| Qwen4-35B-A3B | MoE | ~3B z 35B | [Halogen](/enginy/halogen/) 0.23.4 (starší než 0.24.2) / Strix Halo | 190,2 tok/s celkem při 4 uživatelích (52,4 na stream) |
+| Qwen4-35B-A3B | MoE | ~3B z 35B | [Gufo](/enginy/gufo/) 0.45.0 / Strix Halo | 96,6 tok/s @4K (DFlash2); AR 63,1 |
 | Qwen4-35B-A3B | MoE | ~3B z 35B | [Basalt](/enginy/basalt/) 0.10.0 (starší než 0.11.0) / DGX Spark | próza 77,6–105,6 tok/s |
 | Qwen3.8-27B | dense | 27B | [oMLX](/enginy/omlx/) 0.8.9 / M5 Max 128 GB | 68,3 tok/s @4k |
-| Qwen3.8-27B | dense | 27B | [Halogen](/enginy/halogen/) 0.21.0 (starší než 0.24.2) / Strix Halo | 37,9 s draftingem / 15,1 bez |
+| Qwen3.8-27B | dense | 27B | [Gufo](/enginy/gufo/) 0.45.0 / Strix Halo | 25,6 tok/s @4K (DFlash2); AR 12,1 |
 | Qwen3.8-27B | dense | 27B | [Basalt](/enginy/basalt/) 0.6.2 (starší než 0.11.0) / DGX Spark | próza 27,1 tok/s |
 
 Čísla jsou z různých enginů, balíků, nastavení a někdy i starších verzí
 enginů, takže je nesrovnávejte jako laboratorní test. Srovnávat lze v rámci
-stejné platformy a stejného referenčního enginu: na Strix Halu byly MoE
-modely Qwen4-35B-A3B a Qwen3.8 Flash Next ve starších měřeních několikrát
-rychlejší než dense Qwen3.8-27B; na Macu je rozdíl při stejné verzi
-~2–3× (0.8.9: 223,1 a 97,5 proti 68,3 tok/s). Ostatní enginy (vLLM,
-llama.cpp, Ollama, LM Studio a další) nejsou referenční a jejich čísla
-do katalogu nebereme. Podrobnosti jsou v [metodice](/o-webu/metodika/).
+stejné platformy a stejného referenčního enginu: na Strix Halu s Gufem
+0.45.0 jsou MoE modely Qwen4-35B-A3B (96,6 tok/s) a Qwen3.8 Flash Next
+(51,4 tok/s) výrazně rychlejší než dense Qwen3.8-27B (25,6 tok/s);
+na Macu je rozdíl při stejné verzi ~2–3× (0.8.9: 223,1 a 97,5 proti 68,3 tok/s).
+Ostatní enginy (vLLM, llama.cpp, Ollama, LM Studio a další) nejsou referenční
+a jejich čísla do katalogu nebereme. Podrobnosti jsou v [metodice](/o-webu/metodika/).
 
 ## Kde MoE modely zaostávají
 
-- **Unie expertů při batchi** — čím víc tokenů současně, tím víc expertů
+- **Unie expertů při batchi** - čím víc tokenů současně, tím víc expertů
   se aktivuje a agregát roste méně, než by člověk čekal.
-- **Režie routeru** — rozhodování, který expert, něco stojí.
-- **Paměť navíc** — celkové parametry se musí vejít, i když se nečtou.
-- **Kvalita** — MoE není automaticky lepší; záleží na tréninku a datech.
+- **Režie routeru** - rozhodování, který expert, něco stojí.
+- **Paměť navíc** - celkové parametry se musí vejít, i když se nečtou.
+- **Kvalita** - MoE není automaticky lepší; záleží na tréninku a datech.
   Menší MoE Qwen4-35B-A3B má jen ~3B aktivních parametrů a na nejsložitější
   úlohy nestačí; na ty je v katalogu větší Qwen3.8 Flash Next (180B celkem,
   legacy) nebo Mistral 5 Nano.
@@ -112,7 +111,13 @@ do katalogu nebereme. Podrobnosti jsou v [metodice](/o-webu/metodika/).
 - **64 GB** stačí na pět menších modelů katalogu (Qwen4-35B-A3B,
   Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B, Inkling 2 Mini);
   **128 GB** potřebují Qwen3.8 Flash Next (legacy) a Mistral 5 Nano
-  pro pohodlný provoz s delším kontextem.
+  pro pohodlný provoz s delším kontextem. Konkrétní 64GB stroje jsou na
+  [64 GB zařízeních](/zarizeni/64gb/):
+  [Mac Studio 64 GB](/zarizeni/mac-studio-64/),
+  [MacBook Pro 16" M5 Max 64 GB](/zarizeni/macbook-pro-64/),
+  [RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/),
+  [RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/) a
+  [GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/).
 - **Menší zařízení** do katalogu nezařazujeme.
 - **Víc uživatelů** se řeší počtem boxů, ne 192GB strojem.
 - **Dense modely** na těchto zařízeních nejsou rozumná volba pro víc
@@ -121,21 +126,22 @@ do katalogu nebereme. Podrobnosti jsou v [metodice](/o-webu/metodika/).
 
 ## Kudy dál
 
-- [Jak to funguje](/zaciname/jak-to-funguje/) — váhy, kvantizace, roofline.
-- [Modely katalogu](/modely/) — sedm modelů a jejich balíky.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — starší MoE model
+- [Jak to funguje](/zaciname/jak-to-funguje/) - váhy, kvantizace, roofline.
+- [Modely katalogu](/modely/) - sedm modelů a jejich balíky.
+- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) - starší MoE model
   (legacy) se 180B celkem.
-- [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) — rychlý MoE s 1M kontextem.
-- [Qwen3.8-27B](/modely/qwen3-8-27b/) — dense kompromis.
-- [Roofline](/rychlost/roofline/) — vzorec a příklady.
+- [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) - rychlý MoE s 1M kontextem.
+- [Qwen3.8-27B](/modely/qwen3-8-27b/) - dense kompromis.
+- [64 GB zařízení](/zarizeni/64gb/) - pět 64GB strojů a jejich modely.
+- [Roofline](/rychlost/roofline/) - vzorec a příklady.
 
 ## Zdroje
 
-- [Basalt — seznam modelů](https://github.com/jesdga95/basalt/blob/main/docs/models/index.md)
-- [Basalt — komunitní běhy](https://github.com/jesdga95/basalt/tree/main/docs/community/runs)
-- [Halogen — měření a podmínky](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
-- [Halogen — repozitář a dokumentace](https://github.com/peonist-ai/halogen-flash-server)
-- [oMLX — benchmarky](https://omlx.ai/benchmarks/performance)
-- [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
-- [Qwen4-35B-A3B — model card](https://huggingface.co/Qwen/Qwen4-35B-A3B)
-- [Qwen3.8-27B — model card](https://huggingface.co/Qwen/Qwen3.8-27B)
+- [Basalt - seznam modelů](https://github.com/jesdga95/basalt/blob/main/docs/models/index.md)
+- [Basalt - komunitní běhy](https://github.com/jesdga95/basalt/tree/main/docs/community/runs)
+- [Gufo - benchmarky (Strix Halo a Gorgon Halo)](https://gufo.blog/benchmarks)
+- [Gufo - repozitář a dokumentace](https://github.com/gufo-org/gufo)
+- [oMLX - benchmarky](https://omlx.ai/benchmarks/performance)
+- [Qwen3.8 Flash Next - model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
+- [Qwen4-35B-A3B - model card](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+- [Qwen3.8-27B - model card](https://huggingface.co/Qwen/Qwen3.8-27B)

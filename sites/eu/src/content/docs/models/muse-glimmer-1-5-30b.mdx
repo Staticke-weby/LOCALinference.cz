@@ -1,6 +1,6 @@
 ---
 title: "Muse Glimmer 1.5 30B on 64 GB and 128 GB: dense model with vision and video"
-description: "Muse Glimmer 1.5 30B: dense 30B model with vision, video and up to 1M context. Supported by Basalt and oMLX on 64 GB and 128 GB devices; Halogen has no support."
+description: "Muse Glimmer 1.5 30B: dense 30B model with vision, video and up to 1M context. Supported by Basalt and oMLX on 64 GB and 128 GB devices; Gufo has no support."
 last_verified: 2026-12-26
 ---
 
@@ -40,12 +40,12 @@ reference route on this site.
 | Engine | Platform | Support | Pack | Weights / memory | Minimum device | Minimum version |
 |---|---|---|---|---|---|---|
 | [Basalt](/engines/basalt/) | NVIDIA | yes | `Muse-Glimmer-1.5-30B-NVFP4` | 17.98 GiB file with vision and DFlash 2 (about 14.6 GiB weights on card) | 64 GB | 0.10.0 |
-| [Halogen](/engines/halogen/) | AMD gfx1151, native Linux | no | — | — | — | — |
+| [Gufo](/engines/gufo/) | AMD gfx1151, Linux (native Windows is a development target) | no | — | — | — | — |
 | [oMLX](/engines/omlx/) | Apple Silicon, macOS 15+ | yes | `Muse-Glimmer-1.5-30B-oQ4e` | peak MLX about 23–25 GB | 64 GB | 0.8.8 |
 
 Basalt uses an NVFP4 pack (Meta's release, byte-for-byte) with a DFlash 2
 drafter, vision, video and 1M context. oMLX ships `oQ4e` with DFlash,
-vision and video; `oQ4h` and `oQ5e` are alternatives. Halogen does not
+vision and video; `oQ4h` and `oQ5e` are alternatives. Gufo does not
 support Muse Glimmer.
 
 ## What it can do
@@ -105,11 +105,11 @@ are tied to the engine version and pack.
 
 ## On 64 GB
 
-Muse Glimmer 1.5 30B fits on the [64 GB devices](/devices/64gb/): the
+Muse Glimmer 1.5 30B fits on the [64 GB devices](/devices/64gb/) with Basalt or oMLX: the [Mac Studio M5 Max 64 GB](/devices/mac-studio-64/) and [MacBook Pro 16" M5 Max 64 GB](/devices/macbook-pro-64/) with oMLX, and the [RTX Spark mini 64 GB](/devices/rtx-spark-mini-64/) and [RTX Spark notebook 64 GB](/devices/rtx-spark-notebook-64/) with Basalt; the [GMKtec EVO-X2 64 GB](/devices/strix-halo-64/) is not supported because Gufo has no support for the model. The
 Basalt NVFP4 pack is 17.98 GiB with vision and DFlash 2, and the oMLX
 pack peaks at 23.9 GB at 4K. On **oMLX, M5 Max 40c / 64 GB, 0.8.9**, the
 4K session measured **91.6 tok/s decode** and peak MLX **23.9 GB**.
-Basalt on RTX Spark 64 GB has no public measurement yet, and Halogen
+Basalt on RTX Spark 64 GB has no public measurement yet, and Gufo
 does not support the model. Qwen3.8 Flash Next (legacy) and Mistral 5
 Nano need 128 GB and do not fit on 64 GB.
 
@@ -117,7 +117,7 @@ Nano need 128 GB and do not fit on 64 GB.
 
 - **Best for:** multimodal tasks with video or images, and users who
   prefer a dense model with a small memory footprint for its size.
-- **Not for:** AMD gfx1151 boxes — Halogen has no support. Also not for
+- **Not for:** AMD gfx1151 boxes — Gufo has no support. Also not for
   prose-heavy single-stream work on DGX Spark at high speed; the dense
   architecture is bandwidth-bound there. For many concurrent users a
   MoE is a better fit.

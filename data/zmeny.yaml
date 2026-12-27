@@ -1,966 +1,1452 @@
-# Changelog obsahu a dat. Každá změna má datum, typ, dotčené stránky a zdroj.
-# `typ`: cena | model | mereni | zdroj | obsah
-# Patří sem jen to, co čtenář na webu pozná: ceny, měření, modely, nové
-# stránky a pojmy. Technické záznamy o stavbě webu (build, sitemap,
-# hreflang, menu, opravy odkazů) sem nepatří.
-
 - datum: 2026-12-21
   typ: obsah
-  titulek: "Šest nových recenzí ve Zkušenostech a šest videí s českým popisem"
-  co_se_zmenilo: "Do data/zkusenosti.yaml (a anglické mutace) přibylo šest recenzí z hlídače: TechRadar k MSI EdgeMesa N AI+ (15. 12.) a ASUS ProArt GR1X (4. 12.) u RTX Spark mini, Tom's Guide k ASUS ProArt P14 (23. 11.) u notebooku, How-To Geek o levném stock SSD ve 128GB Strix Halo (26. 11., jedna zkušenost redaktora), Digital Camera World k Mac Studiu M5 Max 128 GB (18. 10.) a ServeTheHome k GMKtec EVO-X5 Pro s Gorgon Halo 192 GB (30. 11.). Do data/videa.yaml dostalo český popis a české hodnocení šest videí: DGX Spark vs RTX PRO 6000, audit RTX Spark mini, 128GB RTX Spark vs M5 Max, recenze MSI EdgeMesa, recenze 128GB RTX Spark notebooku a přehled AMD Ryzen AI Halo Developer Platform. Dvě videa byla přeřazena z chybné automatické kategorie na RTX Spark notebook (128GB RTX Spark vs M5 Max a recenze 128GB RTX Spark notebooku); u DGX Spark videa je výslovně uvedeno, že jde o srovnání prodejce podle veřejných benchmarků, ne o vlastní měření."
-  dotcene_stranky: [zarizeni/rtx-spark-mini, zarizeni/rtx-spark-notebook, zarizeni/strix-halo, zarizeni/mac-studio, zarizeni/gorgon-halo]
+  titulek: Šest nových recenzí ve Zkušenostech a šest videí s českým popisem
+  co_se_zmenilo: 'Do data/zkusenosti.yaml (a anglické mutace) přibylo šest recenzí z hlídače: TechRadar k MSI EdgeMesa N AI+ (15. 12.) a ASUS ProArt GR1X (4. 12.) u RTX Spark mini, Tom''s Guide k ASUS ProArt P14 (23. 11.) u notebooku, How-To Geek o levném stock SSD ve 128GB Strix Halo (26. 11., jedna zkušenost redaktora), Digital Camera World k Mac Studiu M5 Max 128 GB (18. 10.) a ServeTheHome k GMKtec EVO-X5 Pro s Gorgon Halo 192 GB (30. 11.). Do data/videa.yaml dostalo český popis a české hodnocení šest videí: DGX Spark vs RTX PRO 6000, audit RTX Spark mini, 128GB RTX Spark vs M5 Max, recenze MSI EdgeMesa, recenze 128GB RTX Spark notebooku a přehled AMD Ryzen AI Halo Developer Platform. Dvě videa byla přeřazena z chybné automatické kategorie na RTX Spark notebook (128GB RTX Spark vs M5 Max a recenze 128GB RTX Spark notebooku); u DGX Spark videa je výslovně uvedeno, že jde o srovnání prodejce podle veřejných benchmarků, ne o vlastní měření.'
+  dotcene_stranky:
+  - zarizeni/rtx-spark-mini
+  - zarizeni/rtx-spark-notebook
+  - zarizeni/strix-halo
+  - zarizeni/mac-studio
+  - zarizeni/gorgon-halo
   zdroj: https://www.techradar.com/pro/msi-edgemesa-n-ai-mini-pc-review
-
 - datum: 2026-12-21
   typ: zdroj
-  titulek: "Čtyři NVIDIA forum zdroje ručně, llama.cpp v1.2.0 bez měření Qwen3.8"
-  co_se_zmenilo: "Zdroje vllm-rtx-spark-forum, nvidia-forum-dgx-spark-recipe, nvidia-forum-rtx-spark-fp4-tensorfold a velogb10-release mají v data/zdroje.yaml kontrola: manual, protože hlídači vrací HTTP 403; kontrola bude ručně v prohlížeči. Ověřeny release notes llama.cpp v1.2.0 (16. 12. 2026): MoE cache v grafu, reuse prefill scratch při decode a service mode llama-serveru; žádné veřejné měření Qwen3.8 Flash Next s v1.2.0, proto se data/mereni.yaml neměnila."
-  dotcene_stranky: [zdroje/zdroje]
+  titulek: Čtyři NVIDIA forum zdroje ručně, llama.cpp v1.2.0 bez měření Qwen3.8
+  co_se_zmenilo: 'Zdroje vllm-rtx-spark-forum, nvidia-forum-dgx-spark-recipe, nvidia-forum-rtx-spark-fp4-tensorfold a velogb10-release mají v data/zdroje.yaml kontrola: manual, protože hlídači vrací HTTP 403; kontrola bude ručně v prohlížeči. Ověřeny release notes llama.cpp v1.2.0 (16. 12. 2026): MoE cache v grafu, reuse prefill scratch při decode a service mode llama-serveru; žádné veřejné měření Qwen3.8 Flash Next s v1.2.0, proto se data/mereni.yaml neměnila.'
+  dotcene_stranky:
+  - zdroje/zdroje
   zdroj: https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0
-
 - datum: 2026-12-21
   typ: cena
-  titulek: "Alza 21. 12.: DGX Spark 4TB zlevnil, GX10 4TB zdražil, notebooky od 144 989 Kč"
-  co_se_zmenilo: "Kontrola Alza.cz 21. 12. 2026 (14 GB10 SKU, 6 notebooků s RTX Spark, 3 stolní RTX Spark, 3 Strix Halo, 3 konfigurace Mac Studia). NVIDIA DGX Spark 4TB 220 990 -> 219 990 Kč. ASUS Ascent GX10 2TB 209 990 -> 204 990 Kč (akce -2 %). ASUS Ascent GX10 4TB 224 990 -> 229 990 Kč, akce skončila a je na objednávku. ASUS ProArt P14 128GB/1TB: bílá varianta NA563z10a06 za 125 990 Kč je momentálně nedostupná, černá NA563z10a05 s adaptérem stojí 147 990 Kč a je skladem > 5 ks; nejlevnější 128GB notebook je tak Lenovo Yoga Pro 9 za 144 989 Kč. ASUS ProArt P16 128GB/1TB: bílá NA563z10b07 je nedostupná, černá NA563z10b06 (bez adaptéru) stojí 153 990 Kč a je skladem 5 ks (druhá stejná NA563z10b05 1 ks). MSI Prestige N16 Flip skladem 1 ks místo 2; Surface Laptop Ultra s adaptérem skladem 2 ks u dodavatele místo 1. ASUS ProArt GR1X 128GB/2TB je nově skladem > 5 ks místo na objednávku. Acemagic A10A i Acer Veriton RA110 jsou na cestě (> 5 ks) bez uvedeného termínu. Ostatní ceny, Mac Studio (3 konfigurace) i oba MacBooky Pro (197 490 a 300 490 Kč) beze změny; u MacBooků Pro s výkupním bonusem 194 990 a 297 990 Kč. Na stránce RTX Spark opraveny zastaralé věty, že mini v ČR není dostupné a nemá českou cenu."
-  dotcene_stranky: [zarizeni/dgx-spark, temata/dgx-spark, zarizeni/rtx-spark-notebook, temata/rtx-spark, zarizeni/strix-halo, temata/strix-halo, zarizeni/rtx-spark-mini, zarizeni/mac-studio, zarizeni/macbook-pro, zarizeni/gorgon-halo, zarizeni/srovnani, temata/cena-lokalni-ai, temata/128gb-unified-memory, temata/lokalni-ai-pro-firmy, vyber/rozpocet, vyber/bezpecna-volba, vyber/stolni-vs-notebook, kde-koupit, zaciname/co-je-lokalni-ai, index]
+  titulek: 'Alza 21. 12.: DGX Spark 4TB zlevnil, GX10 4TB zdražil, notebooky od 144 989 Kč'
+  co_se_zmenilo: 'Kontrola Alza.cz 21. 12. 2026 (14 GB10 SKU, 6 notebooků s RTX Spark, 3 stolní RTX Spark, 3 Strix Halo, 3 konfigurace Mac Studia). NVIDIA DGX Spark 4TB 220 990 -> 219 990 Kč. ASUS Ascent GX10 2TB 209 990 -> 204 990 Kč (akce -2 %). ASUS Ascent GX10 4TB 224 990 -> 229 990 Kč, akce skončila a je na objednávku. ASUS ProArt P14 128GB/1TB: bílá varianta NA563z10a06 za 125 990 Kč je momentálně nedostupná, černá NA563z10a05 s adaptérem stojí 147 990 Kč a je skladem > 5 ks; nejlevnější 128GB notebook je tak Lenovo Yoga Pro 9 za 144 989 Kč. ASUS ProArt P16 128GB/1TB: bílá NA563z10b07 je nedostupná, černá NA563z10b06 (bez adaptéru) stojí 153 990 Kč a je skladem 5 ks (druhá stejná NA563z10b05 1 ks). MSI Prestige N16 Flip skladem 1 ks místo 2; Surface Laptop Ultra s adaptérem skladem 2 ks u dodavatele místo 1. ASUS ProArt GR1X 128GB/2TB je nově skladem > 5 ks místo na objednávku. Acemagic A10A i Acer Veriton RA110 jsou na cestě (> 5 ks) bez uvedeného termínu. Ostatní ceny, Mac Studio (3 konfigurace) i oba MacBooky Pro (197 490 a 300 490 Kč) beze změny; u MacBooků Pro s výkupním bonusem 194 990 a 297 990 Kč. Na stránce RTX Spark opraveny zastaralé věty, že mini v ČR není dostupné a nemá českou cenu.'
+  dotcene_stranky:
+  - zarizeni/dgx-spark
+  - temata/dgx-spark
+  - zarizeni/rtx-spark-notebook
+  - temata/rtx-spark
+  - zarizeni/strix-halo
+  - temata/strix-halo
+  - zarizeni/rtx-spark-mini
+  - zarizeni/mac-studio
+  - zarizeni/macbook-pro
+  - zarizeni/gorgon-halo
+  - zarizeni/srovnani
+  - temata/cena-lokalni-ai
+  - temata/128gb-unified-memory
+  - temata/lokalni-ai-pro-firmy
+  - vyber/rozpocet
+  - vyber/bezpecna-volba
+  - vyber/stolni-vs-notebook
+  - kde-koupit
+  - zaciname/co-je-lokalni-ai
+  - index
   zdroj: https://www.alza.cz/ai-pc/18907789.htm
-
 - datum: 2026-12-15
   typ: mereni
-  titulek: "vllm-for-rtx-spark: 116,65 tok/s kód / 72,41 próza na ProArt P14"
-  co_se_zmenilo: "Aktuální README portu v0.2.2 uvádí nové sparkDash benchmarky na ASUS ProArt P14: profil DFlash2 + MTP (performance) 116,65 tok/s kód ×1 a 72,41 tok/s próza ×1, pět proudů agregát 266,05 / 182,88 tok/s; výchozí profil 115,78 / 74,41. Starší měření 70,44 tok/s z 31. 10. 2026 bylo jiné měření starší verze (SPEED-Bench coding, 80 konverzací). Dopsány tři záznamy do data/mereni.yaml, aktualizována stránka notebooku, mini, téma RTX Spark, proc-MOE a návod (včetně nových konfiguračních souborů gpu-96gb-dflash2-mtp*.yaml)."
-  dotcene_stranky: [navody/rtx-spark, zarizeni/rtx-spark-notebook, zarizeni/rtx-spark-mini, temata/rtx-spark, modely/proc-moe, zdroje/mereni]
+  titulek: 'vllm-for-rtx-spark: 116,65 tok/s kód / 72,41 próza na ProArt P14'
+  co_se_zmenilo: 'Aktuální README portu v0.2.2 uvádí nové sparkDash benchmarky na ASUS ProArt P14: profil DFlash2 + MTP (performance) 116,65 tok/s kód ×1 a 72,41 tok/s próza ×1, pět proudů agregát 266,05 / 182,88 tok/s; výchozí profil 115,78 / 74,41. Starší měření 70,44 tok/s z 31. 10. 2026 bylo jiné měření starší verze (SPEED-Bench coding, 80 konverzací). Dopsány tři záznamy do data/mereni.yaml, aktualizována stránka notebooku, mini, téma RTX Spark, proc-MOE a návod (včetně nových konfiguračních souborů gpu-96gb-dflash2-mtp*.yaml).'
+  dotcene_stranky:
+  - navody/rtx-spark
+  - zarizeni/rtx-spark-notebook
+  - zarizeni/rtx-spark-mini
+  - temata/rtx-spark
+  - modely/proc-moe
+  - zdroje/mereni
   zdroj: https://github.com/devjeonghwan/vllm-for-rtx-spark
-
 - datum: 2026-12-15
   typ: zdroj
-  titulek: "vllm-for-rtx-spark v0.2.2 a výchozí DFlash2 + MTP preset"
-  co_se_zmenilo: "Návod pro RTX Spark cituje aktuální release komunitního portu vLLM v0.2.2 (15. 12. 2026): kolo vllm-0.32.0+rtx_spark.0.2.2 pro Python 3.13 win_arm64, ZIP a Install.cmd. V0.2.1 přidala one-click installer, desktopový monitor a výchozí Qwen preset DFlash2 + MTP; v0.2.2 opravuje teplé Qwen prefixy při volbě DFlash2/MTP, CUDA graph capture pro pevnou hloubku MTP a UTF-8 čtení b12x kernelů. V registru zdrojů odstraněna duplicitní položka stejného repozitáře."
-  dotcene_stranky: [navody/rtx-spark, zdroje/zdroje]
+  titulek: vllm-for-rtx-spark v0.2.2 a výchozí DFlash2 + MTP preset
+  co_se_zmenilo: 'Návod pro RTX Spark cituje aktuální release komunitního portu vLLM v0.2.2 (15. 12. 2026): kolo vllm-0.32.0+rtx_spark.0.2.2 pro Python 3.13 win_arm64, ZIP a Install.cmd. V0.2.1 přidala one-click installer, desktopový monitor a výchozí Qwen preset DFlash2 + MTP; v0.2.2 opravuje teplé Qwen prefixy při volbě DFlash2/MTP, CUDA graph capture pro pevnou hloubku MTP a UTF-8 čtení b12x kernelů. V registru zdrojů odstraněna duplicitní položka stejného repozitáře.'
+  dotcene_stranky:
+  - navody/rtx-spark
+  - zdroje/zdroje
   zdroj: https://github.com/devjeonghwan/vllm-for-rtx-spark/releases/tag/v0.2.2
-
 - datum: 2026-12-15
   typ: mereni
-  titulek: "Qwen3.8 na RTX Spark mini: TTFT, prefill, 128k a pět proudů; Strix Halo TTFT a 1M kontext"
-  co_se_zmenilo: "Na stránky a do data/mereni.yaml přibyly nové veřejné výsledky Qwen3.8 Flash Next. RTX Spark mini (ASUS ProArt GR1X, TensorFold 1.2.7, NVFP4, 262K ctx / FP8 KV, komunitní měření 22. 11. 2026): decode 68,2 tok/s próza / 98,6 kód, TTFT 107 ms, cold prefill 3 197 → 2 504 tok/s na 2k → 128k, 128k TTFT ~52,5 s, 5-way agregát 162,9 / 211,1 tok/s. Strix Halo: AMD HIP EP 0.5.3 oficiálně měří TTFT 8,19 / 11,42 / 34,44 s na 128 / 2 048 / 16 384 tokenech (decode 31,93 / 31,16 / 30,67 tok/s); GEEKOM na 128K vstupu naměřil 15,45 tok/s; komunitní fork llama.cpp zvládl 1M kontext (prefill step 329 tok/s, 0→1M 41,4 min, decode 35,5 tok/s). DGX Spark: veloGB10 0.7.0 dal 137 tok/s single na kódu (EXL3 3.05 bpw, preview)."
-  dotcene_stranky: [zarizeni/rtx-spark-mini, zarizeni/rtx-spark-notebook, temata/rtx-spark, zarizeni/strix-halo, data/qwen3-8-flash-next-strix-halo, zarizeni/dgx-spark, modely/qwen3-8-flash-next, zdroje/mereni]
+  titulek: 'Qwen3.8 na RTX Spark mini: TTFT, prefill, 128k a pět proudů; Strix Halo TTFT a 1M kontext'
+  co_se_zmenilo: 'Na stránky a do data/mereni.yaml přibyly nové veřejné výsledky Qwen3.8 Flash Next. RTX Spark mini (ASUS ProArt GR1X, TensorFold 1.2.7, NVFP4, 262K ctx / FP8 KV, komunitní měření 22. 11. 2026): decode 68,2 tok/s próza / 98,6 kód, TTFT 107 ms, cold prefill 3 197 → 2 504 tok/s na 2k → 128k, 128k TTFT ~52,5 s, 5-way agregát 162,9 / 211,1 tok/s. Strix Halo: AMD HIP EP 0.5.3 oficiálně měří TTFT 8,19 / 11,42 / 34,44 s na 128 / 2 048 / 16 384 tokenech (decode 31,93 / 31,16 / 30,67 tok/s); GEEKOM na 128K vstupu naměřil 15,45 tok/s; komunitní fork llama.cpp zvládl 1M kontext (prefill step 329 tok/s, 0→1M 41,4 min, decode 35,5 tok/s). DGX Spark: veloGB10 0.7.0 dal 137 tok/s single na kódu (EXL3 3.05 bpw, preview).'
+  dotcene_stranky:
+  - zarizeni/rtx-spark-mini
+  - zarizeni/rtx-spark-notebook
+  - temata/rtx-spark
+  - zarizeni/strix-halo
+  - data/qwen3-8-flash-next-strix-halo
+  - zarizeni/dgx-spark
+  - modely/qwen3-8-flash-next
+  - zdroje/mereni
   zdroj: https://forums.developer.nvidia.com/t/99-tok-s-native-windows-arm64-inference-on-rtx-spark-qwen3-8-flash-next-fp4-recipe-one-click-release/389832
-
 - datum: 2026-12-15
   typ: model
-  titulek: "Unsloth Dynamic v3.1 GGUF: UD-IQ4_XS 93,7 GB a UD-Q4_K_XL 111 GB"
-  co_se_zmenilo: "Model page a data kvantizací doplněny o Unsloth Dynamic v3.1 (4. 11. 2026): UD-IQ4_XS 93,7 GB, UD-Q4_K_XL 111 GB. Vydavatel uvádí +15 % přesnost, o 50 % menší spotřebu tokenů a o 5–8 % rychlejší inferenci proti jiným kvantizacím stejné velikosti; jsou to vlastní měření, ne nezávislý test."
-  dotcene_stranky: [modely/qwen3-8-flash-next]
+  titulek: 'Unsloth Dynamic v3.1 GGUF: UD-IQ4_XS 93,7 GB a UD-Q4_K_XL 111 GB'
+  co_se_zmenilo: 'Model page a data kvantizací doplněny o Unsloth Dynamic v3.1 (4. 11. 2026): UD-IQ4_XS 93,7 GB, UD-Q4_K_XL 111 GB. Vydavatel uvádí +15 % přesnost, o 50 % menší spotřebu tokenů a o 5–8 % rychlejší inferenci proti jiným kvantizacím stejné velikosti; jsou to vlastní měření, ne nezávislý test.'
+  dotcene_stranky:
+  - modely/qwen3-8-flash-next
   zdroj: https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF
-
 - datum: 2026-12-15
   typ: obsah
-  titulek: "61 videí dostalo český popis do popis_cs"
-  co_se_zmenilo: "Videa, která už měla český popis v poli popis, ale chyběl popis_cs, se přepsala do popis_cs (a české hodnocení do nazor_cs). Na stránkách zařízení se tak nově zobrazuje 61 videí; 92 videí s kvalitou 4–5 na český popis stále čeká."
-  dotcene_stranky: [zarizeni/dgx-spark, zarizeni/rtx-spark-mini, zarizeni/rtx-spark-notebook, zarizeni/strix-halo, zarizeni/mac-studio, zarizeni/macbook-pro, zarizeni/gorgon-halo]
+  titulek: 61 videí dostalo český popis do popis_cs
+  co_se_zmenilo: Videa, která už měla český popis v poli popis, ale chyběl popis_cs, se přepsala do popis_cs (a české hodnocení do nazor_cs). Na stránkách zařízení se tak nově zobrazuje 61 videí; 92 videí s kvalitou 4–5 na český popis stále čeká.
+  dotcene_stranky:
+  - zarizeni/dgx-spark
+  - zarizeni/rtx-spark-mini
+  - zarizeni/rtx-spark-notebook
+  - zarizeni/strix-halo
+  - zarizeni/mac-studio
+  - zarizeni/macbook-pro
+  - zarizeni/gorgon-halo
   zdroj: https://www.localinference.cz/zarizeni/dgx-spark/
-
 - datum: 2026-12-15
   typ: cena
-  titulek: "GIGABYTE ATOM a Lenovo Yoga zdražily, Dell 4TB a Surface jsou skladem"
-  co_se_zmenilo: "Kontrola Alza.cz v prohlížeči 15. 12. 2026 přes objednací kódy (14 GB10 SKU, 6 notebooků s RTX Spark, 3 stolní RTX Spark, 3 Strix Halo, 3 konfigurace Mac Studia a MacBook Pro). GIGABYTE AI TOP ATOM 4TB zdražil z 179 990 na 184 990 Kč, nejlevnější GB10 tak zůstává Lenovo ThinkStation PGX 1TB za 179 990 Kč. Lenovo Yoga Pro 9 128GB/2TB zdražil ze 139 989 na 144 989 Kč a přešel z „očekáváme 27. 1. 2027“ na skladem více než 5 ks u dodavatele. Dell Pro Max s GB10 4TB je nově skladem 1 ks u dodavatele (249 990 Kč), 2TB zůstává nedostupné. Surface Laptop Ultra s adaptérem (170 990 Kč) je skladem 1 ks u dodavatele, verze bez adaptéru (168 990 Kč) zůstává na objednávku. ASUS ProArt P14 je skladem 1 ks, ASUS Ascent GX10 4TB skladem 5 ks. Acemagic A10A má nový termín dodání 30. 12. 2026 místo 14. 12. 2026. Ceny ostatních SKU a Mac Studia beze změny."
-  dotcene_stranky: [zarizeni/dgx-spark, temata/dgx-spark, zarizeni/rtx-spark-notebook, zarizeni/strix-halo, temata/strix-halo, vyber/rozpocet, kde-koupit, temata/cena-lokalni-ai]
+  titulek: GIGABYTE ATOM a Lenovo Yoga zdražily, Dell 4TB a Surface jsou skladem
+  co_se_zmenilo: Kontrola Alza.cz v prohlížeči 15. 12. 2026 přes objednací kódy (14 GB10 SKU, 6 notebooků s RTX Spark, 3 stolní RTX Spark, 3 Strix Halo, 3 konfigurace Mac Studia a MacBook Pro). GIGABYTE AI TOP ATOM 4TB zdražil z 179 990 na 184 990 Kč, nejlevnější GB10 tak zůstává Lenovo ThinkStation PGX 1TB za 179 990 Kč. Lenovo Yoga Pro 9 128GB/2TB zdražil ze 139 989 na 144 989 Kč a přešel z „očekáváme 27. 1. 2027“ na skladem více než 5 ks u dodavatele. Dell Pro Max s GB10 4TB je nově skladem 1 ks u dodavatele (249 990 Kč), 2TB zůstává nedostupné. Surface Laptop Ultra s adaptérem (170 990 Kč) je skladem 1 ks u dodavatele, verze bez adaptéru (168 990 Kč) zůstává na objednávku. ASUS ProArt P14 je skladem 1 ks, ASUS Ascent GX10 4TB skladem 5 ks. Acemagic A10A má nový termín dodání 30. 12. 2026 místo 14. 12. 2026. Ceny ostatních SKU a Mac Studia beze změny.
+  dotcene_stranky:
+  - zarizeni/dgx-spark
+  - temata/dgx-spark
+  - zarizeni/rtx-spark-notebook
+  - zarizeni/strix-halo
+  - temata/strix-halo
+  - vyber/rozpocet
+  - kde-koupit
+  - temata/cena-lokalni-ai
   zdroj: https://www.alza.cz/ai-pc/18907789.htm
-
 - datum: 2026-12-15
   typ: cena
-  titulek: "MacBook Pro 16\" 128GB/8TB zdražil na 300 490 Kč, akce skončila"
-  co_se_zmenilo: "Kontrola Alza.cz v prohlížeči 15. 12. 2026: 14\" MacBook Pro 128GB/2TB zůstává na 197 490 Kč (s výkupním bonusem 194 990 Kč, na objednávku). 16\" 128GB/8TB už není v akci: místo 282 610 Kč stojí 300 490 Kč (s výkupním bonusem 297 990 Kč) a je na objednávku. Rozpětí 128GB konfigurací se mění na 197 490–300 490 Kč; rozdíl proti Mac Studiu se stejnou pamětí a diskem zůstává 25 500 Kč."
-  dotcene_stranky: [zarizeni/macbook-pro, vyber/stolni-vs-notebook, temata/cena-lokalni-ai]
+  titulek: MacBook Pro 16" 128GB/8TB zdražil na 300 490 Kč, akce skončila
+  co_se_zmenilo: 'Kontrola Alza.cz v prohlížeči 15. 12. 2026: 14" MacBook Pro 128GB/2TB zůstává na 197 490 Kč (s výkupním bonusem 194 990 Kč, na objednávku). 16" 128GB/8TB už není v akci: místo 282 610 Kč stojí 300 490 Kč (s výkupním bonusem 297 990 Kč) a je na objednávku. Rozpětí 128GB konfigurací se mění na 197 490–300 490 Kč; rozdíl proti Mac Studiu se stejnou pamětí a diskem zůstává 25 500 Kč.'
+  dotcene_stranky:
+  - zarizeni/macbook-pro
+  - vyber/stolni-vs-notebook
+  - temata/cena-lokalni-ai
   zdroj: https://www.alza.cz/macbook-pro/18900520.htm
-
 - datum: 2026-12-15
   typ: zdroj
-  titulek: "Kurz ČNB k 15. 12. 2026: 1 USD = 22,815 Kč"
-  co_se_zmenilo: "Nový kurz ČNB (22,815 Kč/USD, 24,490 Kč/EUR) a ECB (1,0754 USD/EUR). Odhady cen v CZK z USD se po přepočtu mírně zvyšují: Gorgon Halo od 141 430 Kč, DGX Spark 159 tis. Kč, Strix Halo od 79 tis. Kč, RTX Spark notebook od 135 tis. Kč; rozsahy v přehledu cen odpovídají novému kurzu. Datum kurzu aktualizováno na stránkách, které ho citují."
-  dotcene_stranky: [zarizeni/gorgon-halo, zarizeni/dgx-spark, zarizeni/strix-halo, zarizeni/rtx-spark-notebook, vyber/rozpocet, zaciname/co-je-lokalni-ai]
+  titulek: 'Kurz ČNB k 15. 12. 2026: 1 USD = 22,815 Kč'
+  co_se_zmenilo: 'Nový kurz ČNB (22,815 Kč/USD, 24,490 Kč/EUR) a ECB (1,0754 USD/EUR). Odhady cen v CZK z USD se po přepočtu mírně zvyšují: Gorgon Halo od 141 430 Kč, DGX Spark 159 tis. Kč, Strix Halo od 79 tis. Kč, RTX Spark notebook od 135 tis. Kč; rozsahy v přehledu cen odpovídají novému kurzu. Datum kurzu aktualizováno na stránkách, které ho citují.'
+  dotcene_stranky:
+  - zarizeni/gorgon-halo
+  - zarizeni/dgx-spark
+  - zarizeni/strix-halo
+  - zarizeni/rtx-spark-notebook
+  - vyber/rozpocet
+  - zaciname/co-je-lokalni-ai
   zdroj: https://www.cnb.cz/en/financial-markets/foreign-exchange-market/central-bank-exchange-rate-fixing/central-bank-exchange-rate-fixing/daily.txt
-
 - datum: 2026-12-07
   typ: cena
-  titulek: "Dell Pro Max s GB10 a ASUS ProArt P16 nejsou dostupné, ceny se nemění"
-  co_se_zmenilo: "Kontrola Alza.cz v prohlížeči 7. 12. 2026 — produktové stránky 14 GB10 SKU, 6 notebooků s RTX Spark, 3 stolních RTX Spark, 3 Strix Halo a 3 konfigurací Mac Studia 128 GB. Ceny všech SKU zůstávají stejné jako 30. 11. 2026. Dell Pro Max s GB10 2TB i 4TB Alza nově vede jako momentálně nedostupné; cena na stránce zůstává (188 990 a 249 990 Kč), ale koupit je nelze. ASUS ProArt P16 H7607 128GB/1TB přešel z „očekáváme prosinec 2026“ na momentálně nedostupné, cena 153 990 Kč zůstává. Lenovo ThinkStation PGX 4TB a Mac Studio 128GB/2TB mají nově skladem více než 5 ks. Ostatní varianty beze změny."
-  dotcene_stranky: [zarizeni/dgx-spark, zarizeni/rtx-spark-notebook, zarizeni/mac-studio, kde-koupit]
+  titulek: Dell Pro Max s GB10 a ASUS ProArt P16 nejsou dostupné, ceny se nemění
+  co_se_zmenilo: Kontrola Alza.cz v prohlížeči 7. 12. 2026 — produktové stránky 14 GB10 SKU, 6 notebooků s RTX Spark, 3 stolních RTX Spark, 3 Strix Halo a 3 konfigurací Mac Studia 128 GB. Ceny všech SKU zůstávají stejné jako 30. 11. 2026. Dell Pro Max s GB10 2TB i 4TB Alza nově vede jako momentálně nedostupné; cena na stránce zůstává (188 990 a 249 990 Kč), ale koupit je nelze. ASUS ProArt P16 H7607 128GB/1TB přešel z „očekáváme prosinec 2026“ na momentálně nedostupné, cena 153 990 Kč zůstává. Lenovo ThinkStation PGX 4TB a Mac Studio 128GB/2TB mají nově skladem více než 5 ks. Ostatní varianty beze změny.
+  dotcene_stranky:
+  - zarizeni/dgx-spark
+  - zarizeni/rtx-spark-notebook
+  - zarizeni/mac-studio
+  - kde-koupit
   zdroj: https://www.alza.cz/ai-pc/18907789.htm
-
 - datum: 2026-11-30
   typ: cena
-  titulek: "HP ZGX Nano bez ceny, DGX Spark 4TB a ASUS GX10 1TB zdražily"
-  co_se_zmenilo: "Kontrola Alza.cz v prohlížeči 30. 11. 2026 — produktové stránky všech 29 SKU v kategoriích AI počítače, Notebooky s RTX Spark, Počítače s NVIDIA RTX Spark a Mac Studio. HP ZGX Nano G1n ve všech třech kapacitách (1/2/4 TB) už Alza vede bez ceny a jako momentálně nedostupné — z katalogu proto zmizely ceny 201 990, 184 990 a 179 990 Kč. NVIDIA DGX Spark 4TB zdražil z 219 990 na 220 990 Kč a ASUS Ascent GX10 1TB z 179 990 na 181 990 Kč; nejlevnější GB10 tak zůstává GIGABYTE AI TOP ATOM 4TB a Lenovo ThinkStation PGX 1TB za 179 990 Kč. Acemagic A10A je nově na cestě s očekávaným dodáním 14. 12. 2026 (dřív uváděn jako nedostupný), MSI Prestige N16 Flip má skladem 2 ks místo 3, Surface Laptop Ultra 128 GB přešel z předobjednávky na „na objednávku, termín upřesníme“ a Mac Studio 128GB/2TB má skladem 1 ks. Ceny notebooků a Mac Studia se nemění."
-  dotcene_stranky: [zarizeni/dgx-spark, zarizeni/rtx-spark-notebook, zarizeni/strix-halo, zarizeni/mac-studio, temata/dgx-spark, temata/cena-lokalni-ai, temata/strix-halo, vyber/rozpocet]
+  titulek: HP ZGX Nano bez ceny, DGX Spark 4TB a ASUS GX10 1TB zdražily
+  co_se_zmenilo: Kontrola Alza.cz v prohlížeči 30. 11. 2026 — produktové stránky všech 29 SKU v kategoriích AI počítače, Notebooky s RTX Spark, Počítače s NVIDIA RTX Spark a Mac Studio. HP ZGX Nano G1n ve všech třech kapacitách (1/2/4 TB) už Alza vede bez ceny a jako momentálně nedostupné — z katalogu proto zmizely ceny 201 990, 184 990 a 179 990 Kč. NVIDIA DGX Spark 4TB zdražil z 219 990 na 220 990 Kč a ASUS Ascent GX10 1TB z 179 990 na 181 990 Kč; nejlevnější GB10 tak zůstává GIGABYTE AI TOP ATOM 4TB a Lenovo ThinkStation PGX 1TB za 179 990 Kč. Acemagic A10A je nově na cestě s očekávaným dodáním 14. 12. 2026 (dřív uváděn jako nedostupný), MSI Prestige N16 Flip má skladem 2 ks místo 3, Surface Laptop Ultra 128 GB přešel z předobjednávky na „na objednávku, termín upřesníme“ a Mac Studio 128GB/2TB má skladem 1 ks. Ceny notebooků a Mac Studia se nemění.
+  dotcene_stranky:
+  - zarizeni/dgx-spark
+  - zarizeni/rtx-spark-notebook
+  - zarizeni/strix-halo
+  - zarizeni/mac-studio
+  - temata/dgx-spark
+  - temata/cena-lokalni-ai
+  - temata/strix-halo
+  - vyber/rozpocet
   zdroj: https://www.alza.cz/ai-pc/18907789.htm
-
 - datum: 2026-11-25
   typ: obsah
-  titulek: "Nová stránka: Kde koupit zařízení pro lokální AI"
-  co_se_zmenilo: "Vznikl rozcestník na /kde-koupit/ s kategoriemi Alza.cz podle typu zařízení (AI boxy, stolní RTX Spark, notebooky, Apple) a cenami ověřenými 23. 11. 2026. Affiliate odkazy jsou nově jen tam; ostatní stránky na prodejce neodkazují a ceny citují bez affiliate parametrů. U každého zařízení je místo dřívějšího přímého odkazu na Alzu odkaz na rozcestník."
-  dotcene_stranky: [kde-koupit, zarizeni/dgx-spark, zarizeni/rtx-spark-mini, zarizeni/rtx-spark-notebook, zarizeni/strix-halo, zarizeni/mac-studio, zarizeni/macbook-pro, zarizeni/srovnani, vyber/rozpocet]
+  titulek: 'Nová stránka: Kde koupit zařízení pro lokální AI'
+  co_se_zmenilo: Vznikl rozcestník na /kde-koupit/ s kategoriemi Alza.cz podle typu zařízení (AI boxy, stolní RTX Spark, notebooky, Apple) a cenami ověřenými 23. 11. 2026. Affiliate odkazy jsou nově jen tam; ostatní stránky na prodejce neodkazují a ceny citují bez affiliate parametrů. U každého zařízení je místo dřívějšího přímého odkazu na Alzu odkaz na rozcestník.
+  dotcene_stranky:
+  - kde-koupit
+  - zarizeni/dgx-spark
+  - zarizeni/rtx-spark-mini
+  - zarizeni/rtx-spark-notebook
+  - zarizeni/strix-halo
+  - zarizeni/mac-studio
+  - zarizeni/macbook-pro
+  - zarizeni/srovnani
+  - vyber/rozpocet
   zdroj: https://www.localinference.cz/kde-koupit/
-
 - datum: 2026-11-23
   typ: cena
-  titulek: "MacBook Pro 128 GB: od 197 490 Kč, jen verze M5 Max"
-  co_se_zmenilo: "Kontrola Alzy v prohlížeči s filtrem 128 GB paměti: 128GB konfigurace jsou jen s M5 Max (M5 Pro končí na 48 GB). Nejlevnější je 14\" M5 Max 128GB/2TB za 197 490 Kč (na objednávku), nejdražší 16\" M5 Max 128GB/8TB za 282 610 Kč v akci, běžně 297 490 Kč (skladem). Starý údaj 177 739–300 490 Kč už neplatí; stránka MacBook Pro má novou cenu i přepočítaný rozdíl proti Mac Studiu (25 500 Kč)."
-  dotcene_stranky: [zarizeni/macbook-pro, vyber/stolni-vs-notebook, temata/cena-lokalni-ai]
+  titulek: 'MacBook Pro 128 GB: od 197 490 Kč, jen verze M5 Max'
+  co_se_zmenilo: 'Kontrola Alzy v prohlížeči s filtrem 128 GB paměti: 128GB konfigurace jsou jen s M5 Max (M5 Pro končí na 48 GB). Nejlevnější je 14" M5 Max 128GB/2TB za 197 490 Kč (na objednávku), nejdražší 16" M5 Max 128GB/8TB za 282 610 Kč v akci, běžně 297 490 Kč (skladem). Starý údaj 177 739–300 490 Kč už neplatí; stránka MacBook Pro má novou cenu i přepočítaný rozdíl proti Mac Studiu (25 500 Kč).'
+  dotcene_stranky:
+  - zarizeni/macbook-pro
+  - vyber/stolni-vs-notebook
+  - temata/cena-lokalni-ai
   zdroj: https://www.alza.cz/macbook-pro/18900520.htm
-
 - datum: 2026-11-23
   typ: cena
-  titulek: "GB10 v Česku od 179 990 Kč: kontrola Alzy v prohlížeči"
-  co_se_zmenilo: "Kontrola Alza.cz v OpenChamber browseru 23. 11. 2026. Nejlevnější GB10 zdražil ze 168 990 na 179 990 Kč (ASUS Ascent GX10 1TB); na stejné ceně jsou teď i GIGABYTE AI TOP ATOM 4TB, HP ZGX Nano 4TB a Lenovo ThinkStation PGX 1TB. ASUS GX10 2TB je v akci za 209 990 Kč místo 219 990 a 4TB za 224 990 místo 227 990 Kč. NVIDIA DGX Spark 4TB zdražil z 218 990 na 219 990 Kč a Dell Pro Max s GB10 4TB z 229 990 na 249 990 Kč. U notebooků Lenovo Yoga Pro 9 128GB/2TB zdražil z 129 989 na 139 989 Kč a dodání se posunulo na 27. 1. 2027; MSI Prestige N16 Flip stojí 149 990 Kč. Acemagic A10A je momentálně nedostupný, Acer Veriton RA110 má dodání 29. 1. 2027. Opraveny dva odkazy, které na Alze končily u ukončeného prodeje (Lenovo PGX 1TB, HP ZGX Nano 4TB), a doplněny objednací kódy u tří variant."
-  dotcene_stranky: [zarizeni/dgx-spark, zarizeni/rtx-spark-notebook, zarizeni/strix-halo, zarizeni/rtx-spark-mini, temata/dgx-spark, temata/cena-lokalni-ai, temata/128gb-unified-memory, temata/lokalni-ai-pro-firmy, vyber/rozpocet, vyber/bezpecna-volba]
+  titulek: 'GB10 v Česku od 179 990 Kč: kontrola Alzy v prohlížeči'
+  co_se_zmenilo: Kontrola Alza.cz v OpenChamber browseru 23. 11. 2026. Nejlevnější GB10 zdražil ze 168 990 na 179 990 Kč (ASUS Ascent GX10 1TB); na stejné ceně jsou teď i GIGABYTE AI TOP ATOM 4TB, HP ZGX Nano 4TB a Lenovo ThinkStation PGX 1TB. ASUS GX10 2TB je v akci za 209 990 Kč místo 219 990 a 4TB za 224 990 místo 227 990 Kč. NVIDIA DGX Spark 4TB zdražil z 218 990 na 219 990 Kč a Dell Pro Max s GB10 4TB z 229 990 na 249 990 Kč. U notebooků Lenovo Yoga Pro 9 128GB/2TB zdražil z 129 989 na 139 989 Kč a dodání se posunulo na 27. 1. 2027; MSI Prestige N16 Flip stojí 149 990 Kč. Acemagic A10A je momentálně nedostupný, Acer Veriton RA110 má dodání 29. 1. 2027. Opraveny dva odkazy, které na Alze končily u ukončeného prodeje (Lenovo PGX 1TB, HP ZGX Nano 4TB), a doplněny objednací kódy u tří variant.
+  dotcene_stranky:
+  - zarizeni/dgx-spark
+  - zarizeni/rtx-spark-notebook
+  - zarizeni/strix-halo
+  - zarizeni/rtx-spark-mini
+  - temata/dgx-spark
+  - temata/cena-lokalni-ai
+  - temata/128gb-unified-memory
+  - temata/lokalni-ai-pro-firmy
+  - vyber/rozpocet
+  - vyber/bezpecna-volba
   zdroj: https://www.alza.cz/ai-pc/18907789.htm
-
 - datum: 2026-11-21
   typ: cena
-  titulek: "Stolní RTX Spark je v české nabídce: 194 990 Kč"
-  co_se_zmenilo: "Alza.cz otevřela kategorii Počítače s NVIDIA RTX Spark a prodává ASUS ProArt GR1X 128GB/2TB za 194 990 Kč vč. DPH (na objednávku), 64GB variantu za 129 990 Kč. MSI EdgeMesa N AI+ 128 GB je v nabídce bez ceny a nedostupná. Stránka RTX Spark mini proto dostala přehled variant a odkaz na novou kategorii; česká cena je vyšší než u DGX Spark, takže se změnil verdikt i doporučení na ostatních stránkách s cenami."
-  dotcene_stranky: [zarizeni/rtx-spark-mini, zarizeni/srovnani, zarizeni/dgx-spark, temata/rtx-spark, temata/cena-lokalni-ai, vyber/rozpocet]
+  titulek: 'Stolní RTX Spark je v české nabídce: 194 990 Kč'
+  co_se_zmenilo: Alza.cz otevřela kategorii Počítače s NVIDIA RTX Spark a prodává ASUS ProArt GR1X 128GB/2TB za 194 990 Kč vč. DPH (na objednávku), 64GB variantu za 129 990 Kč. MSI EdgeMesa N AI+ 128 GB je v nabídce bez ceny a nedostupná. Stránka RTX Spark mini proto dostala přehled variant a odkaz na novou kategorii; česká cena je vyšší než u DGX Spark, takže se změnil verdikt i doporučení na ostatních stránkách s cenami.
+  dotcene_stranky:
+  - zarizeni/rtx-spark-mini
+  - zarizeni/srovnani
+  - zarizeni/dgx-spark
+  - temata/rtx-spark
+  - temata/cena-lokalni-ai
+  - vyber/rozpocet
   zdroj: https://www.alza.cz/pocitace-s-nvidia-rtx-spark/18925089.htm
-
 - datum: 2026-11-21
   typ: mereni
-  titulek: "První veřejné číslo Qwen3.8 Flash Next na stolním RTX Spark"
-  co_se_zmenilo: "Recenze ASUS ProArt GR1X naměřila Qwen3.8 Flash Next v IQ4 přes Hermes kolem 30 tok/s (krátký chat, jeden stream, konfigurace neuvedena). StorageReview navíc změřil stolní N1X na Qwen3.8 27B: 13,1 tok/s při jednom požadavku, 31,4 při čtyřech a 40,0 při osmi, což je o 18–25 % víc než u notebooků se stejným čipem. Čísla jsou v datech měření a na stránce RTX Spark mini s vyznačenou důvěryhodností."
-  dotcene_stranky: [zarizeni/rtx-spark-mini, zdroje/mereni]
+  titulek: První veřejné číslo Qwen3.8 Flash Next na stolním RTX Spark
+  co_se_zmenilo: 'Recenze ASUS ProArt GR1X naměřila Qwen3.8 Flash Next v IQ4 přes Hermes kolem 30 tok/s (krátký chat, jeden stream, konfigurace neuvedena). StorageReview navíc změřil stolní N1X na Qwen3.8 27B: 13,1 tok/s při jednom požadavku, 31,4 při čtyřech a 40,0 při osmi, což je o 18–25 % víc než u notebooků se stejným čipem. Čísla jsou v datech měření a na stránce RTX Spark mini s vyznačenou důvěryhodností.'
+  dotcene_stranky:
+  - zarizeni/rtx-spark-mini
+  - zdroje/mereni
   zdroj: https://www.storagereview.com/review/asus-proart-gr1x-review
-
 - datum: 2026-11-21
   typ: zdroj
-  titulek: "Recenze stolního RTX Spark a registry zdrojů"
-  co_se_zmenilo: "Registr zdrojů má tři nové položky: kategorii stolních RTX Spark na Alza.cz, laboratorní test StorageReview a čínskou recenzi s prvním číslem Qwen3.8 Flash Next na stolním N1X. Sekce Zkušenosti a recenze u RTX Spark mini cituje osm testů z 18.–19. 11. 2026 včetně teplot, hluku a portů."
-  dotcene_stranky: [zarizeni/rtx-spark-mini, zdroje/zdroje]
+  titulek: Recenze stolního RTX Spark a registry zdrojů
+  co_se_zmenilo: 'Registr zdrojů má tři nové položky: kategorii stolních RTX Spark na Alza.cz, laboratorní test StorageReview a čínskou recenzi s prvním číslem Qwen3.8 Flash Next na stolním N1X. Sekce Zkušenosti a recenze u RTX Spark mini cituje osm testů z 18.–19. 11. 2026 včetně teplot, hluku a portů.'
+  dotcene_stranky:
+  - zarizeni/rtx-spark-mini
+  - zdroje/zdroje
   zdroj: https://www.storagereview.com/review/asus-proart-gr1x-review
-
 - datum: 2026-11-13
   typ: obsah
-  titulek: "YouTube video recenze u každého zařízení"
-  co_se_zmenilo: "Stránky zařízení mají novou sekci „<zařízení> na YouTube – video recenze“. Zobrazují se v ní jen ohodnocená videa (kvalita 4–5 nebo použitá na webu), nejnovější první; software a návody k modelům rychle stárnou. Fronta všech zachycených videí je v data/videa.yaml a přehled ve videa.md."
-  dotcene_stranky: [zarizeni/dgx-spark, zarizeni/rtx-spark-mini, zarizeni/rtx-spark-notebook, zarizeni/strix-halo, zarizeni/mac-studio, zarizeni/macbook-pro, zarizeni/gorgon-halo]
+  titulek: YouTube video recenze u každého zařízení
+  co_se_zmenilo: Stránky zařízení mají novou sekci „<zařízení> na YouTube – video recenze“. Zobrazují se v ní jen ohodnocená videa (kvalita 4–5 nebo použitá na webu), nejnovější první; software a návody k modelům rychle stárnou. Fronta všech zachycených videí je v data/videa.yaml a přehled ve videa.md.
+  dotcene_stranky:
+  - zarizeni/dgx-spark
+  - zarizeni/rtx-spark-mini
+  - zarizeni/rtx-spark-notebook
+  - zarizeni/strix-halo
+  - zarizeni/mac-studio
+  - zarizeni/macbook-pro
+  - zarizeni/gorgon-halo
   zdroj: https://www.localinference.cz/zarizeni/dgx-spark/
-
 - datum: 2026-11-13
   typ: zdroj
-  titulek: "Hlídač sleduje nové recenze a videa k zařízením"
-  co_se_zmenilo: "Registr zdrojů má 14 nových položek: Google News pro články a recenze k sedmi zařízením a YouTube hledání seřazené od nejnovějších. Hlídač u RSS a YouTube ukládá položky a reportuje nové titulky s odkazy; videa bere jen za poslední týden, aby se neopakovala."
-  dotcene_stranky: [zdroje/zdroje]
+  titulek: Hlídač sleduje nové recenze a videa k zařízením
+  co_se_zmenilo: 'Registr zdrojů má 14 nových položek: Google News pro články a recenze k sedmi zařízením a YouTube hledání seřazené od nejnovějších. Hlídač u RSS a YouTube ukládá položky a reportuje nové titulky s odkazy; videa bere jen za poslední týden, aby se neopakovala.'
+  dotcene_stranky:
+  - zdroje/zdroje
   zdroj: https://www.localinference.cz/zdroje/zdroje/
-
 - datum: 2026-11-13
   typ: obsah
-  titulek: "Zkušenosti a recenze u každého zařízení"
-  co_se_zmenilo: "Sedm stránek zařízení má novou sekci Zkušenosti a recenze: co píšou nezávislé testy, co hlásí majitelé, co se opakuje a kde chybí data. Každá položka má zdroj, datum a typ (nezávislý test / komunita). Stejná sekce je i v anglické mutaci. Zároveň se v celém webu sjednotily názvy zařízení bez skloňování (DGX Spark, Strix Halo, Mac Studio, MacBook Pro)."
-  dotcene_stranky: [zarizeni/dgx-spark, zarizeni/rtx-spark-mini, zarizeni/rtx-spark-notebook, zarizeni/strix-halo, zarizeni/mac-studio, zarizeni/macbook-pro, zarizeni/gorgon-halo]
+  titulek: Zkušenosti a recenze u každého zařízení
+  co_se_zmenilo: 'Sedm stránek zařízení má novou sekci Zkušenosti a recenze: co píšou nezávislé testy, co hlásí majitelé, co se opakuje a kde chybí data. Každá položka má zdroj, datum a typ (nezávislý test / komunita). Stejná sekce je i v anglické mutaci. Zároveň se v celém webu sjednotily názvy zařízení bez skloňování (DGX Spark, Strix Halo, Mac Studio, MacBook Pro).'
+  dotcene_stranky:
+  - zarizeni/dgx-spark
+  - zarizeni/rtx-spark-mini
+  - zarizeni/rtx-spark-notebook
+  - zarizeni/strix-halo
+  - zarizeni/mac-studio
+  - zarizeni/macbook-pro
+  - zarizeni/gorgon-halo
   zdroj: https://www.localinference.cz/zarizeni/dgx-spark/
-
 - datum: 2026-11-11
   typ: obsah
-  titulek: "Hloubka osmi nových témat: příklady, výpočty a časté chyby"
-  co_se_zmenilo: "Paměť agenta, Návrh nástrojů, Model routing, Observability, Zálohy a obnova, Context engineering, Kvantizace v praxi a Elektřina, hluk a teplo dostaly konkrétní příklady, ilustrativní výpočty a tabulky častých chyb. Délka 620–700 slov na stránku."
-  dotcene_stranky: [temata/agenti/pamet-agenta, temata/agenti/navrh-nastroju, temata/provoz/model-routing, temata/provoz/observability, temata/provoz/zalohy-a-obnova, temata/kontext-engineering, temata/kvantizace-v-praxi, temata/elektrina-hluk-teplo]
+  titulek: 'Hloubka osmi nových témat: příklady, výpočty a časté chyby'
+  co_se_zmenilo: Paměť agenta, Návrh nástrojů, Model routing, Observability, Zálohy a obnova, Context engineering, Kvantizace v praxi a Elektřina, hluk a teplo dostaly konkrétní příklady, ilustrativní výpočty a tabulky častých chyb. Délka 620–700 slov na stránku.
+  dotcene_stranky:
+  - temata/agenti/pamet-agenta
+  - temata/agenti/navrh-nastroju
+  - temata/provoz/model-routing
+  - temata/provoz/observability
+  - temata/provoz/zalohy-a-obnova
+  - temata/kontext-engineering
+  - temata/kvantizace-v-praxi
+  - temata/elektrina-hluk-teplo
   zdroj: https://www.localinference.cz/temata/
-
 - datum: 2026-11-11
   typ: zdroj
-  titulek: "Registr zdrojů: VideoCardz Gorgon Halo a NVIDIA forum recept"
-  co_se_zmenilo: "Dva zdroje používané u Gorgon Halo a DGX Spark jsou nově v registru data/zdroje.yaml s datem kontroly."
-  dotcene_stranky: [zarizeni/gorgon-halo, data]
+  titulek: 'Registr zdrojů: VideoCardz Gorgon Halo a NVIDIA forum recept'
+  co_se_zmenilo: Dva zdroje používané u Gorgon Halo a DGX Spark jsou nově v registru data/zdroje.yaml s datem kontroly.
+  dotcene_stranky:
+  - zarizeni/gorgon-halo
+  - data
   zdroj: https://videocardz.com/newz/first-amd-gorgon-halo-pc-with-max-pro-495-launches-at-7399-comes-with-192gb-of-memory
-
 - datum: 2026-11-11
   typ: obsah
-  titulek: "Osm nových témat: paměť, nástroje, routing, observability, kontext, kvantizace, zálohy, elektřina"
-  co_se_zmenilo: "Přibyly stránky Paměť agenta, Návrh nástrojů, Model routing, Observability, Context engineering, Kvantizace v praxi, Zálohy a obnova a Elektřina, hluk a teplo. Homepage má nové boxy pro agenty, abliteraci, češtinu, RAG, provoz a praxi."
-  dotcene_stranky: [temata/agenti/pamet-agenta, temata/agenti/navrh-nastroju, temata/provoz/model-routing, temata/provoz/observability, temata/provoz/zalohy-a-obnova, temata/kontext-engineering, temata/kvantizace-v-praxi, temata/elektrina-hluk-teplo, index]
+  titulek: 'Osm nových témat: paměť, nástroje, routing, observability, kontext, kvantizace, zálohy, elektřina'
+  co_se_zmenilo: Přibyly stránky Paměť agenta, Návrh nástrojů, Model routing, Observability, Context engineering, Kvantizace v praxi, Zálohy a obnova a Elektřina, hluk a teplo. Homepage má nové boxy pro agenty, abliteraci, češtinu, RAG, provoz a praxi.
+  dotcene_stranky:
+  - temata/agenti/pamet-agenta
+  - temata/agenti/navrh-nastroju
+  - temata/provoz/model-routing
+  - temata/provoz/observability
+  - temata/provoz/zalohy-a-obnova
+  - temata/kontext-engineering
+  - temata/kvantizace-v-praxi
+  - temata/elektrina-hluk-teplo
+  - index
   zdroj: https://www.localinference.cz/temata/
-
 - datum: 2026-11-11
   typ: obsah
-  titulek: "Agenti: Hermes Desktop, LM Studio, AI workspace a MausBot vs. cloud"
-  co_se_zmenilo: "Přibyly podstránky Hermes Desktop (jednoklikový llama.cpp, 64k minimum, fit podle paměti) a LM Studio (OpenAI server na :1234, tool use, MCP). Pilíř vysvětluje AI workspace jako vrstvu nad harnessem, slovník má heslo AI workspace. MausBot má srovnání s cloudovými agenty (OpenAI Dots, Grok Bot, Meta Muse, Bops) a vysvětlení, co nahrazuje a co ne."
-  dotcene_stranky: [temata/agenti/kde-provozovat-agenty, temata/agenti/nastroje/hermes-desktop, temata/agenti/nastroje/lm-studio, temata/agenti/nastroje/mausbot, slovnik/software/ai-workspace, temata/agenti]
+  titulek: 'Agenti: Hermes Desktop, LM Studio, AI workspace a MausBot vs. cloud'
+  co_se_zmenilo: Přibyly podstránky Hermes Desktop (jednoklikový llama.cpp, 64k minimum, fit podle paměti) a LM Studio (OpenAI server na :1234, tool use, MCP). Pilíř vysvětluje AI workspace jako vrstvu nad harnessem, slovník má heslo AI workspace. MausBot má srovnání s cloudovými agenty (OpenAI Dots, Grok Bot, Meta Muse, Bops) a vysvětlení, co nahrazuje a co ne.
+  dotcene_stranky:
+  - temata/agenti/kde-provozovat-agenty
+  - temata/agenti/nastroje/hermes-desktop
+  - temata/agenti/nastroje/lm-studio
+  - temata/agenti/nastroje/mausbot
+  - slovnik/software/ai-workspace
+  - temata/agenti
   zdroj: https://www.localinference.cz/temata/agenti/kde-provozovat-agenty/
-
 - datum: 2026-11-11
   typ: obsah
-  titulek: "Abliterace: časté dotazy a role vydavatelů"
-  co_se_zmenilo: "Hub abliterace má pět častých dotazů (legalita, paměť, RTX Spark, čeština, návrat k základu). Stránka o vydavatelích přidala tabulku rolí a vodítko, jak poznat přebalený build. Modelová stránka má FAQ k parametrům, KV cache, vLLM a licencím."
-  dotcene_stranky: [temata/abliterace, temata/abliterace/kdo-je-tvori, modely/qwen3-8-flash-next-abliterated]
+  titulek: 'Abliterace: časté dotazy a role vydavatelů'
+  co_se_zmenilo: Hub abliterace má pět častých dotazů (legalita, paměť, RTX Spark, čeština, návrat k základu). Stránka o vydavatelích přidala tabulku rolí a vodítko, jak poznat přebalený build. Modelová stránka má FAQ k parametrům, KV cache, vLLM a licencím.
+  dotcene_stranky:
+  - temata/abliterace
+  - temata/abliterace/kdo-je-tvori
+  - modely/qwen3-8-flash-next-abliterated
   zdroj: https://www.localinference.cz/temata/abliterace/
-
 - datum: 2026-11-11
   typ: obsah
-  titulek: "Slovník: abliterace, n-gramová tabulka, harness a orchestrace"
-  co_se_zmenilo: "Přibyly čtyři pojmy: abliterace, n-gramová tabulka (PLE), agentní harness a orchestrace agentů. Všechny jsou v automatickém prolinkování a odkazují na nové clustery."
-  dotcene_stranky: [slovnik/software/abliterace, slovnik/pamet/ngram-embeddings, slovnik/software/agent-harness, slovnik/software/orchestrace-agentu]
+  titulek: 'Slovník: abliterace, n-gramová tabulka, harness a orchestrace'
+  co_se_zmenilo: 'Přibyly čtyři pojmy: abliterace, n-gramová tabulka (PLE), agentní harness a orchestrace agentů. Všechny jsou v automatickém prolinkování a odkazují na nové clustery.'
+  dotcene_stranky:
+  - slovnik/software/abliterace
+  - slovnik/pamet/ngram-embeddings
+  - slovnik/software/agent-harness
+  - slovnik/software/orchestrace-agentu
   zdroj: https://www.localinference.cz/slovnik/software/abliterace/
-
 - datum: 2026-11-11
   typ: mereni
-  titulek: "Abliterovaný Qwen3.8: další veřejné buildy a PLE z SSD"
-  co_se_zmenilo: "Na stránce provozu jsou nová komunitní měření: Chompa1422 42,13/72,45 tok/s, tonyd2wild 43,9 tok/s s PLE z NVMe, gorbatjovy FP8 PLE se 125,9 GiB a 2,2M tokeny KV na dvou Sparkách. Přibyl benchmark ceny PLE z disku (−8 % při jednom streamu, −17 % při 32, cold cache −50 %) a postup pro RTX Spark: port vLLM umí NVMe PLE cache, 96/32 split a 53,2 tok/s v komunitním testu. Čísla jsou označená jako měření vydavatelů, ne parita."
-  dotcene_stranky: [temata/abliterace/provoz-na-128-gb, modely/qwen3-8-flash-next-abliterated]
+  titulek: 'Abliterovaný Qwen3.8: další veřejné buildy a PLE z SSD'
+  co_se_zmenilo: 'Na stránce provozu jsou nová komunitní měření: Chompa1422 42,13/72,45 tok/s, tonyd2wild 43,9 tok/s s PLE z NVMe, gorbatjovy FP8 PLE se 125,9 GiB a 2,2M tokeny KV na dvou Sparkách. Přibyl benchmark ceny PLE z disku (−8 % při jednom streamu, −17 % při 32, cold cache −50 %) a postup pro RTX Spark: port vLLM umí NVMe PLE cache, 96/32 split a 53,2 tok/s v komunitním testu. Čísla jsou označená jako měření vydavatelů, ne parita.'
+  dotcene_stranky:
+  - temata/abliterace/provoz-na-128-gb
+  - modely/qwen3-8-flash-next-abliterated
   zdroj: https://www.localinference.cz/temata/abliterace/provoz-na-128-gb/
-
 - datum: 2026-11-11
   typ: obsah
-  titulek: "Agenti: druhá vlna prohloubení provozu"
-  co_se_zmenilo: "Pilíř o provozu agentů dostal rozpočet kontextu a tool callingu, tabulku poruch vrstev, česká specifika a checklist. Podstránky pi, omp, OpenCode/OpenChamber, MausBot, OpenClaw, Hermes a Herdr mají nové sekce: srovnání pi vs. omp, LSP a subagenti, multi-run a remote access, approval karty, kanály a skilly, worktrees a CLI."
-  dotcene_stranky: [temata/agenti/kde-provozovat-agenty, temata/agenti/nastroje/pi, temata/agenti/nastroje/omp, temata/agenti/nastroje/opencode-a-openchamber, temata/agenti/nastroje/mausbot, temata/agenti/nastroje/openclaw, temata/agenti/nastroje/hermes, temata/agenti/nastroje/herdr]
+  titulek: 'Agenti: druhá vlna prohloubení provozu'
+  co_se_zmenilo: 'Pilíř o provozu agentů dostal rozpočet kontextu a tool callingu, tabulku poruch vrstev, česká specifika a checklist. Podstránky pi, omp, OpenCode/OpenChamber, MausBot, OpenClaw, Hermes a Herdr mají nové sekce: srovnání pi vs. omp, LSP a subagenti, multi-run a remote access, approval karty, kanály a skilly, worktrees a CLI.'
+  dotcene_stranky:
+  - temata/agenti/kde-provozovat-agenty
+  - temata/agenti/nastroje/pi
+  - temata/agenti/nastroje/omp
+  - temata/agenti/nastroje/opencode-a-openchamber
+  - temata/agenti/nastroje/mausbot
+  - temata/agenti/nastroje/openclaw
+  - temata/agenti/nastroje/hermes
+  - temata/agenti/nastroje/herdr
   zdroj: https://www.localinference.cz/temata/agenti/kde-provozovat-agenty/
-
 - datum: 2026-11-11
   typ: obsah
-  titulek: "Nový článek: kde provozovat lokální agenty"
-  co_se_zmenilo: "Přibyl pilíř o harnessech, workspace, gateway a orchestraci a sedm podstránek: pi, omp, OpenCode a OpenChamber, MausBot, OpenClaw, Hermes a Herdr. Každá popisuje připojení lokálního modelu, instalaci, limity a bezpečnost. Podstránky nejsou v menu, odkazuje na ně pilíř a tabulka."
-  dotcene_stranky: [temata/agenti/kde-provozovat-agenty, temata/agenti/nastroje/pi, temata/agenti/nastroje/omp, temata/agenti/nastroje/opencode-a-openchamber, temata/agenti/nastroje/mausbot, temata/agenti/nastroje/openclaw, temata/agenti/nastroje/hermes, temata/agenti/nastroje/herdr, temata/agenti]
+  titulek: 'Nový článek: kde provozovat lokální agenty'
+  co_se_zmenilo: 'Přibyl pilíř o harnessech, workspace, gateway a orchestraci a sedm podstránek: pi, omp, OpenCode a OpenChamber, MausBot, OpenClaw, Hermes a Herdr. Každá popisuje připojení lokálního modelu, instalaci, limity a bezpečnost. Podstránky nejsou v menu, odkazuje na ně pilíř a tabulka.'
+  dotcene_stranky:
+  - temata/agenti/kde-provozovat-agenty
+  - temata/agenti/nastroje/pi
+  - temata/agenti/nastroje/omp
+  - temata/agenti/nastroje/opencode-a-openchamber
+  - temata/agenti/nastroje/mausbot
+  - temata/agenti/nastroje/openclaw
+  - temata/agenti/nastroje/hermes
+  - temata/agenti/nastroje/herdr
+  - temata/agenti
   zdroj: https://www.localinference.cz/temata/agenti/kde-provozovat-agenty/
-
 - datum: 2026-11-11
   typ: obsah
-  titulek: "Nový článek: sandboxing agentů"
-  co_se_zmenilo: "Přibyl dlouhý článek o izolaci agentů: model hrozeb, čtyři vrstvy, kontejner vs. gVisor vs. microVM vs. WASM, soubory, síť, tokeny, schvalování, limity, logy, testy obrany, výpočty režie a český příklad s fakturami."
-  dotcene_stranky: [temata/provoz/sandbox-agentu, temata/provoz, temata/agenti]
+  titulek: 'Nový článek: sandboxing agentů'
+  co_se_zmenilo: 'Přibyl dlouhý článek o izolaci agentů: model hrozeb, čtyři vrstvy, kontejner vs. gVisor vs. microVM vs. WASM, soubory, síť, tokeny, schvalování, limity, logy, testy obrany, výpočty režie a český příklad s fakturami.'
+  dotcene_stranky:
+  - temata/provoz/sandbox-agentu
+  - temata/provoz
+  - temata/agenti
   zdroj: https://www.localinference.cz/temata/provoz/sandbox-agentu/
-
 - datum: 2026-11-11
   typ: obsah
-  titulek: "Abliterace: druhá vlna praxe, rizik a parity"
-  co_se_zmenilo: "Cluster dostal praktické doplnění: rozdíl abliterace, jailbreaku a fine-tune, tři české situace s přehnaným odmítnutím, testování odmítání v provozu, rank-1 vs. rank-2, matici rizik podle použití, ověření repozitáře a vysvětlení, proč se počet parametrů v safetensors liší od 180B."
-  dotcene_stranky: [temata/abliterace, temata/abliterace/odmitani, temata/abliterace/jak-abliterace-funguje, temata/abliterace/provoz-na-128-gb, temata/abliterace/rizika-a-pravo, temata/abliterace/kdo-je-tvori, modely/qwen3-8-flash-next-abliterated]
+  titulek: 'Abliterace: druhá vlna praxe, rizik a parity'
+  co_se_zmenilo: 'Cluster dostal praktické doplnění: rozdíl abliterace, jailbreaku a fine-tune, tři české situace s přehnaným odmítnutím, testování odmítání v provozu, rank-1 vs. rank-2, matici rizik podle použití, ověření repozitáře a vysvětlení, proč se počet parametrů v safetensors liší od 180B.'
+  dotcene_stranky:
+  - temata/abliterace
+  - temata/abliterace/odmitani
+  - temata/abliterace/jak-abliterace-funguje
+  - temata/abliterace/provoz-na-128-gb
+  - temata/abliterace/rizika-a-pravo
+  - temata/abliterace/kdo-je-tvori
+  - modely/qwen3-8-flash-next-abliterated
   zdroj: https://www.localinference.cz/temata/abliterace/
-
 - datum: 2026-11-10
   typ: obsah
-  titulek: "Nový cluster: abliterované modely a odmítání"
-  co_se_zmenilo: "Přibyl cluster Abliterace: hub, stránky o odmítání, technice, provozu na 128 GB, rizicích a vydavatelích. Součástí je stránka abliterované varianty Qwen3.8 Flash Next s buildy pro DGX Spark, RTX Spark, Strix Halo a Mac, s n-gramy z SSD a s licenčními rozpory uvedenými tak, jak jsou."
-  dotcene_stranky: [temata/abliterace, temata/abliterace/odmitani, temata/abliterace/jak-abliterace-funguje, temata/abliterace/provoz-na-128-gb, temata/abliterace/rizika-a-pravo, temata/abliterace/kdo-je-tvori, modely/qwen3-8-flash-next-abliterated, modely/qwen3-8-flash-next, temata]
+  titulek: 'Nový cluster: abliterované modely a odmítání'
+  co_se_zmenilo: 'Přibyl cluster Abliterace: hub, stránky o odmítání, technice, provozu na 128 GB, rizicích a vydavatelích. Součástí je stránka abliterované varianty Qwen3.8 Flash Next s buildy pro DGX Spark, RTX Spark, Strix Halo a Mac, s n-gramy z SSD a s licenčními rozpory uvedenými tak, jak jsou.'
+  dotcene_stranky:
+  - temata/abliterace
+  - temata/abliterace/odmitani
+  - temata/abliterace/jak-abliterace-funguje
+  - temata/abliterace/provoz-na-128-gb
+  - temata/abliterace/rizika-a-pravo
+  - temata/abliterace/kdo-je-tvori
+  - modely/qwen3-8-flash-next-abliterated
+  - modely/qwen3-8-flash-next
+  - temata
   zdroj: https://www.localinference.cz/temata/abliterace/
-
 - datum: 2026-11-10
   typ: cena
-  titulek: "ASUS GX10 4TB zlevněn na 227 990 Kč"
-  co_se_zmenilo: "Cena ASUS Ascent GX10 4TB klesla z 229 990 na 227 990 Kč vč. DPH (-5 %). Ověřeno v prohlížeči na Alza.cz, dostupnost skladem 4 ks."
-  dotcene_stranky: [zarizeni/konfigurace/asus-ascent-gx10-4tb, zarizeni/srovnani]
+  titulek: ASUS GX10 4TB zlevněn na 227 990 Kč
+  co_se_zmenilo: Cena ASUS Ascent GX10 4TB klesla z 229 990 na 227 990 Kč vč. DPH (-5 %). Ověřeno v prohlížeči na Alza.cz, dostupnost skladem 4 ks.
+  dotcene_stranky:
+  - zarizeni/konfigurace/asus-ascent-gx10-4tb
+  - zarizeni/srovnani
   zdroj: https://www.alza.cz/ai-pc/18907789.htm
-
 - datum: 2026-11-10
   typ: obsah
-  titulek: "Data a měření: přehled všech 23 měření s filtrem a grafem"
-  co_se_zmenilo: "Stránka /data/ má tabulku všech měření s konfigurací, zdrojem a důvěryhodností, filtr podle zařízení a graf rozsahu decode. Přibylo vysvětlení, jak tabulku číst a co v ní není."
-  dotcene_stranky: [data, zdroje/mereni]
+  titulek: 'Data a měření: přehled všech 23 měření s filtrem a grafem'
+  co_se_zmenilo: Stránka /data/ má tabulku všech měření s konfigurací, zdrojem a důvěryhodností, filtr podle zařízení a graf rozsahu decode. Přibylo vysvětlení, jak tabulku číst a co v ní není.
+  dotcene_stranky:
+  - data
+  - zdroje/mereni
   zdroj: https://www.localinference.cz/data/
-
 - datum: 2026-11-10
   typ: obsah
-  titulek: "Mac Studio a MacBook Pro: ceny, výkon a rozhodnutí"
-  co_se_zmenilo: "Obě stránky mají ceny konfigurací k datu, naměřené tok/s, srovnání s jinými stroji, výpočet spotřeby u Mac Studio a vysvětlení, kdy je notebook lepší než box."
-  dotcene_stranky: [zarizeni/mac-studio, zarizeni/macbook-pro]
+  titulek: 'Mac Studio a MacBook Pro: ceny, výkon a rozhodnutí'
+  co_se_zmenilo: Obě stránky mají ceny konfigurací k datu, naměřené tok/s, srovnání s jinými stroji, výpočet spotřeby u Mac Studio a vysvětlení, kdy je notebook lepší než box.
+  dotcene_stranky:
+  - zarizeni/mac-studio
+  - zarizeni/macbook-pro
   zdroj: https://www.localinference.cz/zarizeni/mac-studio/
-
 - datum: 2026-11-10
   typ: obsah
-  titulek: "Slovník: titulky podle hledaných dotazů a česká synonyma"
-  co_se_zmenilo: "Pět hesel má titulek začínající hledaným výrazem (llama.cpp, WSL2, throttling, ROCm, STT). U VRAM, STT, upscalingu a kontextu je v první větě český ekvivalent: paměť grafické karty, přepis řeči, zvětšení rozlišení, kontextové okno."
-  dotcene_stranky: [slovnik/software/llamacpp, slovnik/software/wsl2, slovnik/provoz/throttling, slovnik/software/rocm, slovnik/software/stt, slovnik/pamet/vram, slovnik/software/upscaling, slovnik/pamet/kontext]
+  titulek: 'Slovník: titulky podle hledaných dotazů a česká synonyma'
+  co_se_zmenilo: 'Pět hesel má titulek začínající hledaným výrazem (llama.cpp, WSL2, throttling, ROCm, STT). U VRAM, STT, upscalingu a kontextu je v první větě český ekvivalent: paměť grafické karty, přepis řeči, zvětšení rozlišení, kontextové okno.'
+  dotcene_stranky:
+  - slovnik/software/llamacpp
+  - slovnik/software/wsl2
+  - slovnik/provoz/throttling
+  - slovnik/software/rocm
+  - slovnik/software/stt
+  - slovnik/pamet/vram
+  - slovnik/software/upscaling
+  - slovnik/pamet/kontext
   zdroj: https://www.localinference.cz/slovnik/
-
 - datum: 2026-11-10
   typ: obsah
-  titulek: "Kontaktní e-mail a sekce Chyby a opravy"
-  co_se_zmenilo: "Právní informace mají kontakt info@eshopino.cz a novou sekci Chyby a opravy s postupem, co poslat při nalezené chybě. Rozhodl provozovatel."
-  dotcene_stranky: [o-webu/pravni]
+  titulek: Kontaktní e-mail a sekce Chyby a opravy
+  co_se_zmenilo: Právní informace mají kontakt info@eshopino.cz a novou sekci Chyby a opravy s postupem, co poslat při nalezené chybě. Rozhodl provozovatel.
+  dotcene_stranky:
+  - o-webu/pravni
   zdroj: https://www.localinference.cz/o-webu/pravni/
-
 - datum: 2026-11-10
   typ: obsah
-  titulek: "Čeština a provoz: druhá vlna prohloubení"
-  co_se_zmenilo: "Dvanáct stránek dostalo praktické doplnění: desetiminutový test češtiny, výpočet stran v kontextu, šablona shrnutí, kapacita extrakce, měření kvality překladu a výpočet skóre. Provoz má prahy alertů, výpočet kapacity API, matici rizika aktualizací, síťovou topologii, role a orientační milníky AI Actu."
-  dotcene_stranky: [temata/cestina, temata/cestina/jak-model-zvlada-cestinu, temata/cestina/shrnuti-dokumentu, temata/cestina/extrakce-dat, temata/cestina/preklad-a-korektura, temata/cestina/hodnoceni-kvality, temata/provoz, temata/provoz/api-server, temata/provoz/monitoring, temata/provoz/aktualizace, temata/provoz/bezpecnost-provozu, temata/provoz/gdpr-a-ai-act]
+  titulek: 'Čeština a provoz: druhá vlna prohloubení'
+  co_se_zmenilo: 'Dvanáct stránek dostalo praktické doplnění: desetiminutový test češtiny, výpočet stran v kontextu, šablona shrnutí, kapacita extrakce, měření kvality překladu a výpočet skóre. Provoz má prahy alertů, výpočet kapacity API, matici rizika aktualizací, síťovou topologii, role a orientační milníky AI Actu.'
+  dotcene_stranky:
+  - temata/cestina
+  - temata/cestina/jak-model-zvlada-cestinu
+  - temata/cestina/shrnuti-dokumentu
+  - temata/cestina/extrakce-dat
+  - temata/cestina/preklad-a-korektura
+  - temata/cestina/hodnoceni-kvality
+  - temata/provoz
+  - temata/provoz/api-server
+  - temata/provoz/monitoring
+  - temata/provoz/aktualizace
+  - temata/provoz/bezpecnost-provozu
+  - temata/provoz/gdpr-a-ai-act
   zdroj: https://www.localinference.cz/temata/cestina/
-
 - datum: 2026-11-10
   typ: mereni
-  titulek: "Gorgon Halo: měření výrobce a postup pro RTX Spark mini"
-  co_se_zmenilo: "Na stránce Gorgon Halo je tabulka známých měření k datu: Framework (DeepSeek V4.1 Flash Q2 ~14 tok/s, MiMo 16–18), sporný komunitní test Qwen3.8 a tvrzení AMD bez konfigurace. Přibyl odkaz na Local LLM Benchmarks. U RTX Spark mini je postup, jak si rychlost změřit (llama-bench, co zapsat), protože veřejné číslo chybí."
-  dotcene_stranky: [zarizeni/gorgon-halo, zarizeni/rtx-spark-mini]
+  titulek: 'Gorgon Halo: měření výrobce a postup pro RTX Spark mini'
+  co_se_zmenilo: 'Na stránce Gorgon Halo je tabulka známých měření k datu: Framework (DeepSeek V4.1 Flash Q2 ~14 tok/s, MiMo 16–18), sporný komunitní test Qwen3.8 a tvrzení AMD bez konfigurace. Přibyl odkaz na Local LLM Benchmarks. U RTX Spark mini je postup, jak si rychlost změřit (llama-bench, co zapsat), protože veřejné číslo chybí.'
+  dotcene_stranky:
+  - zarizeni/gorgon-halo
+  - zarizeni/rtx-spark-mini
   zdroj: https://www.localinference.cz/zarizeni/gorgon-halo/
-
 - datum: 2026-11-10
   typ: obsah
-  titulek: "Recepty na generování: jednotná struktura a licence"
-  co_se_zmenilo: "Čtyři recepty mají stejnou strukturu: potřeby, instalace, ověření GPU, první obrázek, licence, limity a řešení problémů. Přibyla tabulka požadavků na platformu, přehled licencí generativních modelů včetně použitelnosti v ČR a sekce Kde je limit u Windows, macOS a Linuxu."
-  dotcene_stranky: [generovani/recepty, generovani/recepty/windows, generovani/recepty/macos, generovani/recepty/dgx-os, generovani/recepty/linux]
+  titulek: 'Recepty na generování: jednotná struktura a licence'
+  co_se_zmenilo: 'Čtyři recepty mají stejnou strukturu: potřeby, instalace, ověření GPU, první obrázek, licence, limity a řešení problémů. Přibyla tabulka požadavků na platformu, přehled licencí generativních modelů včetně použitelnosti v ČR a sekce Kde je limit u Windows, macOS a Linuxu.'
+  dotcene_stranky:
+  - generovani/recepty
+  - generovani/recepty/windows
+  - generovani/recepty/macos
+  - generovani/recepty/dgx-os
+  - generovani/recepty/linux
   zdroj: https://www.localinference.cz/generovani/recepty/
-
 - datum: 2026-11-10
   typ: obsah
-  titulek: "Clustery RAG, agenti a praxe: druhá vlna prohloubení"
-  co_se_zmenilo: "Patnáct stránek dostalo provozní hloubku: výpočty velikosti indexu a kontextu, rozhodovací tabulky, jak zavést projekt, typické chyby a měření. RAG má nově projekt v pěti krocích a provozní checklist, agenti výpočet kroků a tokenů, praxe ekonomiku a plán prvního měsíce."
-  dotcene_stranky: [temata/rag, temata/rag/pdf-a-skeny, temata/rag/chunking, temata/rag/embeddingy-v-praxi, temata/rag/citace-a-hodnoceni, temata/rag/opravneni-a-bezpecnost, temata/agenti, temata/agenti/mcp-v-praxi, temata/agenti/function-calling-v-praxi, temata/agenti/coding-agent, temata/agenti/office-automatizace, temata/agenti/bezpecnost-agenta, temata/praxe, temata/praxe/pravo, temata/praxe/ucetnictvi, temata/praxe/vyroba, temata/praxe/vyvojari]
+  titulek: 'Clustery RAG, agenti a praxe: druhá vlna prohloubení'
+  co_se_zmenilo: 'Patnáct stránek dostalo provozní hloubku: výpočty velikosti indexu a kontextu, rozhodovací tabulky, jak zavést projekt, typické chyby a měření. RAG má nově projekt v pěti krocích a provozní checklist, agenti výpočet kroků a tokenů, praxe ekonomiku a plán prvního měsíce.'
+  dotcene_stranky:
+  - temata/rag
+  - temata/rag/pdf-a-skeny
+  - temata/rag/chunking
+  - temata/rag/embeddingy-v-praxi
+  - temata/rag/citace-a-hodnoceni
+  - temata/rag/opravneni-a-bezpecnost
+  - temata/agenti
+  - temata/agenti/mcp-v-praxi
+  - temata/agenti/function-calling-v-praxi
+  - temata/agenti/coding-agent
+  - temata/agenti/office-automatizace
+  - temata/agenti/bezpecnost-agenta
+  - temata/praxe
+  - temata/praxe/pravo
+  - temata/praxe/ucetnictvi
+  - temata/praxe/vyroba
+  - temata/praxe/vyvojari
   zdroj: https://www.localinference.cz/temata/rag/
-
 - datum: 2026-11-10
   typ: obsah
-  titulek: "Slovník: chat template, teplota, flash attention, GTT a offload"
-  co_se_zmenilo: "Pět nových hesel: chat template (proč model ignoruje systémový prompt), teplota a vzorkování (kdy nulu a kdy tvořivost), flash attention (co zrychlí u dlouhého kontextu), GTT (paměť graficky na Strix Halo) a offload (proč velký model na malé kartě běží pomalu). Všechna jsou v automatickém prolinkování."
-  dotcene_stranky: [slovnik/software/chat-template, slovnik/software/teplota-vzorkovani, slovnik/software/flash-attention, slovnik/pamet/gtt, slovnik/pamet/offload]
+  titulek: 'Slovník: chat template, teplota, flash attention, GTT a offload'
+  co_se_zmenilo: 'Pět nových hesel: chat template (proč model ignoruje systémový prompt), teplota a vzorkování (kdy nulu a kdy tvořivost), flash attention (co zrychlí u dlouhého kontextu), GTT (paměť graficky na Strix Halo) a offload (proč velký model na malé kartě běží pomalu). Všechna jsou v automatickém prolinkování.'
+  dotcene_stranky:
+  - slovnik/software/chat-template
+  - slovnik/software/teplota-vzorkovani
+  - slovnik/software/flash-attention
+  - slovnik/pamet/gtt
+  - slovnik/pamet/offload
   zdroj: https://www.localinference.cz/slovnik/software/chat-template/
-
 - datum: 2026-11-10
   typ: obsah
-  titulek: "Časté dotazy: offline provoz, bezpečnost, 192 GB a dolaďování"
-  co_se_zmenilo: "FAQ má čtrnáct otázek: přibyl výpočet roční spotřeby z příkonu, odpověď o provozu bez internetu, o bezpečnosti proti cloudu, o strojích nad 128 GB a o dolaďování. Přidána rozhodovací tabulka podle potřeby."
-  dotcene_stranky: [zaciname/faq]
+  titulek: 'Časté dotazy: offline provoz, bezpečnost, 192 GB a dolaďování'
+  co_se_zmenilo: 'FAQ má čtrnáct otázek: přibyl výpočet roční spotřeby z příkonu, odpověď o provozu bez internetu, o bezpečnosti proti cloudu, o strojích nad 128 GB a o dolaďování. Přidána rozhodovací tabulka podle potřeby.'
+  dotcene_stranky:
+  - zaciname/faq
   zdroj: https://www.localinference.cz/zaciname/faq/
-
 - datum: 2026-11-10
   typ: obsah
-  titulek: "Výběr: kapacita boxu, box vs. notebook a cena za ekosystém"
-  co_se_zmenilo: "Tři stránky výběru dostaly výpočty a tabulky: kolik tok/s zbude na uživatele při souběžnosti, co znamená souběžný uživatel, srovnání boxu a notebooku včetně rozdílu cen u stejného čipu a přehled, za co se u 128GB strojů připlácí."
-  dotcene_stranky: [vyber/kolik-uzivatelu, vyber/stolni-vs-notebook, vyber/bezpecna-volba]
+  titulek: 'Výběr: kapacita boxu, box vs. notebook a cena za ekosystém'
+  co_se_zmenilo: 'Tři stránky výběru dostaly výpočty a tabulky: kolik tok/s zbude na uživatele při souběžnosti, co znamená souběžný uživatel, srovnání boxu a notebooku včetně rozdílu cen u stejného čipu a přehled, za co se u 128GB strojů připlácí.'
+  dotcene_stranky:
+  - vyber/kolik-uzivatelu
+  - vyber/stolni-vs-notebook
+  - vyber/bezpecna-volba
   zdroj: https://www.localinference.cz/vyber/kolik-uzivatelu/
-
 - datum: 2026-11-10
   typ: obsah
-  titulek: "Nová stránka: řešení problémů pro všechny platformy"
-  co_se_zmenilo: "Přibyla stránka s tabulkami příznaků a příčin: model se nespustí, běží na CPU, padá na paměť, přehřívá se, odpovídá špatně. Obsahuje rozhodovací strom, kontroly GPU pro NVIDIA, AMD a Apple a odkazy z návodů i receptů."
-  dotcene_stranky: [temata/provoz/reseni-problemu, temata/provoz, temata, zaciname/faq, navody/dgx-spark, navody/strix-halo, navody/rtx-spark, navody/mac, generovani/recepty/windows, generovani/recepty/macos, generovani/recepty/linux, generovani/recepty/dgx-os]
+  titulek: 'Nová stránka: řešení problémů pro všechny platformy'
+  co_se_zmenilo: 'Přibyla stránka s tabulkami příznaků a příčin: model se nespustí, běží na CPU, padá na paměť, přehřívá se, odpovídá špatně. Obsahuje rozhodovací strom, kontroly GPU pro NVIDIA, AMD a Apple a odkazy z návodů i receptů.'
+  dotcene_stranky:
+  - temata/provoz/reseni-problemu
+  - temata/provoz
+  - temata
+  - zaciname/faq
+  - navody/dgx-spark
+  - navody/strix-halo
+  - navody/rtx-spark
+  - navody/mac
+  - generovani/recepty/windows
+  - generovani/recepty/macos
+  - generovani/recepty/linux
+  - generovani/recepty/dgx-os
   zdroj: https://www.localinference.cz/temata/provoz/reseni-problemu/
-
 - datum: 2026-11-10
   typ: obsah
-  titulek: "Generování: obrázky, video, audio a 3D do hloubky"
-  co_se_zmenilo: "Čtyři témata o generování dostala rozšířenou strukturu: rychlá odpověď, výběr modelu, pracovní postup, kolik paměti a času, česká specifika, časté chyby, co měřit a kdy to nepoužívat. Přibyly výpočty dávek a vysvětlení, jak difuze, TTS řetěz a image-to-3D fungují."
-  dotcene_stranky: [temata/lokalni-ai-na-obrazky, temata/lokalni-ai-na-video, temata/lokalni-ai-na-audio, temata/lokalni-ai-na-3d]
+  titulek: 'Generování: obrázky, video, audio a 3D do hloubky'
+  co_se_zmenilo: 'Čtyři témata o generování dostala rozšířenou strukturu: rychlá odpověď, výběr modelu, pracovní postup, kolik paměti a času, česká specifika, časté chyby, co měřit a kdy to nepoužívat. Přibyly výpočty dávek a vysvětlení, jak difuze, TTS řetěz a image-to-3D fungují.'
+  dotcene_stranky:
+  - temata/lokalni-ai-na-obrazky
+  - temata/lokalni-ai-na-video
+  - temata/lokalni-ai-na-audio
+  - temata/lokalni-ai-na-3d
   zdroj: https://www.localinference.cz/temata/lokalni-ai-na-3d/
-
 - datum: 2026-11-10
   typ: obsah
-  titulek: "Slovník: 10 nových hesel a tři diagramy"
-  co_se_zmenilo: "Přidáno deset hesel: structured output, reranker, OCR, prefix caching, PagedAttention, RoPE a YaRN, context rot, MLX, batch size a reasoning. Do roofline, MoE a RAG přibyly inline SVG diagramy. Nové pojmy jsou v automatickém prolinkování."
-  dotcene_stranky: [slovnik/software/structured-output, slovnik/software/reranker, slovnik/software/ocr, slovnik/pamet/prefix-caching, slovnik/pamet/paged-attention, slovnik/pamet/rope-yarn, slovnik/pamet/context-rot, slovnik/software/mlx, slovnik/vykon/batch-size, slovnik/software/reasoning, rychlost/roofline, modely/proc-moe, temata/rag]
+  titulek: 'Slovník: 10 nových hesel a tři diagramy'
+  co_se_zmenilo: 'Přidáno deset hesel: structured output, reranker, OCR, prefix caching, PagedAttention, RoPE a YaRN, context rot, MLX, batch size a reasoning. Do roofline, MoE a RAG přibyly inline SVG diagramy. Nové pojmy jsou v automatickém prolinkování.'
+  dotcene_stranky:
+  - slovnik/software/structured-output
+  - slovnik/software/reranker
+  - slovnik/software/ocr
+  - slovnik/pamet/prefix-caching
+  - slovnik/pamet/paged-attention
+  - slovnik/pamet/rope-yarn
+  - slovnik/pamet/context-rot
+  - slovnik/software/mlx
+  - slovnik/vykon/batch-size
+  - slovnik/software/reasoning
+  - rychlost/roofline
+  - modely/proc-moe
+  - temata/rag
   zdroj: https://www.localinference.cz/slovnik/software/structured-output/
-
 - datum: 2026-11-10
   typ: obsah
-  titulek: "Nový cluster: Praxe pro profese"
-  co_se_zmenilo: "Přidán hub /temata/praxe/ a čtyři profesní stránky: právo, účetnictví, výroba a vývojáři. Obsahují use cases, workflow, data, rizika, měření a odkazy na RAG, agenty a provoz."
-  dotcene_stranky: [temata/praxe, temata/praxe/pravo, temata/praxe/ucetnictvi, temata/praxe/vyroba, temata/praxe/vyvojari]
+  titulek: 'Nový cluster: Praxe pro profese'
+  co_se_zmenilo: 'Přidán hub /temata/praxe/ a čtyři profesní stránky: právo, účetnictví, výroba a vývojáři. Obsahují use cases, workflow, data, rizika, měření a odkazy na RAG, agenty a provoz.'
+  dotcene_stranky:
+  - temata/praxe
+  - temata/praxe/pravo
+  - temata/praxe/ucetnictvi
+  - temata/praxe/vyroba
+  - temata/praxe/vyvojari
   zdroj: https://www.localinference.cz/temata/praxe/
-
 - datum: 2026-11-10
   typ: obsah
-  titulek: "Nový cluster: Provoz a bezpečnost"
-  co_se_zmenilo: "Přidán hub /temata/provoz/ a pět dceřiných stránek: API server, monitoring, aktualizace, bezpečnost provozu, GDPR a AI Act. Obsahují praktické checklisty, tabulky a odkazy na model, vLLM a právní texty."
-  dotcene_stranky: [temata/provoz, temata/provoz/api-server, temata/provoz/monitoring, temata/provoz/aktualizace, temata/provoz/bezpecnost-provozu, temata/provoz/gdpr-a-ai-act]
+  titulek: 'Nový cluster: Provoz a bezpečnost'
+  co_se_zmenilo: 'Přidán hub /temata/provoz/ a pět dceřiných stránek: API server, monitoring, aktualizace, bezpečnost provozu, GDPR a AI Act. Obsahují praktické checklisty, tabulky a odkazy na model, vLLM a právní texty.'
+  dotcene_stranky:
+  - temata/provoz
+  - temata/provoz/api-server
+  - temata/provoz/monitoring
+  - temata/provoz/aktualizace
+  - temata/provoz/bezpecnost-provozu
+  - temata/provoz/gdpr-a-ai-act
   zdroj: https://www.localinference.cz/temata/provoz/
-
 - datum: 2026-11-10
   typ: obsah
-  titulek: "Nový cluster: Agenti a automatizace"
-  co_se_zmenilo: "Přidán hub /temata/agenti/ a pět dceřiných stránek: MCP v praxi, function calling v praxi, coding agent, office automatizace a bezpečnost agenta. Obsahují workflow, oprávnění, sandbox, testování a české příklady."
-  dotcene_stranky: [temata/agenti, temata/agenti/mcp-v-praxi, temata/agenti/function-calling-v-praxi, temata/agenti/coding-agent, temata/agenti/office-automatizace, temata/agenti/bezpecnost-agenta]
+  titulek: 'Nový cluster: Agenti a automatizace'
+  co_se_zmenilo: 'Přidán hub /temata/agenti/ a pět dceřiných stránek: MCP v praxi, function calling v praxi, coding agent, office automatizace a bezpečnost agenta. Obsahují workflow, oprávnění, sandbox, testování a české příklady.'
+  dotcene_stranky:
+  - temata/agenti
+  - temata/agenti/mcp-v-praxi
+  - temata/agenti/function-calling-v-praxi
+  - temata/agenti/coding-agent
+  - temata/agenti/office-automatizace
+  - temata/agenti/bezpecnost-agenta
   zdroj: https://www.localinference.cz/temata/agenti/
-
 - datum: 2026-11-10
   typ: obsah
-  titulek: "Nový cluster: RAG a firemní dokumenty"
-  co_se_zmenilo: "Přidán hub /temata/rag/ a pět dceřiných stránek: PDF a skeny, chunking, embeddingy v praxi, citace a hodnocení, oprávnění a bezpečnost. Obsahují pipeline, tabulky, české příklady, rubriky a odkazy na model, slovník a provoz."
-  dotcene_stranky: [temata/rag, temata/rag/pdf-a-skeny, temata/rag/chunking, temata/rag/embeddingy-v-praxi, temata/rag/citace-a-hodnoceni, temata/rag/opravneni-a-bezpecnost]
+  titulek: 'Nový cluster: RAG a firemní dokumenty'
+  co_se_zmenilo: 'Přidán hub /temata/rag/ a pět dceřiných stránek: PDF a skeny, chunking, embeddingy v praxi, citace a hodnocení, oprávnění a bezpečnost. Obsahují pipeline, tabulky, české příklady, rubriky a odkazy na model, slovník a provoz.'
+  dotcene_stranky:
+  - temata/rag
+  - temata/rag/pdf-a-skeny
+  - temata/rag/chunking
+  - temata/rag/embeddingy-v-praxi
+  - temata/rag/citace-a-hodnoceni
+  - temata/rag/opravneni-a-bezpecnost
   zdroj: https://www.localinference.cz/temata/rag/
-
 - datum: 2026-11-10
   typ: obsah
-  titulek: "Nový cluster: Čeština a dokumenty"
-  co_se_zmenilo: "Přidán hub /temata/cestina/ a pět dceřiných stránek: jak model zvládá češtinu, shrnutí dokumentu, extrakce dat, překlad a korektura, hodnocení kvality. Obsahují postupy, prompty, rubriky, česká specifika a odkazy na model, RAG a slovník."
-  dotcene_stranky: [temata/cestina, temata/cestina/jak-model-zvlada-cestinu, temata/cestina/shrnuti-dokumentu, temata/cestina/extrakce-dat, temata/cestina/preklad-a-korektura, temata/cestina/hodnoceni-kvality]
+  titulek: 'Nový cluster: Čeština a dokumenty'
+  co_se_zmenilo: 'Přidán hub /temata/cestina/ a pět dceřiných stránek: jak model zvládá češtinu, shrnutí dokumentu, extrakce dat, překlad a korektura, hodnocení kvality. Obsahují postupy, prompty, rubriky, česká specifika a odkazy na model, RAG a slovník.'
+  dotcene_stranky:
+  - temata/cestina
+  - temata/cestina/jak-model-zvlada-cestinu
+  - temata/cestina/shrnuti-dokumentu
+  - temata/cestina/extrakce-dat
+  - temata/cestina/preklad-a-korektura
+  - temata/cestina/hodnoceni-kvality
   zdroj: https://www.localinference.cz/temata/cestina/
-
 - datum: 2026-11-10
   typ: obsah
-  titulek: "Druhá vlna témat: 1 500+ slov a přepis DGX, Strix, RTX"
-  co_se_zmenilo: "Čtyři témata dorostla na 1 510–1 522 slov: 128 GB unified memory, cena lokální AI, lokální AI pro firmy a Qwen3.8 Flash Next. Témata DGX Spark, Strix Halo a RTX Spark jsou přepsaná na 1 181–1 290 slov: rozhodnutí, ceny, výkon, software, TCO, alternativy, otázky před koupí a měření po nasazení."
-  dotcene_stranky: [temata/128gb-unified-memory, temata/cena-lokalni-ai, temata/lokalni-ai-pro-firmy, temata/qwen3-8-flash-next, temata/dgx-spark, temata/strix-halo, temata/rtx-spark]
+  titulek: 'Druhá vlna témat: 1 500+ slov a přepis DGX, Strix, RTX'
+  co_se_zmenilo: 'Čtyři témata dorostla na 1 510–1 522 slov: 128 GB unified memory, cena lokální AI, lokální AI pro firmy a Qwen3.8 Flash Next. Témata DGX Spark, Strix Halo a RTX Spark jsou přepsaná na 1 181–1 290 slov: rozhodnutí, ceny, výkon, software, TCO, alternativy, otázky před koupí a měření po nasazení.'
+  dotcene_stranky:
+  - temata/128gb-unified-memory
+  - temata/cena-lokalni-ai
+  - temata/lokalni-ai-pro-firmy
+  - temata/qwen3-8-flash-next
+  - temata/dgx-spark
+  - temata/strix-halo
+  - temata/rtx-spark
   zdroj: https://www.localinference.cz/temata/128gb-unified-memory/
-
 - datum: 2026-11-10
   typ: model
-  titulek: "Oprava celkového počtu parametrů: 180B, ne 176B"
-  co_se_zmenilo: "Model card uvádí 125B hlavní model + 51B N-gram embedding + 4B MTP = 180B parametrů. Web dosud uváděl 176B, tedy součet bez MTP. Opraveno na stránce modelu, v tématech, návodech, slovníku a v datovém modelu. FP8 váhy zůstávají ~176 GB podle skutečného checkpointu."
-  dotcene_stranky: [modely/qwen3-8-flash-next, modely/proc-moe, temata/qwen3-8-flash-next, zaciname/co-je-lokalni-ai, zaciname/jak-to-funguje, navody/dgx-spark, navody/strix-halo, slovnik/software/kvantizace, slovnik/software/nvfp4]
+  titulek: 'Oprava celkového počtu parametrů: 180B, ne 176B'
+  co_se_zmenilo: Model card uvádí 125B hlavní model + 51B N-gram embedding + 4B MTP = 180B parametrů. Web dosud uváděl 176B, tedy součet bez MTP. Opraveno na stránce modelu, v tématech, návodech, slovníku a v datovém modelu. FP8 váhy zůstávají ~176 GB podle skutečného checkpointu.
+  dotcene_stranky:
+  - modely/qwen3-8-flash-next
+  - modely/proc-moe
+  - temata/qwen3-8-flash-next
+  - zaciname/co-je-lokalni-ai
+  - zaciname/jak-to-funguje
+  - navody/dgx-spark
+  - navody/strix-halo
+  - slovnik/software/kvantizace
+  - slovnik/software/nvfp4
   zdroj: https://huggingface.co/Qwen/Qwen3.8-Flash-Next
-
 - datum: 2026-11-10
   typ: obsah
-  titulek: "První velká vlna témat: 128 GB, cena, firmy a Qwen3.8"
-  co_se_zmenilo: "Čtyři tenká témata jsou přepsaná a výrazně rozšířená: 128 GB unified memory, cena lokální AI, lokální AI pro firmy a Qwen3.8 Flash Next. Přibyly tabulky, výpočty, rozhodovací kritéria, české příklady, rizika a interní odkazy. Stránky mají nově 856–1 075 slov místo 173–240."
-  dotcene_stranky: [temata/128gb-unified-memory, temata/cena-lokalni-ai, temata/lokalni-ai-pro-firmy, temata/qwen3-8-flash-next]
+  titulek: 'První velká vlna témat: 128 GB, cena, firmy a Qwen3.8'
+  co_se_zmenilo: 'Čtyři tenká témata jsou přepsaná a výrazně rozšířená: 128 GB unified memory, cena lokální AI, lokální AI pro firmy a Qwen3.8 Flash Next. Přibyly tabulky, výpočty, rozhodovací kritéria, české příklady, rizika a interní odkazy. Stránky mají nově 856–1 075 slov místo 173–240.'
+  dotcene_stranky:
+  - temata/128gb-unified-memory
+  - temata/cena-lokalni-ai
+  - temata/lokalni-ai-pro-firmy
+  - temata/qwen3-8-flash-next
   zdroj: https://www.localinference.cz/temata/128gb-unified-memory/
-
-
 - datum: 2026-11-10
   typ: obsah
-  titulek: "Slovník: MCP, function calling, embeddingy, vektorová databáze a prompt injection"
-  co_se_zmenilo: "Přidáno pět nových hesel pro agenty a RAG: MCP, function calling, embeddingy, vektorová databáze a prompt injection. Každé má definici, český příklad, tabulku nebo postup, rizika a odkazy. Heslo KV cache je rozšířené na 830 slov a spolu s prefillem má inline SVG diagram."
-  dotcene_stranky: [slovnik/software/mcp, slovnik/software/function-calling, slovnik/software/embeddingy, slovnik/software/vektorova-databaze, slovnik/provoz/prompt-injection, slovnik/pamet/kv-cache, slovnik/vykon/prefill]
+  titulek: 'Slovník: MCP, function calling, embeddingy, vektorová databáze a prompt injection'
+  co_se_zmenilo: 'Přidáno pět nových hesel pro agenty a RAG: MCP, function calling, embeddingy, vektorová databáze a prompt injection. Každé má definici, český příklad, tabulku nebo postup, rizika a odkazy. Heslo KV cache je rozšířené na 830 slov a spolu s prefillem má inline SVG diagram.'
+  dotcene_stranky:
+  - slovnik/software/mcp
+  - slovnik/software/function-calling
+  - slovnik/software/embeddingy
+  - slovnik/software/vektorova-databaze
+  - slovnik/provoz/prompt-injection
+  - slovnik/pamet/kv-cache
+  - slovnik/vykon/prefill
   zdroj: https://www.localinference.cz/slovnik/software/mcp/
-
 - datum: 2026-11-10
   typ: obsah
-  titulek: "Slovník: VRAM, kontext, NVFP4 a CUDA; konfigurace Acemagic, GX10 a RA110"
-  co_se_zmenilo: "Čtyři klíčová hesla slovníku jsou rozšířená na 578–672 slov: VRAM, kontext, NVFP4 a CUDA. Přibyly tabulky, výpočty, české příklady a bezpečnostní upozornění. Konfigurační stránky Acemagic A10A, ASUS GX10 1TB/4TB a Acer Veriton RA110 mají vlastní titulek, popis, sekci pro koho, silné stránky, slabiny a kdy je nekupovat."
-  dotcene_stranky: [slovnik/pamet/vram, slovnik/pamet/kontext, slovnik/software/nvfp4, slovnik/software/cuda, zarizeni/konfigurace/acemagic-a10a-128-2tb, zarizeni/konfigurace/asus-ascent-gx10-1tb, zarizeni/konfigurace/asus-ascent-gx10-4tb, zarizeni/konfigurace/acer-veriton-ra110-128-2tb]
+  titulek: 'Slovník: VRAM, kontext, NVFP4 a CUDA; konfigurace Acemagic, GX10 a RA110'
+  co_se_zmenilo: 'Čtyři klíčová hesla slovníku jsou rozšířená na 578–672 slov: VRAM, kontext, NVFP4 a CUDA. Přibyly tabulky, výpočty, české příklady a bezpečnostní upozornění. Konfigurační stránky Acemagic A10A, ASUS GX10 1TB/4TB a Acer Veriton RA110 mají vlastní titulek, popis, sekci pro koho, silné stránky, slabiny a kdy je nekupovat.'
+  dotcene_stranky:
+  - slovnik/pamet/vram
+  - slovnik/pamet/kontext
+  - slovnik/software/nvfp4
+  - slovnik/software/cuda
+  - zarizeni/konfigurace/acemagic-a10a-128-2tb
+  - zarizeni/konfigurace/asus-ascent-gx10-1tb
+  - zarizeni/konfigurace/asus-ascent-gx10-4tb
+  - zarizeni/konfigurace/acer-veriton-ra110-128-2tb
   zdroj: https://www.localinference.cz/slovnik/pamet/vram/
-
 - datum: 2026-11-10
   typ: obsah
-  titulek: "Slovník: šest hesel rozšířeno na 600+ slov"
-  co_se_zmenilo: "Přepsáno a rozšířeno šest klíčových hesel: prefill, upscaling, ollama, vllm, huggingface a tflops. Mají novou strukturu, české příklady, tabulky, výpočty a silnější interní odkazy. Prefill a tflops nově vysvětlují vztah k TTFT a roofline; Hugging Face má přesný postup pro HF token a bezpečnost."
-  dotcene_stranky: [slovnik/vykon/prefill, slovnik/software/upscaling, slovnik/software/ollama, slovnik/software/vllm, slovnik/software/huggingface, slovnik/vykon/tflops]
+  titulek: 'Slovník: šest hesel rozšířeno na 600+ slov'
+  co_se_zmenilo: 'Přepsáno a rozšířeno šest klíčových hesel: prefill, upscaling, ollama, vllm, huggingface a tflops. Mají novou strukturu, české příklady, tabulky, výpočty a silnější interní odkazy. Prefill a tflops nově vysvětlují vztah k TTFT a roofline; Hugging Face má přesný postup pro HF token a bezpečnost.'
+  dotcene_stranky:
+  - slovnik/vykon/prefill
+  - slovnik/software/upscaling
+  - slovnik/software/ollama
+  - slovnik/software/vllm
+  - slovnik/software/huggingface
+  - slovnik/vykon/tflops
   zdroj: https://www.localinference.cz/slovnik/vykon/prefill/
-
 - datum: 2026-11-09
   typ: cena
-  titulek: "Ceny Alza ověřeny 9. 11. 2026; MacBook Pro zlevnil"
-  co_se_zmenilo: "Ruční kontrola přes OpenChamber browser. Beze změny: ASUS GX10 1TB 162 990 Kč, Acemagic A10A 119 990 Kč, NVIDIA DGX Spark 4TB 218 990 Kč, GIGABYTE AI TOP ATOM 4TB 179 990 Kč, Mac Studio 128 GB 147 990/171 990 Kč a ASUS ProArt P14 128 GB 125 990 Kč. MacBook Pro 128 GB: nejnižší nalezená cena 177 739 Kč za 14\" 128GB/2TB, 16\" 128GB/8TB 300 490 Kč; část variant je nedostupná. U ostatních variant zůstává datum 4. 11."
-  dotcene_stranky: [zarizeni/dgx-spark, zarizeni/strix-halo, zarizeni/rtx-spark-notebook, zarizeni/mac-studio, zarizeni/macbook-pro, zarizeni/srovnani]
+  titulek: Ceny Alza ověřeny 9. 11. 2026; MacBook Pro zlevnil
+  co_se_zmenilo: 'Ruční kontrola přes OpenChamber browser. Beze změny: ASUS GX10 1TB 162 990 Kč, Acemagic A10A 119 990 Kč, NVIDIA DGX Spark 4TB 218 990 Kč, GIGABYTE AI TOP ATOM 4TB 179 990 Kč, Mac Studio 128 GB 147 990/171 990 Kč a ASUS ProArt P14 128 GB 125 990 Kč. MacBook Pro 128 GB: nejnižší nalezená cena 177 739 Kč za 14" 128GB/2TB, 16" 128GB/8TB 300 490 Kč; část variant je nedostupná. U ostatních variant zůstává datum 4. 11.'
+  dotcene_stranky:
+  - zarizeni/dgx-spark
+  - zarizeni/strix-halo
+  - zarizeni/rtx-spark-notebook
+  - zarizeni/mac-studio
+  - zarizeni/macbook-pro
+  - zarizeni/srovnani
   zdroj: https://www.alza.cz/ai-pc/18907789.htm
-
 - datum: 2026-11-09
   typ: model
-  titulek: "Oprava licence Qwen3.8 Flash Next: Qwen Community License 1.0"
-  co_se_zmenilo: "Model není pod Apache-2.0, ale pod Qwen Community License 1.0. Komerční použití zůstává zdarma; nad 100 mil. měsíčních uživatelů nebo 20 mil. USD měsíčního obratu je nutné uvést název modelu a nabízení modelu jako služby nebo jako samostatného AI pracovního asistenta vyžaduje zvláštní licenci. Opraveno na stránce modelu, v tabulce, na EN mutaci a v FAQ."
-  dotcene_stranky: [modely/qwen3-8-flash-next, zaciname/faq]
+  titulek: 'Oprava licence Qwen3.8 Flash Next: Qwen Community License 1.0'
+  co_se_zmenilo: Model není pod Apache-2.0, ale pod Qwen Community License 1.0. Komerční použití zůstává zdarma; nad 100 mil. měsíčních uživatelů nebo 20 mil. USD měsíčního obratu je nutné uvést název modelu a nabízení modelu jako služby nebo jako samostatného AI pracovního asistenta vyžaduje zvláštní licenci. Opraveno na stránce modelu, v tabulce, na EN mutaci a v FAQ.
+  dotcene_stranky:
+  - modely/qwen3-8-flash-next
+  - zaciname/faq
   zdroj: https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/main/LICENSE
-
 - datum: 2026-11-06
   typ: obsah
-  titulek: "Optimum místo maxima: FP8 není automaticky lepší"
-  co_se_zmenilo: "Gorgon Halo už nedoporučuje FP8 jako vylepšení. Váhy jsou zhruba dvakrát větší než u 4bitů, takže decode klesá; ověřený výchozí bod zůstává NVFP4. Metodika doplňuje, že hledáme optimum kvality a rychlosti, ne maximum ani nejvyšší kvantizaci."
-  dotcene_stranky: [zarizeni/gorgon-halo, o-webu/metodika, vyber/bezpecna-volba]
+  titulek: 'Optimum místo maxima: FP8 není automaticky lepší'
+  co_se_zmenilo: Gorgon Halo už nedoporučuje FP8 jako vylepšení. Váhy jsou zhruba dvakrát větší než u 4bitů, takže decode klesá; ověřený výchozí bod zůstává NVFP4. Metodika doplňuje, že hledáme optimum kvality a rychlosti, ne maximum ani nejvyšší kvantizaci.
+  dotcene_stranky:
+  - zarizeni/gorgon-halo
+  - o-webu/metodika
+  - vyber/bezpecna-volba
   zdroj: https://www.localinference.cz/zarizeni/gorgon-halo/
-
 - datum: 2026-11-06
   typ: obsah
-  titulek: "Provozní práh: 50 tok/s v použitelné kvalitě"
-  co_se_zmenilo: "Metodika nově říká, co považujeme za použitelné: model musí běžet aspoň 50 tok/s v běžném provozu a v kvalitě, která není agresivní kvantizace. Je to redakční volba, ne měření. Práh je i v bezpečné volbě a na stránce Gorgon Halo."
-  dotcene_stranky: [o-webu/metodika, vyber/bezpecna-volba, zarizeni/gorgon-halo]
+  titulek: 'Provozní práh: 50 tok/s v použitelné kvalitě'
+  co_se_zmenilo: 'Metodika nově říká, co považujeme za použitelné: model musí běžet aspoň 50 tok/s v běžném provozu a v kvalitě, která není agresivní kvantizace. Je to redakční volba, ne měření. Práh je i v bezpečné volbě a na stránce Gorgon Halo.'
+  dotcene_stranky:
+  - o-webu/metodika
+  - vyber/bezpecna-volba
+  - zarizeni/gorgon-halo
   zdroj: https://www.localinference.cz/o-webu/metodika/
-
 - datum: 2026-11-06
   typ: obsah
-  titulek: "Nové zařízení: Gorgon Halo 192 GB"
-  co_se_zmenilo: "Do katalogu přibyl Gorgon Halo 192 GB (Ryzen AI Max+ PRO 495) jako jediný stroj nad 128 GB. Stránka ho nedoporučuje na obří modely: 192 GB je prostor pro Qwen3.8 Flash Next ve vyšší kvantizaci a s delším kontextem. Modely v Q2 běží 14–18 tok/s a mají horší kvalitu; nezávislé měření chybí."
-  dotcene_stranky: [zarizeni/gorgon-halo, zarizeni/srovnani, zarizeni/ai-boxy]
+  titulek: 'Nové zařízení: Gorgon Halo 192 GB'
+  co_se_zmenilo: 'Do katalogu přibyl Gorgon Halo 192 GB (Ryzen AI Max+ PRO 495) jako jediný stroj nad 128 GB. Stránka ho nedoporučuje na obří modely: 192 GB je prostor pro Qwen3.8 Flash Next ve vyšší kvantizaci a s delším kontextem. Modely v Q2 běží 14–18 tok/s a mají horší kvalitu; nezávislé měření chybí.'
+  dotcene_stranky:
+  - zarizeni/gorgon-halo
+  - zarizeni/srovnani
+  - zarizeni/ai-boxy
   zdroj: https://frame.work/blog/what-192gb-changes-for-local-ai-on-the-framework-desktop
-
 - datum: 2026-11-06
   typ: obsah
-  titulek: "Návod RTX Spark přepsán na vLLM a model od NVIDIA"
-  co_se_zmenilo: "Návod už nevede přes llama.cpp, ale přes vLLM build pro Windows ARM64 a model nvidia/Qwen3.8-Flash-Next-FP4-Local. Přibylo nastavení 96 GB GPU paměti, odkládacího souboru, instalace, spuštění serveru a test API."
-  dotcene_stranky: [navody/rtx-spark, navody]
+  titulek: Návod RTX Spark přepsán na vLLM a model od NVIDIA
+  co_se_zmenilo: Návod už nevede přes llama.cpp, ale přes vLLM build pro Windows ARM64 a model nvidia/Qwen3.8-Flash-Next-FP4-Local. Přibylo nastavení 96 GB GPU paměti, odkládacího souboru, instalace, spuštění serveru a test API.
+  dotcene_stranky:
+  - navody/rtx-spark
+  - navody
   zdroj: https://github.com/devjeonghwan/vllm-for-rtx-spark
-
 - datum: 2026-11-06
   typ: obsah
-  titulek: "Homepage: AI-ready notebooky a proč dávají smysl"
-  co_se_zmenilo: "Úvodní fotka je nově NVIDIA RTX Spark a hero popisuje AI-ready notebooky pro Qwen3.8 Flash Next. Přibyla sekce Kdy vyhrává notebook: přenosnost, baterie a model na localhostu bez nastavování sítě."
-  dotcene_stranky: [index, vyber/stolni-vs-notebook]
+  titulek: 'Homepage: AI-ready notebooky a proč dávají smysl'
+  co_se_zmenilo: 'Úvodní fotka je nově NVIDIA RTX Spark a hero popisuje AI-ready notebooky pro Qwen3.8 Flash Next. Přibyla sekce Kdy vyhrává notebook: přenosnost, baterie a model na localhostu bez nastavování sítě.'
+  dotcene_stranky:
+  - index
+  - vyber/stolni-vs-notebook
   zdroj: https://www.nvidia.com/en-us/products/rtx-spark/
-
 - datum: 2026-11-06
   typ: obsah
-  titulek: "Doporučená cesta: Windows, Linux, nebo cena"
-  co_se_zmenilo: "Ve výběru je tabulka Doporučená cesta: Windows a jeden stroj → RTX Spark, Linux a vLLM → DGX Spark, nejnižší cena → Strix Halo. U Strix Halo přibyla sekce Co NPU skutečně umí, u RTX Spark sekce Windows on Arm: co čekat."
-  dotcene_stranky: [vyber/bezpecna-volba, zarizeni/strix-halo, zarizeni/rtx-spark-mini, zarizeni/rtx-spark-notebook]
+  titulek: 'Doporučená cesta: Windows, Linux, nebo cena'
+  co_se_zmenilo: 'Ve výběru je tabulka Doporučená cesta: Windows a jeden stroj → RTX Spark, Linux a vLLM → DGX Spark, nejnižší cena → Strix Halo. U Strix Halo přibyla sekce Co NPU skutečně umí, u RTX Spark sekce Windows on Arm: co čekat.'
+  dotcene_stranky:
+  - vyber/bezpecna-volba
+  - zarizeni/strix-halo
+  - zarizeni/rtx-spark-mini
+  - zarizeni/rtx-spark-notebook
   zdroj: https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html
-
 - datum: 2026-11-05
   typ: obsah
-  titulek: "Časté dotazy k lokální AI"
-  co_se_zmenilo: "Vznikla stránka /zaciname/faq/ s deseti dotazy, které se u lokální AI opakují: kolik to stojí, jak rychle to běží, co se děje s daty, jaký model zvolit a kdy je lepší zůstat v cloudu."
-  dotcene_stranky: [zaciname/faq]
+  titulek: Časté dotazy k lokální AI
+  co_se_zmenilo: 'Vznikla stránka /zaciname/faq/ s deseti dotazy, které se u lokální AI opakují: kolik to stojí, jak rychle to běží, co se děje s daty, jaký model zvolit a kdy je lepší zůstat v cloudu.'
+  dotcene_stranky:
+  - zaciname/faq
   zdroj: https://www.localinference.cz/zaciname/faq/
 - datum: 2026-11-05
   typ: obsah
-  titulek: "Čtyři témata pro generování: obrázky, video, audio a 3D"
-  co_se_zmenilo: "Vznikla témata /temata/lokalni-ai-na-obrazky/, -video, -audio a -3d s hledanými výrazy, tabulkou zařízení, časy, licencemi a sekcí Co chybí. Jsou v přehledu témat a prolinkovaná z osmi stránek generování."
-  dotcene_stranky: [temata, generovani]
+  titulek: 'Čtyři témata pro generování: obrázky, video, audio a 3D'
+  co_se_zmenilo: Vznikla témata /temata/lokalni-ai-na-obrazky/, -video, -audio a -3d s hledanými výrazy, tabulkou zařízení, časy, licencemi a sekcí Co chybí. Jsou v přehledu témat a prolinkovaná z osmi stránek generování.
+  dotcene_stranky:
+  - temata
+  - generovani
   zdroj: https://search.google.com/search-console
 - datum: 2026-11-05
   typ: obsah
-  titulek: "Generování je propojené se zařízeními"
-  co_se_zmenilo: "Na deset stránek generování přibyla tabulka Na kterých zařízeních to poběží s odkazy na všech šest zařízení, srovnání a kategorie. Vznikl pojem VRAM, doporučení 128K kontextu a čas RTX Spark u videa 97,56 s."
-  dotcene_stranky: [generovani, slovnik, modely/qwen3-8-flash-next, zdroje/co-nevime]
+  titulek: Generování je propojené se zařízeními
+  co_se_zmenilo: Na deset stránek generování přibyla tabulka Na kterých zařízeních to poběží s odkazy na všech šest zařízení, srovnání a kategorie. Vznikl pojem VRAM, doporučení 128K kontextu a čas RTX Spark u videa 97,56 s.
+  dotcene_stranky:
+  - generovani
+  - slovnik
+  - modely/qwen3-8-flash-next
+  - zdroje/co-nevime
   zdroj: https://www.principledtechnologies.com/Microsoft/RTXSpark-vs-M5Pro-1026/
 - datum: 2026-11-05
   typ: obsah
-  titulek: "Časy generování, licence a šest nových pojmů"
-  co_se_zmenilo: "Doplněny časy videa a 3D pro Mac a Strix Halo, vznikla stránka /generovani/licence/, šest hesel ve slovníku (difuze, LoRA, PBR, TTS, inpainting, upscaling) a tabulka generativních modelů na šesti stránkách zařízení."
-  dotcene_stranky: [generovani, generovani/licence, slovnik, zarizeni/dgx-spark, zarizeni/strix-halo, zarizeni/rtx-spark-notebook, zarizeni/macbook-pro]
+  titulek: Časy generování, licence a šest nových pojmů
+  co_se_zmenilo: Doplněny časy videa a 3D pro Mac a Strix Halo, vznikla stránka /generovani/licence/, šest hesel ve slovníku (difuze, LoRA, PBR, TTS, inpainting, upscaling) a tabulka generativních modelů na šesti stránkách zařízení.
+  dotcene_stranky:
+  - generovani
+  - generovani/licence
+  - slovnik
+  - zarizeni/dgx-spark
+  - zarizeni/strix-halo
+  - zarizeni/rtx-spark-notebook
+  - zarizeni/macbook-pro
   zdroj: https://kyuz0.github.io/amd-strix-halo-comfyui-toolboxes/
 - datum: 2026-11-05
   typ: model
-  titulek: "Licence generativních modelů ověřeny, RTX Spark má první časy"
-  co_se_zmenilo: "VoxCPM2 a MADLAD-400 jsou Apache-2.0, Pixal3D MIT — všechny komerčně použitelné. Licence Tencent Hunyuan (Image 3.0, Video 1.5, 3D 2.0) vylučuje EU, UK a Jižní Koreu, proto je v ČR nelze použít a v tabulkách mají „ne“. Doplněno měření RTX Spark: FLUX.2 klein 4B 17,75 s na 1024² při 20 krocích (Principled Technologies)."
-  dotcene_stranky: [generovani, generovani/obrazky, generovani/video, generovani/3d, generovani/audio, generovani/preklady, generovani/recepty]
+  titulek: Licence generativních modelů ověřeny, RTX Spark má první časy
+  co_se_zmenilo: 'VoxCPM2 a MADLAD-400 jsou Apache-2.0, Pixal3D MIT — všechny komerčně použitelné. Licence Tencent Hunyuan (Image 3.0, Video 1.5, 3D 2.0) vylučuje EU, UK a Jižní Koreu, proto je v ČR nelze použít a v tabulkách mají „ne“. Doplněno měření RTX Spark: FLUX.2 klein 4B 17,75 s na 1024² při 20 krocích (Principled Technologies).'
+  dotcene_stranky:
+  - generovani
+  - generovani/obrazky
+  - generovani/video
+  - generovani/3d
+  - generovani/audio
+  - generovani/preklady
+  - generovani/recepty
   zdroj: https://www.principledtechnologies.com/Microsoft/RTXSpark-vs-M5Pro-1026/
 - datum: 2026-11-05
   typ: obsah
-  titulek: "Recepty pro Windows, macOS, DGX OS a Linux"
-  co_se_zmenilo: "Nová část /generovani/recepty/ s pěti stránkami: přehled, Windows (x64 i Arm), macOS, DGX OS a Linux (NVIDIA i Strix Halo). Každá uvádí instalaci, ověření GPU, co platforma umí a kde je limit. Na recepty odkazují stránky obrázků, videa, audia a 3D."
-  dotcene_stranky: [generovani, generovani/recepty]
+  titulek: Recepty pro Windows, macOS, DGX OS a Linux
+  co_se_zmenilo: 'Nová část /generovani/recepty/ s pěti stránkami: přehled, Windows (x64 i Arm), macOS, DGX OS a Linux (NVIDIA i Strix Halo). Každá uvádí instalaci, ověření GPU, co platforma umí a kde je limit. Na recepty odkazují stránky obrázků, videa, audia a 3D.'
+  dotcene_stranky:
+  - generovani
+  - generovani/recepty
   zdroj: https://docs.comfy.org/installation/manual_install
 - datum: 2026-11-05
   typ: mereni
-  titulek: "První časy generování pro Strix Halo a Mac"
-  co_se_zmenilo: "Do receptů přidáno naměřené Z-Image-Turbo: Strix Halo 128 GB ~24 s na 1024²/8 kroků (výrobce GPD) a MacBook Pro M5 Pro 64 GB 22 s na 1344×768 (komunita). U RTX Spark zůstává [DOPLNIT]."
-  dotcene_stranky: [generovani/recepty]
+  titulek: První časy generování pro Strix Halo a Mac
+  co_se_zmenilo: 'Do receptů přidáno naměřené Z-Image-Turbo: Strix Halo 128 GB ~24 s na 1024²/8 kroků (výrobce GPD) a MacBook Pro M5 Pro 64 GB 22 s na 1344×768 (komunita). U RTX Spark zůstává [DOPLNIT].'
+  dotcene_stranky:
+  - generovani/recepty
   zdroj: https://www.gpd.hk/newsinfo/3222619.html
 - datum: 2026-11-05
   typ: obsah
-  titulek: "Nová sekce Generování: obrázky, video, audio, 3D"
-  co_se_zmenilo: "Přibylo 10 stránek /generovani/ a databáze 30 generativních modelů s licencí, nároky a rychlostí. Sekce odpovídá, co poběží na 128GB zařízeních; u DGX Spark jsou naměřené časy u obrázků, ostatní jsou označené k doplnění."
-  dotcene_stranky: [generovani]
+  titulek: 'Nová sekce Generování: obrázky, video, audio, 3D'
+  co_se_zmenilo: Přibylo 10 stránek /generovani/ a databáze 30 generativních modelů s licencí, nároky a rychlostí. Sekce odpovídá, co poběží na 128GB zařízeních; u DGX Spark jsou naměřené časy u obrázků, ostatní jsou označené k doplnění.
+  dotcene_stranky:
+  - generovani
   zdroj: https://localagentboard.com/images
 - datum: 2026-11-05
   typ: cena
-  titulek: "Historie cen u konkrétních konfigurací"
-  co_se_zmenilo: "Na 24 stránkách OEM konfigurací je nově vidět vývoj ceny v čase; u rodin zůstává jen aktuální cena."
-  dotcene_stranky: [zarizeni/dgx-spark, zarizeni/strix-halo, zarizeni/rtx-spark-notebook]
+  titulek: Historie cen u konkrétních konfigurací
+  co_se_zmenilo: Na 24 stránkách OEM konfigurací je nově vidět vývoj ceny v čase; u rodin zůstává jen aktuální cena.
+  dotcene_stranky:
+  - zarizeni/dgx-spark
+  - zarizeni/strix-halo
+  - zarizeni/rtx-spark-notebook
   zdroj: https://www.alza.cz/ai-pc/18907789.htm
 - datum: 2026-11-05
   typ: obsah
-  titulek: "Samostatné stránky pro každou OEM konfiguraci"
-  co_se_zmenilo: "Z YAML dat se generuje 25 stránek /zarizeni/konfigurace/<id>/ — 15 DGX Spark, 3 Strix Halo a 7 RTX notebooků. Každá má cenu, parametry, dostupnost, odkaz na Alzu a rozcestník. Tabulky variant na ně odkazují. Stránky jsou v sitemapě."
-  dotcene_stranky: [zarizeni/dgx-spark, zarizeni/strix-halo, zarizeni/rtx-spark-notebook]
+  titulek: Samostatné stránky pro každou OEM konfiguraci
+  co_se_zmenilo: Z YAML dat se generuje 25 stránek /zarizeni/konfigurace/<id>/ — 15 DGX Spark, 3 Strix Halo a 7 RTX notebooků. Každá má cenu, parametry, dostupnost, odkaz na Alzu a rozcestník. Tabulky variant na ně odkazují. Stránky jsou v sitemapě.
+  dotcene_stranky:
+  - zarizeni/dgx-spark
+  - zarizeni/strix-halo
+  - zarizeni/rtx-spark-notebook
   zdroj: https://www.alza.cz/ai-pc/18907789.htm
 - datum: 2026-11-04
   typ: mereni
-  titulek: "Měření Qwen3.8 Flash Next na M5 Max a návod pro Mac"
-  co_se_zmenilo: "Doplněna tři veřejná měření z oMLX (M5 Max 40jader, 128 GB, oQ3, 8k/32k/64k): decode 30,6/24,4/25,8 tok/s, prefill 1435/1050/815 tok/s. Nový návod /navody/mac/ popisuje MLX, oMLX a llama.cpp Metal."
-  dotcene_stranky: [zarizeni/mac-studio, zarizeni/macbook-pro, navody/mac, zdroje/mereni]
+  titulek: Měření Qwen3.8 Flash Next na M5 Max a návod pro Mac
+  co_se_zmenilo: 'Doplněna tři veřejná měření z oMLX (M5 Max 40jader, 128 GB, oQ3, 8k/32k/64k): decode 30,6/24,4/25,8 tok/s, prefill 1435/1050/815 tok/s. Nový návod /navody/mac/ popisuje MLX, oMLX a llama.cpp Metal.'
+  dotcene_stranky:
+  - zarizeni/mac-studio
+  - zarizeni/macbook-pro
+  - navody/mac
+  - zdroje/mereni
   zdroj: https://omlx.ai/benchmarks/performance/7fpjs406
 - datum: 2026-11-04
   typ: cena
-  titulek: "Ceny Mac Studio a MacBook Pro z Alza.cz"
-  co_se_zmenilo: "Mac Studio 128 GB (M5 Max, 614 GB/s) stojí 147 990–171 990 Kč vč. DPH; MacBook Pro 128 GB 209 990–434 490 Kč. Specifikace upraveny na M5 Max podle Apple. Ceny se aktualizují přes kategorie Alza uvedené v aktualizace.md."
-  dotcene_stranky: [zarizeni/mac-studio, zarizeni/macbook-pro, temata/cena-lokalni-ai]
+  titulek: Ceny Mac Studio a MacBook Pro z Alza.cz
+  co_se_zmenilo: Mac Studio 128 GB (M5 Max, 614 GB/s) stojí 147 990–171 990 Kč vč. DPH; MacBook Pro 128 GB 209 990–434 490 Kč. Specifikace upraveny na M5 Max podle Apple. Ceny se aktualizují přes kategorie Alza uvedené v aktualizace.md.
+  dotcene_stranky:
+  - zarizeni/mac-studio
+  - zarizeni/macbook-pro
+  - temata/cena-lokalni-ai
   zdroj: https://www.alza.cz/mac-studio/18894763.htm
 - datum: 2026-11-04
   typ: obsah
-  titulek: "Kategorie AI box a AI notebook mají vlastní stránku"
-  co_se_zmenilo: "Přibyly stránky /zarizeni/ai-boxy/ a /zarizeni/ai-notebooky/, které vysvětlují, co to je, jak to funguje, co u toho rozhoduje a kdy se vyplatí. Jsou první položkou v menu obou kategorií a pojem se prolinkuje automaticky."
-  dotcene_stranky: [zarizeni/ai-boxy, zarizeni/ai-notebooky, zarizeni/srovnani]
+  titulek: Kategorie AI box a AI notebook mají vlastní stránku
+  co_se_zmenilo: Přibyly stránky /zarizeni/ai-boxy/ a /zarizeni/ai-notebooky/, které vysvětlují, co to je, jak to funguje, co u toho rozhoduje a kdy se vyplatí. Jsou první položkou v menu obou kategorií a pojem se prolinkuje automaticky.
+  dotcene_stranky:
+  - zarizeni/ai-boxy
+  - zarizeni/ai-notebooky
+  - zarizeni/srovnani
   zdroj: https://www.nvidia.com/en-us/products/workstations/dgx-spark/
 - datum: 2026-11-04
   typ: obsah
-  titulek: "Další pojmy ve slovníku a MoE pod Modely"
-  co_se_zmenilo: "Přibyly stránky Decode, Propustnost paměti, TFLOPS, Unified memory, Kontext, MTP, NVFP4 a Ollama. Stránka Proč MoE se přesunula z Začínáme do menu Model. Všechny nové pojmy se automaticky prolinkují."
-  dotcene_stranky: [slovnik/vykon/decode, slovnik/vykon/propustnost-pameti, slovnik/vykon/tflops, slovnik/pamet/unified-memory, slovnik/pamet/kontext, slovnik/software/mtp, slovnik/software/nvfp4, slovnik/software/ollama, modely/proc-moe]
+  titulek: Další pojmy ve slovníku a MoE pod Modely
+  co_se_zmenilo: Přibyly stránky Decode, Propustnost paměti, TFLOPS, Unified memory, Kontext, MTP, NVFP4 a Ollama. Stránka Proč MoE se přesunula z Začínáme do menu Model. Všechny nové pojmy se automaticky prolinkují.
+  dotcene_stranky:
+  - slovnik/vykon/decode
+  - slovnik/vykon/propustnost-pameti
+  - slovnik/vykon/tflops
+  - slovnik/pamet/unified-memory
+  - slovnik/pamet/kontext
+  - slovnik/software/mtp
+  - slovnik/software/nvfp4
+  - slovnik/software/ollama
+  - modely/proc-moe
   zdroj: https://docs.vllm.ai/
 - datum: 2026-11-04
   typ: obsah
-  titulek: "Windows 11 jako rozhodovací kritérium"
-  co_se_zmenilo: "Srovnání má sloupec Systém, na stránkách zařízení je OS vidět v rychlých faktech. Nové téma /temata/lokalni-ai-na-windows-11/ říká, která tři zařízení Windows 11 mají, co na nich funguje a kde jsou limity. Pojem Windows 11 se prolinkuje automaticky."
-  dotcene_stranky: [temata/lokalni-ai-na-windows-11, zarizeni/srovnani, zarizeni/rtx-spark-notebook, zarizeni/strix-halo]
+  titulek: Windows 11 jako rozhodovací kritérium
+  co_se_zmenilo: Srovnání má sloupec Systém, na stránkách zařízení je OS vidět v rychlých faktech. Nové téma /temata/lokalni-ai-na-windows-11/ říká, která tři zařízení Windows 11 mají, co na nich funguje a kde jsou limity. Pojem Windows 11 se prolinkuje automaticky.
+  dotcene_stranky:
+  - temata/lokalni-ai-na-windows-11
+  - zarizeni/srovnani
+  - zarizeni/rtx-spark-notebook
+  - zarizeni/strix-halo
   zdroj: https://learn.microsoft.com/en-us/windows/arm/
 - datum: 2026-11-04
   typ: obsah
-  titulek: "Hugging Face: co to je a jak si vytvořit token"
-  co_se_zmenilo: "Nová stránka ve slovníku vysvětluje, jak Hugging Face funguje, k čemu je HF token, jak ho vytvořit a jak ho bezpečně použít. Odkazuje na ní návod pro DGX Spark."
-  dotcene_stranky: [slovnik/software/huggingface, navody/dgx-spark]
+  titulek: 'Hugging Face: co to je a jak si vytvořit token'
+  co_se_zmenilo: Nová stránka ve slovníku vysvětluje, jak Hugging Face funguje, k čemu je HF token, jak ho vytvořit a jak ho bezpečně použít. Odkazuje na ní návod pro DGX Spark.
+  dotcene_stranky:
+  - slovnik/software/huggingface
+  - navody/dgx-spark
   zdroj: https://huggingface.co/docs/hub/security-tokens
 - datum: 2026-11-04
   typ: obsah
-  titulek: "Slovník jako samostatná kategorie"
-  co_se_zmenilo: "Pojmy se přesunuly z /zaciname/ do /slovnik/ a jsou rozdělené do skupin Výkon a měření, Software a runtime, Paměť a model a Provoz a hardware. Přibyly pojmy Tok/s, KV cache, Kvantizace a GGUF."
-  dotcene_stranky: [slovnik, index, zarizeni, modely, zaciname]
+  titulek: Slovník jako samostatná kategorie
+  co_se_zmenilo: Pojmy se přesunuly z /zaciname/ do /slovnik/ a jsou rozdělené do skupin Výkon a měření, Software a runtime, Paměť a model a Provoz a hardware. Přibyly pojmy Tok/s, KV cache, Kvantizace a GGUF.
+  dotcene_stranky:
+  - slovnik
+  - index
+  - zarizeni
+  - modely
+  - zaciname
   zdroj: https://docs.vllm.ai/
 - datum: 2026-11-04
   typ: obsah
-  titulek: "Vysvětlivky: TTFT, prefill, souběžnost, paralelizace, power limit, throttling"
-  co_se_zmenilo: "Šest nových stránek vysvětluje pojmy, které se na webu používaly bez výkladu. Slovník má 25 pojmů, odkazy vedou z Jak čteme data, Kolik uživatelů a stránky RTX Spark notebook."
-  dotcene_stranky: [zaciname/co-je-ttft, zaciname/co-je-prefill, zaciname/co-je-soubeznost, zaciname/co-je-paralelizace, zaciname/co-je-power-limit, zaciname/co-je-throttling, zaciname/slovnik]
+  titulek: 'Vysvětlivky: TTFT, prefill, souběžnost, paralelizace, power limit, throttling'
+  co_se_zmenilo: Šest nových stránek vysvětluje pojmy, které se na webu používaly bez výkladu. Slovník má 25 pojmů, odkazy vedou z Jak čteme data, Kolik uživatelů a stránky RTX Spark notebook.
+  dotcene_stranky:
+  - zaciname/co-je-ttft
+  - zaciname/co-je-prefill
+  - zaciname/co-je-soubeznost
+  - zaciname/co-je-paralelizace
+  - zaciname/co-je-power-limit
+  - zaciname/co-je-throttling
+  - zaciname/slovnik
   zdroj: https://docs.vllm.ai/en/latest/design/metrics.html
 - datum: 2026-11-04
   typ: obsah
-  titulek: "Vysvětlivky pojmů: CUDA, ROCm, vLLM, llama.cpp a slovník"
-  co_se_zmenilo: "Přibyly čtyři stránky s vysvětlením pojmů, které se na webu používají — CUDA, ROCm, vLLM a llama.cpp — a slovník s 19 pojmy. Ze stránek zařízení a modelu na ně vedou odkazy, patička odkazuje na slovník."
-  dotcene_stranky: [zaciname/co-je-cuda, zaciname/co-je-rocm, zaciname/co-je-vllm, zaciname/co-je-llamacpp, zaciname/slovnik]
+  titulek: 'Vysvětlivky pojmů: CUDA, ROCm, vLLM, llama.cpp a slovník'
+  co_se_zmenilo: Přibyly čtyři stránky s vysvětlením pojmů, které se na webu používají — CUDA, ROCm, vLLM a llama.cpp — a slovník s 19 pojmy. Ze stránek zařízení a modelu na ně vedou odkazy, patička odkazuje na slovník.
+  dotcene_stranky:
+  - zaciname/co-je-cuda
+  - zaciname/co-je-rocm
+  - zaciname/co-je-vllm
+  - zaciname/co-je-llamacpp
+  - zaciname/slovnik
   zdroj: https://docs.nvidia.com/cuda/
 - datum: 2026-11-04
   typ: obsah
-  titulek: "Čeština: ceny v USA místo „listových cen“"
-  co_se_zmenilo: "Pojem „US listová cena“ a „US listovka“ nahradilo „cena v USA“ — v češtině se pro list price používá ceníková nebo doporučená cena, ne doslovný překlad. Upraven i hero text na úvodní stránce."
-  dotcene_stranky: [index, zarizeni/dgx-spark-oem, zarizeni/strix-halo-oem, zarizeni/rtx-spark-notebook-oem, vyber/rozpocet, temata]
+  titulek: 'Čeština: ceny v USA místo „listových cen“'
+  co_se_zmenilo: Pojem „US listová cena“ a „US listovka“ nahradilo „cena v USA“ — v češtině se pro list price používá ceníková nebo doporučená cena, ne doslovný překlad. Upraven i hero text na úvodní stránce.
+  dotcene_stranky:
+  - index
+  - zarizeni/dgx-spark-oem
+  - zarizeni/strix-halo-oem
+  - zarizeni/rtx-spark-notebook-oem
+  - vyber/rozpocet
+  - temata
   zdroj: https://www.alza.cz/ai-pc/18907789.htm
 - datum: 2026-11-04
   typ: cena
-  titulek: "Ověření cen na Alza.cz a jen aktuální ceny"
-  co_se_zmenilo: "Ceny ověřeny proti nabídce Alza.cz k 4. 11. 2026. Lenovo ThinkStation PGX 1TB má aktuálně 179 990 Kč. Z dat i tabulek zmizely původní ceny, slevy a historie zdražování — web uvádí jen jednu aktuální cenu k datu ověření."
-  dotcene_stranky: [zarizeni/dgx-spark-oem, zarizeni/dgx-spark, zaciname/co-je-lokalni-ai]
+  titulek: Ověření cen na Alza.cz a jen aktuální ceny
+  co_se_zmenilo: Ceny ověřeny proti nabídce Alza.cz k 4. 11. 2026. Lenovo ThinkStation PGX 1TB má aktuálně 179 990 Kč. Z dat i tabulek zmizely původní ceny, slevy a historie zdražování — web uvádí jen jednu aktuální cenu k datu ověření.
+  dotcene_stranky:
+  - zarizeni/dgx-spark-oem
+  - zarizeni/dgx-spark
+  - zaciname/co-je-lokalni-ai
   zdroj: https://www.alza.cz/ai-pc/18907789.htm
 - datum: 2026-11-04
   typ: obsah
-  titulek: "Cenové tabulky jen s koncovou cenou včetně DPH"
-  co_se_zmenilo: "Z OEM tabulek zmizel sloupec Dostupnost a Cena bez DPH; zůstává jen cena včetně DPH. Odstraněny poznámky o affiliate odkazech a štítek u odkazů na ceny — vysvětlení zůstává v právních informacích. U Strix Halo a DGX Spark OEM doplněny texty bez uvádění cen bez DPH."
-  dotcene_stranky: [zarizeni/dgx-spark-oem, zarizeni/strix-halo-oem, zarizeni/rtx-spark-notebook-oem, vyber/rozpocet]
+  titulek: Cenové tabulky jen s koncovou cenou včetně DPH
+  co_se_zmenilo: Z OEM tabulek zmizel sloupec Dostupnost a Cena bez DPH; zůstává jen cena včetně DPH. Odstraněny poznámky o affiliate odkazech a štítek u odkazů na ceny — vysvětlení zůstává v právních informacích. U Strix Halo a DGX Spark OEM doplněny texty bez uvádění cen bez DPH.
+  dotcene_stranky:
+  - zarizeni/dgx-spark-oem
+  - zarizeni/strix-halo-oem
+  - zarizeni/rtx-spark-notebook-oem
+  - vyber/rozpocet
   zdroj: https://www.alza.cz/ai-pc/18907789.htm
 - datum: 2026-11-04
   typ: obsah
-  titulek: "Odkazy na aktuální ceny na Alza.cz"
-  co_se_zmenilo: "Na 22 stránek přibyl odkaz na aktuální ceny v kategorii Alza.cz s různou textací (Ověřit cenu, Ceny a dostupnost, Kolik stojí dnes…). Odkaz je vždy affiliate a označený štítkem. Patička místo „Co nevíme“ odkazuje na Zdroje."
-  dotcene_stranky: [index, zarizeni/dgx-spark, zarizeni/strix-halo, zarizeni/rtx-spark-notebook, zarizeni/rtx-spark-mini, vyber/rozpocet, temata]
+  titulek: Odkazy na aktuální ceny na Alza.cz
+  co_se_zmenilo: Na 22 stránek přibyl odkaz na aktuální ceny v kategorii Alza.cz s různou textací (Ověřit cenu, Ceny a dostupnost, Kolik stojí dnes…). Odkaz je vždy affiliate a označený štítkem. Patička místo „Co nevíme“ odkazuje na Zdroje.
+  dotcene_stranky:
+  - index
+  - zarizeni/dgx-spark
+  - zarizeni/strix-halo
+  - zarizeni/rtx-spark-notebook
+  - zarizeni/rtx-spark-mini
+  - vyber/rozpocet
+  - temata
   zdroj: https://www.alza.cz/ai-pc/18907789.htm
 - datum: 2026-11-04
   typ: obsah
-  titulek: "Rozcestník témat podle hledaných dotazů"
-  co_se_zmenilo: "Vznikla stránka /temata/ se sedmi tématy — cena lokální AI, lokální AI pro firmy, DGX Spark, Strix Halo, RTX Spark, Qwen3.8 Flash Next a 128 GB unified paměti. Každé téma odpovídá na konkrétní dotaz a odkazuje na data."
-  dotcene_stranky: [temata, index, zarizeni/dgx-spark, modely/qwen3-8-flash-next]
+  titulek: Rozcestník témat podle hledaných dotazů
+  co_se_zmenilo: Vznikla stránka /temata/ se sedmi tématy — cena lokální AI, lokální AI pro firmy, DGX Spark, Strix Halo, RTX Spark, Qwen3.8 Flash Next a 128 GB unified paměti. Každé téma odpovídá na konkrétní dotaz a odkazuje na data.
+  dotcene_stranky:
+  - temata
+  - index
+  - zarizeni/dgx-spark
+  - modely/qwen3-8-flash-next
   zdroj: https://www.localinference.cz/temata/
 - datum: 2026-11-04
   typ: model
-  titulek: "Jediný model katalogu: Qwen3.8 Flash Next"
-  co_se_zmenilo: "Web se zužuje na Qwen3.8 Flash Next. Ostatní modely a jejich zmínky byly odstraněny; návody, měření i software se týkají jen tohoto modelu."
-  dotcene_stranky: [index, modely/qwen3-8-flash-next, navody]
+  titulek: 'Jediný model katalogu: Qwen3.8 Flash Next'
+  co_se_zmenilo: Web se zužuje na Qwen3.8 Flash Next. Ostatní modely a jejich zmínky byly odstraněny; návody, měření i software se týkají jen tohoto modelu.
+  dotcene_stranky:
+  - index
+  - modely/qwen3-8-flash-next
+  - navody
   zdroj: https://huggingface.co/Qwen/Qwen3.8-Flash-Next
 - datum: 2026-11-04
   typ: cena
-  titulek: "České ceny RTX Spark notebook"
-  co_se_zmenilo: "Přidáno 7 variant ASUS ProArt P14/P16, Lenovo Yoga Pro 9, MSI Prestige a Surface Laptop Ultra s 128GB. Ceny od 125 990 Kč vč. DPH; nová stránka /zarizeni/rtx-spark-notebook/."
-  dotcene_stranky: [zarizeni/rtx-spark-notebook-oem, zarizeni/rtx-spark-notebook, vyber/rozpocet]
+  titulek: České ceny RTX Spark notebook
+  co_se_zmenilo: Přidáno 7 variant ASUS ProArt P14/P16, Lenovo Yoga Pro 9, MSI Prestige a Surface Laptop Ultra s 128GB. Ceny od 125 990 Kč vč. DPH; nová stránka /zarizeni/rtx-spark-notebook/.
+  dotcene_stranky:
+  - zarizeni/rtx-spark-notebook-oem
+  - zarizeni/rtx-spark-notebook
+  - vyber/rozpocet
   zdroj: https://www.alza.cz/ai-pc/18907789.htm
 - datum: 2026-11-04
   typ: cena
-  titulek: "České ceny primárně v Kč"
-  co_se_zmenilo: "Cenové tabulky a stránky zařízení uvádějí první českou cenu v Kč. Kde ji známe, je s DPH; kde ne, je přepočet z USD označený jako odhad. USD zůstává jako původní/listová cena."
-  dotcene_stranky: [zarizeni/srovnani, zarizeni/dgx-spark, zarizeni/strix-halo, vyber/rozpocet]
+  titulek: České ceny primárně v Kč
+  co_se_zmenilo: Cenové tabulky a stránky zařízení uvádějí první českou cenu v Kč. Kde ji známe, je s DPH; kde ne, je přepočet z USD označený jako odhad. USD zůstává jako původní/listová cena.
+  dotcene_stranky:
+  - zarizeni/srovnani
+  - zarizeni/dgx-spark
+  - zarizeni/strix-halo
+  - vyber/rozpocet
   zdroj: https://www.alza.cz/ai-pc/18907789.htm
 - datum: 2026-11-04
   typ: obsah
-  titulek: "Návody na první spuštění"
-  co_se_zmenilo: "Nová sekce /navody/ s postupy pro DGX Spark, RTX Spark mini/notebook a Strix Halo na Windows i Linuxu. Od vybalení po první chat s modelem."
-  dotcene_stranky: [navody, zarizeni/dgx-spark, zarizeni/rtx-spark-mini, zarizeni/strix-halo]
+  titulek: Návody na první spuštění
+  co_se_zmenilo: Nová sekce /navody/ s postupy pro DGX Spark, RTX Spark mini/notebook a Strix Halo na Windows i Linuxu. Od vybalení po první chat s modelem.
+  dotcene_stranky:
+  - navody
+  - zarizeni/dgx-spark
+  - zarizeni/rtx-spark-mini
+  - zarizeni/strix-halo
   zdroj: https://docs.nvidia.com/dgx/dgx-spark/first-boot.html
 - datum: 2026-11-04
   typ: obsah
-  titulek: "Web píšeme pro majitele firem a CTO"
-  co_se_zmenilo: "Přidána pravidla cílové skupiny a tónu. Homepage, úvodní stránky a stránky zařízení mají shrnutí pro vedení před technickými detaily."
-  dotcene_stranky: [index, zaciname/co-je-lokalni-ai, o-webu/jak-piseme, o-webu/metodika]
+  titulek: Web píšeme pro majitele firem a CTO
+  co_se_zmenilo: Přidána pravidla cílové skupiny a tónu. Homepage, úvodní stránky a stránky zařízení mají shrnutí pro vedení před technickými detaily.
+  dotcene_stranky:
+  - index
+  - zaciname/co-je-lokalni-ai
+  - o-webu/jak-piseme
+  - o-webu/metodika
   zdroj: https://localinference.cz/o-webu/jak-piseme/
 - datum: 2026-11-04
   typ: obsah
-  titulek: "Katalog se zužuje na 128 GB"
-  co_se_zmenilo: "Zařízení pod 128 GB vyřazena. Web řeší jen smysluplnou lokální AI na 128GB+ strojích; minimum je Qwen3.8 Flash Next. Odstraněny stránky dalších modelů a přehled konfigurací."
-  dotcene_stranky: [index, zarizeni/srovnani, modely/qwen3-8-flash-next]
+  titulek: Katalog se zužuje na 128 GB
+  co_se_zmenilo: Zařízení pod 128 GB vyřazena. Web řeší jen smysluplnou lokální AI na 128GB+ strojích; minimum je Qwen3.8 Flash Next. Odstraněny stránky dalších modelů a přehled konfigurací.
+  dotcene_stranky:
+  - index
+  - zarizeni/srovnani
+  - modely/qwen3-8-flash-next
   zdroj: https://localinference.cz/
 - datum: 2026-11-04
   typ: obsah
-  titulek: "Provozovatel ESHOpino s.r.o. a žádná vlastní měření"
-  co_se_zmenilo: "Doplněny právní informace a provozovatel shodný s OpenWork.cz. Metodika a redakční pravidla nově výslovně říkají, že vlastní měření neprovádíme a pracujeme jen se zdroji."
-  dotcene_stranky: [o-webu/pravni, o-webu/jak-piseme, o-webu/metodika]
+  titulek: Provozovatel ESHOpino s.r.o. a žádná vlastní měření
+  co_se_zmenilo: Doplněny právní informace a provozovatel shodný s OpenWork.cz. Metodika a redakční pravidla nově výslovně říkají, že vlastní měření neprovádíme a pracujeme jen se zdroji.
+  dotcene_stranky:
+  - o-webu/pravni
+  - o-webu/jak-piseme
+  - o-webu/metodika
   zdroj: https://www.localinference.cz/o-webu/pravni/
 - datum: 2026-11-04
   typ: cena
-  titulek: "České ceny Strix Halo: 128 GB za 119 990 Kč"
-  co_se_zmenilo: "Acemagic A10A a Acer Veriton RA110 s Ryzen AI Max+ 395, 128GB a 2TB za 119 990 Kč vč. DPH. Nová stránka /zarizeni/strix-halo/ a doplnění rozpočtu."
-  dotcene_stranky: [zarizeni/strix-halo-oem, zarizeni/strix-halo, vyber/rozpocet]
+  titulek: 'České ceny Strix Halo: 128 GB za 119 990 Kč'
+  co_se_zmenilo: Acemagic A10A a Acer Veriton RA110 s Ryzen AI Max+ 395, 128GB a 2TB za 119 990 Kč vč. DPH. Nová stránka /zarizeni/strix-halo/ a doplnění rozpočtu.
+  dotcene_stranky:
+  - zarizeni/strix-halo-oem
+  - zarizeni/strix-halo
+  - vyber/rozpocet
   zdroj: https://www.alza.cz/ai-pc/18907789.htm
 - datum: 2026-11-04
   typ: cena
-  titulek: "České ceny 15 GB10 OEM strojů"
-  co_se_zmenilo: "Nová stránka /zarizeni/dgx-spark/ přináší ceny ASUS, Lenovo, HP, Dell, GIGABYTE, Acer, PNY a NVIDIA z Alza.cz k 4. 11. 2026, včetně a bez DPH."
-  dotcene_stranky: [zarizeni/dgx-spark-oem, zarizeni/dgx-spark]
+  titulek: České ceny 15 GB10 OEM strojů
+  co_se_zmenilo: Nová stránka /zarizeni/dgx-spark/ přináší ceny ASUS, Lenovo, HP, Dell, GIGABYTE, Acer, PNY a NVIDIA z Alza.cz k 4. 11. 2026, včetně a bez DPH.
+  dotcene_stranky:
+  - zarizeni/dgx-spark-oem
+  - zarizeni/dgx-spark
   zdroj: https://www.alza.cz/ai-pc/18907789.htm
 - datum: 2026-11-04
   typ: obsah
-  titulek: "Katalog jen malé 128GB boxy"
-  co_se_zmenilo: "Mac Studio, Gorgon Halo a DGX Station vyřazeny. Web se drží malých boxů za dosažitelnou cenu; víc uživatelů se řeší počtem boxů."
-  dotcene_stranky: [vyber/rozpocet, zarizeni/srovnani]
+  titulek: Katalog jen malé 128GB boxy
+  co_se_zmenilo: Mac Studio, Gorgon Halo a DGX Station vyřazeny. Web se drží malých boxů za dosažitelnou cenu; víc uživatelů se řeší počtem boxů.
+  dotcene_stranky:
+  - vyber/rozpocet
+  - zarizeni/srovnani
   zdroj: https://localinference.cz/zarizeni/srovnani/
 - datum: 2026-11-04
   typ: obsah
-  titulek: "DGX Station vyřazen z katalogu"
-  co_se_zmenilo: "Web se drží zařízení v rozumných nákladech. DGX Station za 91–125 tis. USD do katalogu nepatří."
-  dotcene_stranky: [vyber/rozpocet, zarizeni/dgx-spark]
+  titulek: DGX Station vyřazen z katalogu
+  co_se_zmenilo: Web se drží zařízení v rozumných nákladech. DGX Station za 91–125 tis. USD do katalogu nepatří.
+  dotcene_stranky:
+  - vyber/rozpocet
+  - zarizeni/dgx-spark
   zdroj: https://www.nvidia.com/en-us/products/workstations/dgx-station/
 - datum: 2026-11-04
   typ: cena
-  titulek: "RTX Spark notebook: ověřená cena 128GB konfigurací"
-  co_se_zmenilo: "Cena změněna z nepodloženého rozsahu na 5 899–6 499 USD; 2 599 USD je 24GB konfigurace."
-  dotcene_stranky: [zarizeni/rtx-spark-notebook, zaciname/co-je-lokalni-ai]
+  titulek: 'RTX Spark notebook: ověřená cena 128GB konfigurací'
+  co_se_zmenilo: Cena změněna z nepodloženého rozsahu na 5 899–6 499 USD; 2 599 USD je 24GB konfigurace.
+  dotcene_stranky:
+  - zarizeni/rtx-spark-notebook
+  - zaciname/co-je-lokalni-ai
   zdroj: https://www.betterclaw.io/blog/rtx-spark-vs-dgx-spark
 - datum: 2026-11-04
   typ: cena
-  titulek: "DGX Spark: cena 6 950 USD k 2. 10. 2026"
-  co_se_zmenilo: "Doplněna cena a její zdroj."
-  dotcene_stranky: [zarizeni/dgx-spark, zaciname/co-je-lokalni-ai]
+  titulek: 'DGX Spark: cena 6 950 USD k 2. 10. 2026'
+  co_se_zmenilo: Doplněna cena a její zdroj.
+  dotcene_stranky:
+  - zarizeni/dgx-spark
+  - zaciname/co-je-lokalni-ai
   zdroj: https://www.betterclaw.io/blog/rtx-spark-vs-dgx-spark
 - datum: 2026-11-04
   typ: mereni
-  titulek: "DGX Spark: konflikt 70 vs. 36,8–45,8 tok/s"
-  co_se_zmenilo: "Doplněno nezávislé měření Qwen3.8 Flash Next na DGX Spark a vysvětlení rozdílu konfigurací."
-  dotcene_stranky: [zaciname/jak-to-funguje, data/qwen3-8-flash-next-strix-halo]
+  titulek: 'DGX Spark: konflikt 70 vs. 36,8–45,8 tok/s'
+  co_se_zmenilo: Doplněno nezávislé měření Qwen3.8 Flash Next na DGX Spark a vysvětlení rozdílu konfigurací.
+  dotcene_stranky:
+  - zaciname/jak-to-funguje
+  - data/qwen3-8-flash-next-strix-halo
   zdroj: https://madeye.github.io/qwen38-flash-next-on-dgx-spark/
 - datum: 2026-11-04
   typ: mereni
-  titulek: "RTX Spark notebook: nativní vLLM pod Windows ARM64"
-  co_se_zmenilo: "Přidán komunitní port vLLM bez WSL; 70,44 tok/s vs. 35,37 tok/s v SPEED-Bench coding."
-  dotcene_stranky: [zarizeni/rtx-spark-notebook]
+  titulek: 'RTX Spark notebook: nativní vLLM pod Windows ARM64'
+  co_se_zmenilo: Přidán komunitní port vLLM bez WSL; 70,44 tok/s vs. 35,37 tok/s v SPEED-Bench coding.
+  dotcene_stranky:
+  - zarizeni/rtx-spark-notebook
   zdroj: https://forums.developer.nvidia.com/t/native-vllm-on-rtx-spark-windows-arm64-2x-faster-than-nvidias-llama-cpp-recipe/387530
 - datum: 2026-11-04
   typ: model
-  titulek: "Qwen3.8 Flash Next: referenční minimum"
-  co_se_zmenilo: "Doplněny specifikace, kontext, vision a kvantizace z model cardu."
-  dotcene_stranky: [modely/qwen3-8-flash-next]
+  titulek: 'Qwen3.8 Flash Next: referenční minimum'
+  co_se_zmenilo: Doplněny specifikace, kontext, vision a kvantizace z model cardu.
+  dotcene_stranky:
+  - modely/qwen3-8-flash-next
   zdroj: https://huggingface.co/Qwen/Qwen3.8-Flash-Next
 - datum: 2026-11-04
   typ: obsah
-  titulek: "Zrušeny vlastní odhady"
-  co_se_zmenilo: "Typ `odhad` nahrazen `[DOPLNIT]`; přidána pravidla triangulace, rozpětí a důvěryhodnosti."
-  dotcene_stranky: [o-webu/metodika, zdroje/co-nevime]
+  titulek: Zrušeny vlastní odhady
+  co_se_zmenilo: Typ `odhad` nahrazen `[DOPLNIT]`; přidána pravidla triangulace, rozpětí a důvěryhodnosti.
+  dotcene_stranky:
+  - o-webu/metodika
+  - zdroje/co-nevime
   zdroj: https://localinference.cz/o-webu/metodika/
 - datum: 2026-11-18
   typ: zdroj
-  titulek: "Hlídač zdrojů: nový kurz ČNB a vytříděná fronta videí"
-  co_se_zmenilo: "Kurz ČNB k 16. 11. 2026 (1 USD = 22,182 Kč, 1 EUR = 24,430 Kč). Ve frontě videí ohodnoceno 26 nových, 13 zamítnuto (32-96 GB, herní testy, nákupní rady), dvě videa s kvalitou 5 dostala český popis. Hlídač nově bere u RSS jen položky za posledních 90 dní."
-  dotcene_stranky: [zarizeni/gorgon-halo, zarizeni/strix-halo]
+  titulek: 'Hlídač zdrojů: nový kurz ČNB a vytříděná fronta videí'
+  co_se_zmenilo: Kurz ČNB k 16. 11. 2026 (1 USD = 22,182 Kč, 1 EUR = 24,430 Kč). Ve frontě videí ohodnoceno 26 nových, 13 zamítnuto (32-96 GB, herní testy, nákupní rady), dvě videa s kvalitou 5 dostala český popis. Hlídač nově bere u RSS jen položky za posledních 90 dní.
+  dotcene_stranky:
+  - zarizeni/gorgon-halo
+  - zarizeni/strix-halo
   zdroj: https://www.cnb.cz/en/financial-markets/foreign-exchange-market/central-bank-exchange-rate-fixing/central-bank-exchange-rate-fixing/daily.txt
 - datum: 2026-11-18
   typ: mereni
-  titulek: "DGX Spark: TTFT, prefill a souběžnost v textu"
-  co_se_zmenilo: "Do stránky doplněny TTFT 201-236 ms, prefill 1 825 tok/s na 32 791tokovém dokumentu a 4 souběžné prompty se 100,2 tok/s agregátem. Čísla od 10. 9. 2026 už byla v datech, v textu zůstávalo [DOPLNIT]."
-  dotcene_stranky: [zarizeni/dgx-spark]
+  titulek: 'DGX Spark: TTFT, prefill a souběžnost v textu'
+  co_se_zmenilo: Do stránky doplněny TTFT 201-236 ms, prefill 1 825 tok/s na 32 791tokovém dokumentu a 4 souběžné prompty se 100,2 tok/s agregátem. Čísla od 10. 9. 2026 už byla v datech, v textu zůstávalo [DOPLNIT].
+  dotcene_stranky:
+  - zarizeni/dgx-spark
   zdroj: https://madeye.github.io/qwen38-flash-next-on-dgx-spark/
 - datum: 2026-11-18
   typ: obsah
-  titulek: "Dávka 2 a 3: Windows vs Linux, nezávislý Gorgon Halo, vision, hluk"
-  co_se_zmenilo: "Gorgon Halo má nezávislý rozsah 7-16 tok/s místo jednoho komunitního čísla; RTX Spark notebook má změřený propad Linuxu (13,9 vs 65,4 tok/s kvůli chybějícímu ACPI zařízení); model page má vision benchmarky a doložené, že veřejný český test neexistuje; DGX Spark má příkon a hluk s odkazy."
-  dotcene_stranky: [zarizeni/gorgon-halo, zarizeni/rtx-spark-notebook, zarizeni/dgx-spark, modely/qwen3-8-flash-next]
+  titulek: 'Dávka 2 a 3: Windows vs Linux, nezávislý Gorgon Halo, vision, hluk'
+  co_se_zmenilo: Gorgon Halo má nezávislý rozsah 7-16 tok/s místo jednoho komunitního čísla; RTX Spark notebook má změřený propad Linuxu (13,9 vs 65,4 tok/s kvůli chybějícímu ACPI zařízení); model page má vision benchmarky a doložené, že veřejný český test neexistuje; DGX Spark má příkon a hluk s odkazy.
+  dotcene_stranky:
+  - zarizeni/gorgon-halo
+  - zarizeni/rtx-spark-notebook
+  - zarizeni/dgx-spark
+  - modely/qwen3-8-flash-next
   zdroj: https://www.mindstudio.ai/blog/rtx-spark-windows-vs-linux-vs-wsl-benchmark
 - datum: 2026-11-18
   typ: obsah
-  titulek: "Hluk a příkon na stránkách Strix Halo, Gorgon Halo a Mac Studio"
-  co_se_zmenilo: "Doplněny decibely a watty s odkazy: Framework Desktop 23,4 dB v klidu a 36,6-40,1 dB v zátěži, 144 W; GMKtec EVO-X2 47 dB a 128,9 W; GMKtec EVO-X5 Pro 36 dB v klidu a 43-44 dB při 120 W; Mac Studio do 30 dB a 7-9 W v klidu. Opraveno tvrzení, že Mac Studio je pasivně chlazený - má ventilátor, jen tichý."
-  dotcene_stranky: [zarizeni/strix-halo, zarizeni/gorgon-halo, zarizeni/mac-studio]
+  titulek: Hluk a příkon na stránkách Strix Halo, Gorgon Halo a Mac Studio
+  co_se_zmenilo: 'Doplněny decibely a watty s odkazy: Framework Desktop 23,4 dB v klidu a 36,6-40,1 dB v zátěži, 144 W; GMKtec EVO-X2 47 dB a 128,9 W; GMKtec EVO-X5 Pro 36 dB v klidu a 43-44 dB při 120 W; Mac Studio do 30 dB a 7-9 W v klidu. Opraveno tvrzení, že Mac Studio je pasivně chlazený - má ventilátor, jen tichý.'
+  dotcene_stranky:
+  - zarizeni/strix-halo
+  - zarizeni/gorgon-halo
+  - zarizeni/mac-studio
   zdroj: https://www.notebookcheck.net/Framework-Desktop-review-Mini-PC-wrapped-in-a-mini-ITX-body.1115803.0.html
 - datum: 2026-11-18
   typ: zdroj
-  titulek: "Odebrána čtyři měření hipfire: zdroj zmizel"
-  co_se_zmenilo: "llamaperf.com už nevede engine hipfire (404) a kvantizace u čtyř měření Strix Halo (8k/32k/128k/256k) nebyla dohledatelná. Podle pravidla o odstraňování zmizelých zdrojů měření zmizela z data/mereni.yaml i z tabulek; zbylo 19 měření."
-  dotcene_stranky: [zarizeni/strix-halo]
+  titulek: 'Odebrána čtyři měření hipfire: zdroj zmizel'
+  co_se_zmenilo: llamaperf.com už nevede engine hipfire (404) a kvantizace u čtyř měření Strix Halo (8k/32k/128k/256k) nebyla dohledatelná. Podle pravidla o odstraňování zmizelých zdrojů měření zmizela z data/mereni.yaml i z tabulek; zbylo 19 měření.
+  dotcene_stranky:
+  - zarizeni/strix-halo
   zdroj: https://llamaperf.com/gpu/strix-halo-128gb
 - datum: 2026-11-18
   typ: cena
-  titulek: "Alza: tři ceny opraveny, jedenáct SKU má odkaz na produkt"
-  co_se_zmenilo: "Kontrola v prohlížeči 18. 11. 2026: ASUS Ascent GX10 1TB 162 990 -> 168 990 Kč, Lenovo ThinkStation PGX 2TB 196 050 -> 199 990 Kč, Acer Veriton GN100 4TB 225 847 -> 229 990 Kč. Ceny v textech na 14 místech srovnány. Jedenáct SKU dostalo odkaz na produkt místo odkazu na kategorii."
-  dotcene_stranky: [zarizeni/dgx-spark, temata/dgx-spark, temata/cena-lokalni-ai, vyber/rozpocet]
+  titulek: 'Alza: tři ceny opraveny, jedenáct SKU má odkaz na produkt'
+  co_se_zmenilo: 'Kontrola v prohlížeči 18. 11. 2026: ASUS Ascent GX10 1TB 162 990 -> 168 990 Kč, Lenovo ThinkStation PGX 2TB 196 050 -> 199 990 Kč, Acer Veriton GN100 4TB 225 847 -> 229 990 Kč. Ceny v textech na 14 místech srovnány. Jedenáct SKU dostalo odkaz na produkt místo odkazu na kategorii.'
+  dotcene_stranky:
+  - zarizeni/dgx-spark
+  - temata/dgx-spark
+  - temata/cena-lokalni-ai
+  - vyber/rozpocet
   zdroj: https://www.alza.cz/ai-pc/18907789.htm
 - datum: 2026-11-18
   typ: cena
-  titulek: "PNY DGX Spark odebrán: prodej skončil"
-  co_se_zmenilo: "Produktová stránka PNY NVIDIA DGX Spark 4TB hlásí „Prodej skončil“ a neuvádí cenu. SKU odebrán z data/dgx-spark-oem.yaml i z historie cen, texty změněny z 15 na 14 OEM strojů. Zbylých 14 GB10 SKU má odkaz na produkt místo kategorie."
-  dotcene_stranky: [zarizeni/dgx-spark, temata/dgx-spark]
+  titulek: 'PNY DGX Spark odebrán: prodej skončil'
+  co_se_zmenilo: Produktová stránka PNY NVIDIA DGX Spark 4TB hlásí „Prodej skončil“ a neuvádí cenu. SKU odebrán z data/dgx-spark-oem.yaml i z historie cen, texty změněny z 15 na 14 OEM strojů. Zbylých 14 GB10 SKU má odkaz na produkt místo kategorie.
+  dotcene_stranky:
+  - zarizeni/dgx-spark
+  - temata/dgx-spark
   zdroj: https://www.alza.cz/ai-pc/18907789.htm
 - datum: 2026-11-18
   typ: cena
-  titulek: "Surface: varianty rozlišené adaptérem, ProArt P16 sloučen"
-  co_se_zmenilo: "Surface Laptop Ultra: levnější varianta je bez adaptéru (168 990 Kč), dražší s adaptérem (170 990 Kč); obě mají odkaz na produkt. ProArt P16 měl dva záznamy se stejnou konfigurací — levnější za 130 990 Kč nesl zastaralou cenu, zůstává jeden za 153 990 Kč. Ceny v textech srovnány."
-  dotcene_stranky: [zarizeni/rtx-spark-notebook, temata/rtx-spark, vyber/rozpocet, temata/cena-lokalni-ai]
+  titulek: 'Surface: varianty rozlišené adaptérem, ProArt P16 sloučen'
+  co_se_zmenilo: 'Surface Laptop Ultra: levnější varianta je bez adaptéru (168 990 Kč), dražší s adaptérem (170 990 Kč); obě mají odkaz na produkt. ProArt P16 měl dva záznamy se stejnou konfigurací — levnější za 130 990 Kč nesl zastaralou cenu, zůstává jeden za 153 990 Kč. Ceny v textech srovnány.'
+  dotcene_stranky:
+  - zarizeni/rtx-spark-notebook
+  - temata/rtx-spark
+  - vyber/rozpocet
+  - temata/cena-lokalni-ai
   zdroj: https://www.alza.cz/notebooky-rtx-spark/18924563.htm
-
 - datum: 2026-12-26
   typ: engine
-  titulek: "Tři referenční enginy a multi-modelový katalog"
-  co_se_zmenilo: "Web přešel na jeden referenční engine na platformu: Basalt (NVIDIA), Halogen (AMD gfx1151) a oMLX (Apple Silicon); katalog je multi-modelový (Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B). Staré enginy se nedoporučují, YouTube pipeline zrušena. Přibyly stránky /enginy/ a slovníková hesla."
+  titulek: Tři referenční enginy a multi-modelový katalog
+  co_se_zmenilo: 'Web přešel na jeden referenční engine na platformu: Basalt (NVIDIA), Halogen (AMD gfx1151) a oMLX (Apple Silicon); katalog je multi-modelový (Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B). Staré enginy se nedoporučují, YouTube pipeline zrušena. Přibyly stránky /enginy/ a slovníková hesla.'
   dotcene_stranky:
-    - /
-    - zarizeni
-    - modely
-    - navody
-    - enginy
-    - slovnik
+  - /
+  - zarizeni
+  - modely
+  - navody
+  - enginy
+  - slovnik
   zdroj: https://github.com/jesdga95/basalt
-
 - datum: 2026-12-26
   typ: mereni
-  titulek: "Nová měření z referenčních enginů"
-  co_se_zmenilo: "Původních 30 měření bylo nahrazeno záznamy z Basaltu, Halogenu a oMLX s vazbou na verzi enginu, modelu, balík a fixturu. Čísla jsou z veřejných zdrojů (Basalt community runs, Halogen performance, Petronella, oMLX benchmarky)."
+  titulek: Nová měření z referenčních enginů
+  co_se_zmenilo: Původních 30 měření bylo nahrazeno záznamy z Basaltu, Halogenu a oMLX s vazbou na verzi enginu, modelu, balík a fixturu. Čísla jsou z veřejných zdrojů (Basalt community runs, Halogen performance, Petronella, oMLX benchmarky).
   dotcene_stranky:
-    - data
-    - zdroje/mereni
-    - zarizeni/dgx-spark
-    - zarizeni/strix-halo
-    - zarizeni/gorgon-halo
-    - zarizeni/mac-studio
-    - modely/qwen3-8-flash-next
-    - modely/qwen4-35b-a3b
-    - modely/qwen3-8-27b
+  - data
+  - zdroje/mereni
+  - zarizeni/dgx-spark
+  - zarizeni/strix-halo
+  - zarizeni/gorgon-halo
+  - zarizeni/mac-studio
+  - modely/qwen3-8-flash-next
+  - modely/qwen4-35b-a3b
+  - modely/qwen3-8-27b
   zdroj: https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md
-
 - datum: 2026-12-26
   typ: obsah
-  titulek: "Konec YouTube pipeline a přepis návodů"
-  co_se_zmenilo: "Odstraněna fronta videí, YouTube zdroje, komponenty Videa/VideaEn a skripty videa*. Návody a stránky zařízení vedou na Basalt, Halogen a oMLX."
+  titulek: Konec YouTube pipeline a přepis návodů
+  co_se_zmenilo: Odstraněna fronta videí, YouTube zdroje, komponenty Videa/VideaEn a skripty videa*. Návody a stránky zařízení vedou na Basalt, Halogen a oMLX.
   dotcene_stranky:
-    - navody
-    - zarizeni
-    - o-webu/metodika
+  - navody
+  - zarizeni
+  - o-webu/metodika
   zdroj: https://omlx.ai/benchmarks/performance
-
 - datum: 2026-12-26
   typ: model
-  titulek: "Druhá vlna modelů: Gemma 4, Mistral 5 Nano, Muse Glimmer, Inkling 2 Mini"
-  co_se_zmenilo: "Přidány stránky a data pro další modely dostupné s referenčními enginy: Gemma 4 26B A4B (Basalt + oMLX), Mistral 5 Nano (Basalt + oMLX), Muse Glimmer 1.5 30B (Basalt + oMLX) a Inkling 2 Mini (Basalt + oMLX). Halogen tyto modely nepodporuje, matice podpory to uvádí."
+  titulek: 'Druhá vlna modelů: Gemma 4, Mistral 5 Nano, Muse Glimmer, Inkling 2 Mini'
+  co_se_zmenilo: 'Přidány stránky a data pro další modely dostupné s referenčními enginy: Gemma 4 26B A4B (Basalt + oMLX), Mistral 5 Nano (Basalt + oMLX), Muse Glimmer 1.5 30B (Basalt + oMLX) a Inkling 2 Mini (Basalt + oMLX). Halogen tyto modely nepodporuje, matice podpory to uvádí.'
   dotcene_stranky:
-    - modely
-    - modely/gemma-4-26b-a4b
-    - modely/mistral-5-nano
-    - modely/muse-glimmer-1-5-30b
-    - modely/inkling-2-mini
-    - data
+  - modely
+  - modely/gemma-4-26b-a4b
+  - modely/mistral-5-nano
+  - modely/muse-glimmer-1-5-30b
+  - modely/inkling-2-mini
+  - data
   zdroj: https://github.com/jesdga95/basalt/blob/main/docs/models/index.md
-
 - datum: 2026-12-26
   typ: mereni
-  titulek: "Nezávislá měření Halogenu (Pondhouse) a novější oMLX (Jacar)"
-  co_se_zmenilo: "Přidána nezávislá měření Halogenu 0.23.4 na Strix Halo 128 GB (Pondhouse Data: Qwen3.8 Flash Next i Qwen4-35B-A3B) a novější komunitní měření oMLX 0.8.6rc2 na M5 Max (Jacar: Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4). Texty o Strix Halo, Halogenu a modelech už netvrdí, že nezávislý test chybí."
+  titulek: Nezávislá měření Halogenu (Pondhouse) a novější oMLX (Jacar)
+  co_se_zmenilo: 'Přidána nezávislá měření Halogenu 0.23.4 na Strix Halo 128 GB (Pondhouse Data: Qwen3.8 Flash Next i Qwen4-35B-A3B) a novější komunitní měření oMLX 0.8.6rc2 na M5 Max (Jacar: Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4). Texty o Strix Halo, Halogenu a modelech už netvrdí, že nezávislý test chybí.'
   dotcene_stranky:
-    - data
-    - zdroje/mereni
-    - zarizeni/strix-halo
-    - temata/strix-halo
-    - enginy/halogen
-    - modely/qwen3-8-flash-next
-    - modely/qwen4-35b-a3b
-    - modely/qwen3-8-27b
+  - data
+  - zdroje/mereni
+  - zarizeni/strix-halo
+  - temata/strix-halo
+  - enginy/halogen
+  - modely/qwen3-8-flash-next
+  - modely/qwen4-35b-a3b
+  - modely/qwen3-8-27b
   zdroj: https://www.pondhouse-data.com/blog/qwen38-flash-next-benchmark-strix-halo
-
 - datum: 2026-12-26
   typ: mereni
-  titulek: "Basalt 0.11 na DGX Sparku, RTX Spark notebook a oMLX 0.8.9"
-  co_se_zmenilo: "Přidán komunitní běh Basaltu 0.11.0 na DGX Sparku (Qwen3.8 Flash Next, kvantizace IQ2_XS), první upstream běh Basaltu na RTX Spark notebooku (Mistral 5 Nano, v0.9.0) a komunitní oMLX 0.8.9 session na M5 Max 128 GB pro Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B, Mistral 5 Nano, Muse Glimmer 1.5 a Inkling 2 Mini. Mezera B10-05 (oMLX 0.8.9) uzavřena."
+  titulek: Basalt 0.11 na DGX Sparku, RTX Spark notebook a oMLX 0.8.9
+  co_se_zmenilo: Přidán komunitní běh Basaltu 0.11.0 na DGX Sparku (Qwen3.8 Flash Next, kvantizace IQ2_XS), první upstream běh Basaltu na RTX Spark notebooku (Mistral 5 Nano, v0.9.0) a komunitní oMLX 0.8.9 session na M5 Max 128 GB pro Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B, Mistral 5 Nano, Muse Glimmer 1.5 a Inkling 2 Mini. Mezera B10-05 (oMLX 0.8.9) uzavřena.
   dotcene_stranky:
-    - data
-    - zdroje/mereni
-    - zarizeni/dgx-spark
-    - zarizeni/rtx-spark-notebook
-    - modely/qwen3-8-flash-next
-    - modely/qwen4-35b-a3b
-    - modely/qwen3-8-27b
-    - modely/mistral-5-nano
-    - modely/muse-glimmer-1-5-30b
-    - modely/inkling-2-mini
+  - data
+  - zdroje/mereni
+  - zarizeni/dgx-spark
+  - zarizeni/rtx-spark-notebook
+  - modely/qwen3-8-flash-next
+  - modely/qwen4-35b-a3b
+  - modely/qwen3-8-27b
+  - modely/mistral-5-nano
+  - modely/muse-glimmer-1-5-30b
+  - modely/inkling-2-mini
   zdroj: https://omlx.ai/benchmarks/performance
-
 - datum: 2026-12-26
   typ: obsah
-  titulek: "64 GB tier: vybrana zařízení a menší modely"
-  co_se_zmenilo: "Katalog rozšířen o 64GB konfigurace vybraných zařízení (Mac Studio M5 Max 64 GB, MacBook Pro 16 M5 Max 64 GB, RTX Spark mini 64 GB, RTX Spark notebook 64 GB a GMKtec EVO-X2 64 GB) s cenami, zdroji a dostupnými oMLX 0.8.9 měřeními. Na 64 GB se vejdou Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B a Inkling 2 Mini; Qwen3.8 Flash Next a Mistral 5 Nano zůstávají jen na 128 GB. Doplňky jsou v samostatné stránce /zarizeni/64gb/ a v datech."
+  titulek: '64 GB tier: vybrana zařízení a menší modely'
+  co_se_zmenilo: Katalog rozšířen o 64GB konfigurace vybraných zařízení (Mac Studio M5 Max 64 GB, MacBook Pro 16 M5 Max 64 GB, RTX Spark mini 64 GB, RTX Spark notebook 64 GB a GMKtec EVO-X2 64 GB) s cenami, zdroji a dostupnými oMLX 0.8.9 měřeními. Na 64 GB se vejdou Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B a Inkling 2 Mini; Qwen3.8 Flash Next a Mistral 5 Nano zůstávají jen na 128 GB. Doplňky jsou v samostatné stránce /zarizeni/64gb/ a v datech.
   dotcene_stranky:
-    - zarizeni/64gb
-    - zarizeni/srovnani
-    - kde-koupit
-    - modely/qwen4-35b-a3b
-    - modely/qwen3-8-27b
-    - modely/gemma-4-26b-a4b
-    - modely/muse-glimmer-1-5-30b
-    - modely/inkling-2-mini
-    - zdroje/co-nevime
+  - zarizeni/64gb
+  - zarizeni/srovnani
+  - kde-koupit
+  - modely/qwen4-35b-a3b
+  - modely/qwen3-8-27b
+  - modely/gemma-4-26b-a4b
+  - modely/muse-glimmer-1-5-30b
+  - modely/inkling-2-mini
+  - zdroje/co-nevime
   zdroj: https://omlx.ai/benchmarks/performance
-
 - datum: 2026-12-26
   typ: obsah
-  titulek: "Hardwarové skupiny a sledování nových modelů"
-  co_se_zmenilo: "Zavedeny hardwarové skupiny (hw_skupina) pro zařízení se stejným čipem a propustností paměti; na stránkách zařízení se zobrazují příbuzné konfigurace s poznámkou, že přenesená čísla jsou jen orientační a měření zůstává u skutečně testovaného zařízení. Do data/objevy.yaml přidáni kandidáti nových modelů (Hy4-flash, Hy4.1-flash, ERNIE-5.5-Flash, GLM-5.3-Flash, DeepSeek-V4.1-Flash, MiniMax M3) se stavem podpory v enginech a dostupnými rychlostmi na cílových zařízeních. Registr zdrojů doplněn o HF trending, Halogen README a Basalt models.json; postup objevování a AGENTS.md aktualizovány."
+  titulek: Hardwarové skupiny a sledování nových modelů
+  co_se_zmenilo: Zavedeny hardwarové skupiny (hw_skupina) pro zařízení se stejným čipem a propustností paměti; na stránkách zařízení se zobrazují příbuzné konfigurace s poznámkou, že přenesená čísla jsou jen orientační a měření zůstává u skutečně testovaného zařízení. Do data/objevy.yaml přidáni kandidáti nových modelů (Hy4-flash, Hy4.1-flash, ERNIE-5.5-Flash, GLM-5.3-Flash, DeepSeek-V4.1-Flash, MiniMax M3) se stavem podpory v enginech a dostupnými rychlostmi na cílových zařízeních. Registr zdrojů doplněn o HF trending, Halogen README a Basalt models.json; postup objevování a AGENTS.md aktualizovány.
   dotcene_stranky:
-    - zarizeni/64gb
-    - zarizeni/srovnani
-    - zdroje/co-nevime
-    - zdroje/zdroje
-    - data
+  - zarizeni/64gb
+  - zarizeni/srovnani
+  - zdroje/co-nevime
+  - zdroje/zdroje
+  - data
   zdroj: https://github.com/jesdga95/basalt/blob/main/docs/models/index.md
-
 - datum: 2026-12-26
   typ: obsah
-  titulek: "Dropcord na homepage a odkazy z návazných stránek"
-  co_se_zmenilo: "Úvodní fotka na CZ i EN homepage byla nahrazena vlastním nástrojem Dropcord (sdílení lokálního modelu šifrovaně přes internet bez otevírání portů, open source MIT). Na CZ i EN byly doplněny kontextové odkazy z oblastí provozu, bezpečnosti, API serveru, souběžnosti a agentů; odkazy míří na oficiální stránky nástroje. Zároveň doplněna poznámka o 64GB tieru na homepage."
+  titulek: Dropcord na homepage a odkazy z návazných stránek
+  co_se_zmenilo: Úvodní fotka na CZ i EN homepage byla nahrazena vlastním nástrojem Dropcord (sdílení lokálního modelu šifrovaně přes internet bez otevírání portů, open source MIT). Na CZ i EN byly doplněny kontextové odkazy z oblastí provozu, bezpečnosti, API serveru, souběžnosti a agentů; odkazy míří na oficiální stránky nástroje. Zároveň doplněna poznámka o 64GB tieru na homepage.
   dotcene_stranky:
-    - index
-    - temata/provoz
-    - temata/provoz/api-server
-    - temata/provoz/bezpecnost-provozu
-    - vyber/kolik-uzivatelu
-    - temata/agenti
+  - index
+  - temata/provoz
+  - temata/provoz/api-server
+  - temata/provoz/bezpecnost-provozu
+  - vyber/kolik-uzivatelu
+  - temata/agenti
   zdroj: https://dropcord.localinference.eu/
-
 - datum: 2026-12-26
   typ: zdroj
-  titulek: "Sledování vlastního nástroje Dropcord"
-  co_se_zmenilo: "Do registru zdrojů přidány zdroje vlastního nástroje Dropcord: oficiální web, GitHub repozitář (release a změny), stránka stažení, bezpečnost a testovaná integrace s Basaltem. Hlídač bude sledovat novou verzi, změny funkcí, testované enginy a bezpečnostní texty; při změně je potřeba aktualizovat homepage a odkazy na CZ i EN."
+  titulek: Sledování vlastního nástroje Dropcord
+  co_se_zmenilo: 'Do registru zdrojů přidány zdroje vlastního nástroje Dropcord: oficiální web, GitHub repozitář (release a změny), stránka stažení, bezpečnost a testovaná integrace s Basaltem. Hlídač bude sledovat novou verzi, změny funkcí, testované enginy a bezpečnostní texty; při změně je potřeba aktualizovat homepage a odkazy na CZ i EN.'
   dotcene_stranky:
-    - index
-    - zdroje/zdroje
-    - data
+  - index
+  - zdroje/zdroje
+  - data
   zdroj: https://github.com/LOCALinference-eu/Dropcord/releases/tag/v0.1.0
-
 - datum: 2026-12-26
   typ: obsah
-  titulek: "Oprava panelu Dropcord a odstranění cenového tlačítka z homepage"
-  co_se_zmenilo: "Panel Dropcord na CZ i EN homepage přestylován (hlavička s ikonou, dvousloupcový seznam vlastností, kontrastní tlačítka, tmavý i světlý motiv) a odstraněno cenové tlačítko AlzaCena z CZ homepage."
+  titulek: Oprava panelu Dropcord a odstranění cenového tlačítka z homepage
+  co_se_zmenilo: Panel Dropcord na CZ i EN homepage přestylován (hlavička s ikonou, dvousloupcový seznam vlastností, kontrastní tlačítka, tmavý i světlý motiv) a odstraněno cenové tlačítko AlzaCena z CZ homepage.
   dotcene_stranky:
-    - index
+  - index
   zdroj: https://dropcord.localinference.eu/
-
 - datum: 2026-12-26
   typ: obsah
-  titulek: "Přepis textů o Dropcordu pro běžné čtenáře"
-  co_se_zmenilo: "Panel Dropcord na CZ i EN homepage a zmínky na podstránkách přepsány srozumitelně: co nástroj lidem umožní (model z domova na notebooku na cestách, půjčení kolegovi, kódovací agenti, šifrované připojení bez účtu a otevírání portů). Odstraněny věty o neotestovaných enginech a z tlacitek i popisků licence MIT; stručně uvedeno, že funguje s Basaltem."
+  titulek: Přepis textů o Dropcordu pro běžné čtenáře
+  co_se_zmenilo: 'Panel Dropcord na CZ i EN homepage a zmínky na podstránkách přepsány srozumitelně: co nástroj lidem umožní (model z domova na notebooku na cestách, půjčení kolegovi, kódovací agenti, šifrované připojení bez účtu a otevírání portů). Odstraněny věty o neotestovaných enginech a z tlacitek i popisků licence MIT; stručně uvedeno, že funguje s Basaltem.'
   dotcene_stranky:
-    - index
-    - temata/provoz
-    - temata/provoz/api-server
-    - temata/agenti
-    - vyber/kolik-uzivatelu
-    - zdroje/zdroje
+  - index
+  - temata/provoz
+  - temata/provoz/api-server
+  - temata/agenti
+  - vyber/kolik-uzivatelu
+  - zdroje/zdroje
   zdroj: https://dropcord.localinference.eu/
-
 - datum: 2026-12-26
   typ: obsah
-  titulek: "Odstranění externích recenzí zařízení"
-  co_se_zmenilo: "Ze webu byla odstraněna sekce Zkušenosti a recenze u všech zařízení včetně dat, komponent a napojených EN stránek. Externí recenze zařízení už necitujeme, nesledujeme a ani je aktivně nevyhledáváme a odebrali jsme na ně napojené zdroje z registru; fyzikální údaje bez oficiálního nebo referenčního zdroje jsou uvedené jako chybějící data. Upraveny popisy, titulky a texty u RTX Spark mini a notebooku a registr mezer."
+  titulek: Odstranění externích recenzí zařízení
+  co_se_zmenilo: Ze webu byla odstraněna sekce Zkušenosti a recenze u všech zařízení včetně dat, komponent a napojených EN stránek. Externí recenze zařízení už necitujeme, nesledujeme a ani je aktivně nevyhledáváme a odebrali jsme na ně napojené zdroje z registru; fyzikální údaje bez oficiálního nebo referenčního zdroje jsou uvedené jako chybějící data. Upraveny popisy, titulky a texty u RTX Spark mini a notebooku a registr mezer.
   dotcene_stranky:
-    - index
-    - zarizeni/dgx-spark
-    - zarizeni/gorgon-halo
-    - zarizeni/mac-studio
-    - zarizeni/macbook-pro
-    - zarizeni/rtx-spark-mini
-    - zarizeni/rtx-spark-notebook
-    - zarizeni/strix-halo
-    - kde-koupit
+  - index
+  - zarizeni/dgx-spark
+  - zarizeni/gorgon-halo
+  - zarizeni/mac-studio
+  - zarizeni/macbook-pro
+  - zarizeni/rtx-spark-mini
+  - zarizeni/rtx-spark-notebook
+  - zarizeni/strix-halo
+  - kde-koupit
   zdroj: https://www.nvidia.com/en-us/products/rtx-spark/
-
 - datum: 2026-12-26
   typ: obsah
-  titulek: "Multi-modelový katalog bez výchozího Flash Next a jen aktuální měření"
-  co_se_zmenilo: "Web přestal stavět Qwen3.8 Flash Next jako výchozí, jediný a dostupnostní benchmark. Katalog je sedm modelů: na 64 GB pět menších (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B, Inkling 2 Mini), na 128 GB se přidají Qwen3.8 Flash Next (legacy) a Mistral 5 Nano. Upraveny všechny české i anglické stránky, tabulky, šablony konfigurací, sitemap, přesměrování a datové overlaye; měřicí tabulky a přehled výchozí zobrazují jen měření na aktuální referenční verzi enginu a v referenčním balíku (Basalt 0.11.0, Halogen 0.24.2, oMLX 0.8.9) a starší měření jsou oddělená v archivu. Odebrány staré vLLM/llama.cpp zdroje z dat zařízení."
+  titulek: Multi-modelový katalog bez výchozího Flash Next a jen aktuální měření
+  co_se_zmenilo: 'Web přestal stavět Qwen3.8 Flash Next jako výchozí, jediný a dostupnostní benchmark. Katalog je sedm modelů: na 64 GB pět menších (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B, Inkling 2 Mini), na 128 GB se přidají Qwen3.8 Flash Next (legacy) a Mistral 5 Nano. Upraveny všechny české i anglické stránky, tabulky, šablony konfigurací, sitemap, přesměrování a datové overlaye; měřicí tabulky a přehled výchozí zobrazují jen měření na aktuální referenční verzi enginu a v referenčním balíku (Basalt 0.11.0, Halogen 0.24.2, oMLX 0.8.9) a starší měření jsou oddělená v archivu. Odebrány staré vLLM/llama.cpp zdroje z dat zařízení.'
   dotcene_stranky:
-    - index
-    - modely
-    - modely/qwen3-8-flash-next
-    - temata/qwen3-8-flash-next
-    - temata/128gb-unified-memory
-    - zarizeni/64gb
-    - zarizeni/srovnani
-    - zdroje/mereni
-    - data
-    - navody
+  - index
+  - modely
+  - modely/qwen3-8-flash-next
+  - temata/qwen3-8-flash-next
+  - temata/128gb-unified-memory
+  - zarizeni/64gb
+  - zarizeni/srovnani
+  - zdroje/mereni
+  - data
+  - navody
   zdroj: https://github.com/jesdga95/basalt
+- datum: 2026-12-27
+  typ: engine
+  titulek: 'AMD Halo: Halogen nahrazen Gufem (MIT) v datech i doporučeních'
+  co_se_zmenilo: Referenčním enginem pro AMD gfx1151 (Strix Halo, Gorgon Halo) je Gufo 0.45.0 (MIT, Linux + nativní Windows) místo Halogenu. Vyměněna data/enginy.yaml, balíky a matice podpory v modely.yaml, 19 halogenových měření nahrazeno 36 záznamy Gufa (benchmarky Strix Halo a Gorgon Halo, commity 18.–24. 12. 2026, UD-Q4_K_XL + DFlash2 / AR), přepsány stránky /enginy/gufo/, návody, stránky zařízení, modelů, témata, slovníková hesla a zdroje. Gufo nově pokrývá i Inkling 2 Mini.
+  dotcene_stranky:
+  - /
+  - enginy
+  - enginy/gufo
+  - zarizeni/strix-halo
+  - zarizeni/gorgon-halo
+  - zarizeni/64gb
+  - modely
+  - navody
+  - zdroje/mereni
+  - data
+  - slovnik
+  zdroj: https://github.com/gufo-org/gufo
+- datum: 2026-12-27
+  typ: obsah
+  titulek: '64 GB zařízení mají vlastní stránky místo kotev na přehledu'
+  co_se_zmenilo: Pět 64GB konfigurací (Mac Studio M5 Max 64 GB, MacBook Pro 16" M5 Max 64 GB, RTX Spark mini 64 GB, RTX Spark notebook 64 GB a GMKtec EVO-X2 64 GB) má nové samostatné stránky zařízení na /zarizeni/<id>/ místo kotev na /zarizeni/64gb/. Přehled 64 GB tieru na ně odkazuje, odkazy v datech (stranka), sidebarech CZ i EN a na stránkách modelů, témat a ve srovnání byly přepojeny; stránky mají vlastní rychlá fakta, modely, měření či doloženou mezeru, ceny a zdroje. EN mutace už 64GB device stránky měla přes dynamickou routu /devices/<id>/, doplněny jsou odkazy v sidebaru.
+  dotcene_stranky:
+  - zarizeni/64gb
+  - zarizeni/mac-studio-64
+  - zarizeni/macbook-pro-64
+  - zarizeni/rtx-spark-mini-64
+  - zarizeni/rtx-spark-notebook-64
+  - zarizeni/strix-halo-64
+  - zarizeni/srovnani
+  - kde-koupit
+  - temata/lokalni-ai-pro-firmy
+  - temata/strix-halo
+  - vyber/bezpecna-volba
+  zdroj: https://www.apple.com/mac-studio/specs/

@@ -14,7 +14,12 @@ podrobnější stránky, kde je zdroj a datum.
 
 Záleží na modelu — katalog je **multi-modelový**. Na 64 GB se vejdou menší
 modely katalogu: Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer
-1.5 30B a Inkling 2 Mini — viz [64 GB zařízení](/zarizeni/64gb/).
+1.5 30B a Inkling 2 Mini — viz [64 GB zařízení](/zarizeni/64gb/)
+([Mac Studio 64 GB](/zarizeni/mac-studio-64/),
+[MacBook Pro 64 GB](/zarizeni/macbook-pro-64/),
+[RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/),
+[RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/) a
+[GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/)).
 **Qwen3.8 Flash Next** (legacy) a **Mistral 5 Nano** potřebují **128 GB**:
 Qwen3.8 Flash Next má 180 miliard parametrů (6 miliard aktivních) a do
 128 GB se vejde včetně KV cache pro rozumný kontext, na 64 GB se
@@ -33,7 +38,10 @@ nepatří — model se na ně nevejde celý. Proč to tak je, vysvětluje
 
 Nejlevnější cesta k 128 GB je dnes **Strix Halo**. Aktuální cenu
 najdete na [stránce zařízení](/zarizeni/strix-halo/), ne v textu —
-ceny se mění. Srovnání všech strojů je v [přehledu](/zarizeni/srovnani/).
+ceny se mění. Pro 64 GB je nejlevnější
+[GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/)
+(≈ 50 193 Kč odhad bez DPH). Srovnání všech strojů je v [přehledu](/zarizeni/srovnani/);
+64GB tier shrnují [64 GB zařízení](/zarizeni/64gb/).
 
 ## Bude to rychlé jako ChatGPT?
 
@@ -121,7 +129,7 @@ kontrolujeme průběžně, zdroje týdně.
 ## Proč tu nejsou levnější modely a menší zařízení?
 
 Zařízení pod 64 GB do katalogu nebereme. Katalog je multi-modelový —
-sedm modelů s referenčními enginy Basalt, Halogen a oMLX: pět menších
+sedm modelů s referenčními enginy Basalt, Gufo a oMLX: pět menších
 se vejde na 64 GB, Qwen3.8 Flash Next (legacy) a Mistral 5 Nano potřebují
 128 GB. Web není katalog všeho, co existuje — je to průvodce tím, co na
 64–128 GB dává smysl. Ještě menší modely zmiňujeme jen jako varování
@@ -131,7 +139,7 @@ nebo srovnání.
 
 | Potřebujete | Vezměte | Proč |
 |---|---|---|
-| Chat, dokumenty a RAG pro 2–4 lidi (nativní Linux) | [Strix Halo](/zarizeni/strix-halo/) | nejnižší cena za 128 GB; referenční Halogen jen na Linuxu |
+| Chat, dokumenty a RAG pro 2–4 lidi (Linux) | [Strix Halo](/zarizeni/strix-halo/) | nejnižší cena za 128 GB; Gufo plně testovaný na Linuxu, nativní Windows je vývojový cíl |
 | Windows, CUDA a práci na jednom stroji | [RTX Spark](/zarizeni/rtx-spark-mini/) | Windows a Basalt pro Windows ARM64 |
 | Linux, Basalt a ověřené běhy | [DGX Spark](/zarizeni/dgx-spark/) | referenční engine a komunitní data |
 | Ticho a nízkou spotřebu | [Mac Studio](/zarizeni/mac-studio/) | oMLX, žádná CUDA |
@@ -142,6 +150,13 @@ nebo srovnání.
 
 Podrobnosti jsou v [bezpečné volbě](/vyber/bezpecna-volba/) a
 [počtu uživatelů](/vyber/kolik-uzivatelu/).
+
+Mezi 64GB stroje patří [Mac Studio 64 GB](/zarizeni/mac-studio-64/),
+[MacBook Pro 16" M5 Max 64 GB](/zarizeni/macbook-pro-64/),
+[RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/),
+[RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/) a
+[GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/);
+jejich přehled je na [64 GB zařízeních](/zarizeni/64gb/).
 
 ## Zdroje
 

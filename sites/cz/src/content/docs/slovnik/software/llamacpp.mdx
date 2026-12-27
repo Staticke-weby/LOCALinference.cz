@@ -13,7 +13,7 @@ grafiky — a právě proto je nejčastější první zkušenost s lokální AI.
 
 > **Není referenční engine webu.** Od 26. 12. 2026 mají platformy
 > katalogu vlastní referenční enginy: [Basalt](/enginy/basalt/) pro
-> NVIDIA, [Halogen](/enginy/halogen/) pro AMD gfx1151 a
+> NVIDIA, [Gufo](/enginy/gufo/) pro AMD gfx1151 a
 > [oMLX](/enginy/omlx/) pro Apple Silicon. llama.cpp je jiná cesta
 > (a pro Windows na Strix Halo jen komunitní, nereferenční možnost);
 > jeho čísla se do katalogu nepřenášejí.
@@ -38,7 +38,7 @@ Výhody:
 - **Komunitní cesty mimo referenční enginy** — např. Windows na Strix
   Halo (Vulkan/ROCm) nebo experimenty s jinými modely.
 - **Pro platformy katalogu ale platí:** DGX Spark a RTX Spark →
-  Basalt, Strix/Gorgon Halo → Halogen (nativní Linux), Mac → oMLX.
+  Basalt, Strix/Gorgon Halo → Gufo (Linux; nativní Windows je vývojový cíl), Mac → oMLX.
 
 ## Kde má strop
 
@@ -47,11 +47,11 @@ Výhody:
 - **Méně nástrojů** pro správu, logování a monitoring.
 - **Výkon závisí na backendu** a na patchích pro konkrétní čip.
 - **Balíky nejsou referenční:** GGUF kvantizace nejsou to, co používá
-  Basalt (NVFP4-DQ6_K), Halogen (`.hgn` v2) ani oMLX (oQ4e-mtp).
+  Basalt (NVFP4-DQ6_K), Gufo (GGUF `UD-Q4_K_XL` + DFlash2) ani oMLX (oQ4e-mtp).
 
 ## Kudy dál
 
-- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
+- [Basalt](/enginy/basalt/), [Gufo](/enginy/gufo/), [oMLX](/enginy/omlx/) — referenční enginy.
 - [Co je GGUF](/slovnik/software/gguf/) — formát, který llama.cpp čte.
 - [Co je CUDA](/slovnik/software/cuda/) — proč záleží na backendu.
 - [Metodika](/o-webu/metodika/) — proč čísla vážeme na engine a verzi.

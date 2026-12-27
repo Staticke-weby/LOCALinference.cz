@@ -14,7 +14,7 @@ edits. Zůstává open source a umí lokální modely.
 
 - **MIT, terminál, macOS/Linux/Windows.** Vyžaduje Bun 1.3.14+.
 - **Lokální model:** referenční engine platformy ([Basalt](/enginy/basalt/),
-  [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/)); v dokumentaci
+  [Gufo](/enginy/gufo/), [oMLX](/enginy/omlx/)); v dokumentaci
   najdete i starší Ollamu, LM Studio, llama.cpp a vLLM.
 - **Silná stránka:** LSP a DAP v terminálu, subagenti, worktrees.
 - **Slabina:** mladý projekt, hodně možností, rychlý vývoj.
@@ -38,7 +38,7 @@ Stejná cesta jako u pi: připojte **referenční engine platformy** přes
 jeho OpenAI-kompatibilní endpoint —
 
 - **Basalt** (NVIDIA) podle konfigurace `basalt serve`,
-- **Halogen** (AMD gfx1151, nativní Linux) na `http://127.0.0.1:8731/v1`,
+- **Gufo** (AMD gfx1151, Linux + nativní Windows (vývojový cíl)) na `http://127.0.0.1:8080/v1` (bez výchozí autentizace),
 - **oMLX** (Apple Silicon) na `http://127.0.0.1:8000/v1`.
 
 Starší Ollama, LM Studio, llama.cpp a vLLM jsou jiná cesta, ne
@@ -133,7 +133,7 @@ Na nedůvěryhodný kód použijte [sandbox](/temata/provoz/sandbox-agentu/).
   workspace.
 - [MausBot](/temata/agenti/nastroje/mausbot/) — desktop s kartami.
 - [Hermes](/temata/agenti/nastroje/hermes/) — gateway.
-- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
+- [Basalt](/enginy/basalt/), [Gufo](/enginy/gufo/), [oMLX](/enginy/omlx/) — referenční enginy.
 - [Herdr](/temata/agenti/nastroje/herdr/) — orchestrace.
 - [MCP](/slovnik/software/mcp/) — nástroje.
 - [Modely katalogu](/modely/) — všech sedm modelů a co který zvládne.

@@ -44,10 +44,10 @@ Před stažením zkontrolujte pět věcí:
 | Co | Proč |
 |---|---|
 | **Název a verze** | jiná verze může mít jiné chování i licenci |
-| **Balík** | NVFP4-DQ6_K (Basalt), Halogen v2 / ht4 / ht5, oQ4e-mtp (oMLX) — liší se pamětí i kvalitou |
+| **Balík** | NVFP4-DQ6_K (Basalt), Gufo UD-Q4_K_XL + DFlash2, oQ4e-mtp (oMLX) — liší se pamětí i kvalitou |
 | **Velikost** | musí se vejít do 64 nebo 128 GB včetně KV cache |
 | **Licence** | komerční použití, teritoriální omezení, povinnosti |
-| **Engine** | Basalt, Halogen, oMLX — ne každý model jede na každé platformě |
+| **Engine** | Basalt, Gufo, oMLX — ne každý model jede na každé platformě |
 
 Kanonický zdroj je model card daného modelu — například
 [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) (64 GB tier),
@@ -56,7 +56,7 @@ Kanonický zdroj je model card daného modelu — například
 (legacy, 128 GB). Na 64 GB tier se vejde pětice menších modelů
 (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B,
 Inkling 2 Mini); 128 GB je potřeba navíc pro Qwen3.8 Flash Next (legacy)
-a Mistral 5 Nano. Referenční balíky vydávají Basalt, Halogen a oMLX
+a Mistral 5 Nano. Referenční balíky vydávají Basalt, Gufo a oMLX
 (viz [přehled modelů](/modely/)); ostatní kvantizace jsou odvozené
 repozitáře.
 
@@ -104,7 +104,7 @@ V Dockeru se předává jako proměnná:
 docker run -e HF_TOKEN=$HF_TOKEN ...
 ```
 
-Nástroje pro referenční enginy (Basalt, Halogen, oMLX) i starší,
+Nástroje pro referenční enginy (Basalt, Gufo, oMLX) i starší,
 nereferenční runtime (`llama.cpp`, `vLLM`) token čtou z `HF_TOKEN`,
 takže ho nemusíte vkládat do příkazů ručně.
 

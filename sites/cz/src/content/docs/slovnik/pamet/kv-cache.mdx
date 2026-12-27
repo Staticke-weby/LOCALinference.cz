@@ -69,7 +69,7 @@ takže jim zbyde výrazně víc prostoru pro KV cache a souběžnost.
 
 Přesná čísla závisí na konfiguraci. Proto se u každého referenčního
 enginu nastavuje kontext, KV pole/slots a kvantizace KV cache: Basalt
-(`--kv int8`), Halogen (KV pool/slots na `:8731`) a oMLX (nastavení
+(`--kv int8`), Gufo (KV cache podle `--context` a `--sessions` na `:8080`) a oMLX (nastavení
 paměti a KV cache).
 
 ## Kvantizace KV cache
@@ -115,7 +115,7 @@ když se dotazy opakují.
 - [Co je souběžnost](/slovnik/vykon/soubeznost/) — proč paměť omezuje počet lidí.
 - [Jak to funguje](/zaciname/jak-to-funguje/) — kontext a paměť v souvislostech.
 - [128 GB unified memory](/temata/128gb-unified-memory/) — proč je to minimum.
-- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
+- [Basalt](/enginy/basalt/), [Gufo](/enginy/gufo/), [oMLX](/enginy/omlx/) — referenční enginy.
 
 ## Zdroje
 

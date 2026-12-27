@@ -15,7 +15,7 @@ a data drží lokálně.
 
 - **Apache-2.0, desktop pro macOS, Windows a Ubuntu.**
 - **Lokální model:** přes OpenAI kompatibilní endpoint referenčního
-  enginu ([Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/),
+  enginu ([Basalt](/enginy/basalt/), [Gufo](/enginy/gufo/),
   [oMLX](/enginy/omlx/)).
 - **Schvalování:** každá riziková akce jako karta.
 - **Síť:** harness na `127.0.0.1`, žádný otevřený port.
@@ -37,7 +37,7 @@ MausBot umí OpenAI kompatibilní endpoint, takže k němu připojíte
 **referenční engine platformy**:
 
 - **Basalt** — endpoint podle konfigurace `basalt serve`,
-- **Halogen** — `http://127.0.0.1:8731/v1` (nativní Linux),
+- **Gufo** — `http://127.0.0.1:8080/v1` (Linux; nativní Windows vývojový cíl),
 - **oMLX** — `http://127.0.0.1:8000/v1` (macOS 15+).
 
 Starší Ollama, vLLM, LM Studio a llama.cpp jsou jiná cesta, ne

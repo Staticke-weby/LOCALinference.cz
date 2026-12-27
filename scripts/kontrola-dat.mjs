@@ -128,7 +128,7 @@ const modelIds = new Set(modelyList.map((x) => x.id));
 const engineIds = new Set(enginyList.map((x) => x.id));
 const zarizeniMap = new Map(zarizeniList.map((x) => [x.id, x]));
 const modelMap = new Map(modelyList.map((x) => [x.id, x]));
-const platformaEngine = { nvidia: 'basalt', 'amd-gfx1151': 'halogen', 'apple-silicon': 'omlx' };
+const platformaEngine = { nvidia: 'basalt', 'amd-gfx1151': 'gufo', 'apple-silicon': 'omlx' };
 
 for (const z of zarizeniList) {
   const ocekavany = platformaEngine[z.platforma];

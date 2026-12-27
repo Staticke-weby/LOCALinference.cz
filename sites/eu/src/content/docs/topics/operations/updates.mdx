@@ -4,7 +4,7 @@ description: "How to update the model, the reference engine and the drivers with
 last_verified: 2026-12-26
 ---
 
-Local AI keeps moving: new versions of Basalt, Halogen, oMLX, drivers
+Local AI keeps moving: new versions of Basalt, Gufo, oMLX, drivers
 and models. An update can improve speed, but it can also break the API
 or change behaviour. Without pinned versions and a rollback, running
 the service turns into an experiment.
@@ -22,8 +22,8 @@ the service turns into an experiment.
 | Item | Why |
 |---|---|
 | **Model** | a different revision can behave differently |
-| **Pack / quantization** | Basalt `NVFP4-DQ6_K`, Halogen `.hgn` v2, oMLX `oQ4e-mtp` behave differently |
-| **Engine** | a new Basalt, Halogen or oMLX version changes performance and can change the API |
+| **Pack / quantization** | Basalt `NVFP4-DQ6_K`, Gufo GGUF `UD-Q4_K_XL` + DFlash2, oMLX `oQ4e-mtp` behave differently |
+| **Engine** | a new Basalt, Gufo or oMLX version changes performance and can change the API |
 | **Drivers** | CUDA / ROCm affect performance |
 | **OS** | DGX OS, Linux, Windows 11 Arm64, macOS |
 | **Configuration** | temperature, context, MTP, KV cache |
@@ -85,7 +85,7 @@ Not every update is equally dangerous. Decide by what changes:
 | What you update | Risk | Test | Rollback |
 |---|---|---|---|
 | Model (new revision) | high | quality and tool calling | the previous revision |
-| Engine (Basalt, Halogen, oMLX) | high | API, performance, memory | the previous image or archive |
+| Engine (Basalt, Gufo, oMLX) | high | API, performance, memory | the previous image or archive |
 | CUDA / ROCm / macOS driver | medium | performance, stability | the previous driver |
 | OS | high | everything | snapshot |
 | Prompt configuration | low | 20 tasks | git |
@@ -128,14 +128,14 @@ works has no reason to be changed on a Friday afternoon.
 - [API server](/topics/operations/api-server/) — access.
 - [Monitoring](/topics/operations/monitoring/) — metrics.
 - [Operational security](/topics/operations/security/) — defence.
-- [Basalt](/engines/basalt/), [Halogen](/engines/halogen/) and
+- [Basalt](/engines/basalt/), [Gufo](/engines/gufo/) and
   [oMLX](/engines/omlx/) — release sources and versions.
 - [Models](/models/) — all seven models in the catalogue.
 
 ## Sources
 
 - [Basalt — releases](https://github.com/jesdga95/basalt/releases)
-- [Halogen — repository and changes](https://github.com/peonist-ai/halogen-flash-server)
+- [Gufo — repository and changes](https://github.com/gufo-org/gufo)
 - [oMLX — releases](https://github.com/jundot/omlx/releases)
 - [NVIDIA — DGX Spark documentation](https://docs.nvidia.com/dgx/dgx-spark/)
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)

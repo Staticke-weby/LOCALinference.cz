@@ -1,83 +1,106 @@
 ---
-title: "Qwen3.8 Flash Next (legacy) on Strix Halo: Halogen data"
-description: "Legacy Qwen3.8 Flash Next on Strix Halo 128 GB with Halogen: older-version code 100 / prose 70 tok/s, prefill 1,983-1,796 tok/s, current 0.24.2 gap and the conditions behind the numbers."
-last_verified: 2026-12-26
+title: "Qwen3.8 Flash Next (legacy) on Strix Halo: Gufo data"
+description: "Legacy Qwen3.8 Flash Next on Strix Halo 128 GB with Gufo 0.45.0: UD-Q4_K_XL + DFlash2 decode 51.4 tok/s, prefill 1,683 tok/s, conditions, roofline check and open gaps."
+last_verified: 2026-12-27
 ---
 
 Strix Halo is the cheapest 128 GB route. Its reference engine is
-**[Halogen](/engines/halogen/)**, version 0.24.2 as of 26 December
-2026 (proprietary EULA, free to use). Halogen is native Linux only on
-AMD gfx1151. This page covers the legacy Qwen3.8 Flash Next data;
-Halogen also supports [Qwen4-35B-A3B](/models/qwen4-35b-a3b/) and
-[Qwen3.8-27B](/models/qwen3-8-27b/) (both also fit 64 GB), while four of
-the seven catalogue models have no Halogen support.
+**[Gufo](/engines/gufo/)** 0.45.0 (MIT; Linux plus a native Windows build
+as a development target). This page covers the legacy Qwen3.8 Flash Next
+data; Gufo also supports [Qwen4-35B-A3B](/models/qwen4-35b-a3b/),
+[Qwen3.8-27B](/models/qwen3-8-27b/) and [Inkling 2 Mini](/models/inkling-2-mini/).
+Gemma 4, Mistral 5 Nano and Muse Glimmer have no Gufo support.
 
 These are borrowed vendor and public measurements, not our tests. The
 model is one of seven in the catalogue and is **legacy**; see
 [models](/models/) for current models and their packs.
 
-## What the published reports show
+## Gufo 0.45.0 measurements (Strix Halo 128 GB)
 
-**Older engine versions only:** the figures below are from older Halogen
-versions (0.20.7, 0.22.0 and 0.23.4). The current Halogen 0.24.2 still
-awaits re-measurement, so these numbers are not current reference
-figures.
+Reference pack: GGUF **UD-Q4_K_XL** (four shards, about 111 GB) with the
+**DFlash2** drafter (MTP optional). Vendor benchmark of **24 December
+2026**, commit f1e62536, AMD Ryzen AI Max+ 395, 128 GB unified (125 GiB
+visible), ROCm 7.2.3, Linux 7.1.8; prompt 2,048 tokens, 128 output tokens,
+temperature 0, thinking off:
 
-Halogen's published figures for the default configuration (default
-image, `v2` checkpoint, prompt cache on, greedy, thinking off, about
-85 W sustained) are from older version 0.20.7; older version 0.22.0
-confirmed the same quality and speed:
-
-| Metric | Value (older 0.20.7 / 0.22.0) |
+| Metric | Value |
 |---|---:|
-| Decode, code / prose | 100 / 70 tok/s |
-| Prefill 8k / 32k / 131k | 1,983 / 1,876 / 1,796 tok/s |
-| Agentic turn (30–96k context) | median 2.1 s, first token 1.2 s |
-| 4 concurrent streams, code | ~113 tok/s total (older 0.20.6) |
-| Context | 262,144 native, 1M opt-in (YaRN) |
+| Decode, DFlash2, mixed workload @4K | 51.4 tok/s |
+| Decode, DFlash2, mixed workload @252K | 58.8 tok/s |
+| Decode, AR (no drafter) @4K / @252K | 34.4 / 33.4 tok/s |
+| Prefill, AR @8K / @131K | 1,683 / 1,742 tok/s |
+| 8 concurrent users, DFlash2 | 181.5 tok/s total |
 
-Independent testing on **Gorgon Halo 192 GB** (Petronella, older Halogen
-0.20.7, 21 November 2026, one stream) measured **89.9 tok/s code /
-69.4 tok/s prose**, 4 streams at 115 tok/s total, 16 streams at
-163 tok/s and prefill 2,314 tok/s at 9k / 2,257 tok/s at 37k.
+On **Gorgon Halo 192 GB** Gufo lists 48–59 tok/s (DFlash2, new text),
+8 users 182 tok/s total and prefill 1,683 tok/s @8K (AR); on 258K depth
+1,647 tok/s. Raw values and all depths are in [measurements](/sources/measurements/)
+and on the [Gorgon Halo](/devices/gorgon-halo/) page.
 
-Independent testing on **Strix Halo 128 GB** (Pondhouse Data, older
-Halogen 0.23.4, 22 December 2026) measured **125.5 tok/s editing code**, 94.7 new
-code and 66.3 German prose; 4 users **107.1 tok/s total** (29.1 per
-stream, TTFT 0.51 s) and 8 users 130.9 total (17.7 per stream); prefill
-1,839 tok/s on 20k tokens (TTFT 11.0 s) and 1,658 tok/s on 131k tokens
-(TTFT 79.1 s). The current **0.24.2** still needs re-measuring; the vendor
-does not name Gorgon Halo specifically. Treat the figures as tied to the
-engine version, the `v2` pack and the stated context.
+## Credibility and gaps
 
-## Configuration matters
+- **Credibility:** low (vendor-published figures, single source). The
+  benchmark is public with a commit and date, and Gufo publishes quality
+  reports (greedy DFlash2 matches AR), but no independent test of 0.45.0
+  exists yet. The older LLMKube lab tested Gufo 0.5.0 (2 October 2026)
+  on Strix Halo at 262K context: 33.5 tok/s agent-shaped decode, 54.6 tok/s
+  total for two streams, 1,184 tok/s cold prefill. It is a different,
+  older version and is not added to the 0.45.0 figures.
+- **Missing:** independent verification on Strix Halo and Gorgon Halo;
+  direct TTFT measurements; 64 GB Strix Halo measurements on the [GMKtec EVO-X2 64 GB](/devices/strix-halo-64/) (the model does
+  not fit there); Windows measurements. These are open gaps in
+  [what we do not know](/sources/what-we-dont-know/).
+- **Normalisation:** figures cannot be mixed with non-reference engines
+  (llama.cpp, vLLM, Ollama, recipes). Compare only within Gufo with the
+  same pack, context, drafter, temperature and version.
+- **Alternatives:** MTP (`--speculative mtp`, shared-Q8_0 head about 2.8 GB)
+  was in the 24 December benchmark 8% faster than DFlash2 for one user on
+  new text and 3–7% faster for 4–8 users, 2% slower for two; DFlash2 stays
+  the reference. `--speculative off` is AR. Context is native at 262,144
+  tokens; 1M with `--enable-yarn` is an opt-in configuration, not the
+  default.
 
-The reference pack is the default `v2` checkpoint
-(`qwen38-flash-next-v2.hgn` plus n-gram table and drafter r2; 4.16 bpw
-average trunk, about 62.1 GiB weights, 47.7 GiB paged n-gram table and
-1.39 GiB drafter). `ht43` is an opt-in memory variant (~8 GiB less,
-prefill 6–10 % slower), not the reference. A single number without
-engine version, pack, context and concurrency is not comparable.
+## Roofline check
 
-## Windows is not the reference path
+Strix Halo 128 GB has **256 GB/s** memory bandwidth. Qwen3.8 Flash Next
+activates 6B parameters; at about 4.8 bits per parameter (Q4_K_XL) that is
+**~3.6 GB per token** (calculation: 6e9 × 4.8 / 8):
 
-Halogen is native Linux only (no Windows, no WSL2). On Windows,
-community llama.cpp/ROCm or Lemonade reach roughly **38 tok/s** decode
-for Qwen3.8 Flash Next, against about 100 / 70 tok/s on Halogen, and
-need patches. Those numbers are not used in this catalogue; if you need
-Windows, consider a different machine.
+```
+256 GB/s / 3.6 GB = ~71 tok/s theoretical (one token per memory pass)
+51.4 tok/s measured @4K (DFlash2) = 72% of that ceiling
+58.8 tok/s measured @252K (DFlash2) = 83% of that ceiling
+34.4 tok/s measured @4K (AR) = 48% of that ceiling
+```
 
-## Where next
+DFlash2 reaches 72–83% of the naive one-token roofline; AR remains well
+below it, which is why DFlash2 is the default.
 
-- [Strix Halo](/devices/strix-halo/) — specs and price.
-- [Halogen](/engines/halogen/) — engine, licence and sources.
-- [Measurements](/sources/measurements/) — the data table.
-- [Models](/models/) — context and limits.
+## What the numbers mean in daily use
+
+**TTFT computed from prefill only (AR), not a measured TTFT:**
+
+| Prompt | Prefill (AR) | TTFT from prefill (calculation) |
+|---|---|---|
+| 8,192 | 1,683 tok/s | ~4.9 s |
+| 32,768 | 1,740 tok/s | ~18.8 s |
+| 131,072 | 1,742 tok/s | ~75.3 s |
+| 258,048 | 1,647 tok/s | ~156.6 s |
+
+- **Chat and code:** DFlash2 gives 51–59 tok/s on a mixed workload, readable
+  for 1–4 users. Short context and a repeated prefix are faster with the
+  prompt cache.
+- **Agents:** 8 concurrent users total 182 tok/s (~23 tok/s per stream);
+  expect about 75 s to the first token on a cold 128K prompt. Use the
+  prompt cache for repeated context.
+- **Planning number:** use the lower bound of the measured DFlash2 range
+  **48 tok/s** (Gorgon; Strix 51.4 at 4K) for one user, and ~23 tok/s per
+  stream at 8 users. AR 34.4 tok/s is the lower bound without a drafter;
+  do not use AR as the default production estimate.
 
 ## Sources
 
-- [Halogen — performance](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
-- [Halogen — repository](https://github.com/peonist-ai/halogen-flash-server)
-- [Petronella — Ryzen AI Max+ 395 benchmarks](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/)
-- [Pondhouse Data — Qwen3.8 Flash Next on Strix Halo (0.23.4)](https://www.pondhouse-data.com/blog/qwen38-flash-next-benchmark-strix-halo)
-- [Pondhouse Data — Halogen 0.23.4 update review](https://www.pondhouse-data.com/blog/halogen-flash-server-0234-strix-halo-benchmark)
+- [Gufo — Qwen3.8 Flash Next benchmark](https://gufo.blog/benchmarks/qwen3-8-flash-next) (24 December 2026, Strix Halo and Gorgon Halo)
+- [Gufo — Qwen3.8 Flash Next model page](https://github.com/gufo-org/gufo/blob/main/docs/models/qwen3.8-flash-next.md)
+- [Gufo — repository and documentation](https://github.com/gufo-org/gufo) and [CHANGELOG](https://github.com/gufo-org/gufo/blob/main/CHANGELOG.md)
+- [LLMKube lab — Qwen3.8 Flash Next on Gufo 0.5.0 on Strix Halo (older version)](https://llmkube.com/docs/labs/qwen38-flash-next-gufo-on-strix-halo)
+- [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)

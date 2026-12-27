@@ -31,7 +31,7 @@ právě u vás.
 
 **Co to znamená v praxi:** jeden 128GB box za zhruba 120–220 tisíc Kč
 včetně DPH obslouží jednoho až čtyři uživatele; 64GB konfigurace od
-108 990 Kč zvládne pět menších modelů katalogu. Nahradí část práce
+108 990 Kč ([Mac Studio 64 GB](/zarizeni/mac-studio-64/)) zvládne pět menších modelů katalogu. Nahradí část práce
 s dokumenty, e-maily, kódem a interními znalostmi. Neuhradí celý tým,
 nenahradí cloudovou špičku a neobejde se bez správy.
 
@@ -55,7 +55,7 @@ naprosto nepodstatné.
 
 ## Co dnes lokální AI zvládne
 
-Zařízení od zhruba 109 tis. Kč (64 GB tier) či 120 tis. Kč (128 GB)
+Zařízení od zhruba 109 tis. Kč ([64 GB tier](/zarizeni/64gb/)) či 120 tis. Kč (128 GB)
 dnes utáhne model, který zvládne běžnou kancelářskou a vývojářskou práci:
 
 - psaní a úpravu textů, shrnutí, překlady,
@@ -65,7 +65,7 @@ dnes utáhne model, který zvládne běžnou kancelářskou a vývojářskou pr�
 - agentní úlohy, kdy model volá nástroje a pracuje delší dobu.
 
 Katalog je **multi-modelový** — sedm modelů s třemi referenčními enginy
-([Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/),
+([Basalt](/enginy/basalt/), [Gufo](/enginy/gufo/),
 [oMLX](/enginy/omlx/)). Na **64 GB** se vejdou menší modely (Qwen4-35B-A3B,
 Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B a Inkling 2 Mini)
 a dávají desítky až stovky tokenů za sekundu podle modelu, platformy
@@ -101,7 +101,12 @@ pohybovaly zhruba takto:
 Na **64 GB** běží pět menších modelů katalogu (Qwen4-35B-A3B, Qwen3.8-27B,
 Gemma 4 26B A4B, Muse Glimmer 1.5 30B a Inkling 2 Mini); Qwen3.8 Flash
 Next (legacy) a Mistral 5 Nano potřebují **128 GB**. Přehled 64GB
-konfigurací je na [64 GB zařízeních](/zarizeni/64gb/).
+konfigurací je na [64 GB zařízeních](/zarizeni/64gb/):
+[Mac Studio 64 GB](/zarizeni/mac-studio-64/),
+[MacBook Pro 16" M5 Max 64 GB](/zarizeni/macbook-pro-64/),
+[RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/),
+[RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/) a
+[GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/).
 
 **Přepočet:** orientační, kurz [ČNB](https://www.cnb.cz/en/financial-markets/foreign-exchange-market/central-bank-exchange-rate-fixing/central-bank-exchange-rate-fixing/daily.txt)
 22,815 Kč/USD k 15. 12. 2026, bez DPH a dopravy. Ceny jsou k datu uvedenému
@@ -152,7 +157,11 @@ Je to jiný nástroj: pomalejší, menší, ale pod vaší kontrolou.
 Katalog je multi-modelový a paměť se volí podle modelu. Na **64 GB** se
 vejdou menší modely katalogu: Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B,
 Muse Glimmer 1.5 30B a Inkling 2 Mini — viz
-[64 GB zařízení](/zarizeni/64gb/). Menší zařízení než 64 GB do katalogu
+[64 GB zařízení](/zarizeni/64gb/) ([Mac Studio 64 GB](/zarizeni/mac-studio-64/),
+[MacBook Pro 64 GB](/zarizeni/macbook-pro-64/),
+[RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/),
+[RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/) a
+[GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/)). Menší zařízení než 64 GB do katalogu
 nebereme.
 
 Na **128 GB** se vejdou navíc **Qwen3.8 Flash Next** (legacy, jeden ze
@@ -176,8 +185,8 @@ na 64 GB nestačí:
 - **Rychlost cloudu.** Desítky tokenů za sekundu jsou dobré, ale cloudové
   modely mohou být rychlejší a hlavně běží na mnohem výkonnějším hardware.
 - **Mnoho uživatelů najednou.** Jeden 128GB stroj zvládne řádově čtyři
-  souběžné requesty. Starší nezávislý test Halogenu 0.23.4 na Strix Halo
-  (ne aktuální 0.24.2, který zatím nemá veřejné měření) uvádí 107,1 tok/s
+  souběžné requesty. Starší nezávislý lab LLMKube s Gufem 0.5.0 na Strix Halo
+  (ne aktuální 0.45.0, který má výrobcem publikované benchmarky 24. 12. 2026) uvádí 33,5 tok/s
   celkem při 4 streamech Qwen3.8 Flash Next a 190,2 tok/s u Qwen4-35B-A3B.
   Na dvacet lidí potřebujete jinou třídu.
 - **Nulovou správu.** Aktualizace, kvantizace, monitoring a zálohy
@@ -202,6 +211,7 @@ na 64 GB nestačí:
 - [Jak čteme data a měření](/zaciname/jak-cteme-data/) — TTFT, prefill a proč
   nestačí jedno číslo v tok/s.
 - [Modely katalogu](/modely/) — sedm modelů, jejich balíky a matice podpory.
+- [64 GB zařízení](/zarizeni/64gb/) — pět 64GB strojů pro pět menších modelů.
 - [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — jeden ze sedmi
   modelů (legacy) a co od něj čekat.
 - [Výběr podle rozpočtu](/vyber/rozpocet/) — co dostanete za 4, 7 a 10 tisíc
@@ -215,7 +225,7 @@ na 64 GB nestačí:
   architektura a naměřené hodnoty.
 - [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt) —
   referenční engine pro NVIDIA.
-- [Halogen — GitHub (peonist-ai/halogen-flash-server)](https://github.com/peonist-ai/halogen-flash-server) —
+- [Gufo — GitHub (gufo-org/gufo)](https://github.com/gufo-org/gufo) —
   referenční engine pro AMD gfx1151.
 - [oMLX — GitHub (jundot/omlx)](https://github.com/jundot/omlx) —
   referenční engine pro Apple Silicon.

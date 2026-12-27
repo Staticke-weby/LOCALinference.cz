@@ -1,6 +1,6 @@
 ---
 title: "API server for local AI: access, TLS and limits"
-description: "How to expose a local model safely as an API for a team. Reverse proxy, authentication, TLS, rate limits and health checks with Basalt, Halogen or oMLX."
+description: "How to expose a local model safely as an API for a team. Reverse proxy, authentication, TLS, rate limits and health checks with Basalt, Gufo or oMLX."
 last_verified: 2026-12-26
 ---
 
@@ -19,28 +19,28 @@ invitation to everyone on the network.
 - **Rate limits and health checks** are part of running the service, not
   a bonus.
 - **The model server is your platform's reference engine:**
-  [Basalt](/engines/basalt/), [Halogen](/engines/halogen/) or
+  [Basalt](/engines/basalt/), [Gufo](/engines/gufo/) or
   [oMLX](/engines/omlx/).
 
 ## Architecture
 
 | Layer | What it does | Example |
 |---|---|---|
-| **Model server** | inference and the OpenAI API | Basalt, Halogen or oMLX |
+| **Model server** | inference and the OpenAI API | Basalt, Gufo or oMLX |
 | **Reverse proxy** | TLS, auth, limits | Caddy, Nginx |
 | **Application** | chat, RAG, agent | an internal tool |
 | **Monitoring** | metrics and logs | Prometheus, logs |
 
 Listen for the model server on `localhost` or on the internal network,
-never on a public IP. Note the reference engine defaults: Halogen
-serves on port **8731** with an API key, oMLX on port **8000**; check
+never on a public IP. Note the reference engine defaults: Gufo
+serves on port **8080** (no authentication by default; keep it on localhost), oMLX on port **8000**; check
 the Basalt configuration for its port and bind address.
 
 ## Authentication
 
 Options:
 
-- **API key** — simple, but it has to be rotated. Halogen uses an API
+- **API key** — simple, but it has to be rotated. Gufo uses an API
   key; use one for the other engines too rather than exposing them raw.
 - **Session** — for people, not for applications.
 - **OIDC / SSO** — for a company.
@@ -62,7 +62,7 @@ shared account with rotation, not personal tokens.
 
 - **Request count** per user.
 - **Token count** per request.
-- **Concurrency** according to memory (Halogen slots / KV pool, oMLX
+- **Concurrency** according to memory (Gufo slots / KV pool, oMLX
   batch settings, Basalt server configuration).
 - **Queue** with a timeout.
 
@@ -168,14 +168,14 @@ team's public API, the previous chapter still applies
 - [Monitoring](/topics/operations/monitoring/) — metrics.
 - [Updates](/topics/operations/updates/) — versions.
 - [Operational security](/topics/operations/security/) — defence.
-- [Engines](/engines/) — Basalt, Halogen and oMLX.
+- [Engines](/engines/) — Basalt, Gufo and oMLX.
 - [Local AI for business](/topics/local-ai-for-business/) — operation.
 - [Models](/models/) — all seven models in the catalogue.
 
 ## Sources
 
 - [Basalt — repository and docs](https://github.com/jesdga95/basalt)
-- [Halogen — repository](https://github.com/peonist-ai/halogen-flash-server)
+- [Gufo — repository](https://github.com/gufo-org/gufo)
 - [oMLX — repository](https://github.com/jundot/omlx)
 - [Caddy — documentation](https://caddyserver.com/docs/)
 - [Nginx — documentation](https://nginx.org/en/docs/)

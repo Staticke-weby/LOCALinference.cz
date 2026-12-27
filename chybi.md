@@ -176,23 +176,23 @@
 
 ## Dávka 10 — Referenční enginy a multi-modelový katalog
 
-*Doplnit aktuální čísla pro Basalt 0.11, Halogen 0.24.2, oMLX 0.8.9, RTX Spark a další modely.*
+*Doplnit aktuální čísla pro Basalt 0.11, Gufo 0.45.0, oMLX 0.8.9, RTX Spark a další modely.*
 
 | ID | Co chybí | Priorita | Stav | Stránky |
 |---|---|---|---|---|
 | B10-01 | RTX Spark: Basalt 0.11 a Qwen3.8 Flash Next | P0 | otevreno | /zarizeni/rtx-spark-mini/<br>/zarizeni/rtx-spark-notebook/<br>/enginy/basalt/<br>/modely/qwen3-8-flash-next/ |
 | B10-02 | Basalt 0.11 na DGX Spark | P1 | otevreno | /zarizeni/dgx-spark/<br>/enginy/basalt/<br>/modely/qwen3-8-flash-next/<br>/modely/qwen4-35b-a3b/<br>/modely/qwen3-8-27b/ |
-| B10-03 | Halogen 0.24.2 na Strix Halo | P1 | otevreno | /zarizeni/strix-halo/<br>/enginy/halogen/<br>/modely/qwen3-8-flash-next/<br>/modely/qwen4-35b-a3b/<br>/modely/qwen3-8-27b/ |
-| B10-04 | Halogen 0.24.2 na Gorgon Halo | P1 | otevreno | /zarizeni/gorgon-halo/<br>/enginy/halogen/<br>/modely/qwen3-8-flash-next/ |
+| B10-03 | Gufo 0.45.0 na Strix Halo: nezávislé ověření | P1 | otevreno | /zarizeni/strix-halo/<br>/enginy/gufo/<br>/modely/qwen3-8-flash-next/<br>/modely/qwen4-35b-a3b/<br>/modely/qwen3-8-27b/<br>/modely/inkling-2-mini/ |
+| B10-04 | Gufo 0.45.0 na Gorgon Halo: nezávislé ověření | P1 | otevreno | /zarizeni/gorgon-halo/<br>/enginy/gufo/<br>/modely/qwen3-8-flash-next/ |
 | B10-05 | oMLX 0.8.9 na M5 Max 128 GB | P1 | hotovo | /zarizeni/mac-studio/<br>/zarizeni/macbook-pro/<br>/enginy/omlx/<br>/modely/qwen3-8-flash-next/<br>/modely/qwen4-35b-a3b/<br>/modely/qwen3-8-27b/ |
 | B10-06 | Druhá vlna modelů: zbývající modely | P2 | prubezne | /modely/index/ |
 | B10-07 | Druhá vlna modelů: chybějící měření | P2 | otevreno | /modely/gemma-4-26b-a4b/<br>/modely/mistral-5-nano/<br>/modely/muse-glimmer-1-5-30b/<br>/modely/inkling-2-mini/ |
 
 - **B10-01** — Chybí upstream komunitní běh Basaltu s Qwen3.8 Flash Next na RTX Spark mini nebo notebooku (Windows 11 Arm64, N1X). Čísla z forků se do katalogu nedávají. *Hledat:* github jesdga95/basalt docs/community/runs, RTX Spark N1X, Windows on Arm
 - **B10-02** — Qwen3.8 Flash Next má veřejný běh Basaltu 0.11.0 na DGX Sparku, ale v kvantizaci IQ2_XS (není referenční NVFP4-DQ6_K). Chybí běh 0.11.0 v referenčním balíku a běhy 0.11.0 pro Qwen4-35B-A3B a Qwen3.8-27B. *Hledat:* basalt community runs GB10 0.11.0
-- **B10-03** — Chybí čísla přímo image Halogenu 0.24.2 na Strix Halo; v datech jsou hodnoty z 0.20.7–0.22.0 a nezávislý test Pondhouse z 0.23.4 (22. 12. 2026). *Hledat:* halogen-flash-server 0.24.2 performance, benchmark
-- **B10-04** — Chybí nezávislé nebo výrobcem potvrzené měření Halogenu 0.24.2 na Gorgon Halo 192 GB; k dispozici je jen Petronella s 0.20.7. *Hledat:* Gorgon Halo 495 halogen 0.24, Minisforum MS-S1 MAX
-- **B10-06** — Přidány jsou Gemma 4 26B A4B, Mistral 5 Nano, Muse Glimmer 1.5 30B a Inkling 2 Mini. Kandidati na dalsi modely jsou v data/objevy.yaml (O-008 Hy4-flash, O-009 Hy4.1-flash, O-010 ERNIE-5.5-Flash, O-011 GLM-5.3-Flash, O-012 DeepSeek-V4.1-Flash, O-013 MiniMax M3) a varianty (Gemma 4 31B/12B, Mistral 5 NemoChonk Flash). U kazdeho se sleduje podpora v Basaltu/Halogenu/oMLX a rychlosti na 64/128GB zarizenich. *Hledat:* Basalt docs/models, oMLX releases, Halogen README
+- **B10-03** — V datech jsou výrobcem publikované benchmarky Gufa 0.45.0 (commity f1e62536, 33cb475f, b6f963cf, 24. 12. 2026) na Strix Halo 128 GB; chybí nezávislý test třetí strany na aktuální verzi. K dispozici je jen starší lab LLMKube (Gufo 0.5.0, 2. 10. 2026) na 262K kontextu. *Hledat:* nezávislé benchmarky Gufo 0.45, LLMKube labs, Reddit r/LocalLLaMA, komunitní měření Strix Halo
+- **B10-04** — Gufo 0.45.0 má výrobcem publikované benchmarky na Gorgon Halo 192 GB (AR tabulky 18.–19. 12. 2026 pro Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini), chybí nezávislé ověření třetí stranou. *Hledat:* nezávislé měření Gufo 0.45 na Gorgon Halo 192 GB, Reddit, komunitní benchmarky
+- **B10-06** — Přidány jsou Gemma 4 26B A4B, Mistral 5 Nano, Muse Glimmer 1.5 30B a Inkling 2 Mini. Kandidati na dalsi modely jsou v data/objevy.yaml (O-008 Hy4-flash, O-009 Hy4.1-flash, O-010 ERNIE-5.5-Flash, O-011 GLM-5.3-Flash, O-012 DeepSeek-V4.1-Flash, O-013 MiniMax M3) a varianty (Gemma 4 31B/12B, Mistral 5 NemoChonk Flash). U kazdeho se sleduje podpora v Basaltu/Gufu/oMLX a rychlosti na 64/128GB zarizenich. *Hledat:* Basalt docs/models, oMLX releases, Gufo docs/models a releases
 - **B10-07** — Chybí Basalt GB10 komunitní běh pro Gemma 4 26B A4B na DGX Sparku a novější měření Gemma 4 na oMLX 0.8.9 (na 128 GB je jen starší 12-08 session). Mistral 5 Nano už má RTX Spark notebook běh Basaltu 0.9.0; Muse Glimmer a Inkling 2 Mini mají nové oMLX 0.8.9 session. Chybí 0.11 běhy na RTX Sparku pro ostatní nové modely. *Hledat:* basalt docs/community/runs, omlx.ai/benchmarks/performance, jacar.es
 
 ## Dávka 11 — 64 GB tier
@@ -201,10 +201,10 @@
 
 | ID | Co chybí | Priorita | Stav | Stránky |
 |---|---|---|---|---|
-| B11-01 | 64 GB tier: Basalt na RTX Sparku 64 GB a Halogen na Strix Halu 64 GB | P1 | otevreno | /zarizeni/64gb/<br>/zarizeni/rtx-spark-mini/<br>/zarizeni/rtx-spark-notebook/<br>/zarizeni/strix-halo/<br>/modely/qwen4-35b-a3b/<br>/modely/qwen3-8-27b/<br>/modely/gemma-4-26b-a4b/<br>/modely/muse-glimmer-1-5-30b/<br>/modely/inkling-2-mini/ |
-| B11-02 | 64 GB tier: MacBook Pro 64 GB a Gemma 4 na oMLX 0.8.9 | P2 | otevreno | /zarizeni/64gb/<br>/modely/gemma-4-26b-a4b/<br>/modely/qwen4-35b-a3b/<br>/modely/qwen3-8-27b/<br>/modely/muse-glimmer-1-5-30b/<br>/modely/inkling-2-mini/ |
+| B11-01 | 64 GB tier: Basalt na RTX Sparku 64 GB a Gufo na Strix Halu 64 GB | P1 | otevreno | /zarizeni/64gb/<br>/zarizeni/rtx-spark-mini/<br>/zarizeni/rtx-spark-notebook/<br>/zarizeni/strix-halo/<br>/zarizeni/rtx-spark-mini-64/<br>/zarizeni/rtx-spark-notebook-64/<br>/zarizeni/strix-halo-64/<br>/modely/qwen4-35b-a3b/<br>/modely/qwen3-8-27b/<br>/modely/gemma-4-26b-a4b/<br>/modely/muse-glimmer-1-5-30b/<br>/modely/inkling-2-mini/ |
+| B11-02 | 64 GB tier: MacBook Pro 64 GB a Gemma 4 na oMLX 0.8.9 | P2 | otevreno | /zarizeni/64gb/<br>/zarizeni/macbook-pro-64/<br>/zarizeni/mac-studio-64/<br>/modely/gemma-4-26b-a4b/<br>/modely/qwen4-35b-a3b/<br>/modely/qwen3-8-27b/<br>/modely/muse-glimmer-1-5-30b/<br>/modely/inkling-2-mini/ |
 
-- **B11-01** — Chybi verejna mereni na 64GB konfiguraci: Basalt (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B, Inkling 2 Mini) na RTX Spark mini/notebooku 64 GB a Halogen (Qwen4-35B-A3B ht4, Qwen3.8-27B ht4) na Strix Halu 64 GB; overit i UMA carve-out a nizsi KV pool. oMLX 64 GB mereni existuji. *Hledat:* basalt community runs 64GB RTX Spark; halogen-flash-server performance 64GB Strix Halo; omlx benchmarks 64GB
+- **B11-01** — Chybi verejna mereni na 64GB konfiguraci: Basalt (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B, Inkling 2 Mini) na RTX Spark mini/notebooku 64 GB a Gufo (Qwen4-35B-A3B, Qwen3.8-27B, Inkling 2 Mini) na Strix Halu 64 GB; overit i UMA/GTT nastaveni a nizsi KV pool. oMLX 64 GB mereni existuji. *Hledat:* basalt community runs 64GB RTX Spark; gufo benchmarky 64GB Strix Halo; omlx benchmarks 64GB
 - **B11-02** — Chybi vlastni mereni MacBook Pro 16 M5 Max 64 GB (jen orientacne z Mac Studia 64 GB, stejny cip) a oMLX 0.8.9 mereni Gemma 4 26B A4B na 128 GB/64 GB (64 GB session je zatim jen 0.8.6rc2). *Hledat:* omlx.ai/benchmarks/performance 0.8.9 Gemma 4 26B A4B 128 GB 64 GB; MacBook Pro M5 Max 64 GB benchmark
 
 ## Markery [DOPLNIT] podle stránek

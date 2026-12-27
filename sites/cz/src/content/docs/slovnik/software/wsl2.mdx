@@ -1,6 +1,6 @@
 ---
 title: "WSL2: co to je a kdy ho na Windows potřebujete"
-description: "WSL2 pouští Linux uvnitř Windows. Vysvětlíme, kdy se hodí pro lokální AI, co umí s GPU a proč na něm neběží referenční Halogen ani Basalt pro Windows."
+description: "WSL2 pouští Linux uvnitř Windows. Vysvětlíme, kdy se hodí pro lokální AI, co umí s GPU a proč na něm neběží referenční Gufo ani Basalt pro Windows."
 last_verified: 2026-12-26
 sidebar:
   label: WSL2
@@ -20,8 +20,8 @@ terminál a máte Ubuntu.
 
 **Pro referenční enginy katalogu to ale není cesta:**
 
-- **Halogen** (AMD gfx1151) je **jen nativní Linux**, ne WSL2 a ne
-  Windows.
+- **Gufo** (AMD gfx1151) má **nativní Windows x86-64 build (vývojový cíl)**;
+plně testovaná referenční cesta je Linux. WSL2 není referenční cesta.
 - **Basalt** má pro NVIDIA nativní build pro Windows Arm64 (RTX Spark)
   a Linux Arm64 (DGX Spark); WSL2 není potřeba.
 - **oMLX** je macOS 15+.
@@ -30,8 +30,9 @@ terminál a máte Ubuntu.
 
 WSL2 umí předat GPU do Linuxu, takže CUDA i ROCm v něm fungují. Není
 to ale bez režie: část výkonu spolkne virtualizace a správa paměti.
-U Halogenu navíc chybí podpora gfx1151/UMA carve-out, kterou vyžaduje
-referenční cesta.
+U Gufa je plně testovaná Linuxová cesta přes ROCm/GTT (kernel 6.18.4+,
+UMA carve-out na minimum, memlock unlimited); WSL2 k tomu není potřeba
+a není referenční cesta.
 
 ## Kde je limit
 
@@ -39,13 +40,13 @@ referenční cesta.
 - **Paměť** — WSL2 si bere část RAM; u 64 či 128GB stroje to řešte vědomě.
 - **Ovladače** — aktualizace ve Windows může rozbít běžící prostředí.
 - **Soubory** — práce napříč Windows a Linux filesystémem je pomalá.
-- **Referenční Halogen neběží** — potřebujete nativní Linux.
+- **Referenční Gufo na Windows** — nativní build existuje jako vývojový cíl; plně testovaný je Linux.
 
 ## Praktické pravidlo
 
 - **Chcete Basalt na Windows (RTX Spark)** → nativní Windows Arm64,
   CUDA 13.4+ / R616.
-- **Chcete Halogen (Strix/Gorgon Halo)** → nativní Linux, ne WSL2.
+- **Chcete Gufo (Strix/Gorgon Halo)** → nativní Linux (plně testováno), nebo nativní Windows ZIP jako vývojový cíl; ne WSL2.
 - **Chcete oMLX** → macOS 15+.
 - **Jen vývoj a Linuxové nástroje** → WSL2 je v pohodě.
 
@@ -53,7 +54,7 @@ referenční cesta.
 
 - [Lokální AI na Windows 11](/temata/lokalni-ai-na-windows-11/) — co funguje nativně.
 - [Basalt](/enginy/basalt/) — referenční engine pro NVIDIA.
-- [Halogen](/enginy/halogen/) — referenční engine pro AMD gfx1151, jen Linux.
+- [Gufo](/enginy/gufo/) — referenční engine pro AMD gfx1151, Linux + nativní Windows (vývojový cíl).
 - [Návod pro RTX Spark](/navody/rtx-spark/) — první spuštění na Windows.
 - [Slovník](/slovnik/) — všechny pojmy na jednom místě.
 
@@ -61,4 +62,4 @@ referenční cesta.
 
 - [Microsoft — WSL dokumentace](https://learn.microsoft.com/en-us/windows/wsl/)
 - [NVIDIA — CUDA on WSL](https://docs.nvidia.com/cuda/wsl-user-guide/index.html)
-- [Halogen — GitHub (peonist-ai/halogen-flash-server)](https://github.com/peonist-ai/halogen-flash-server)
+- [Gufo — GitHub (gufo-org/gufo)](https://github.com/gufo-org/gufo)

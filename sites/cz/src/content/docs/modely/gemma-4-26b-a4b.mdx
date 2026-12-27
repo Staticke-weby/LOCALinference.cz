@@ -71,7 +71,7 @@ a forky) nejsou referenční cesta ani zdroj čísel v katalogu.
 | Platforma | Referenční engine | Referenční balík |
 |---|---|---|
 | NVIDIA (DGX Spark, RTX Spark) | [Basalt](/enginy/basalt/) | `Gemma-4-26B-A4B-it-NVFP4-F8` |
-| AMD gfx1151 (Strix Halo, Gorgon Halo) | [Halogen](/enginy/halogen/) | nepodporuje |
+| AMD gfx1151 (Strix Halo, Gorgon Halo) | [Gufo](/enginy/gufo/) | nepodporuje |
 | Apple Silicon (Mac Studio, MacBook Pro) | [oMLX](/enginy/omlx/) | `gemma-4-26B-A4B-it-oQ4e-mtp` |
 
 ### Matice podpory
@@ -79,7 +79,7 @@ a forky) nejsou referenční cesta ani zdroj čísel v katalogu.
 | Engine | Platforma | Podpora | Balík | Minimální verze / ověřeno |
 |---|---|---|---|---|
 | [Basalt](/enginy/basalt/) | NVIDIA | ano | `Gemma-4-26B-A4B-it-NVFP4-F8` | od 0.6.0 |
-| [Halogen](/enginy/halogen/) | AMD gfx1151, nativní Linux | ne | — | nepodporuje |
+| [Gufo](/enginy/gufo/) | AMD gfx1151, Linux + nativní Windows (vývojový cíl) | ne | — | nepodporuje |
 | [oMLX](/enginy/omlx/) | Apple Silicon, macOS 15+ | ano | `gemma-4-26B-A4B-it-oQ4e-mtp` | od 0.7.0 |
 
 ## Kolik paměti potřebuje Gemma 4 26B A4B
@@ -99,8 +99,14 @@ s vision) a oMLX (`gemma-4-26B-A4B-it-oQ4e-mtp`). Veřejné měření na
 64 GB je zatím jen komunitní oMLX session na M5 Max 40c / 64 GB
 (starší 0.8.6rc2; aktuální 0.8.9 zatím bez veřejného měření): **4K 133,4
 tok/s**, peak paměti 17,6 GB. Měření Basaltu na
-RTX Sparku 64 GB chybí; Halogen model nepodporuje. Přehled 64GB
-zařízení a cen je na [64 GB zařízeních](/zarizeni/64gb/).
+RTX Sparku 64 GB chybí; Gufo model nepodporuje. Přehled 64GB
+zařízení a cen je na [64 GB zařízeních](/zarizeni/64gb/). Na 64 GB ji
+podporují [Mac Studio 64 GB](/zarizeni/mac-studio-64/),
+[MacBook Pro 16" M5 Max 64 GB](/zarizeni/macbook-pro-64/),
+[RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/) a
+[RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/);
+[GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/) s Gufem
+model nepodporuje.
 
 ## Jak rychle běží Gemma 4 26B A4B
 
@@ -138,7 +144,7 @@ zařízení a cen je na [64 GB zařízeních](/zarizeni/64gb/).
 - **Ochrana licence:** ano, Apache-2.0 bez dalších podmínek.
 - **Komerční nasazení na NVIDIA:** ano, Basalt balík je dokumentovaný,
   ale chybí veřejná čísla pro DGX Spark.
-- **AMD gfx1151 (Strix Halo):** ne, Halogen model nepodporuje.
+- **AMD gfx1151 (Strix Halo):** ne, Gufo model nepodporuje.
 - **Maximální kvalita a 1M kontext:** ne, tam patří Qwen3.8 Flash Next
   (legacy) nebo Qwen4-35B-A3B.
 
@@ -150,6 +156,7 @@ zařízení a cen je na [64 GB zařízeních](/zarizeni/64gb/).
 - [DGX Spark](/zarizeni/dgx-spark/) a [Mac Studio](/zarizeni/mac-studio/) —
   zařízení pro tento model.
 - [64 GB zařízení](/zarizeni/64gb/) — které stroje mají 64 GB a co na nich běží.
+- [Mac Studio 64 GB](/zarizeni/mac-studio-64/), [MacBook Pro 16" M5 Max 64 GB](/zarizeni/macbook-pro-64/), [RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/) a [RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/) — 64GB stroje s Basaltem nebo oMLX; [GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/) s Gufem model nepodporuje.
 - [Metodika](/o-webu/metodika/) — proč neodhadujeme.
 
 ## Zdroje

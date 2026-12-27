@@ -1,6 +1,6 @@
 ---
 title: "Kalkulačka: jak dlouho počkáte na odpověď"
-description: "Kolik sekund trvá přečtení dokumentu a generování odpovědi na Strix Halo 128 GB. Tabulka scénářů vychází z měření Halogenu, ne z odhadu."
+description: "Kolik sekund trvá přečtení dokumentu a generování odpovědi na Strix Halo 128 GB. Tabulka scénářů vychází z měření Gufa, ne z odhadu."
 last_verified: 2026-12-26
 sidebar:
   label: Kalkulačka
@@ -10,39 +10,39 @@ sidebar:
 Kolik budete čekat, závisí na dvou věcech: jak dlouhé je zadání
 ([prefill](/slovnik/vykon/prefill/)) a jak dlouhá je odpověď
 ([decode](/slovnik/vykon/decode/)). Následující tabulka je **výpočet**
-z výrobcem publikovaných měření Halogenu na Strix Halo 128 GB (0.20.7),
-ne naše měření.
+z výrobcem publikovaných měření Gufa 0.45.0 na Strix Halo 128 GB
+(benchmark 24. 12. 2026, UD-Q4_K_XL + DFlash2), ne naše měření.
 
 ## Jak číst tabulku
 
 - **TTFT** je čekání na první token.
 - **Celkem** je TTFT plus generování odpovědi o 300 tokenech.
-- Počítáno s prefill 1 983 / 1 876 / 1 796 tok/s na 8k / 32k / 131k
-  (cold, `sweep`) a decode 70 tok/s pro prózu (100 kód) na výchozím
-  `v2` checkpointu. Pro dlouhý kontext 131k je doporučený provozní bod
+- Počítáno s prefill 1 683 / 1 740 / 1 742 tok/s (AR) na 8k / 32k / 131k
+  (benchmark 0.45.0, cold) a decode 51,4 tok/s na mixu úloh (DFlash2,
+  @4K; 58,8 @252K). Pro dlouhý kontext 131k je doporučený provozní bod
   128k, ne maximum 262k.
 
 ## Scénáře
 
 | Zadání | Odpověď | TTFT | Celkem |
 |---|---|---|---|
-| 1 000 tokenů (e-mail) | 300 tokenů | ~0,5 s | ~5 s |
-| 8 000 tokenů (článek) | 300 tokenů | ~4 s | ~8 s |
-| 32 000 tokenů (smlouva) | 300 tokenů | ~17 s | ~21 s |
-| 128 000 tokenů (kniha) | 300 tokenů | ~71 s | ~75 s |
+| 1 000 tokenů (e-mail) | 300 tokenů | ~0,6 s | ~6 s |
+| 8 000 tokenů (článek) | 300 tokenů | ~4,8 s | ~11 s |
+| 32 000 tokenů (smlouva) | 300 tokenů | ~18,4 s | ~24 s |
+| 128 000 tokenů (kniha) | 300 tokenů | ~73,5 s | ~79 s |
 
 Čísla jsou orientační **výpočet** pro dospělou prózu na referenční
-sestavě platformy. Skutečnost ovlivní balík, [MTP](/slovnik/software/mtp/),
+sestavě platformy. Skutečnost ovlivní balík, [DFlash2/MTP](/slovnik/software/mtp/),
 teplota a to, jestli model zrovna něco nepočítá pro někoho jiného.
 
 ## Co z tabulky plyne
 
 - **Do 8k kontextu** je práce plynulá.
 - **32k** už znamená desítky sekund čekání — načíst jednou, ne opakovaně.
-- **128k** je dávková úloha, ne interaktivní chat.
+- **128k** je dávková úloha (~75 s do prvního tokenu), ne interaktivní chat.
 - **Delší odpověď** prodlužuje hlavně decode, ne TTFT.
 
-Čísla platí pro Halogen na Strix Halo; pro jiná zařízení a enginy
+Čísla platí pro Gufo na Strix Halo; pro jiná zařízení a enginy
 (Basalt na DGX Spark, oMLX na Macu) se dívejte na jejich stránky a
 [měření](/zdroje/mereni/). Čísla různých enginů se nemíchají.
 
@@ -51,11 +51,11 @@ teplota a to, jestli model zrovna něco nepočítá pro někoho jiného.
 - [Co je TTFT](/slovnik/vykon/ttft/) — co čekání znamená.
 - [Co je prefill](/slovnik/vykon/prefill/) — proč roste s délkou.
 - [Co je kontext](/slovnik/pamet/kontext/) — maximum není cíl.
-- [Halogen](/enginy/halogen/) — referenční engine a jeho měření.
+- [Gufo](/enginy/gufo/) — referenční engine a jeho měření.
 - [Všechna měření](/zdroje/mereni/) — zdroj čísel.
 
 ## Zdroje
 
-- [Halogen — výkonové parametry](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
+- [Gufo — výkonové parametry](https://gufo.blog/benchmarks)
 - [Strix Halo — zařízení](/zarizeni/strix-halo/)
 - [Roofline](/rychlost/roofline/) — výpočet stropu.

@@ -1,6 +1,6 @@
 ---
 title: "When local AI does not work: symptoms and fixes"
-description: "Will not start, runs slowly or answers badly? Tables of symptoms, causes and checks for Basalt, Halogen and oMLX on Windows, DGX OS, Linux and macOS."
+description: "Will not start, runs slowly or answers badly? Tables of symptoms, causes and checks for Basalt, Gufo and oMLX on Windows, DGX OS, Linux and macOS."
 last_verified: 2026-12-26
 ---
 
@@ -20,7 +20,7 @@ them it is. The tables below go from the most common to the rarest.
 - **Poor quality** is usually quantization, sampling temperature or a
   wrong chat template, not a "stupid model".
 - **Reference engines:** [Basalt](/engines/basalt/) on NVIDIA,
-  [Halogen](/engines/halogen/) on AMD gfx1151 (native Linux only) and
+  [Gufo](/engines/gufo/) on AMD gfx1151 (Linux; native Windows is a development target) and
   [oMLX](/engines/omlx/) on Apple Silicon.
 
 ## Decision tree
@@ -76,7 +76,7 @@ kernel without gfx1151 SVM support.
 | Symptom | Cause | What to do |
 |---|---|---|
 | `out of memory` while loading | model plus KV cache did not fit | shorten the context, lower the quantization, smaller batch |
-| `unknown model architecture` | an old engine or wrong pack | update [Basalt](/engines/basalt/), [Halogen](/engines/halogen/) or [oMLX](/engines/omlx/) to the supported version; use the reference pack |
+| `unknown model architecture` | an old engine or wrong pack | update [Basalt](/engines/basalt/), [Gufo](/engines/gufo/) or [oMLX](/engines/omlx/) to the supported version; use the reference pack |
 | `no kernel image is available` | driver/CUDA mismatch | update the driver to the version the engine requires |
 | `permission denied` on the model files | wrong permissions | fix the owner and the permissions |
 | start-up takes many minutes | loading from a slow disk | keep the model on NVMe, not on a network drive |
@@ -96,7 +96,7 @@ recipes.
 | the first answer takes long, then it is fast | prefill of a long prompt | shorten the context, enable prefix caching where the engine supports it and [flash attention](/dictionary/software/flash-attention/) |
 | slower with every user | queue and KV cache | lower concurrency, watch [monitoring](/topics/operations/monitoring/) |
 | much slower than the tables | a different quantization, pack or context | compare the configuration, not just the model |
-| all tokens slow on Strix Halo | wrong memory carve-out | BIOS dedicated memory to minimum, check Halogen troubleshooting |
+| all tokens slow on Strix Halo | wrong memory carve-out | BIOS dedicated memory to minimum, check Gufo troubleshooting |
 
 Before you start fixing anything, work out the
 [roofline](/speed/roofline/): when a measured number exceeds the
@@ -120,7 +120,7 @@ it, something other than memory is holding it back.
 | Windows x64 | CPU fallback, driver | `nvidia-smi`, the ComfyUI log |
 | Windows on Arm | a missing ARM64 wheel | build from source, or skip the node; Basalt has a Windows Arm64 build |
 | DGX OS | CUDA version mismatch | Basalt docs and `basalt doctor` |
-| Strix Halo / Gorgon Halo | ROCm, kernel SVM and `gfx1151`; Windows is not supported by Halogen | `rocminfo`, Halogen troubleshooting |
+| Strix Halo / Gorgon Halo | ROCm, kernel SVM and `gfx1151`; native Windows build is a development target | `rocminfo`, Gufo troubleshooting |
 | macOS | MPS versus CPU | oMLX log, `system_profiler` |
 | RTX Spark | no upstream Basalt numbers yet | [What we do not know](/sources/what-we-dont-know/) |
 
@@ -132,7 +132,7 @@ packages that NVIDIA names.
 On Strix Halo the most common cause is the combination of driver,
 kernel and ROCm version. When `rocminfo` sees the card but the engine
 does not, the problem is in the runtime, not in the hardware. Remember
-that Halogen is native Linux only; WSL2 and Windows are not supported.
+that Gufo uses Linux (native Windows is a development target) and WSL2 is not the reference path.
 
 ## What to send to support
 
@@ -165,7 +165,7 @@ guess.
 ## Sources
 
 - [Basalt — repository and docs](https://github.com/jesdga95/basalt)
-- [Halogen — troubleshooting](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/troubleshooting.md)
+- [Gufo — troubleshooting](https://gufo.blog/docs)
 - [oMLX — repository](https://github.com/jundot/omlx)
 - [ComfyUI — documentation](https://docs.comfy.org/)
 - [NVIDIA — DGX Spark documentation](https://docs.nvidia.com/dgx/dgx-spark/)

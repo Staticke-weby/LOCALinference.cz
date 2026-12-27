@@ -13,10 +13,10 @@ lidí nebo programů najednou.
 
 > **Není referenční engine webu.** Od 26. 12. 2026 má každá platforma
 > jeden referenční engine: [Basalt](/enginy/basalt/) pro NVIDIA,
-> [Halogen](/enginy/halogen/) pro AMD gfx1151 a [oMLX](/enginy/omlx/)
+> [Gufo](/enginy/gufo/) pro AMD gfx1151 a [oMLX](/enginy/omlx/)
 > pro Apple Silicon. vLLM je jiná cesta — používá se historicky
 > v komunitních receptech a jako výklad pojmů; jeho čísla se do katalogu
-> nepřenášejí. Na DGX Spark je referenční Basalt, na Strix Halo Halogen,
+> nepřenášejí. Na DGX Spark je referenční Basalt, na Strix Halo Gufo,
 > na Macu oMLX.
 
 ## Rychlá odpověď
@@ -67,7 +67,7 @@ větší. Stejná fyzika paměti platí pro všechny enginy:
 Dřívější měření z vLLM (DGX Spark, RTX Spark přes komunitní port,
 Strix Halo s ROCm) byla z dat odstraněna. Nahradila je měření
 referenčních enginů s verzí, balíkem a fixturou:
-[Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/) a
+[Basalt](/enginy/basalt/), [Gufo](/enginy/gufo/) a
 [oMLX](/enginy/omlx/).
 
 ## Kdy se vyplatí vědět o něm
@@ -83,7 +83,7 @@ referenčních enginů s verzí, balíkem a fixturou:
 
 - Jste **jeden uživatel** a chcete jen chat.
 - **Na platformě katalogu** už existuje referenční engine (Basalt,
-  Halogen, oMLX), který má vlastní balík, verzi a měření.
+  Gufo, oMLX), který má vlastní balík, verzi a měření.
 
 ## Provozní minimum
 
@@ -95,7 +95,7 @@ enginy — viz [API server](/temata/provoz/api-server/).
 ## Kudy dál
 
 - [Basalt](/enginy/basalt/) — referenční engine pro NVIDIA.
-- [Halogen](/enginy/halogen/) — referenční engine pro AMD gfx1151.
+- [Gufo](/enginy/gufo/) — referenční engine pro AMD gfx1151.
 - [oMLX](/enginy/omlx/) — referenční engine pro Apple Silicon.
 - [Co je llama.cpp](/slovnik/software/llamacpp/) — jiný starší engine, také
   není referenční.
@@ -107,5 +107,5 @@ enginy — viz [API server](/temata/provoz/api-server/).
 - [vLLM — dokumentace](https://docs.vllm.ai/)
 - [vLLM — PagedAttention paper](https://arxiv.org/abs/2309.06180)
 - [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt)
-- [Halogen — GitHub (peonist-ai/halogen-flash-server)](https://github.com/peonist-ai/halogen-flash-server)
+- [Gufo — GitHub (gufo-org/gufo)](https://github.com/gufo-org/gufo)
 - [oMLX — GitHub (jundot/omlx)](https://github.com/jundot/omlx)

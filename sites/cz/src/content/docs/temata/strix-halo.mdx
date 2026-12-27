@@ -1,7 +1,7 @@
 ---
 title: "Strix Halo: cena, výkon a kdy se vyplatí"
-description: "Strix Halo 128 GB: česká cena 119 990 Kč, Halogen 0.24.2 na nativním Linuxu, podpora modelů, slabší prefill a kde je limit při dlouhém kontextu. Katalog má sedm modelů."
-last_verified: 2026-12-26
+description: "Strix Halo 128 GB: česká cena 119 990 Kč, otevřený Gufo 0.45.0 (MIT) na Linuxu a nativně na Windows (vývojový cíl), podpora čtyř modelů, slabší prefill a kde je limit při dlouhém kontextu. Katalog má sedm modelů."
+last_verified: 2026-12-27
 sidebar:
   label: Strix Halo cena
   order: 4
@@ -12,19 +12,19 @@ import AlzaCena from '../../../components/AlzaCena.astro';
 Strix Halo je nejlevnější cesta k 128 GB unified paměti. Acemagic A10A
 a Acer Veriton RA110 stojí **119 990 Kč vč. DPH** (128 GB / 2 TB).
 V USA cena začíná na 3 449 USD bez DPH a dopravy. Za ušetřené peníze
-platíte užší softwarovou cestu: referenční engine
-[Halogen](/enginy/halogen/) běží **jen na nativním Linuxu**, ne na
-Windows ani ve WSL2.
+platíte slabší prefill a mladší ekosystém: referenční engine
+[Gufo](/enginy/gufo/) (MIT) je plně testovaný na Linuxu a má nativní
+Windows build jako vývojový cíl (žádné WSL2 není potřeba).
 
 ## Rychlá odpověď
 
 - **Pro koho:** firma nebo živnostník, který chce 128 GB za nejnižší
-  cenu a umí provozovat nativní Linux s Halogenem.
-- **Referenční engine:** [Halogen](/enginy/halogen/) v0.24.2 (gfx1151,
-  proprietární EULA, zdarma k použití).
+  cenu a umí provozovat Linux (nebo s výhradou nativní Windows) s Gufem.
+- **Referenční engine:** [Gufo](/enginy/gufo/) v0.45.0 (gfx1151,
+  licence MIT, Linux + nativní Windows jako vývojový cíl).
 - **Za co platíte:** x86 a 128 GB paměti za nejnižší cenu.
-- **Kdy ne:** potřebujete Windows, CUDA, nejrychlejší prefill nebo
-  tým 20 lidí.
+- **Kdy ne:** potřebujete CUDA, nejrychlejší prefill, ověřený Windows
+  stack nebo tým 20 lidí.
 
 ## Co za to dostanete
 
@@ -33,21 +33,20 @@ Windows ani ve WSL2.
 | Paměť | 128 GB unified |
 | Propustnost | 256 GB/s |
 | CPU/GPU | Ryzen AI Max+ 395, Radeon 8060S |
-| OS | nativní Linux (referenční cesta); Windows jen mimo referenční cestu |
-| Referenční engine | Halogen 0.24.2 (v2 checkpoint, jen Linux) |
+| OS | Linux (plně testovaná referenční cesta); nativní Windows x86-64 jako vývojový cíl |
+| Referenční engine | Gufo 0.45.0 (GGUF UD-Q4_K_XL + DFlash2; Linux / nativní Windows) |
 | Příkon | výrobci neuvádějí jednotně |
 
 Na 128 GB poběží [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/)
-s Halogenem ve výchozím `v2` checkpointu (`.hgn` + ngram tabulka +
-drafter r2, průměrně 4,16 bpw). `ht43` je jen opt-in paměťová varianta
-(~8 GiB méně, prefill o 6–10 % pomalejší), ne referenční. Halogen
-podporuje i [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) (`ht4`/`ht5`) a
-[Qwen3.8-27B](/modely/qwen3-8-27b/) (`ht4`); ostatní modely katalogu
-(Gemma 4 26B A4B, Mistral 5 Nano, Muse Glimmer 1.5 30B, Inkling 2 Mini)
-Halogen nepodporuje. Pět menších modelů katalogu se vejde i na 64 GB
-varianta GMKtec EVO-X2 ([64 GB zařízení](/zarizeni/64gb/#strix-halo-64));
-Qwen3.8 Flash Next a Mistral 5 Nano potřebují 128 GB. Přehled všech sedmi
-modelů je v [katalogu modelů](/modely/).
+s Gufem v referenčním balíku **UD-Q4_K_XL + DFlash2** (4 shardy, ~111 GB,
+peak 86–91 GiB při 128K kontextu; MTP volitelný). Gufo podporuje i
+[Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) (Q4 ~37 GB), [Qwen3.8-27B](/modely/qwen3-8-27b/)
+(Q4 16,45 GiB) a [Inkling 2 Mini](/modely/inkling-2-mini/) (peak 32–34 GiB).
+Gemma 4 26B A4B, Mistral 5 Nano a Muse Glimmer 1.5 30B Gufo nepodporuje.
+Na 64 GB variantu [GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/)
+se vejdou Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini; Qwen3.8 Flash Next
+a Mistral 5 Nano potřebují 128 GB. Přehled všech sedmi modelů je v
+[katalogu modelů](/modely/).
 
 ## Cena a varianty
 
@@ -64,41 +63,49 @@ zárukou a dostupností. Podrobnosti jsou v
 
 ## Jak rychle běží modely na Strix Halo (stav měření)
 
-**Aktuální Halogen 0.24.2 zatím nemá veřejné měření na Strix Halo ani
-Gorgon Halo.** Níže jsou **historická čísla starších verzí** (výchozí
-konfigurace, v2 checkpoint, prompt cache on, greedy, thinking off,
-~85 W sustained); nepoužívejte je jako aktuální doporučení:
+**Gufo 0.45.0 má veřejné benchmarky na Strix Halo 128 GB (24. 12. 2026,
+commity f1e62536, 33cb475f, b6f963cf; UD-Q4_K_XL + DFlash2, prompt 2 048
+tokenů, teplota 0, thinking off):**
 
-- **verze 0.20.7 (výrobce):** decode kód 100 / próza 70 tok/s; prefill
-  1 983 / 1 876 / 1 796 tok/s na 8k / 32k / 131k; 0.22.0 potvrdilo stejnou
-  kvalitu i rychlost; 4 souběžné streamy kódu ~113 tok/s celkem (0.20.6),
-- **verze 0.23.4 (Pondhouse Data, Strix Halo 128 GB):** kód 125,5 tok/s
-  při editaci, německá próza 66,3, 4 uživatelé 107,1 tok/s celkem
-  (29,1 na stream), prefill 131k 1 658 tok/s,
-- **verze 0.20.7 (Petronella, Gorgon Halo 192 GB):** 89,9 kód / 69,4 próza
-  tok/s, 4 streamy 115 / 16 streamů 163 tok/s celkem.
+- **Qwen3.8 Flash Next (legacy):** decode **51,4 tok/s** na mixu @4K
+  (AR bez drafteru 34,4), 58,8 tok/s @252K; prefill AR 1 683 tok/s @8K
+  a 1 742 tok/s @131K; 8 uživatelů 181,5 tok/s celkem.
+- **Qwen4-35B-A3B:** 96,6 tok/s @4K (AR 63,1), prefill 3 537 tok/s @8K,
+  8 uživatelů 363,5 tok/s celkem.
+- **Inkling 2 Mini:** 69,1 tok/s @4K (AR 48,2), prefill 2 550 tok/s @8K,
+  8 uživatelů 198,4 tok/s celkem.
+- **Qwen3.8-27B:** 25,6 tok/s @4K (AR 12,1), prefill 605 tok/s @8K,
+  8 uživatelů 74,3 tok/s celkem.
 
-Konfigurace a raw hodnoty jsou v [archivu měření](/zdroje/mereni/) a na
-stránce [Strix Halo](/zarizeni/strix-halo/). Na 0.24.2 je třeba měření
-potvrdit. Kontext je nativně 262 144 tokenů, 1M jen opt-in (YaRN).
+**Nezávislé ověření 0.45.0 zatím není.** Starší lab LLMKube (2. 10. 2026)
+testoval Gufo 0.5.0 na Strix Halu 128 GB a 262K kontextu: agentní decode
+33,5 tok/s, dva souběžné streamy 54,6 tok/s celkem, cold prefill 1 184 tok/s.
+Je to jiná (starší) verze a nesčítá se s benchmarkem 0.45.0. Je to součást
+[registru mezer](/zdroje/co-nevime/).
 
-**Windows:** referenční cesta tam není. Komunitní llama.cpp/ROCm nebo
-Lemonade jsou výrazně pomalejší než Halogen na Linuxu a vyžadují patche.
-Nejsou to referenční enginy a jejich čísla se do katalogu nepřenášejí.
-Kdo Windows potřebuje, ať zváží jiný stroj.
+Konfigurace a raw hodnoty jsou v [měřeních](/zdroje/mereni/) a na stránce
+[Strix Halo](/zarizeni/strix-halo/). Kontext je nativně 262 144 tokenů,
+1M jen opt-in (YaRN) u Flash Next.
 
-## Software: Halogen na nativním Linuxu
+**Windows:** Gufo má nativní Windows x86-64 build (release ZIP,
+Variable Graphics Memory na maximum), ale autoři ho označují za
+**development target** a nejsou na něm měření katalogu. Plně testovaná
+referenční cesta je Linux; kdo chce ověřený Windows stack, ať zváží
+RTX Spark (Basalt) nebo jiný stroj.
+
+## Software: Gufo na Linuxu (a Windows jako vývojový cíl)
 
 Strix Halo nemá CUDA. Referenční cesta je:
 
-- **[Halogen](/enginy/halogen/)** v0.24.2 — gfx1151, nativní Linux,
-  jádro s AMD SVM opravami, BIOS UMA carve-out na minimu, API na
-  `:8731`, vlastní `.hgn` jádra.
-- **ROCm** jako základ ovladačů.
+- **[Gufo](/enginy/gufo/)** v0.45.0 — gfx1151, Linux (kernel 6.18.4+,
+  firmware 20260110+, BIOS UMA carve-out na minimum 512 MiB, GTT přes
+  `amdgpu.gttsize` a `ttm.pages_limit`, `memlock unlimited`), API na portu
+  **8080** (OpenAI i Anthropic kompatibilní, bez výchozí autentizace).
+- **ROCm** je součástí obrazu/balíčku Gufa na Linuxu.
 
-Halogen je **jen Linux** (ne WSL2, ne Windows) a licence je
-proprietární EULA (použití zdarma včetně komerčního, bez zdrojáků,
-zákaz redistribuce upraveného obrazu). Není to open source.
+Gufo je **open source pod licencí MIT**; váhy modelů mají licence svých
+vydavatelů. Nativní Windows build existuje (`gufo-v0.45.0-windows-x86_64.zip`),
+ale je to vývojový cíl.
 
 Ostatní cesty (llama.cpp, vLLM-ROCm, Ollama, Vulkan) jsou jiný engine,
 ne referenční. Vysvětlení, co to je, je ve [slovníku](/slovnik/software/llamacpp/).
@@ -106,7 +113,7 @@ ne referenční. Vysvětlení, co to je, je ve [slovníku](/slovnik/software/lla
 ## NPU: pro Qwen3.8 ho nepoužijete
 
 Marketing uvádí 50 TOPS pro NPU. To je číslo pro určitý runtime,
-ne pro váš model. Halogen NPU nepoužívá; běží na GPU. NPU se hodí pro
+ne pro váš model. Gufo NPU nepoužívá; běží na GPU. NPU se hodí pro
 malé modely přes FastFlowLM nebo Ryzen AI SDK. Qwen3.8 Flash Next je
 GPU záležitost.
 
@@ -114,17 +121,17 @@ GPU záležitost.
 
 - Chcete **nejnižší cenu** za 128 GB.
 - CUDA nepotřebujete.
-- Umíte a chcete provozovat **nativní Linux** s Halogenem.
-- Provozujete **1–4 uživatele**, ne tým.
+- Umíte a chcete provozovat **Linux** s Gufem (nebo s výhradou nativní Windows).
+- Provozujete **1–4 uživatele** pohodlně (8 souběžných zvládne Gufo na Qwen4 ~364 tok/s celkem).
 
 ## Kdy ne
 
-- Potřebujete **Windows** — referenční cesta neexistuje, výkon je výrazně nižší.
+- Potřebujete **ověřený Windows stack** — Linux je u Gufa plně testovaná cesta, Windows vývojový cíl.
 - Potřebujete **CUDA** a nejzralejší software.
 - Chcete **nejrychlejší prefill**.
 - Provozujete **20+ uživatelů**.
 - Potřebujete **notebook** — Strix Halo je stolní box.
-- Chcete **NVFP4** — na AMD neběží.
+- Chcete **NVFP4** — na AMD neběží (Gufo používá GGUF UD-Q4_K_XL).
 
 ## Provoz a TCO
 
@@ -135,7 +142,7 @@ podle vzorce v [ceně lokální AI](/temata/cena-lokalni-ai/).
 
 K tomu připočítejte:
 
-- správu nativního Linuxu a ovladačů ROCm,
+- správu Linuxu a ovladačů,
 - zálohy a monitoring,
 - záruku a servis podle OEM,
 - čas na řešení kompatibility.
@@ -144,7 +151,7 @@ K tomu připočítejte:
 
 | Zařízení | Výhoda | Nevýhoda |
 |---|---|---|
-| **Strix Halo** | nejnižší cena | Halogen jen nativní Linux, slabší prefill |
+| **Strix Halo** | nejnižší cena | slabší prefill, Windows jen vývojový cíl |
 | **[DGX Spark](/zarizeni/dgx-spark/)** | CUDA, DGX OS, Basalt | vyšší cena, Linux |
 | **[RTX Spark notebook](/zarizeni/rtx-spark-notebook/)** | mobilita, Windows, CUDA | throttling, ARM64, chybí čísla |
 | **[Mac Studio](/zarizeni/mac-studio/)** | oMLX, ticho, 614 GB/s | bez CUDA, macOS |
@@ -162,32 +169,31 @@ Pokud potřebujete stroj hned, ani jeden není skladem.
 
 ## Windows vs. Linux
 
-| | Windows 11 | Nativní Linux |
+| | Windows 11 | Linux |
 |---|---|---|
-| Instalace | jednodušší pro běžného uživatele | více práce |
-| Referenční Halogen | **ne** (ani WSL2) | **ano** |
-| Výkon modelů v Halogenu | výrazně nižší (komunitní cesty) | starší referenční měření 0.20.7 (~100/70 tok/s); aktuální 0.24.2 bez měření |
-| ROCm | omezené | plnohodnotné |
-| Stabilita | záleží na ovladačích | záleží na distribuci |
+| Instalace | jednodušší pro běžného uživatele | více práce (kernel 6.18.4+, GTT, memlock) |
+| Referenční Gufo | nativní build, **vývojový cíl**, bez měření katalogu | **ano, plně testovaná cesta** |
+| Výkon modelů v Gufu | neměřený | benchmarky 0.45.0: 51–97 tok/s dle modelu |
+| ROCm | součástí nativního Windows buildu (vývojový cíl) | součástí obrazu/balíčku |
+| Stabilita | vývojový cíl | záleží na distribuci |
 
-Referenční cesta je **nativní Linux + Halogen**. Na Windows je výkon
-výrazně nižší a cesta není referenční; kdo Windows potřebuje, ať zváží
-jiný stroj (RTX Spark) nebo Windows jako sekundární systém.
+Referenční cesta je **Linux + Gufo**. Nativní Windows build existuje
+jako vývojový cíl; ověřený Windows stack s CUDA je RTX Spark s Basaltem.
 
 ## Časté chyby
 
 - **Čekat CUDA výkon** — Strix Halo není CUDA.
-- **Provozovat Halogen ve WSL2** — nepodporováno; jen nativní Linux.
+- **Spouštět Gufo ve WSL2** — zbytečné; referenční cesta je Linux (a nativní Windows build).
 - **Používat NPU na Qwen3.8** — NPU není pro tento model.
-- **Podcenit prefill** — dlouhý dokument zdrží.
+- **Podcenit prefill** — dlouhý dokument zdrží (128K prompt ~75 s).
 - **Koupit Acer a čekat na sklad** — oba jsou na cestě bez termínu.
 - **Nemít chlazení a prostor** — box není notebook.
 
 ## Otázky před koupí
 
 1. **Acemagic, nebo Acer?** Oba jsou na cestě (> 5 ks) bez uvedeného termínu.
-2. **Jste ochotni provozovat nativní Linux?** Halogen jinde neběží.
-3. **Stačí vám Halogen a jeho tři modely katalogu?** Podpora modelů je užší než u Basaltu nebo oMLX.
+2. **Jste ochotni provozovat Linux?** Gufo je plně testovaný tam; Windows je vývojový cíl.
+3. **Stačí vám Gufo a jeho čtyři modely katalogu?** Podpora je užší než u Basaltu nebo oMLX (chybí Gemma 4, Mistral 5 Nano, Muse Glimmer).
 4. **Jaký kontext?** 32k, 128k, nebo 262k?
 5. **Jaký je příkon a hluk konkrétního OEM?**
 6. **Nepotřebujete CUDA?** Pokud ano, berte jiný stroj.
@@ -195,7 +201,7 @@ jiný stroj (RTX Spark) nebo Windows jako sekundární systém.
 ## Co měřit po nasazení
 
 - **Prefill** na 32k a 128k dokumentu.
-- **Decode** při jednom a čtyřech streamech (kód a próza zvlášť).
+- **Decode** při jednom a osmi streamech (mix úloh).
 - **TTFT** na typickém dotazu.
 - **Teplotu a hluk** v zátěži.
 - **Stabilitu** po několika hodinách.
@@ -204,17 +210,17 @@ jiný stroj (RTX Spark) nebo Windows jako sekundární systém.
 ## Jak vybrat variantu
 
 - **Acemagic vs. Acer** — značka a záruka; dostupnost je u obou stejná.
-- **Linux** — referenční cesta je nativní instalace.
+- **Linux** — plně testovaná referenční cesta (nativní Windows build je vývojový cíl).
 - **2 TB SSD** — u obou variant stejné; další úložiště řešte externě.
 
 ## Kde je limit
 
-- **Halogen jen Linux** — Windows a WSL2 nejsou referenční cesta.
-- **Prefill** — dlouhý dokument zdržuje.
-- **Užší podpora modelů** — Halogen má tři modely katalogu (Qwen3.8 Flash Next legacy, Qwen4-35B-A3B a Qwen3.8-27B).
+- **Windows** — nativní build existuje, ale je vývojový cíl bez měření katalogu.
+- **Prefill** — dlouhý dokument zdržuje (~75 s na 128K promptu).
+- **Užší podpora modelů** — Gufo má čtyři modely katalogu (Qwen3.8 Flash Next legacy, Qwen4-35B-A3B, Qwen3.8-27B, Inkling 2 Mini).
 - **Dostupnost** — oba OEM boxy jsou na cestě bez termínu.
 - **Příkon a hluk** — výrobci neuvádějí jednotně.
-- **Souběžnost** — jeden box pro 1–4 lidi.
+- **Nezávislé ověření** — pro Gufo 0.45.0 chybí.
 
 <AlzaCena kategorie="boxy" />
 
@@ -222,43 +228,43 @@ jiný stroj (RTX Spark) nebo Windows jako sekundární systém.
 
 | Problém | Řešení |
 |---|---|
-| Halogen nejde spustit | zkontrolujte nativní Linux, jádro/SVM, gfx1151, UMA carve-out |
-| Halogen ve WSL2 nejde | nepodporováno; potřebujete nativní Linux |
-| Dlouhý dokument zdržuje | kratší kontext, RAG, chunking |
+| Gufo nejde spustit | `gufo diagnose`: kernel 6.18.4+, firmware 20260110+, BIOS UMA carve-out na minimum 512 MiB, GTT (`amdgpu.gttsize`, `ttm.pages_limit`), `memlock unlimited` |
+| Gufo nejde ve WSL2 | spusťte nativní Linux (nebo nativní Windows ZIP); WSL2 není referenční cesta |
+| Dlouhý dokument zdržuje | kratší kontext, RAG, chunking, prompt cache |
 | Acer není skladem | Acemagic (také na cestě) nebo jiný stroj |
 | Příkon a hluk | změřte konkrétní OEM |
+| API vrací 404 | nastavte `--served-model-name` a posílejte stejný název modelu |
 
 ## Časté mýty
 
-- **„Strix Halo je pomalý.“** Decode je dobrý; slabší je prefill.
-- **„Stačí nainstalovat Windows a jet.“** Referenční Halogen je jen Linux.
+- **„Strix Halo je pomalý.“** Decode je dobrý (51 tok/s na Flash Next, 97 na Qwen4); slabší je prefill.
+- **„Stačí nainstalovat Windows a jet.“** Nativní Windows build Gufa je vývojový cíl; plně testovaný je Linux.
 - **„NPU pomůže Qwen3.8.“** Nepomůže; model běží na GPU.
 
 ## Co si zapamatovat
 
 - **119 990 Kč** je nejnižší cena za 128 GB.
 - **256 GB/s** a x86, ne CUDA.
-- **Referenční engine je Halogen 0.24.2** — jen nativní Linux, ne WSL2.
+- **Referenční engine je Gufo 0.45.0** (MIT) — plně testovaný na Linuxu, nativní Windows jako vývojový cíl.
 - **Prefill je slabší** než u CUDA strojů.
-- **Windows = výrazně nižší výkon mimo referenční cestu.**
 - **Oba OEM boxy jsou na cestě bez termínu.**
 
 ## Kudy dál
 
 - [Strix Halo — zařízení](/zarizeni/strix-halo/) — cena a konfigurace.
+- [GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/) — 64GB varianta s Gufem: Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini.
 - [Návod pro Strix Halo](/navody/strix-halo/) — první spuštění.
-- [Halogen](/enginy/halogen/) — referenční engine.
-- [Modely katalogu](/modely/) — všech sedm modelů; Halogen podporuje Qwen3.8 Flash Next, Qwen4-35B-A3B a Qwen3.8-27B.
+- [Gufo](/enginy/gufo/) — referenční engine.
+- [Modely katalogu](/modely/) — všech sedm modelů; Gufo podporuje Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini.
 - [Prefill](/slovnik/vykon/prefill/) — proč dlouhý dokument zdržuje.
 - [Srovnání zařízení](/zarizeni/srovnani/) — všechny stroje.
 
 ## Zdroje
 
 - [AMD — Ryzen AI Max+ 395](https://www.amd.com/en/products/processors/laptop/ryzen/ai-max-300-series/amd-ryzen-ai-max-plus-395.html)
-- [Halogen — GitHub (peonist-ai/halogen-flash-server)](https://github.com/peonist-ai/halogen-flash-server)
-- [Halogen — výkonové parametry](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
-- [Halogen — konfigurace](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/configuration.md)
-- [Pondhouse Data — Qwen3.8 Flash Next na Strix Halo (Halogen 0.23.4, starší verze)](https://www.pondhouse-data.com/blog/qwen38-flash-next-benchmark-strix-halo)
-- [Pondhouse Data — Halogen 0.23.4 update review (Qwen4, starší verze)](https://www.pondhouse-data.com/blog/halogen-flash-server-0234-strix-halo-benchmark)
-- [Petronella Technology Group — Gorgon Halo 192 GB (Halogen 0.20.7, starší verze)](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/)
+- [Gufo — GitHub (gufo-org/gufo)](https://github.com/gufo-org/gufo)
+- [Gufo — benchmarky (Strix Halo a Gorgon Halo)](https://gufo.blog/benchmarks)
+- [Gufo — dokumentace](https://gufo.blog/docs)
+- [Gufo — licence MIT](https://github.com/gufo-org/gufo/blob/main/LICENSE)
+- [LLMKube lab — Qwen3.8 Flash Next s Gufem 0.5.0 na Strix Halo (starší verze)](https://llmkube.com/docs/labs/qwen38-flash-next-gufo-on-strix-halo)
 - [Všechna měření](/zdroje/mereni/)

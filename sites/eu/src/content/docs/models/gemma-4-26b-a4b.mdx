@@ -1,6 +1,6 @@
 ---
 title: "Gemma 4 26B A4B on 64 GB and 128 GB: compact MoE with vision"
-description: "Gemma 4 26B A4B: 25.2B MoE with 3.8B active parameters, vision and 262K context. Supported by Basalt and oMLX on 64 GB and 128 GB devices; Halogen has no support."
+description: "Gemma 4 26B A4B: 25.2B MoE with 3.8B active parameters, vision and 262K context. Supported by Basalt and oMLX on 64 GB and 128 GB devices; Gufo has no support."
 last_verified: 2026-12-26
 ---
 
@@ -39,12 +39,12 @@ reference route on this site.
 | Engine | Platform | Support | Pack | Weights / memory | Minimum device | Minimum version |
 |---|---|---|---|---|---|---|
 | [Basalt](/engines/basalt/) | NVIDIA | yes | `Gemma-4-26B-A4B-it-NVFP4-F8` | 17.2 GiB with vision (16.0 without) | 64 GB | 0.6.0 |
-| [Halogen](/engines/halogen/) | AMD gfx1151, native Linux | no | — | — | — | — |
+| [Gufo](/engines/gufo/) | AMD gfx1151, Linux (native Windows is a development target) | no | — | — | — | — |
 | [oMLX](/engines/omlx/) | Apple Silicon, macOS 15+ | yes | `gemma-4-26B-A4B-it-oQ4e-mtp` | peak MLX about 17–23 GB by context | 64 GB | 0.7.0 |
 
 Basalt uses an NVFP4 pack with FP8 projections, an assistant drafter in
 the pack, vision via `--vision dynamic` and 262K context. oMLX ships
-`oQ4e-mtp` with Lightning MTP/DFlash and vision. Halogen does not support
+`oQ4e-mtp` with Lightning MTP/DFlash and vision. Gufo does not support
 Gemma 4 at all.
 
 ## What it can do
@@ -92,12 +92,12 @@ are tied to the engine version and pack.
 
 ## On 64 GB
 
-Gemma 4 26B A4B fits on the [64 GB devices](/devices/64gb/): the Basalt
+Gemma 4 26B A4B fits on the [64 GB devices](/devices/64gb/) with Basalt or oMLX: the [Mac Studio M5 Max 64 GB](/devices/mac-studio-64/) and [MacBook Pro 16" M5 Max 64 GB](/devices/macbook-pro-64/) with oMLX, and the [RTX Spark mini 64 GB](/devices/rtx-spark-mini-64/) and [RTX Spark notebook 64 GB](/devices/rtx-spark-notebook-64/) with Basalt; the [GMKtec EVO-X2 64 GB](/devices/strix-halo-64/) is not supported because Gufo has no Gemma 4 support. The Basalt
 NVFP4-F8 pack is 17.2 GiB with vision and the oMLX pack peaks at 17.6 GB
 at 4K. The only 64 GB measurement is **older oMLX 0.8.6rc2, M5 Max 40c /
 64 GB**: **133.4 tok/s decode** and peak MLX **17.6 GB**; the current
 oMLX 0.8.9 session is still missing. Basalt on RTX Spark 64 GB has no
-public measurement yet, and Halogen does not support the model.
+public measurement yet, and Gufo does not support the model.
 Qwen3.8 Flash Next (legacy) and Mistral 5 Nano need 128 GB and do not
 fit on 64 GB.
 
@@ -106,7 +106,7 @@ fit on 64 GB.
 - **Best for:** one user or a small team that wants a lightweight MoE
   with vision and 262K context on Apple Silicon, or on NVIDIA through
   Basalt.
-- **Not for:** AMD gfx1151 boxes — Halogen has no Gemma 4 support. Also
+- **Not for:** AMD gfx1151 boxes — Gufo has no Gemma 4 support. Also
   not for workloads that need 1M context; the native ceiling is 262K.
 - **Context:** 262K is a ceiling; 128K is the recommended operating
   point.

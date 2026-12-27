@@ -1,6 +1,6 @@
 ---
 title: "Co nainstalovat pro lokální AI: prostředí krok za krokem"
-description: "Python, Git a referenční engine pro lokální model: Basalt, Halogen nebo oMLX. Co potřebujete na počítači, než stáhnete první model, a co naopak nepotřebujete."
+description: "Python, Git a referenční engine pro lokální model: Basalt, Gufo nebo oMLX. Co potřebujete na počítači, než stáhnete první model, a co naopak nepotřebujete."
 last_verified: 2026-12-26
 sidebar:
   label: Prostředí
@@ -21,7 +21,7 @@ a většina z nich už tam je.
 |---|---|---|
 | DGX Spark | [Basalt](/enginy/basalt/) (Linux Arm64) | NVFP4-DQ6_K, CUDA |
 | RTX Spark | [Basalt](/enginy/basalt/) (Windows Arm64) | vyžaduje CUDA 13.4+ a ovladač R616+ |
-| Strix Halo, Gorgon Halo | [Halogen](/enginy/halogen/) | jen nativní Linux, ne WSL2; jádro se SVM, UMA carve-out |
+| Strix Halo, Gorgon Halo | [Gufo](/enginy/gufo/) | Linux (kernel 6.18.4+, GTT, UMA carve-out, memlock); nativní Windows jako vývojový cíl; WSL2 není referenční cesta |
 | Mac Studio, MacBook Pro | [oMLX](/enginy/omlx/) | macOS 15+, MLX |
 
 Staré enginy (vLLM, llama.cpp, Ollama, LM Studio) jsou jiná cesta, ne
@@ -45,7 +45,7 @@ source .venv/bin/activate
 
 ## Co nepotřebujete
 
-- **Docker** — u Basaltu a oMLX ne; Halogen běží v podman obrazu, ale
+- **Docker** — u Basaltu a oMLX ne; Gufo běží v podman obrazu, ale
   není to obecná podmínka webu.
 - **CUDA toolkit** — ovladač většinou stačí; toolkit jen pro buildy.
 - **Různé „one-click“ instalátory** z neznámých zdrojů. Modely a skripty
@@ -55,7 +55,7 @@ source .venv/bin/activate
 
 - [Co je Hugging Face](/slovnik/software/huggingface/) — odkud modely.
 - [Návody](/navody/) — první spuštění podle zařízení.
-- [Basalt](/enginy/basalt/), [Halogen](/enginy/halogen/), [oMLX](/enginy/omlx/) — referenční enginy.
+- [Basalt](/enginy/basalt/), [Gufo](/enginy/gufo/), [oMLX](/enginy/omlx/) — referenční enginy.
 - [Slovník](/slovnik/) — všechny pojmy na jednom místě.
 
 ## Zdroje
@@ -63,5 +63,5 @@ source .venv/bin/activate
 - [Python — dokumentace](https://docs.python.org/3/)
 - [huggingface_hub](https://huggingface.co/docs/huggingface_hub/)
 - [Basalt — GitHub (jesdga95/basalt)](https://github.com/jesdga95/basalt)
-- [Halogen — GitHub (peonist-ai/halogen-flash-server)](https://github.com/peonist-ai/halogen-flash-server)
+- [Gufo — GitHub (gufo-org/gufo)](https://github.com/gufo-org/gufo)
 - [oMLX — GitHub (jundot/omlx)](https://github.com/jundot/omlx)

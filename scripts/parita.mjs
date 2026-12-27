@@ -192,6 +192,11 @@ const dynamickaZarizeni = new Set([
   'rtx-spark-notebook',
   'mac-studio',
   'macbook-pro',
+  'mac-studio-64',
+  'macbook-pro-64',
+  'rtx-spark-mini-64',
+  'rtx-spark-notebook-64',
+  'strix-halo-64',
 ]);
 
 const chybi = [];

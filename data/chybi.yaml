@@ -5,1026 +5,959 @@
 # Kontrola: `npm run chybi`, zápis přehledu: `npm run chybi:zapis`.
 
 davky:
-  - id: 1
-    nazev: "Generování: rychlosti, licence a slovník"
-    cil: "Doplnit čísla, která na stránkách generování chybí, a uzavřít licenční otázky."
-  - id: 2
-    nazev: "Katalogová data Qwen3.8"
-    cil: "TTFT, prefill, souběžnost a dlouhý kontext na všech zařízeních."
-  - id: 3
-    nazev: "Kvalita, čeština a provoz"
-    cil: "Dosadit české testy, vision, tool calling a měření hluku."
-  - id: 4
-    nazev: "Ceny a dostupnost"
-    cil: "Aktuální české ceny všech konfigurací a kurzy."
-  - id: 5
-    nazev: "Obsah a propojení"
-    cil: "Stránky, které na webu chybí, a odkazy mezi nimi."
-  - id: 6
-    nazev: "Infrastruktura a publikace"
-    cil: "Doména, tokeny a věci, které čekají na provozovatele."
-  - id: 7
-    nazev: "Průběžná údržba"
-    cil: "Sledování nových modelů, runtime a zdrojů."
-  - id: 8
-    nazev: "Abliterace a bezpečnost"
-    cil: "Doložit paritu abliterovaného modelu, českou sadu odmítání a chování PLE z SSD."
-  - id: 9
-    nazev: "Externí recenze (zrušeno)"
-    cil: "Sekce Zkušenosti a recenze byla 26. 12. 2026 odstraněna; externí recenze zařízení nesledujeme."
-
-  - id: 10
-    nazev: "Referenční enginy a multi-modelový katalog"
-    cil: "Doplnit aktuální čísla pro Basalt 0.11, Halogen 0.24.2, oMLX 0.8.9, RTX Spark a další modely."
-  - id: 11
-    nazev: "64 GB tier"
-    cil: "Doplnit měření menších modelů na 64GB konfiguracích RTX Sparku, Strix Halu a MacBooku Pro a ověřit oMLX 0.8.9 pro Gemma 4."
-
-# Stránky, kde je [DOPLNIT] součást vysvětlení metodiky, ne skutečná mezera.
+- id: 1
+  nazev: 'Generování: rychlosti, licence a slovník'
+  cil: Doplnit čísla, která na stránkách generování chybí, a uzavřít licenční otázky.
+- id: 2
+  nazev: Katalogová data Qwen3.8
+  cil: TTFT, prefill, souběžnost a dlouhý kontext na všech zařízeních.
+- id: 3
+  nazev: Kvalita, čeština a provoz
+  cil: Dosadit české testy, vision, tool calling a měření hluku.
+- id: 4
+  nazev: Ceny a dostupnost
+  cil: Aktuální české ceny všech konfigurací a kurzy.
+- id: 5
+  nazev: Obsah a propojení
+  cil: Stránky, které na webu chybí, a odkazy mezi nimi.
+- id: 6
+  nazev: Infrastruktura a publikace
+  cil: Doména, tokeny a věci, které čekají na provozovatele.
+- id: 7
+  nazev: Průběžná údržba
+  cil: Sledování nových modelů, runtime a zdrojů.
+- id: 8
+  nazev: Abliterace a bezpečnost
+  cil: Doložit paritu abliterovaného modelu, českou sadu odmítání a chování PLE z SSD.
+- id: 9
+  nazev: Externí recenze (zrušeno)
+  cil: Sekce Zkušenosti a recenze byla 26. 12. 2026 odstraněna; externí recenze zařízení nesledujeme.
+- id: 10
+  nazev: Referenční enginy a multi-modelový katalog
+  cil: Doplnit aktuální čísla pro Basalt 0.11, Gufo 0.45.0, oMLX 0.8.9, RTX Spark a další modely.
+- id: 11
+  nazev: 64 GB tier
+  cil: Doplnit měření menších modelů na 64GB konfiguracích RTX Sparku, Strix Halu a MacBooku Pro a ověřit oMLX 0.8.9 pro Gemma 4.
 ignorovat_stranky:
-  - o-webu/jak-piseme
-  - o-webu/metodika
-  - zdroje/mereni
-  - zaciname/jak-cteme-data
-
+- o-webu/jak-piseme
+- o-webu/metodika
+- zdroje/mereni
+- zaciname/jak-cteme-data
 polozky:
-  # --- Dávka 1: generování ------------------------------------------------
-  - id: G01
-    oblast: generovani
-    titulek: "RTX Spark: časy generování obrázků"
-    co_chybi: "Chyběly časy generování obrázků na RTX Spark 128 GB. Doplněno: FLUX.2 klein 4B, 1024², 20 kroků, 17,75 s (Principled Technologies)."
-    kde:
-      - generovani/obrazky
-      - generovani/recepty
-      - generovani/recepty/windows
-      - generovani/recepty/index
-    priorita: P0
-    stav: hotovo
-    davka: 1
-    hledat: "NVIDIA forum, Reddit r/StableDiffusion, YouTube benchmarky, LocalAgentBoard"
-    poznamka: "Z-Image-Turbo na RTX Spark zůstává bez veřejného čísla; řeší ho G08."
-    zdroj: https://www.principledtechnologies.com/Microsoft/RTXSpark-vs-M5Pro-1026/
-    overeno: 2026-11-05
-
-  - id: G02
-    oblast: generovani
-    titulek: "Mac: 3D a video"
-    co_chybi: "Doplněno: Wan 2.2 T2V 512×320 10 min 25 s, 768×512 36 min 53 s (M5 Max 128 GB, MLX); TRELLIS.2 512 celkem 5 min 13 s (M4 Pro 24 GB, MPS)."
-    kde:
-      - generovani/recepty/macos
-      - generovani/3d
-      - generovani/video
-      - generovani/rozhybani-obrazku
-      - generovani/uprava-obrazku
-    priorita: P1
-    stav: hotovo
-    davka: 1
-    hledat: "mlx-video benchmarky, Reddit r/LocalLLaMA, YouTube, komunitní repozitáře"
-    poznamka: "3D zdroj: https://github.com/shivampkumar/trellis-mac. U videa uvést délku klipu, rozlišení a fps."
-    zdroj: https://jutsustudio.com/blog/wan-2-2-mac/
-    overeno: 2026-11-05
-
-  - id: G03
-    oblast: generovani
-    titulek: "Strix Halo: video a 3D"
-    co_chybi: "Doplněno: Wan 2.2 720p 41 snímků ~33 min, LTX2 720p 121 snímků ~10 min, HunyuanVideo 1.5 720p 61 snímků ~15,5 min. TRELLIS.2 512 116 s, 1024 399 s."
-    kde:
-      - generovani/video
-      - generovani/uprava-videa
-      - generovani/3d
-      - generovani/rozhybani-obrazku
-      - generovani/uprava-obrazku
-      - generovani/recepty/dgx-os
-    priorita: P1
-    stav: hotovo
-    davka: 1
-    hledat: "kyuz0 benchmarky, Strix Halo wiki, Reddit, YouTube"
-    poznamka: "Video: Linux, ComfyUI, 4kroková LoRA, studené běhy. 3D: Windows, ROCm, 32 GB dedikované paměti; https://github.com/kroqueta-s/trellis-strix-halo."
-    zdroj: https://kyuz0.github.io/amd-strix-halo-comfyui-toolboxes/
-    overeno: 2026-11-05
-
-  - id: G04
-    oblast: generovani
-    titulek: "Ověřit licence generativních modelů"
-    co_chybi: "Ověřeno: VoxCPM2 a MADLAD-400 jsou Apache-2.0, Pixal3D MIT. Licence Tencent Hunyuan (Image 3.0, Video 1.5, 3D 2.0) vylučuje EU, UK a Jižní Koreu, takže v ČR použít nelze."
-    kde:
-      - generovani
-      - generovani/licence
-    priorita: P0
-    stav: hotovo
-    davka: 1
-    hledat: "Hugging Face model card, LICENSE, web výrobce"
-    poznamka: "Qwen Research License je nekomerční. LTX-2.5 je zdarma do 10 mil. USD obratu."
-    zdroj: https://huggingface.co/tencent/HunyuanVideo-1.5/blob/main/LICENSE
-    overeno: 2026-11-05
-
-  - id: G05
-    oblast: generovani
-    titulek: "Stránka Licence generativních modelů"
-    co_chybi: "Vznikla stránka /generovani/licence/ s typy licencí, přehledem modelů a kontrolou před nasazením."
-    kde:
-      - generovani/licence
-    priorita: P1
-    stav: hotovo
-    davka: 1
-    hledat: "interní rešerše z model cards"
-    poznamka: "Provázáno se slovníkem a s tabulkami modelů."
-    zdroj: https://huggingface.co/Qwen/Qwen-Image-2.1/blob/main/LICENSE
-    overeno: 2026-11-05
-
-  - id: G06
-    oblast: generovani
-    titulek: "Co na zařízeních poběží z generativních modelů"
-    co_chybi: "Stránky zařízení dostaly tabulku generativních modelů s úlohou, nastavením a časem, včetně odkazu na obrázky, video a 3D."
-    kde:
-      - zarizeni/dgx-spark
-      - zarizeni/strix-halo
-      - zarizeni/rtx-spark-mini
-      - zarizeni/mac-studio
-      - zarizeni/macbook-pro
-      - zarizeni/rtx-spark-notebook
-    priorita: P1
-    stav: hotovo
-    davka: 1
-    hledat: "interní data + recepty"
-    poznamka: "Data jsou v data/generovani-na-zarizeni.yaml, komponenta GenerovaniNaZarizeni.astro."
-    zdroj: https://localagentboard.com/images
-    overeno: 2026-11-05
-
-  - id: G07
-    oblast: generovani
-    titulek: "Slovník: difuze, LoRA, PBR, TTS, inpainting"
-    co_chybi: "Přidáno šest hesel: difuze, LoRA, PBR, TTS, inpainting a upscaling. Všechna jsou v indexu slovníku a automaticky se prolinkují."
-    kde:
-      - slovnik/software
-      - slovnik
-    priorita: P1
-    stav: hotovo
-    davka: 1
-    hledat: "interní rešerše, odborné zdroje"
-    poznamka: "rehypeSlovnik v astro.config.mjs prolinkuje první výskyt."
-    zdroj: https://docs.comfy.org/
-    overeno: 2026-11-05
-
-  - id: G08
-    oblast: generovani
-    titulek: "RTX Spark: video"
-    co_chybi: "Doplněno: LTX-2.3 T2V 22B, 1280×720, 121 snímků, 97,56 s na klip (Principled Technologies)."
-    kde:
-      - generovani/video
-      - generovani/uprava-videa
-      - generovani/recepty/windows
-      - generovani/recepty/index
-    priorita: P1
-    stav: hotovo
-    davka: 1
-    hledat: "Principled Technologies, NVIDIA forum, Reddit, YouTube"
-    poznamka: "3D a Z-Image při 8 krocích řeší G10."
-    zdroj: https://www.principledtechnologies.com/Microsoft/RTXSpark-vs-M5Pro-1026/
-    overeno: 2026-11-05
-
-  - id: G10
-    oblast: generovani
-    titulek: "RTX Spark: 3D a Z-Image při 8 krocích"
-    co_chybi: "3D na RTX Spark nemá veřejné měření. Chybí i Z-Image-Turbo při 8 krocích; FLUX při 20 krocích změřený je."
-    kde:
-      - generovani/3d
-      - generovani/recepty/windows
-      - generovani/recepty/dgx-os
-      - generovani/recepty/linux
-    priorita: P1
-    stav: otevreno
-    davka: 1
-    hledat: "NVIDIA forum, Reddit, YouTube, LocalAgentBoard"
-    poznamka: "U 3D uvést rozlišení pipeline a verzi ComfyUI."
-    zdroj: null
-    overeno: null
-
-  - id: G11
-    oblast: generovani
-    titulek: "Časy úprav obrázků: inpainting a outpainting"
-    co_chybi: "Veřejné časy úprav obrázků na zařízeních — inpainting, outpainting a přebarvení. Stránka zatím jen říká, že úprava je pomalejší než generování."
-    kde:
-      - generovani/uprava-obrazku
-    priorita: P2
-    stav: otevreno
-    davka: 1
-    hledat: "kyuz0 toolboxes, ComfyUI benchmarky, Reddit r/StableDiffusion, YouTube"
-    poznamka: "U čísla uvést rozlišení, masku, model a verzi ComfyUI."
-    zdroj: null
-    overeno: null
-
-  - id: G09
-    oblast: generovani
-    titulek: "Slovník: VRAM a STT"
-    co_chybi: "Přidána hesla VRAM a STT, v indexu slovníku a s automatickým prolinkováním."
-    kde:
-      - slovnik/software
-      - slovnik
-    priorita: P1
-    stav: hotovo
-    davka: 1
-    hledat: "interní rešerše, dokumentace NVIDIA/AMD"
-    poznamka: "VRAM odlišena od unified memory; STT vysvětleno na Whisperu."
-    zdroj: https://huggingface.co/openai/whisper-large-v3
-    overeno: 2026-11-05
-
-  # --- Dávka 2: katalogová data Qwen3.8 ----------------------------------
-  - id: D01
-    oblast: data
-    titulek: "RTX Spark mini: první veřejné měření Qwen3.8"
-    co_chybi: "Doplněno 22. 11. 2026: komunitní měření na ASUS ProArt GR1X 128 GB (TensorFold 1.2.7, NVFP4, 262K ctx / FP8 KV) dává TTFT 107 ms, prefill 3 197 → 2 504 tok/s (2k → 128k), 128k TTFT ~52,5 s, decode 68,2 tok/s próza / 98,6 kód a 5-way agregát 162,9 / 211,1 tok/s."
-    kde:
-      - zarizeni/rtx-spark-mini
-      - zarizeni/rtx-spark-notebook
-      - temata/rtx-spark
-    priorita: P0
-    stav: hotovo
-    davka: 2
-    hledat: "NVIDIA forum, llamaperf, Reddit, GitHub benchmarky"
-    poznamka: "22. 11. 2026: autor receptu cho zveřejnil na NVIDIA fóru výsledky TensorFold 1.2.7 na ASUS ProArt GR1X 128 GB (Windows 11 ARM64, NVFP4 QAD, 262K ctx / FP8 KV). TTFT 107 ms @1x próza, prefill cold 3 197 tok/s @2k → 2 504 tok/s @128k, 128k TTFT ~52,5 s; decode 68,2 próza / 98,6 kód; 5-way agregát 162,9 próza / 211,1 kód. Uživatelé P16/P14 hlásí téměř stejné, čísla nezveřejnili. Je to jedno komunitní měření (nízká důvěryhodnost), ne nezávislý test; kvalita na 128k/262k a vlastní čísla notebooku zůstávají otevřené (D04, Z01, D03)."
-    zdroj: https://forums.developer.nvidia.com/t/99-tok-s-native-windows-arm64-inference-on-rtx-spark-qwen3-8-flash-next-fp4-recipe-one-click-release/389832
-    overeno: 2026-12-15
-
-  - id: D02
-    oblast: data
-    titulek: "DGX Spark a Strix Halo: TTFT a prefill na jednotném promptu"
-    co_chybi: "Doplněno: DGX Spark TTFT 201–236 ms a prefill 1 825 tok/s (madeye); Strix Halo TTFT 8,19 / 11,42 / 34,44 s na 128 / 2 048 / 16 384 tokenech a decode 31,93 / 31,16 / 30,67 tok/s (AMD HIP EP 0.5.3); RTX Spark mini TTFT 107 ms a prefill 3 197 → 2 504 tok/s (TensorFold). Chybí vlastní TTFT a prefill notebooku a hlavně stejný prompt napříč zařízeními."
-    kde:
-      - zarizeni/dgx-spark
-      - zarizeni/strix-halo
-      - data/qwen3-8-flash-next-strix-halo
-    priorita: P0
-    stav: hleda-se
-    davka: 2
-    hledat: "madeye, llamaperf, SMF, SparkLab, GitHub"
-    poznamka: "DGX Spark hotovy (TTFT 201-236 ms, prefill 1 825 tok/s). Strix Halo: AMD HIP EP v0.5.3 (Windows, gfx1151, ONNX/OGA) dává TTFT 8,19 s @128, 11,42 s @2048, 34,44 s @16384 a TPS 31,93 / 31,16 / 30,67; jiný engine než llama.cpp. RTX Spark mini: TensorFold 1.2.7 TTFT 107 ms, prefill 3 197 @2k → 2 504 tok/s @128k (NVIDIA forum 389832); notebook vlastní čísla nemá, uživatelé P16/P14 hlásí podobné. Stále chybí stejný prompt napříč zařízeními."
-    zdroj: https://rocm.github.io/hip-ep/docs/benchmarks/
-    overeno: 2026-12-15
-
-  - id: D03
-    oblast: data
-    titulek: "Souběžnost 4+ na všech zařízeních"
-    co_chybi: "DGX Spark má 4 souběžné prompty 100,2 tok/s agregát a 6 streamů 91,9 tok/s; RTX Spark mini má 5 souběžných proudů 162,9 tok/s (próza) / 211,1 tok/s (kód) v TensorFoldu. Chybí 4+ souběžně na Strix Halo, na Macu, vlastní čísla notebooku a kdekoli na dlouhém kontextu."
-    kde:
-      - zarizeni/dgx-spark
-      - zarizeni/strix-halo
-      - zarizeni/rtx-spark-mini
-      - zarizeni/rtx-spark-notebook
-      - zarizeni/srovnani
-      - temata/128gb-unified-memory
-    priorita: P0
-    stav: otevreno
-    davka: 2
-    hledat: "vLLM a SGLang benchmarky, fóra, InferenceX"
-    poznamka: "RTX Spark 128 GB: 12,6 / 28,1 (c=4) / 33,8 (c=8) tok/s pri 8192 in a 1024 out. RTX Spark mini Qwen3.8 FN: 5-way agregát 162,9 tok/s próza / 211,1 kód (TensorFold 1.2.7, GR1X, 262K ctx / FP8 KV, forum 389832, 22. 11. 2026). DGX Spark: 35,2 tok/s na request pri c=8 (gpuwerk, vLLM, AWQ). Strix Halo: ~33 tok/s pri c=4 (AGmind, ITL 30 ms). Mac: chybi."
-    zdroj: https://forums.developer.nvidia.com/t/99-tok-s-native-windows-arm64-inference-on-rtx-spark-qwen3-8-flash-next-fp4-recipe-one-click-release/389832
-    overeno: 2026-12-15
-
-  - id: D04
-    oblast: data
-    titulek: "128k a 262k kontext: rychlost i kvalita"
-    co_chybi: "Rychlost na dlouhém kontextu je doplněná: RTX Spark mini 128k cold prefill 2 504 tok/s a TTFT ~52,5 s (TensorFold), Strix Halo 15,45 tok/s decode na 128K vstupu (GEEKOM) a 1M kontext ve forku llama.cpp (vahpetr), DGX Spark prefill 1 825 tok/s na 32k (madeye). Chybí hlavně kvalita odpovědí 32k vs 128k vs 262k na konkrétním zařízení."
-    kde:
-      - zarizeni/dgx-spark
-      - zarizeni/strix-halo
-      - modely/qwen3-8-flash-next
-    priorita: P1
-    stav: otevreno
-    davka: 2
-    hledat: "llamaperf, MRCR a needle testy, komunitní reporty"
-    poznamka: "DGX Spark: 86,3 tok/s na 4k, 78,8 na 50k, 31,5 na 100k (SparkBench, Qwen3.6-35B, NVFP4, MTP3) a prefill 1 825 tok/s na 32 791 tokenech (madeye, Qwen3.8). Strix Halo: prefill klesá na polovinu při každém zdvojnásobení; HIP EP TTFT 34,44 s na 16k; GEEKOM 15,45 tok/s decode na 128K vstupu (UD-Q4_K_XL s MTP draftem) proti 32,43 na krátkém; fork vahpetr zvládl 1M kontext (prefill step 329 tok/s, 0→1M 41,4 min, decode 35,5 tok/s). RTX Spark mini: 128k cold prefill 2 504 tok/s, TTFT ~52,5 s (TensorFold 1.2.7, GR1X). Kvalita 32k vs 128k na zařízení změřená není; RULER model-level 99,84 vs 99,81."
-    zdroj: https://github.com/ggml-org/llama.cpp/discussions/30282
-    overeno: 2026-12-15
-
-  - id: D05
-    oblast: data
-    titulek: "Podložené doporučení provozního kontextu"
-    co_chybi: "Doplněno: 131 072 (128K) jako běžný provozní bod, 256K pro agentní úlohy. Maximum 262K je strop."
-    kde:
-      - modely/qwen3-8-flash-next
-      - zaciname/jak-cteme-data
-    priorita: P0
-    stav: hotovo
-    davka: 2
-    hledat: "Qwen model card, vLLM recipe, nezávislé testy"
-    poznamka: "Zdroj: Unsloth benchmarky používají 128K pro běžné a 256K pro agentní úlohy."
-    zdroj: https://unsloth.ai/docs/models/qwen3.8-next
-    overeno: 2026-11-05
-
-  - id: D06
-    oblast: data
-    titulek: "Kvantizace u čtyř měření na Strix Halo"
-    co_chybi: "U čtyř záznamů v data/mereni.yaml je kvantizace [DOPLNIT]. Bez ní číslo nelze srovnat."
-    kde:
-      - data/qwen3-8-flash-next-strix-halo
-      - zdroje/mereni
-    priorita: P1
-    stav: hotovo
-    davka: 2
-    hledat: "llamaperf detail reportu"
-    zdroj: null
-    overeno: null
-
-    poznamka: "Vyreseno odebranim: kvantizace ctyr mereni hipfire 0.4.2.1 nebyla dohledatelna (llamaperf uz engine nevede, 404) a nahradni zdroj se nenasel, takze mereni zmizela z data/mereni.yaml i z webu."
-  - id: D08
-    oblast: data
-    titulek: "Windows ARM64 proti Linuxu na stejném modelu"
-    co_chybi: "Chybí srovnání Qwen3.8 Flash Next na RTX Spark s Windows ARM64 a na DGX Spark s Linuxem."
-    kde:
-      - zarizeni/rtx-spark-notebook
-      - temata/lokalni-ai-na-windows-11
-    priorita: P1
-    stav: hotovo
-    davka: 2
-    hledat: "NVIDIA forum, komunitní měření, Reddit"
-    poznamka: "MindStudio, MSI Prestige N16 Flip AI+ (N1X, 128 GB), gpt-oss-120b, stejny llama.cpp: Windows 65,4, WSL 65,1, nativni Linux 13,9 tok/s kvuli chybejicimu ACPI zarizeni NVIDIA Platform Controllers (GPU na ~780 MHz). Jeden recenzent, mechanismus overen prepinacem."
-    zdroj: null
-    overeno: null
-
-  # --- Dávka 3: kvalita a provoz ----------------------------------------
-  - id: D10
-    oblast: kvalita
-    titulek: "České testy: shrnutí, extrakce, e-mail, kód"
-    co_chybi: "Anglické benchmarky nestačí. Chybí české úlohy na Qwen3.8."
-    kde:
-      - modely/qwen3-8-flash-next
-      - temata/lokalni-ai-a-cestina
-    priorita: P1
-    stav: hleda-se
-    davka: 3
-    hledat: "komunitní testy, OpenWork zkušenosti, veřejné české benchmarky"
-    poznamka: "K 15. 12. 2026 veřejný český test neexistuje: model card jazyky neuvádí, český katalog vibecoding.cz píše, že vlastní měření češtiny nemá; cílené hledání nenašlo komunitní český benchmark. Multilingvní agregáty (MGSM 89,33, MMMLU 84,86) o češtině nevypovídají."
-    zdroj: null
-    overeno: 2026-12-15
-
-  - id: D11
-    oblast: kvalita
-    titulek: "Vision: dokumenty, OCR, tabulky, screenshoty"
-    co_chybi: "Vision je výchozí, ale kvalita se liší. Chybí reálné testy."
-    kde:
-      - modely/qwen3-8-flash-next
-      - zarizeni/srovnani
-    priorita: P1
-    stav: hotovo
-    davka: 3
-    hledat: "model cards, komunitní reporty, Reddit, GitHub"
-    poznamka: "Vision potvrzen model cardem. Vyrobce: RealWorldQA 88,5, ERQA 72,3, CharXiv 84,6, MathVision 90,6; OCR benchmarky karta nema. Nezavisle GDP.pdf 15,6 % (Artificial Analysis). Rozliseni z preprocessor_config: ~256-4096 px, ~16 tis. vizualnich tokenu (vypocet)."
-    zdroj: null
-    overeno: null
-
-  - id: D12
-    oblast: kvalita
-    titulek: "Hluk, příkon a teploty v zátěži"
-    co_chybi: "Chybí měření hluku, příkonu a teplot pro DGX Spark, Strix Halo, RTX notebooky a stolní RTX Spark."
-    kde:
-      - zarizeni/dgx-spark
-      - zarizeni/strix-halo
-      - zarizeni/rtx-spark-notebook
-      - zarizeni/rtx-spark-mini
-      - zarizeni/macbook-pro
-      - slovnik/provoz/power-limit
-    priorita: P1
-    stav: prubezne
-    davka: 3
-    hledat: "oficiální specifikace, nezávislá laboratorní měření, komunitní měření"
-    poznamka: "Externí recenze zařízení na webu nevedeme; chybí doložená měření hluku, příkonu ze zásuvky a teplot v zátěži pro dané konfigurace."
-    zdroj: null
-    overeno: 2026-12-26
-
-  - id: D13
-    oblast: kvalita
-    titulek: "Tool calling a agentní úlohy"
-    co_chybi: "Doplněno: Toolathlon Verified 73,5 a CoWorkBench 73,9 z model cardu. Jsou to benchmarky, ne provozní test."
-    kde:
-      - modely/qwen3-8-flash-next
-      - temata/lokalni-ai-agenti
-    priorita: P1
-    stav: hotovo
-    davka: 3
-    hledat: "model cards, benchmarky, komunitní testy"
-    poznamka: "Čísla jsou z model cardu; provozní testy na 128GB boxu stále chybí."
-    zdroj: https://huggingface.co/Qwen/Qwen3.8-Flash-Next
-    overeno: 2026-11-05
-
-  # --- Dávka 4: ceny -----------------------------------------------------
-  - id: C01
-    oblast: ceny
-    titulek: "České ceny všech 128GB konfigurací"
-    co_chybi: "Americká listovka není česká cena. U části konfigurací chybí česká cena nebo je jen odhad."
-    kde:
-      - zarizeni/dgx-spark
-      - zarizeni/strix-halo
-      - zarizeni/rtx-spark-notebook
-      - vyber/rozpocet
-    priorita: P1
-    stav: prubezne
-    davka: 4
-    hledat: "Alza, CZC, TS Bohemia, Mironet, OEM"
-    poznamka: "GB10: 14 SKU (PNY DGX Spark odebran - prodej skoncil), vsech 14 ma odkaz na produkt. Ceny overeny 18. 11. 2026 u 12 z nich; u Dell 2TB a ZGX 1TB zbyva overit cenu na produktove strance."
-    zdroj: https://www.alza.cz/ai-pc/18907789.htm
-    overeno: 2026-11-10
-
-  - id: C02
-    oblast: ceny
-    titulek: "Ruční kontrola Alza snapshotu"
-    co_chybi: "Alza blokuje fetch/HEAD (403), ceny je potřeba ověřovat ručně. OpenChamber browser kategorie i produkty načte."
-    kde:
-      - zarizeni/dgx-spark
-      - zarizeni/strix-halo
-      - zarizeni/rtx-spark-notebook
-    priorita: P2
-    stav: hotovo
-    davka: 4
-    hledat: "Alza podle objednacího kódu"
-    poznamka: "Alza zkontrolovana v prohlizeci 18. 11. 2026. Tri ceny nesedely a jsou prepsane: GX10 1TB 168 990, PGX 2TB 199 990, Veriton GN100 4TB 229 990; texty s cenou na 14 mistech sladi. Jedenact SKU dostalo odkaz na produkt misto odkazu na kategorii. 23. 11. 2026: kontrola zopakovana pres OpenChamber browser (14 GB10, 6 notebooku, 3 Strix Halo, 3 RTX mini, Mac Studio a MacBook Pro s filtrem 128 GB); zmeny zapsany v data/zmeny.yaml, dva odkazy vedly na ukonceny prodej a jsou opravene. U MacBook Pro 128 GB se nabidka smrskla na M5 Max a cena je 197 490-282 610 Kc."
-    zdroj: null
-    overeno: 2026-11-09
-
-  - id: C03
-    oblast: ceny
-    titulek: "RTX Spark notebook: všechny OEM ceny"
-    co_chybi: "Ceny se liší podle OEM. Chybí české ceny některých variant."
-    kde:
-      - zarizeni/rtx-spark-notebook
-      - zarizeni/konfigurace
-    priorita: P1
-    stav: prubezne
-    davka: 4
-    hledat: "Microsoft, ASUS, HP, Lenovo, MSI, Dell, Alza"
-    poznamka: "6 SKU (ProArt P16 mel dva zaznamy se stejnou konfiguraci, slouceny). Vsech 6 ma odkaz na produkt. Ceny overeny 18. 11. 2026 u P16 a obou Surface variant (lisi se adapterem v baleni); P14, Yoga Pro 9 a Prestige N16 zustavaji z 9. 11. 2026."
-    zdroj: https://www.alza.cz/notebooky-rtx-spark/18924563.htm
-    overeno: 2026-11-10
-
-  - id: C04
-    oblast: ceny
-    titulek: "Česká cena RTX Spark mini"
-    co_chybi: "Česká maloobchodní cena stolního RTX Spark. Vyřešeno 21. 11. 2026: ASUS ProArt GR1X 128GB/2TB stojí 194 990 Kč vč. DPH."
-    kde:
-      - zarizeni/rtx-spark-mini
-      - temata/cena-lokalni-ai
-      - vyber/rozpocet
-    priorita: P1
-    stav: hotovo
-    davka: 4
-    hledat: "české e-shopy, OEM zastoupení"
-    poznamka: "Alza.cz otevřela kategorii Počítače s NVIDIA RTX Spark (18925089). Data jsou v data/rtx-spark-mini-oem.yaml, texty s cenou srovnané na čtyřech stránkách. MSI EdgeMesa N AI+ zůstává bez ceny (C05)."
-    zdroj: https://www.alza.cz/pocitace-s-nvidia-rtx-spark/18925089.htm
-    overeno: 2026-11-21
-
-  - id: C05
-    oblast: ceny
-    titulek: "MSI EdgeMesa N AI+: česká cena a dostupnost"
-    co_chybi: "MSI EdgeMesa N AI+ ve 128 GB je na Alza.cz vedená bez ceny a jako momentálně nedostupná; neznáme českou cenu ani termín."
-    kde:
-      - zarizeni/rtx-spark-mini
-    priorita: P2
-    stav: otevreno
-    davka: 4
-    hledat: "Alza.cz produkt MSI EdgeMesa N AI+, MSI CZ, další čeští prodejci"
-    poznamka: "Obě 128GB varianty (2TB a 4TB) jsou v datech s null cenou. Kontrola Alza.cz 15. 12. 2026: obě stále bez ceny a momentálně nedostupné. Americká MSRP 128GB/4TB je 7 499 USD; české ceny ani termínu se najít nepodařilo."
-    zdroj: https://www.alza.cz/pocitace-s-nvidia-rtx-spark/18925089.htm
-    overeno: 2026-12-15
-
-  - id: C06
-    oblast: ceny
-    titulek: "Kurzy ČNB a ECB"
-    co_chybi: "Kurzy je potřeba pravidelně aktualizovat kvůli přepočtům."
-    kde:
-      - vyber/rozpocet
-      - temata/cena-lokalni-ai
-    priorita: P2
-    stav: prubezne
-    davka: 4
-    hledat: "ČNB, ECB"
-    poznamka: "Držet v data/kurzy.yaml, nepřepočítávat ručně."
-    zdroj: null
-    overeno: null
-
-  - id: C07
-    oblast: ceny
-    titulek: "Dostupnost Maců 128 GB"
-    co_chybi: "Mac 128 GB je „na cestě“ / předprodej. Chybí potvrzení, kdy bude skladem, aby se dalo psát „skladem“."
-    kde:
-      - zarizeni/mac-studio
-      - zarizeni/macbook-pro
-    priorita: P2
-    stav: prubezne
-    davka: 4
-    hledat: "Apple CZ, Alza"
-    poznamka: "10. 11. 2026 ověřeno v prohlížeči: Mac Studio 128GB/512GB (147 990 Kč) i 128GB/2TB (171 990 Kč) skladem > 5 ks. MacBook Pro 128GB je částečně nedostupný, cenu je potřeba ověřit před nákupem."
-    zdroj: https://www.alza.cz/mac-studio/18894763.htm
-    overeno: 2026-11-10
-
-  # --- Dávka 5: obsah ----------------------------------------------------
-  - id: O02
-    oblast: obsah
-    titulek: "Ověřit Ollama tag pro Qwen3.8"
-    co_chybi: "Ověřeno: tag qwen3.8-flash-next existuje, má 6 variant (MLX, NVFP4, Q4/Q8/BF16) a 256K kontext."
-    kde:
-      - modely/qwen3-8-flash-next
-    priorita: P2
-    stav: hotovo
-    davka: 5
-    hledat: "ollama.com/library, GitHub Ollama"
-    poznamka: "Model page doplněna o 105 GB a 256K u varianty 125b-mlx."
-    zdroj: https://ollama.com/library/qwen3.8-flash-next
-    overeno: 2026-11-05
-
-  - id: O03
-    oblast: obsah
-    titulek: "Windows 11 na homepage"
-    co_chybi: "Hotovo: homepage má kartu „Windows 11 a lokální AI“ s odkazem na téma /temata/lokalni-ai-na-windows-11/."
-    kde:
-      - index
-      - temata/lokalni-ai-na-windows-11
-    priorita: P2
-    stav: hotovo
-    davka: 5
-    hledat: "interní návrh"
-    poznamka: "Karta přidána 15. 12. 2026 do přehledu „Co na webu najdete“; nahrazuje nutnost hledat Windows téma přes srovnání."
-    zdroj: https://www.localinference.cz/
-    overeno: 2026-12-15
-
-  - id: O04
-    oblast: obsah
-    titulek: "Google Search Console"
-    co_chybi: "Hotovo: Search Console je napojená, dotazy se dají použít pro témata."
-    kde:
-      - temata
-    priorita: P1
-    stav: hotovo
-    davka: 5
-    hledat: "Google Search Console"
-    poznamka: "Po napojení rozšiřovat data/temata.yaml podle reálných dotazů."
-    zdroj: https://search.google.com/search-console
-    overeno: 2026-11-05
-
-  - id: O05
-    oblast: obsah
-    titulek: "Sekce „Co chybí“ v tématech"
-    co_chybi: "Není rozhodnuté, jestli má být seznam mezer veřejný u každého tématu."
-    kde:
-      - temata
-      - zdroje/co-nevime
-    priorita: P2
-    stav: otevreno
-    davka: 5
-    hledat: "rozhodnutí provozovatele"
-    poznamka: "Homepage mezery neukazuje; otázka je jen u témat."
-    zdroj: null
-    overeno: null
-
-  - id: O06
-    oblast: obsah
-    titulek: "Témata pro generování"
-    co_chybi: "Přidána čtyři témata: obrázky, video, audio a 3D. Každé má stránku, hledaný výraz, odkazy na zařízení a sekci Co chybí."
-    kde:
-      - temata
-      - generovani
-    priorita: P2
-    stav: hotovo
-    davka: 5
-    hledat: "Google Search Console, dotazy čtenářů"
-    poznamka: "Čtyři stránky v /temata/, prolinkované z generování i přes TabulkaTemat."
-    zdroj: https://search.google.com/search-console
-    overeno: 2026-11-05
-
-  # --- Dávka 6: infrastruktura ------------------------------------------
-  - id: I01
-    oblast: infrastruktura
-    titulek: "Přepnout DNS u Vedos"
-    co_chybi: "Hotovo: doména už servíruje web, ne parking."
-    kde: []
-    priorita: P0
-    stav: hotovo
-    davka: 6
-    hledat: "Vedos"
-    poznamka: "Ověřeno 5. 11. 2026 na https://www.localinference.cz; zkontrolovat ještě Enforce HTTPS a apex."
-    zdroj: https://www.localinference.cz
-    overeno: 2026-11-05
-
-  - id: I02
-    oblast: infrastruktura
-    titulek: "EN Pages a workflow v .eu"
-    co_chybi: "Hotovo: EN mutace běží na https://www.localinference.eu (HTTP 200); GitHub Pages (GitHub Actions) a custom domain www.localinference.eu jsou v .eu repu zapnuté, DNS funguje."
-    kde: []
-    priorita: P0
-    stav: hotovo
-    davka: 6
-    hledat: "GitHub .eu repo → Settings → Pages; DNS u registrátora"
-    poznamka: "Pull model: .eu čte veřejný .cz, žádný PAT ani deploy key. Build je denně a ručně. Ověřeno 26. 12. 2026."
-    zdroj: https://www.localinference.eu
-    overeno: 2026-12-26
-
-  - id: I03
-    oblast: infrastruktura
-    titulek: "EN mutace sites/eu"
-    co_chybi: "Hotovo: 104/104 CZ dokumentů, 25 konfigurací, hreflang, jazykový přepínač, llms.txt a RSS. Zbývá Search Console pro EN."
-    kde: []
-    priorita: P1
-    stav: hotovo
-    davka: 6
-    hledat: "interní práce"
-    poznamka: "Parita: npm run parita. EN běží na www.localinference.eu."
-    zdroj: https://www.localinference.eu
-    overeno: 2026-11-05
-
-  - id: I04
-    oblast: infrastruktura
-    titulek: "Umami se posílá i z localhostu"
-    co_chybi: "Hotovo: Umami se vkládá jen při produkčním buildu, ve vývoji se nenačítá."
-    kde: []
-    priorita: P2
-    stav: hotovo
-    davka: 6
-    hledat: "interní práce"
-    poznamka: "Podmínka NODE_ENV=production v astro.config.mjs."
-    zdroj: https://github.com/Staticke-weby/LOCALinference.cz
-    overeno: 2026-11-05
-
-  - id: I05
-    oblast: infrastruktura
-    titulek: "Deploy občas visí"
-    co_chybi: "GitHub Pages deployment občas zůstane viset nebo se zruší."
-    kde: []
-    priorita: P2
-    stav: prubezne
-    davka: 6
-    hledat: "GitHub Actions"
-    poznamka: "Zrušit zaseknutý běh a spustit znovu; Attempt #3 obvykle projde."
-    zdroj: null
-    overeno: null
-
-  - id: I06
-    oblast: infrastruktura
-    titulek: "Kontaktní e-mail pro veřejnost"
-    co_chybi: "V právních informacích chybí kontaktní e-mail. Blokuje dokončení /o-webu/pravni/."
-    kde:
-      - o-webu/pravni
-    priorita: P0
-    stav: hotovo
-    davka: 6
-    hledat: "ESHOpino"
-    poznamka: "Doplněno 10. 11. 2026: info@eshopino.cz zveřejněno v právních informacích i v sekci Chyby a opravy. Použito jako kontakt provozovatele, ne podpora k nákupu."
-    zdroj: https://www.localinference.cz/o-webu/pravni/
-    overeno: 2026-11-10
-
-  # --- Dávka 7: údržba ---------------------------------------------------
-  - id: N01
-    oblast: provoz
-    titulek: "Nové verze Qwen3.8 Flash Next"
-    co_chybi: "Sledovat model card, blog a licenci jediného modelu katalogu."
-    kde: []
-    priorita: P2
-    stav: prubezne
-    davka: 7
-    hledat: "qwen.ai/blog, Hugging Face Qwen"
-    poznamka: null
-    zdroj: null
-    overeno: null
-
-  - id: N02
-    oblast: provoz
-    titulek: "Nové kvantizace Qwen3.8"
-    co_chybi: "Sledovat NVFP4, GGUF, MLX a QAT; mění paměť i rychlost."
-    kde: []
-    priorita: P2
-    stav: prubezne
-    davka: 7
-    hledat: "Hugging Face, Unsloth, Ollama"
-    poznamka: null
-    zdroj: null
-    overeno: null
-
-  - id: N03
-    oblast: provoz
-    titulek: "Nová podpora v runtime"
-    co_chybi: "Sledovat vLLM, llama.cpp, SGLang a Ollama; mění čísla i dostupnost."
-    kde: []
-    priorita: P2
-    stav: prubezne
-    davka: 7
-    hledat: "GitHub releases, dokumentace"
-    poznamka: null
-    zdroj: null
-    overeno: null
-
-  - id: N04
-    oblast: provoz
-    titulek: "Nová zařízení se 128 GB+"
-    co_chybi: "Sledovat NVIDIA, AMD, OEM a Alza."
-    kde: []
-    priorita: P2
-    stav: prubezne
-    davka: 7
-    hledat: "NVIDIA, AMD, OEM, Alza"
-    poznamka: null
-    zdroj: null
-    overeno: null
-
-  - id: N05
-    oblast: provoz
-    titulek: "Software okolo modelu"
-    co_chybi: "Sledovat MTP, QSA, mmproj a tool parsery."
-    kde: []
-    priorita: P2
-    stav: prubezne
-    davka: 7
-    hledat: "vLLM recipes, llama.cpp, Hugging Face"
-    poznamka: null
-    zdroj: null
-    overeno: null
-
-  - id: S01
-    oblast: provoz
-    titulek: "Změny zdrojů a model cardů"
-    co_chybi: "Hlídač má pokrýt klíčové zdroje; chybí kontrola, že nic nevypadlo."
-    kde: []
-    priorita: P2
-    stav: prubezne
-    davka: 7
-    hledat: "RSS, GitHub releases, Hugging Face, HTML"
-    poznamka: "npm run hlidac"
-    zdroj: null
-    overeno: null
-
-  - id: S02
-    oblast: provoz
-    titulek: "Link rot a změny URL"
-    co_chybi: "Mrtvé odkazy snižují důvěru."
-    kde: []
-    priorita: P2
-    stav: prubezne
-    davka: 7
-    hledat: "npm run check:zdroje"
-    poznamka: null
-    zdroj: null
-    overeno: null
-
-  - id: S03
-    oblast: provoz
-    titulek: "Alza a další prodejci s 403"
-    co_chybi: "Automatická kontrola cen nefunguje (403), je potřeba ruční přes OpenChamber browser."
-    kde: []
-    priorita: P2
-    stav: prubezne
-    davka: 7
-    hledat: "ruční kontrola v OpenChamber browseru"
-    poznamka: "fetch/HEAD 403; OpenChamber browser funguje."
-    zdroj: null
-    overeno: 2026-11-09
-
-  - id: S04
-    oblast: provoz
-    titulek: "Changelog a overeno"
-    co_chybi: "Každá změna má mít datum a zápis v changelogu."
-    kde: []
-    priorita: P2
-    stav: prubezne
-    davka: 7
-    hledat: "data/zmeny.yaml"
-    poznamka: null
-    zdroj: null
-    overeno: null
-
-  - id: Z06
-    oblast: zarizeni
-    titulek: "Gorgon Halo 192 GB: chybí nezávislé měření"
-    co_chybi: "Nemáme nezávislý test Qwen3.8 Flash Next ani větších modelů na Ryzen AI Max+ PRO 495. První komunitní test existuje, ale je sporný: 19–20 tok/s na krátkém promptu, 4,6 tok/s na 249K. Jiní uživatelé hlásí 50–65 tok/s a konfiguraci zpochybňují."
-    kde:
-      - zarizeni/gorgon-halo
-      - zarizeni/srovnani
-    priorita: P1
-    stav: prubezne
-    davka: 2
-    hledat: "Phoronix, Local LLM Benchmarks, Reddit r/LocalLLaMA, nezávislé testy 495"
-    poznamka: "Nezavisle: kyuz0/Framework 14 tok/s (DeepSeek V4.1 Flash Q2), 16-18 (MiMo), 7-8 (GLM-5.3 320B); Micro Center ~12 tok/s. Komunitni 19-20 je horni hranice rozsahu, ne typicka hodnota. Flash Next na 495 porad chybi."
-    zdroj: https://huggingface.co/Qwen/Qwen3.8-Flash-Next/discussions/84
-    overeno: 2026-11-10
-
-  # --- Dávka 8: abliterace ----------------------------------------------
-  - id: A01
-    oblast: data
-    titulek: "Abliterovaný Qwen3.8: nezávislá parita NVFP4"
-    co_chybi: "Parita abliterovaného NVFP4 proti NVIDIA FP4-Local je doložená jen měřením vydavatelů (DevelopingDad, lflare). Chybí nezávislý test na stejném zařízení a se stejnou konfigurací."
-    kde:
-      - temata/abliterace/provoz-na-128-gb
-      - modely/qwen3-8-flash-next-abliterated
-    priorita: P0
-    stav: prubezne
-    davka: 8
-    hledat: "nezavisle benchmarky, DGX Spark, llamaperf, Hugging Face discussions"
-    poznamka: "Vydavatelská čísla: DevelopingDad 38,0/54,3 tok/s proti 39,4/50,7; lflare GPQA 166/198 proti 164/198; Chompa1422 42,13/72,45 bez srovnání se základem; tonyd2wild měří základ 43,9 tok/s s PLE z NVMe. Nezávislý test stále chybí."
-    zdroj: https://huggingface.co/DevelopingDad/Qwen3.8-Flash-Next-FP4-Local-Abliterated
-    overeno: 2026-11-11
-
-  - id: A04
-    oblast: data
-    titulek: "Česká sada pro měření odmítání"
-    co_chybi: "Nemáme veřejnou českou sadu 50 benigních a 50 škodlivých promptů se scorerem, takže čísla odmítání nejdou srovnat v češtině."
-    kde:
-      - temata/abliterace/odmitani
-      - temata/abliterace/provoz-na-128-gb
-    priorita: P1
-    stav: otevreno
-    davka: 8
-    hledat: "české safety benchmarky, akademické sady, OWASP"
-    poznamka: "Sada musí být bezpečná na zveřejnění a nesmí sloužit jako návod."
-    zdroj: null
-    overeno: null
-
-  - id: A05
-    oblast: mereni
-    titulek: "Vliv PLE z SSD na TTFT a decode"
-    co_chybi: "Chybí měření, jak se projeví n-gramy z SSD při 8k, 32k, 128k a 262k kontextu na 128GB boxu."
-    kde:
-      - temata/abliterace/provoz-na-128-gb
-    priorita: P1
-    stav: prubezne
-    davka: 8
-    hledat: "NVMe io_uring, vLLM PLE offload, DGX Spark"
-    poznamka: "NVIDIA udává 1M tokenů FP8 KV cache s offloadem; jde o tvrzení výrobce. Komunitní důkazy: tonyd2wild drží 47,68 GiB PLE na NVMe, ~76 GiB resident, 43,9 tok/s, 262k; gorbatjovy FP8 PLE 173,6→125,9 GiB, KV 2,2M tokenů na 2× Spark; vLLM PR #54070 měří disk PLE −8 % @1 stream, −17 % @32, TTFT stejné, cold cache −50 %. Chybí měření 8k/32k/128k/262k na jednom boxu."
-    zdroj: https://github.com/vllm-project/vllm/pull/54070
-    overeno: 2026-11-11
-
-  - id: A06
-    oblast: mereni
-    titulek: "PLE z SSD na RTX Spark"
-    co_chybi: "Není doložené, jestli Windows ARM port vLLM umí PLE z SSD a jak se chová dělení paměti mezi VRAM a OS RAM."
-    kde:
-      - temata/abliterace/provoz-na-128-gb
-      - modely/qwen3-8-flash-next-abliterated
-    priorita: P1
-    stav: hotovo
-    davka: 8
-    hledat: "vllm-for-rtx-spark, Windows ARM, NVIDIA forum"
-    poznamka: "Vyřešeno 11. 11. 2026: port vLLM pro RTX Spark N1X umí NVMe cache pro PLE (min. 32 GB volného NVMe), doporučuje 96/32 split GPU/Windows a pagefile 98 304/131 072 MB. Na fóru NVIDIA 53,2 tok/s v SPEED-Bench coding (komunita). Abliterovaný build na tomto portu zatím veřejně změřený není; váhy mají stejný FP4-Local layout, ale je to neověřené."
-    zdroj: https://github.com/devjeonghwan/vllm-for-rtx-spark
-    overeno: 2026-11-11
-
-  - id: Z01
-    oblast: zkusenosti
-    titulek: "Zkušenosti a recenze (zrušeno)"
-    co_chybi: "Zrušeno: sekce Zkušenosti a recenze byla z webu odstraněna. Externí recenze zařízení nesledujeme, bývají zastaralé vůči referenčním enginům."
-    kde: []
-    priorita: P2
-    stav: hotovo
-    davka: 9
-    hledat: "—"
-    poznamka: "Sekce, data a komponenty odstraněny 26. 12. 2026."
-    zdroj: null
-    overeno: 2026-12-26
-
-  - id: B10-01
-    oblast: mereni
-    titulek: "RTX Spark: Basalt 0.11 a Qwen3.8 Flash Next"
-    co_chybi: "Chybí upstream komunitní běh Basaltu s Qwen3.8 Flash Next na RTX Spark mini nebo notebooku (Windows 11 Arm64, N1X). Čísla z forků se do katalogu nedávají."
-    kde:
-      - zarizeni/rtx-spark-mini
-      - zarizeni/rtx-spark-notebook
-      - enginy/basalt
-      - modely/qwen3-8-flash-next
-    priorita: P0
-    stav: otevreno
-    davka: 10
-    hledat: "github jesdga95/basalt docs/community/runs, RTX Spark N1X, Windows on Arm"
-    poznamka: "Basalt je na Windows Arm64 oficiálně podporovaný, ale kvalita na Windows není změřená."
-    zdroj: null
-    overeno: 2026-12-26
-
-  - id: B10-02
-    oblast: mereni
-    titulek: "Basalt 0.11 na DGX Spark"
-    co_chybi: "Qwen3.8 Flash Next má veřejný běh Basaltu 0.11.0 na DGX Sparku, ale v kvantizaci IQ2_XS (není referenční NVFP4-DQ6_K). Chybí běh 0.11.0 v referenčním balíku a běhy 0.11.0 pro Qwen4-35B-A3B a Qwen3.8-27B."
-    kde:
-      - zarizeni/dgx-spark
-      - enginy/basalt
-      - modely/qwen3-8-flash-next
-      - modely/qwen4-35b-a3b
-      - modely/qwen3-8-27b
-    priorita: P1
-    stav: otevreno
-    davka: 10
-    hledat: "basalt community runs GB10 0.11.0"
-    poznamka: "Vydání Basaltu mění výkon modelů i o desítky procent."
-    zdroj: null
-    overeno: 2026-12-26
-
-  - id: B10-03
-    oblast: mereni
-    titulek: "Halogen 0.24.2 na Strix Halo"
-    co_chybi: "Chybí čísla přímo image Halogenu 0.24.2 na Strix Halo; v datech jsou hodnoty z 0.20.7–0.22.0 a nezávislý test Pondhouse z 0.23.4 (22. 12. 2026)."
-    kde:
-      - zarizeni/strix-halo
-      - enginy/halogen
-      - modely/qwen3-8-flash-next
-      - modely/qwen4-35b-a3b
-      - modely/qwen3-8-27b
-    priorita: P1
-    stav: otevreno
-    davka: 10
-    hledat: "halogen-flash-server 0.24.2 performance, benchmark"
-    zdroj: null
-    overeno: 2026-12-26
-
-  - id: B10-04
-    oblast: mereni
-    titulek: "Halogen 0.24.2 na Gorgon Halo"
-    co_chybi: "Chybí nezávislé nebo výrobcem potvrzené měření Halogenu 0.24.2 na Gorgon Halo 192 GB; k dispozici je jen Petronella s 0.20.7."
-    kde:
-      - zarizeni/gorgon-halo
-      - enginy/halogen
-      - modely/qwen3-8-flash-next
-    priorita: P1
-    stav: otevreno
-    davka: 10
-    hledat: "Gorgon Halo 495 halogen 0.24, Minisforum MS-S1 MAX"
-    zdroj: null
-    overeno: 2026-12-26
-
-  - id: B10-05
-    oblast: mereni
-    titulek: "oMLX 0.8.9 na M5 Max 128 GB"
-    co_chybi: "Hotovo: komunitní oMLX 0.8.9 session na M5 Max 40c / 128 GB přidány pro Qwen3.8 Flash Next (16K 97,5 tok/s, peak 72,4 GB), Qwen4-35B-A3B (16K 223,1, 64K 139,9) a Qwen3.8-27B (4K 68,3)."
-    kde:
-      - zarizeni/mac-studio
-      - zarizeni/macbook-pro
-      - enginy/omlx
-      - modely/qwen3-8-flash-next
-      - modely/qwen4-35b-a3b
-      - modely/qwen3-8-27b
-    priorita: P1
-    stav: hotovo
-    davka: 10
-    hledat: "omlx.ai/benchmarks/performance 0.8.9 oQ4e-mtp M5 Max 128 GB"
-    zdroj: null
-    overeno: 2026-12-26
-
-  - id: B10-06
-    oblast: obsah
-    titulek: "Druhá vlna modelů: zbývající modely"
-    co_chybi: "Přidány jsou Gemma 4 26B A4B, Mistral 5 Nano, Muse Glimmer 1.5 30B a Inkling 2 Mini. Kandidati na dalsi modely jsou v data/objevy.yaml (O-008 Hy4-flash, O-009 Hy4.1-flash, O-010 ERNIE-5.5-Flash, O-011 GLM-5.3-Flash, O-012 DeepSeek-V4.1-Flash, O-013 MiniMax M3) a varianty (Gemma 4 31B/12B, Mistral 5 NemoChonk Flash). U kazdeho se sleduje podpora v Basaltu/Halogenu/oMLX a rychlosti na 64/128GB zarizenich."
-    kde:
-      - modely/index
-    priorita: P2
-    stav: prubezne
-    davka: 10
-    hledat: "Basalt docs/models, oMLX releases, Halogen README"
-    zdroj: null
-    overeno: 2026-12-26
-
-  - id: B10-07
-    oblast: mereni
-    titulek: "Druhá vlna modelů: chybějící měření"
-    co_chybi: "Chybí Basalt GB10 komunitní běh pro Gemma 4 26B A4B na DGX Sparku a novější měření Gemma 4 na oMLX 0.8.9 (na 128 GB je jen starší 12-08 session). Mistral 5 Nano už má RTX Spark notebook běh Basaltu 0.9.0; Muse Glimmer a Inkling 2 Mini mají nové oMLX 0.8.9 session. Chybí 0.11 běhy na RTX Sparku pro ostatní nové modely."
-    kde:
-      - modely/gemma-4-26b-a4b
-      - modely/mistral-5-nano
-      - modely/muse-glimmer-1-5-30b
-      - modely/inkling-2-mini
-    priorita: P2
-    stav: otevreno
-    davka: 10
-    hledat: "basalt docs/community/runs, omlx.ai/benchmarks/performance, jacar.es"
-    zdroj: null
-    overeno: 2026-12-26
-
-  - id: B11-01
-    oblast: mereni
-    titulek: "64 GB tier: Basalt na RTX Sparku 64 GB a Halogen na Strix Halu 64 GB"
-    co_chybi: "Chybi verejna mereni na 64GB konfiguraci: Basalt (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B, Inkling 2 Mini) na RTX Spark mini/notebooku 64 GB a Halogen (Qwen4-35B-A3B ht4, Qwen3.8-27B ht4) na Strix Halu 64 GB; overit i UMA carve-out a nizsi KV pool. oMLX 64 GB mereni existuji."
-    kde:
-      - zarizeni/64gb
-      - zarizeni/rtx-spark-mini
-      - zarizeni/rtx-spark-notebook
-      - zarizeni/strix-halo
-      - modely/qwen4-35b-a3b
-      - modely/qwen3-8-27b
-      - modely/gemma-4-26b-a4b
-      - modely/muse-glimmer-1-5-30b
-      - modely/inkling-2-mini
-    priorita: P1
-    stav: otevreno
-    davka: 11
-    hledat: "basalt community runs 64GB RTX Spark; halogen-flash-server performance 64GB Strix Halo; omlx benchmarks 64GB"
-    zdroj: null
-    overeno: 2026-12-26
-
-  - id: B11-02
-    oblast: mereni
-    titulek: "64 GB tier: MacBook Pro 64 GB a Gemma 4 na oMLX 0.8.9"
-    co_chybi: "Chybi vlastni mereni MacBook Pro 16 M5 Max 64 GB (jen orientacne z Mac Studia 64 GB, stejny cip) a oMLX 0.8.9 mereni Gemma 4 26B A4B na 128 GB/64 GB (64 GB session je zatim jen 0.8.6rc2)."
-    kde:
-      - zarizeni/64gb
-      - modely/gemma-4-26b-a4b
-      - modely/qwen4-35b-a3b
-      - modely/qwen3-8-27b
-      - modely/muse-glimmer-1-5-30b
-      - modely/inkling-2-mini
-    priorita: P2
-    stav: otevreno
-    davka: 11
-    hledat: "omlx.ai/benchmarks/performance 0.8.9 Gemma 4 26B A4B 128 GB 64 GB; MacBook Pro M5 Max 64 GB benchmark"
-    zdroj: null
-    overeno: 2026-12-26
+- id: G01
+  oblast: generovani
+  titulek: 'RTX Spark: časy generování obrázků'
+  co_chybi: 'Chyběly časy generování obrázků na RTX Spark 128 GB. Doplněno: FLUX.2 klein 4B, 1024², 20 kroků, 17,75 s (Principled Technologies).'
+  kde:
+  - generovani/obrazky
+  - generovani/recepty
+  - generovani/recepty/windows
+  - generovani/recepty/index
+  priorita: P0
+  stav: hotovo
+  davka: 1
+  hledat: NVIDIA forum, Reddit r/StableDiffusion, YouTube benchmarky, LocalAgentBoard
+  poznamka: Z-Image-Turbo na RTX Spark zůstává bez veřejného čísla; řeší ho G08.
+  zdroj: https://www.principledtechnologies.com/Microsoft/RTXSpark-vs-M5Pro-1026/
+  overeno: 2026-11-05
+- id: G02
+  oblast: generovani
+  titulek: 'Mac: 3D a video'
+  co_chybi: 'Doplněno: Wan 2.2 T2V 512×320 10 min 25 s, 768×512 36 min 53 s (M5 Max 128 GB, MLX); TRELLIS.2 512 celkem 5 min 13 s (M4 Pro 24 GB, MPS).'
+  kde:
+  - generovani/recepty/macos
+  - generovani/3d
+  - generovani/video
+  - generovani/rozhybani-obrazku
+  - generovani/uprava-obrazku
+  priorita: P1
+  stav: hotovo
+  davka: 1
+  hledat: mlx-video benchmarky, Reddit r/LocalLLaMA, YouTube, komunitní repozitáře
+  poznamka: '3D zdroj: https://github.com/shivampkumar/trellis-mac. U videa uvést délku klipu, rozlišení a fps.'
+  zdroj: https://jutsustudio.com/blog/wan-2-2-mac/
+  overeno: 2026-11-05
+- id: G03
+  oblast: generovani
+  titulek: 'Strix Halo: video a 3D'
+  co_chybi: 'Doplněno: Wan 2.2 720p 41 snímků ~33 min, LTX2 720p 121 snímků ~10 min, HunyuanVideo 1.5 720p 61 snímků ~15,5 min. TRELLIS.2 512 116 s, 1024 399 s.'
+  kde:
+  - generovani/video
+  - generovani/uprava-videa
+  - generovani/3d
+  - generovani/rozhybani-obrazku
+  - generovani/uprava-obrazku
+  - generovani/recepty/dgx-os
+  priorita: P1
+  stav: hotovo
+  davka: 1
+  hledat: kyuz0 benchmarky, Strix Halo wiki, Reddit, YouTube
+  poznamka: 'Video: Linux, ComfyUI, 4kroková LoRA, studené běhy. 3D: Windows, ROCm, 32 GB dedikované paměti; https://github.com/kroqueta-s/trellis-strix-halo.'
+  zdroj: https://kyuz0.github.io/amd-strix-halo-comfyui-toolboxes/
+  overeno: 2026-11-05
+- id: G04
+  oblast: generovani
+  titulek: Ověřit licence generativních modelů
+  co_chybi: 'Ověřeno: VoxCPM2 a MADLAD-400 jsou Apache-2.0, Pixal3D MIT. Licence Tencent Hunyuan (Image 3.0, Video 1.5, 3D 2.0) vylučuje EU, UK a Jižní Koreu, takže v ČR použít nelze.'
+  kde:
+  - generovani
+  - generovani/licence
+  priorita: P0
+  stav: hotovo
+  davka: 1
+  hledat: Hugging Face model card, LICENSE, web výrobce
+  poznamka: Qwen Research License je nekomerční. LTX-2.5 je zdarma do 10 mil. USD obratu.
+  zdroj: https://huggingface.co/tencent/HunyuanVideo-1.5/blob/main/LICENSE
+  overeno: 2026-11-05
+- id: G05
+  oblast: generovani
+  titulek: Stránka Licence generativních modelů
+  co_chybi: Vznikla stránka /generovani/licence/ s typy licencí, přehledem modelů a kontrolou před nasazením.
+  kde:
+  - generovani/licence
+  priorita: P1
+  stav: hotovo
+  davka: 1
+  hledat: interní rešerše z model cards
+  poznamka: Provázáno se slovníkem a s tabulkami modelů.
+  zdroj: https://huggingface.co/Qwen/Qwen-Image-2.1/blob/main/LICENSE
+  overeno: 2026-11-05
+- id: G06
+  oblast: generovani
+  titulek: Co na zařízeních poběží z generativních modelů
+  co_chybi: Stránky zařízení dostaly tabulku generativních modelů s úlohou, nastavením a časem, včetně odkazu na obrázky, video a 3D.
+  kde:
+  - zarizeni/dgx-spark
+  - zarizeni/strix-halo
+  - zarizeni/rtx-spark-mini
+  - zarizeni/mac-studio
+  - zarizeni/macbook-pro
+  - zarizeni/rtx-spark-notebook
+  priorita: P1
+  stav: hotovo
+  davka: 1
+  hledat: interní data + recepty
+  poznamka: Data jsou v data/generovani-na-zarizeni.yaml, komponenta GenerovaniNaZarizeni.astro.
+  zdroj: https://localagentboard.com/images
+  overeno: 2026-11-05
+- id: G07
+  oblast: generovani
+  titulek: 'Slovník: difuze, LoRA, PBR, TTS, inpainting'
+  co_chybi: 'Přidáno šest hesel: difuze, LoRA, PBR, TTS, inpainting a upscaling. Všechna jsou v indexu slovníku a automaticky se prolinkují.'
+  kde:
+  - slovnik/software
+  - slovnik
+  priorita: P1
+  stav: hotovo
+  davka: 1
+  hledat: interní rešerše, odborné zdroje
+  poznamka: rehypeSlovnik v astro.config.mjs prolinkuje první výskyt.
+  zdroj: https://docs.comfy.org/
+  overeno: 2026-11-05
+- id: G08
+  oblast: generovani
+  titulek: 'RTX Spark: video'
+  co_chybi: 'Doplněno: LTX-2.3 T2V 22B, 1280×720, 121 snímků, 97,56 s na klip (Principled Technologies).'
+  kde:
+  - generovani/video
+  - generovani/uprava-videa
+  - generovani/recepty/windows
+  - generovani/recepty/index
+  priorita: P1
+  stav: hotovo
+  davka: 1
+  hledat: Principled Technologies, NVIDIA forum, Reddit, YouTube
+  poznamka: 3D a Z-Image při 8 krocích řeší G10.
+  zdroj: https://www.principledtechnologies.com/Microsoft/RTXSpark-vs-M5Pro-1026/
+  overeno: 2026-11-05
+- id: G10
+  oblast: generovani
+  titulek: 'RTX Spark: 3D a Z-Image při 8 krocích'
+  co_chybi: 3D na RTX Spark nemá veřejné měření. Chybí i Z-Image-Turbo při 8 krocích; FLUX při 20 krocích změřený je.
+  kde:
+  - generovani/3d
+  - generovani/recepty/windows
+  - generovani/recepty/dgx-os
+  - generovani/recepty/linux
+  priorita: P1
+  stav: otevreno
+  davka: 1
+  hledat: NVIDIA forum, Reddit, YouTube, LocalAgentBoard
+  poznamka: U 3D uvést rozlišení pipeline a verzi ComfyUI.
+  zdroj: null
+  overeno: null
+- id: G11
+  oblast: generovani
+  titulek: 'Časy úprav obrázků: inpainting a outpainting'
+  co_chybi: Veřejné časy úprav obrázků na zařízeních — inpainting, outpainting a přebarvení. Stránka zatím jen říká, že úprava je pomalejší než generování.
+  kde:
+  - generovani/uprava-obrazku
+  priorita: P2
+  stav: otevreno
+  davka: 1
+  hledat: kyuz0 toolboxes, ComfyUI benchmarky, Reddit r/StableDiffusion, YouTube
+  poznamka: U čísla uvést rozlišení, masku, model a verzi ComfyUI.
+  zdroj: null
+  overeno: null
+- id: G09
+  oblast: generovani
+  titulek: 'Slovník: VRAM a STT'
+  co_chybi: Přidána hesla VRAM a STT, v indexu slovníku a s automatickým prolinkováním.
+  kde:
+  - slovnik/software
+  - slovnik
+  priorita: P1
+  stav: hotovo
+  davka: 1
+  hledat: interní rešerše, dokumentace NVIDIA/AMD
+  poznamka: VRAM odlišena od unified memory; STT vysvětleno na Whisperu.
+  zdroj: https://huggingface.co/openai/whisper-large-v3
+  overeno: 2026-11-05
+- id: D01
+  oblast: data
+  titulek: 'RTX Spark mini: první veřejné měření Qwen3.8'
+  co_chybi: 'Doplněno 22. 11. 2026: komunitní měření na ASUS ProArt GR1X 128 GB (TensorFold 1.2.7, NVFP4, 262K ctx / FP8 KV) dává TTFT 107 ms, prefill 3 197 → 2 504 tok/s (2k → 128k), 128k TTFT ~52,5 s, decode 68,2 tok/s próza / 98,6 kód a 5-way agregát 162,9 / 211,1 tok/s.'
+  kde:
+  - zarizeni/rtx-spark-mini
+  - zarizeni/rtx-spark-notebook
+  - temata/rtx-spark
+  priorita: P0
+  stav: hotovo
+  davka: 2
+  hledat: NVIDIA forum, llamaperf, Reddit, GitHub benchmarky
+  poznamka: '22. 11. 2026: autor receptu cho zveřejnil na NVIDIA fóru výsledky TensorFold 1.2.7 na ASUS ProArt GR1X 128 GB (Windows 11 ARM64, NVFP4 QAD, 262K ctx / FP8 KV). TTFT 107 ms @1x próza, prefill cold 3 197 tok/s @2k → 2 504 tok/s @128k, 128k TTFT ~52,5 s; decode 68,2 próza / 98,6 kód; 5-way agregát 162,9 próza / 211,1 kód. Uživatelé P16/P14 hlásí téměř stejné, čísla nezveřejnili. Je to jedno komunitní měření (nízká důvěryhodnost), ne nezávislý test; kvalita na 128k/262k a vlastní čísla notebooku zůstávají otevřené (D04, Z01, D03).'
+  zdroj: https://forums.developer.nvidia.com/t/99-tok-s-native-windows-arm64-inference-on-rtx-spark-qwen3-8-flash-next-fp4-recipe-one-click-release/389832
+  overeno: 2026-12-15
+- id: D02
+  oblast: data
+  titulek: 'DGX Spark a Strix Halo: TTFT a prefill na jednotném promptu'
+  co_chybi: 'Doplněno: DGX Spark TTFT 201–236 ms a prefill 1 825 tok/s (madeye); Strix Halo TTFT 8,19 / 11,42 / 34,44 s na 128 / 2 048 / 16 384 tokenech a decode 31,93 / 31,16 / 30,67 tok/s (AMD HIP EP 0.5.3); RTX Spark mini TTFT 107 ms a prefill 3 197 → 2 504 tok/s (TensorFold). Chybí vlastní TTFT a prefill notebooku a hlavně stejný prompt napříč zařízeními.'
+  kde:
+  - zarizeni/dgx-spark
+  - zarizeni/strix-halo
+  - data/qwen3-8-flash-next-strix-halo
+  priorita: P0
+  stav: hleda-se
+  davka: 2
+  hledat: madeye, llamaperf, SMF, SparkLab, GitHub
+  poznamka: 'DGX Spark hotovy (TTFT 201-236 ms, prefill 1 825 tok/s). Strix Halo: AMD HIP EP v0.5.3 (Windows, gfx1151, ONNX/OGA) dává TTFT 8,19 s @128, 11,42 s @2048, 34,44 s @16384 a TPS 31,93 / 31,16 / 30,67; jiný engine než llama.cpp. RTX Spark mini: TensorFold 1.2.7 TTFT 107 ms, prefill 3 197 @2k → 2 504 tok/s @128k (NVIDIA forum 389832); notebook vlastní čísla nemá, uživatelé P16/P14 hlásí podobné. Stále chybí stejný prompt napříč zařízeními.'
+  zdroj: https://rocm.github.io/hip-ep/docs/benchmarks/
+  overeno: 2026-12-15
+- id: D03
+  oblast: data
+  titulek: Souběžnost 4+ na všech zařízeních
+  co_chybi: DGX Spark má 4 souběžné prompty 100,2 tok/s agregát a 6 streamů 91,9 tok/s; RTX Spark mini má 5 souběžných proudů 162,9 tok/s (próza) / 211,1 tok/s (kód) v TensorFoldu. Chybí 4+ souběžně na Strix Halo, na Macu, vlastní čísla notebooku a kdekoli na dlouhém kontextu.
+  kde:
+  - zarizeni/dgx-spark
+  - zarizeni/strix-halo
+  - zarizeni/rtx-spark-mini
+  - zarizeni/rtx-spark-notebook
+  - zarizeni/srovnani
+  - temata/128gb-unified-memory
+  priorita: P0
+  stav: otevreno
+  davka: 2
+  hledat: vLLM a SGLang benchmarky, fóra, InferenceX
+  poznamka: 'RTX Spark 128 GB: 12,6 / 28,1 (c=4) / 33,8 (c=8) tok/s pri 8192 in a 1024 out. RTX Spark mini Qwen3.8 FN: 5-way agregát 162,9 tok/s próza / 211,1 kód (TensorFold 1.2.7, GR1X, 262K ctx / FP8 KV, forum 389832, 22. 11. 2026). DGX Spark: 35,2 tok/s na request pri c=8 (gpuwerk, vLLM, AWQ). Strix Halo: ~33 tok/s pri c=4 (AGmind, ITL 30 ms). Mac: chybi.'
+  zdroj: https://forums.developer.nvidia.com/t/99-tok-s-native-windows-arm64-inference-on-rtx-spark-qwen3-8-flash-next-fp4-recipe-one-click-release/389832
+  overeno: 2026-12-15
+- id: D04
+  oblast: data
+  titulek: '128k a 262k kontext: rychlost i kvalita'
+  co_chybi: 'Rychlost na dlouhém kontextu je doplněná: RTX Spark mini 128k cold prefill 2 504 tok/s a TTFT ~52,5 s (TensorFold), Strix Halo 15,45 tok/s decode na 128K vstupu (GEEKOM) a 1M kontext ve forku llama.cpp (vahpetr), DGX Spark prefill 1 825 tok/s na 32k (madeye). Chybí hlavně kvalita odpovědí 32k vs 128k vs 262k na konkrétním zařízení.'
+  kde:
+  - zarizeni/dgx-spark
+  - zarizeni/strix-halo
+  - modely/qwen3-8-flash-next
+  priorita: P1
+  stav: otevreno
+  davka: 2
+  hledat: llamaperf, MRCR a needle testy, komunitní reporty
+  poznamka: 'DGX Spark: 86,3 tok/s na 4k, 78,8 na 50k, 31,5 na 100k (SparkBench, Qwen3.6-35B, NVFP4, MTP3) a prefill 1 825 tok/s na 32 791 tokenech (madeye, Qwen3.8). Strix Halo: prefill klesá na polovinu při každém zdvojnásobení; HIP EP TTFT 34,44 s na 16k; GEEKOM 15,45 tok/s decode na 128K vstupu (UD-Q4_K_XL s MTP draftem) proti 32,43 na krátkém; fork vahpetr zvládl 1M kontext (prefill step 329 tok/s, 0→1M 41,4 min, decode 35,5 tok/s). RTX Spark mini: 128k cold prefill 2 504 tok/s, TTFT ~52,5 s (TensorFold 1.2.7, GR1X). Kvalita 32k vs 128k na zařízení změřená není; RULER model-level 99,84 vs 99,81.'
+  zdroj: https://github.com/ggml-org/llama.cpp/discussions/30282
+  overeno: 2026-12-15
+- id: D05
+  oblast: data
+  titulek: Podložené doporučení provozního kontextu
+  co_chybi: 'Doplněno: 131 072 (128K) jako běžný provozní bod, 256K pro agentní úlohy. Maximum 262K je strop.'
+  kde:
+  - modely/qwen3-8-flash-next
+  - zaciname/jak-cteme-data
+  priorita: P0
+  stav: hotovo
+  davka: 2
+  hledat: Qwen model card, vLLM recipe, nezávislé testy
+  poznamka: 'Zdroj: Unsloth benchmarky používají 128K pro běžné a 256K pro agentní úlohy.'
+  zdroj: https://unsloth.ai/docs/models/qwen3.8-next
+  overeno: 2026-11-05
+- id: D06
+  oblast: data
+  titulek: Kvantizace u čtyř měření na Strix Halo
+  co_chybi: U čtyř záznamů v data/mereni.yaml je kvantizace [DOPLNIT]. Bez ní číslo nelze srovnat.
+  kde:
+  - data/qwen3-8-flash-next-strix-halo
+  - zdroje/mereni
+  priorita: P1
+  stav: hotovo
+  davka: 2
+  hledat: llamaperf detail reportu
+  zdroj: null
+  overeno: null
+  poznamka: 'Vyreseno odebranim: kvantizace ctyr mereni hipfire 0.4.2.1 nebyla dohledatelna (llamaperf uz engine nevede, 404) a nahradni zdroj se nenasel, takze mereni zmizela z data/mereni.yaml i z webu.'
+- id: D08
+  oblast: data
+  titulek: Windows ARM64 proti Linuxu na stejném modelu
+  co_chybi: Chybí srovnání Qwen3.8 Flash Next na RTX Spark s Windows ARM64 a na DGX Spark s Linuxem.
+  kde:
+  - zarizeni/rtx-spark-notebook
+  - temata/lokalni-ai-na-windows-11
+  priorita: P1
+  stav: hotovo
+  davka: 2
+  hledat: NVIDIA forum, komunitní měření, Reddit
+  poznamka: 'MindStudio, MSI Prestige N16 Flip AI+ (N1X, 128 GB), gpt-oss-120b, stejny llama.cpp: Windows 65,4, WSL 65,1, nativni Linux 13,9 tok/s kvuli chybejicimu ACPI zarizeni NVIDIA Platform Controllers (GPU na ~780 MHz). Jeden recenzent, mechanismus overen prepinacem.'
+  zdroj: null
+  overeno: null
+- id: D10
+  oblast: kvalita
+  titulek: 'České testy: shrnutí, extrakce, e-mail, kód'
+  co_chybi: Anglické benchmarky nestačí. Chybí české úlohy na Qwen3.8.
+  kde:
+  - modely/qwen3-8-flash-next
+  - temata/lokalni-ai-a-cestina
+  priorita: P1
+  stav: hleda-se
+  davka: 3
+  hledat: komunitní testy, OpenWork zkušenosti, veřejné české benchmarky
+  poznamka: 'K 15. 12. 2026 veřejný český test neexistuje: model card jazyky neuvádí, český katalog vibecoding.cz píše, že vlastní měření češtiny nemá; cílené hledání nenašlo komunitní český benchmark. Multilingvní agregáty (MGSM 89,33, MMMLU 84,86) o češtině nevypovídají.'
+  zdroj: null
+  overeno: 2026-12-15
+- id: D11
+  oblast: kvalita
+  titulek: 'Vision: dokumenty, OCR, tabulky, screenshoty'
+  co_chybi: Vision je výchozí, ale kvalita se liší. Chybí reálné testy.
+  kde:
+  - modely/qwen3-8-flash-next
+  - zarizeni/srovnani
+  priorita: P1
+  stav: hotovo
+  davka: 3
+  hledat: model cards, komunitní reporty, Reddit, GitHub
+  poznamka: 'Vision potvrzen model cardem. Vyrobce: RealWorldQA 88,5, ERQA 72,3, CharXiv 84,6, MathVision 90,6; OCR benchmarky karta nema. Nezavisle GDP.pdf 15,6 % (Artificial Analysis). Rozliseni z preprocessor_config: ~256-4096 px, ~16 tis. vizualnich tokenu (vypocet).'
+  zdroj: null
+  overeno: null
+- id: D12
+  oblast: kvalita
+  titulek: Hluk, příkon a teploty v zátěži
+  co_chybi: Chybí měření hluku, příkonu a teplot pro DGX Spark, Strix Halo, RTX notebooky a stolní RTX Spark.
+  kde:
+  - zarizeni/dgx-spark
+  - zarizeni/strix-halo
+  - zarizeni/rtx-spark-notebook
+  - zarizeni/rtx-spark-mini
+  - zarizeni/macbook-pro
+  - slovnik/provoz/power-limit
+  priorita: P1
+  stav: prubezne
+  davka: 3
+  hledat: oficiální specifikace, nezávislá laboratorní měření, komunitní měření
+  poznamka: Externí recenze zařízení na webu nevedeme; chybí doložená měření hluku, příkonu ze zásuvky a teplot v zátěži pro dané konfigurace.
+  zdroj: null
+  overeno: 2026-12-26
+- id: D13
+  oblast: kvalita
+  titulek: Tool calling a agentní úlohy
+  co_chybi: 'Doplněno: Toolathlon Verified 73,5 a CoWorkBench 73,9 z model cardu. Jsou to benchmarky, ne provozní test.'
+  kde:
+  - modely/qwen3-8-flash-next
+  - temata/lokalni-ai-agenti
+  priorita: P1
+  stav: hotovo
+  davka: 3
+  hledat: model cards, benchmarky, komunitní testy
+  poznamka: Čísla jsou z model cardu; provozní testy na 128GB boxu stále chybí.
+  zdroj: https://huggingface.co/Qwen/Qwen3.8-Flash-Next
+  overeno: 2026-11-05
+- id: C01
+  oblast: ceny
+  titulek: České ceny všech 128GB konfigurací
+  co_chybi: Americká listovka není česká cena. U části konfigurací chybí česká cena nebo je jen odhad.
+  kde:
+  - zarizeni/dgx-spark
+  - zarizeni/strix-halo
+  - zarizeni/rtx-spark-notebook
+  - vyber/rozpocet
+  priorita: P1
+  stav: prubezne
+  davka: 4
+  hledat: Alza, CZC, TS Bohemia, Mironet, OEM
+  poznamka: 'GB10: 14 SKU (PNY DGX Spark odebran - prodej skoncil), vsech 14 ma odkaz na produkt. Ceny overeny 18. 11. 2026 u 12 z nich; u Dell 2TB a ZGX 1TB zbyva overit cenu na produktove strance.'
+  zdroj: https://www.alza.cz/ai-pc/18907789.htm
+  overeno: 2026-11-10
+- id: C02
+  oblast: ceny
+  titulek: Ruční kontrola Alza snapshotu
+  co_chybi: Alza blokuje fetch/HEAD (403), ceny je potřeba ověřovat ručně. OpenChamber browser kategorie i produkty načte.
+  kde:
+  - zarizeni/dgx-spark
+  - zarizeni/strix-halo
+  - zarizeni/rtx-spark-notebook
+  priorita: P2
+  stav: hotovo
+  davka: 4
+  hledat: Alza podle objednacího kódu
+  poznamka: 'Alza zkontrolovana v prohlizeci 18. 11. 2026. Tri ceny nesedely a jsou prepsane: GX10 1TB 168 990, PGX 2TB 199 990, Veriton GN100 4TB 229 990; texty s cenou na 14 mistech sladi. Jedenact SKU dostalo odkaz na produkt misto odkazu na kategorii. 23. 11. 2026: kontrola zopakovana pres OpenChamber browser (14 GB10, 6 notebooku, 3 Strix Halo, 3 RTX mini, Mac Studio a MacBook Pro s filtrem 128 GB); zmeny zapsany v data/zmeny.yaml, dva odkazy vedly na ukonceny prodej a jsou opravene. U MacBook Pro 128 GB se nabidka smrskla na M5 Max a cena je 197 490-282 610 Kc.'
+  zdroj: null
+  overeno: 2026-11-09
+- id: C03
+  oblast: ceny
+  titulek: 'RTX Spark notebook: všechny OEM ceny'
+  co_chybi: Ceny se liší podle OEM. Chybí české ceny některých variant.
+  kde:
+  - zarizeni/rtx-spark-notebook
+  - zarizeni/konfigurace
+  priorita: P1
+  stav: prubezne
+  davka: 4
+  hledat: Microsoft, ASUS, HP, Lenovo, MSI, Dell, Alza
+  poznamka: 6 SKU (ProArt P16 mel dva zaznamy se stejnou konfiguraci, slouceny). Vsech 6 ma odkaz na produkt. Ceny overeny 18. 11. 2026 u P16 a obou Surface variant (lisi se adapterem v baleni); P14, Yoga Pro 9 a Prestige N16 zustavaji z 9. 11. 2026.
+  zdroj: https://www.alza.cz/notebooky-rtx-spark/18924563.htm
+  overeno: 2026-11-10
+- id: C04
+  oblast: ceny
+  titulek: Česká cena RTX Spark mini
+  co_chybi: 'Česká maloobchodní cena stolního RTX Spark. Vyřešeno 21. 11. 2026: ASUS ProArt GR1X 128GB/2TB stojí 194 990 Kč vč. DPH.'
+  kde:
+  - zarizeni/rtx-spark-mini
+  - temata/cena-lokalni-ai
+  - vyber/rozpocet
+  priorita: P1
+  stav: hotovo
+  davka: 4
+  hledat: české e-shopy, OEM zastoupení
+  poznamka: Alza.cz otevřela kategorii Počítače s NVIDIA RTX Spark (18925089). Data jsou v data/rtx-spark-mini-oem.yaml, texty s cenou srovnané na čtyřech stránkách. MSI EdgeMesa N AI+ zůstává bez ceny (C05).
+  zdroj: https://www.alza.cz/pocitace-s-nvidia-rtx-spark/18925089.htm
+  overeno: 2026-11-21
+- id: C05
+  oblast: ceny
+  titulek: 'MSI EdgeMesa N AI+: česká cena a dostupnost'
+  co_chybi: MSI EdgeMesa N AI+ ve 128 GB je na Alza.cz vedená bez ceny a jako momentálně nedostupná; neznáme českou cenu ani termín.
+  kde:
+  - zarizeni/rtx-spark-mini
+  priorita: P2
+  stav: otevreno
+  davka: 4
+  hledat: Alza.cz produkt MSI EdgeMesa N AI+, MSI CZ, další čeští prodejci
+  poznamka: 'Obě 128GB varianty (2TB a 4TB) jsou v datech s null cenou. Kontrola Alza.cz 15. 12. 2026: obě stále bez ceny a momentálně nedostupné. Americká MSRP 128GB/4TB je 7 499 USD; české ceny ani termínu se najít nepodařilo.'
+  zdroj: https://www.alza.cz/pocitace-s-nvidia-rtx-spark/18925089.htm
+  overeno: 2026-12-15
+- id: C06
+  oblast: ceny
+  titulek: Kurzy ČNB a ECB
+  co_chybi: Kurzy je potřeba pravidelně aktualizovat kvůli přepočtům.
+  kde:
+  - vyber/rozpocet
+  - temata/cena-lokalni-ai
+  priorita: P2
+  stav: prubezne
+  davka: 4
+  hledat: ČNB, ECB
+  poznamka: Držet v data/kurzy.yaml, nepřepočítávat ručně.
+  zdroj: null
+  overeno: null
+- id: C07
+  oblast: ceny
+  titulek: Dostupnost Maců 128 GB
+  co_chybi: Mac 128 GB je „na cestě“ / předprodej. Chybí potvrzení, kdy bude skladem, aby se dalo psát „skladem“.
+  kde:
+  - zarizeni/mac-studio
+  - zarizeni/macbook-pro
+  priorita: P2
+  stav: prubezne
+  davka: 4
+  hledat: Apple CZ, Alza
+  poznamka: '10. 11. 2026 ověřeno v prohlížeči: Mac Studio 128GB/512GB (147 990 Kč) i 128GB/2TB (171 990 Kč) skladem > 5 ks. MacBook Pro 128GB je částečně nedostupný, cenu je potřeba ověřit před nákupem.'
+  zdroj: https://www.alza.cz/mac-studio/18894763.htm
+  overeno: 2026-11-10
+- id: O02
+  oblast: obsah
+  titulek: Ověřit Ollama tag pro Qwen3.8
+  co_chybi: 'Ověřeno: tag qwen3.8-flash-next existuje, má 6 variant (MLX, NVFP4, Q4/Q8/BF16) a 256K kontext.'
+  kde:
+  - modely/qwen3-8-flash-next
+  priorita: P2
+  stav: hotovo
+  davka: 5
+  hledat: ollama.com/library, GitHub Ollama
+  poznamka: Model page doplněna o 105 GB a 256K u varianty 125b-mlx.
+  zdroj: https://ollama.com/library/qwen3.8-flash-next
+  overeno: 2026-11-05
+- id: O03
+  oblast: obsah
+  titulek: Windows 11 na homepage
+  co_chybi: 'Hotovo: homepage má kartu „Windows 11 a lokální AI“ s odkazem na téma /temata/lokalni-ai-na-windows-11/.'
+  kde:
+  - index
+  - temata/lokalni-ai-na-windows-11
+  priorita: P2
+  stav: hotovo
+  davka: 5
+  hledat: interní návrh
+  poznamka: Karta přidána 15. 12. 2026 do přehledu „Co na webu najdete“; nahrazuje nutnost hledat Windows téma přes srovnání.
+  zdroj: https://www.localinference.cz/
+  overeno: 2026-12-15
+- id: O04
+  oblast: obsah
+  titulek: Google Search Console
+  co_chybi: 'Hotovo: Search Console je napojená, dotazy se dají použít pro témata.'
+  kde:
+  - temata
+  priorita: P1
+  stav: hotovo
+  davka: 5
+  hledat: Google Search Console
+  poznamka: Po napojení rozšiřovat data/temata.yaml podle reálných dotazů.
+  zdroj: https://search.google.com/search-console
+  overeno: 2026-11-05
+- id: O05
+  oblast: obsah
+  titulek: Sekce „Co chybí“ v tématech
+  co_chybi: Není rozhodnuté, jestli má být seznam mezer veřejný u každého tématu.
+  kde:
+  - temata
+  - zdroje/co-nevime
+  priorita: P2
+  stav: otevreno
+  davka: 5
+  hledat: rozhodnutí provozovatele
+  poznamka: Homepage mezery neukazuje; otázka je jen u témat.
+  zdroj: null
+  overeno: null
+- id: O06
+  oblast: obsah
+  titulek: Témata pro generování
+  co_chybi: 'Přidána čtyři témata: obrázky, video, audio a 3D. Každé má stránku, hledaný výraz, odkazy na zařízení a sekci Co chybí.'
+  kde:
+  - temata
+  - generovani
+  priorita: P2
+  stav: hotovo
+  davka: 5
+  hledat: Google Search Console, dotazy čtenářů
+  poznamka: Čtyři stránky v /temata/, prolinkované z generování i přes TabulkaTemat.
+  zdroj: https://search.google.com/search-console
+  overeno: 2026-11-05
+- id: I01
+  oblast: infrastruktura
+  titulek: Přepnout DNS u Vedos
+  co_chybi: 'Hotovo: doména už servíruje web, ne parking.'
+  kde: []
+  priorita: P0
+  stav: hotovo
+  davka: 6
+  hledat: Vedos
+  poznamka: Ověřeno 5. 11. 2026 na https://www.localinference.cz; zkontrolovat ještě Enforce HTTPS a apex.
+  zdroj: https://www.localinference.cz
+  overeno: 2026-11-05
+- id: I02
+  oblast: infrastruktura
+  titulek: EN Pages a workflow v .eu
+  co_chybi: 'Hotovo: EN mutace běží na https://www.localinference.eu (HTTP 200); GitHub Pages (GitHub Actions) a custom domain www.localinference.eu jsou v .eu repu zapnuté, DNS funguje.'
+  kde: []
+  priorita: P0
+  stav: hotovo
+  davka: 6
+  hledat: GitHub .eu repo → Settings → Pages; DNS u registrátora
+  poznamka: 'Pull model: .eu čte veřejný .cz, žádný PAT ani deploy key. Build je denně a ručně. Ověřeno 26. 12. 2026.'
+  zdroj: https://www.localinference.eu
+  overeno: 2026-12-26
+- id: I03
+  oblast: infrastruktura
+  titulek: EN mutace sites/eu
+  co_chybi: 'Hotovo: 104/104 CZ dokumentů, 25 konfigurací, hreflang, jazykový přepínač, llms.txt a RSS. Zbývá Search Console pro EN.'
+  kde: []
+  priorita: P1
+  stav: hotovo
+  davka: 6
+  hledat: interní práce
+  poznamka: 'Parita: npm run parita. EN běží na www.localinference.eu.'
+  zdroj: https://www.localinference.eu
+  overeno: 2026-11-05
+- id: I04
+  oblast: infrastruktura
+  titulek: Umami se posílá i z localhostu
+  co_chybi: 'Hotovo: Umami se vkládá jen při produkčním buildu, ve vývoji se nenačítá.'
+  kde: []
+  priorita: P2
+  stav: hotovo
+  davka: 6
+  hledat: interní práce
+  poznamka: Podmínka NODE_ENV=production v astro.config.mjs.
+  zdroj: https://github.com/Staticke-weby/LOCALinference.cz
+  overeno: 2026-11-05
+- id: I05
+  oblast: infrastruktura
+  titulek: Deploy občas visí
+  co_chybi: GitHub Pages deployment občas zůstane viset nebo se zruší.
+  kde: []
+  priorita: P2
+  stav: prubezne
+  davka: 6
+  hledat: GitHub Actions
+  poznamka: 'Zrušit zaseknutý běh a spustit znovu; Attempt #3 obvykle projde.'
+  zdroj: null
+  overeno: null
+- id: I06
+  oblast: infrastruktura
+  titulek: Kontaktní e-mail pro veřejnost
+  co_chybi: V právních informacích chybí kontaktní e-mail. Blokuje dokončení /o-webu/pravni/.
+  kde:
+  - o-webu/pravni
+  priorita: P0
+  stav: hotovo
+  davka: 6
+  hledat: ESHOpino
+  poznamka: 'Doplněno 10. 11. 2026: info@eshopino.cz zveřejněno v právních informacích i v sekci Chyby a opravy. Použito jako kontakt provozovatele, ne podpora k nákupu.'
+  zdroj: https://www.localinference.cz/o-webu/pravni/
+  overeno: 2026-11-10
+- id: N01
+  oblast: provoz
+  titulek: Nové verze Qwen3.8 Flash Next
+  co_chybi: Sledovat model card, blog a licenci jediného modelu katalogu.
+  kde: []
+  priorita: P2
+  stav: prubezne
+  davka: 7
+  hledat: qwen.ai/blog, Hugging Face Qwen
+  poznamka: null
+  zdroj: null
+  overeno: null
+- id: N02
+  oblast: provoz
+  titulek: Nové kvantizace Qwen3.8
+  co_chybi: Sledovat NVFP4, GGUF, MLX a QAT; mění paměť i rychlost.
+  kde: []
+  priorita: P2
+  stav: prubezne
+  davka: 7
+  hledat: Hugging Face, Unsloth, Ollama
+  poznamka: null
+  zdroj: null
+  overeno: null
+- id: N03
+  oblast: provoz
+  titulek: Nová podpora v runtime
+  co_chybi: Sledovat vLLM, llama.cpp, SGLang a Ollama; mění čísla i dostupnost.
+  kde: []
+  priorita: P2
+  stav: prubezne
+  davka: 7
+  hledat: GitHub releases, dokumentace
+  poznamka: null
+  zdroj: null
+  overeno: null
+- id: N04
+  oblast: provoz
+  titulek: Nová zařízení se 128 GB+
+  co_chybi: Sledovat NVIDIA, AMD, OEM a Alza.
+  kde: []
+  priorita: P2
+  stav: prubezne
+  davka: 7
+  hledat: NVIDIA, AMD, OEM, Alza
+  poznamka: null
+  zdroj: null
+  overeno: null
+- id: N05
+  oblast: provoz
+  titulek: Software okolo modelu
+  co_chybi: Sledovat MTP, QSA, mmproj a tool parsery.
+  kde: []
+  priorita: P2
+  stav: prubezne
+  davka: 7
+  hledat: vLLM recipes, llama.cpp, Hugging Face
+  poznamka: null
+  zdroj: null
+  overeno: null
+- id: S01
+  oblast: provoz
+  titulek: Změny zdrojů a model cardů
+  co_chybi: Hlídač má pokrýt klíčové zdroje; chybí kontrola, že nic nevypadlo.
+  kde: []
+  priorita: P2
+  stav: prubezne
+  davka: 7
+  hledat: RSS, GitHub releases, Hugging Face, HTML
+  poznamka: npm run hlidac
+  zdroj: null
+  overeno: null
+- id: S02
+  oblast: provoz
+  titulek: Link rot a změny URL
+  co_chybi: Mrtvé odkazy snižují důvěru.
+  kde: []
+  priorita: P2
+  stav: prubezne
+  davka: 7
+  hledat: npm run check:zdroje
+  poznamka: null
+  zdroj: null
+  overeno: null
+- id: S03
+  oblast: provoz
+  titulek: Alza a další prodejci s 403
+  co_chybi: Automatická kontrola cen nefunguje (403), je potřeba ruční přes OpenChamber browser.
+  kde: []
+  priorita: P2
+  stav: prubezne
+  davka: 7
+  hledat: ruční kontrola v OpenChamber browseru
+  poznamka: fetch/HEAD 403; OpenChamber browser funguje.
+  zdroj: null
+  overeno: 2026-11-09
+- id: S04
+  oblast: provoz
+  titulek: Changelog a overeno
+  co_chybi: Každá změna má mít datum a zápis v changelogu.
+  kde: []
+  priorita: P2
+  stav: prubezne
+  davka: 7
+  hledat: data/zmeny.yaml
+  poznamka: null
+  zdroj: null
+  overeno: null
+- id: Z06
+  oblast: zarizeni
+  titulek: 'Gorgon Halo 192 GB: chybí nezávislé měření'
+  co_chybi: 'Nemáme nezávislý test Qwen3.8 Flash Next ani větších modelů na Ryzen AI Max+ PRO 495. První komunitní test existuje, ale je sporný: 19–20 tok/s na krátkém promptu, 4,6 tok/s na 249K. Jiní uživatelé hlásí 50–65 tok/s a konfiguraci zpochybňují.'
+  kde:
+  - zarizeni/gorgon-halo
+  - zarizeni/srovnani
+  priorita: P1
+  stav: prubezne
+  davka: 2
+  hledat: Phoronix, Local LLM Benchmarks, Reddit r/LocalLLaMA, nezávislé testy 495
+  poznamka: 'Nezavisle: kyuz0/Framework 14 tok/s (DeepSeek V4.1 Flash Q2), 16-18 (MiMo), 7-8 (GLM-5.3 320B); Micro Center ~12 tok/s. Komunitni 19-20 je horni hranice rozsahu, ne typicka hodnota. Flash Next na 495 porad chybi.'
+  zdroj: https://huggingface.co/Qwen/Qwen3.8-Flash-Next/discussions/84
+  overeno: 2026-11-10
+- id: A01
+  oblast: data
+  titulek: 'Abliterovaný Qwen3.8: nezávislá parita NVFP4'
+  co_chybi: Parita abliterovaného NVFP4 proti NVIDIA FP4-Local je doložená jen měřením vydavatelů (DevelopingDad, lflare). Chybí nezávislý test na stejném zařízení a se stejnou konfigurací.
+  kde:
+  - temata/abliterace/provoz-na-128-gb
+  - modely/qwen3-8-flash-next-abliterated
+  priorita: P0
+  stav: prubezne
+  davka: 8
+  hledat: nezavisle benchmarky, DGX Spark, llamaperf, Hugging Face discussions
+  poznamka: 'Vydavatelská čísla: DevelopingDad 38,0/54,3 tok/s proti 39,4/50,7; lflare GPQA 166/198 proti 164/198; Chompa1422 42,13/72,45 bez srovnání se základem; tonyd2wild měří základ 43,9 tok/s s PLE z NVMe. Nezávislý test stále chybí.'
+  zdroj: https://huggingface.co/DevelopingDad/Qwen3.8-Flash-Next-FP4-Local-Abliterated
+  overeno: 2026-11-11
+- id: A04
+  oblast: data
+  titulek: Česká sada pro měření odmítání
+  co_chybi: Nemáme veřejnou českou sadu 50 benigních a 50 škodlivých promptů se scorerem, takže čísla odmítání nejdou srovnat v češtině.
+  kde:
+  - temata/abliterace/odmitani
+  - temata/abliterace/provoz-na-128-gb
+  priorita: P1
+  stav: otevreno
+  davka: 8
+  hledat: české safety benchmarky, akademické sady, OWASP
+  poznamka: Sada musí být bezpečná na zveřejnění a nesmí sloužit jako návod.
+  zdroj: null
+  overeno: null
+- id: A05
+  oblast: mereni
+  titulek: Vliv PLE z SSD na TTFT a decode
+  co_chybi: Chybí měření, jak se projeví n-gramy z SSD při 8k, 32k, 128k a 262k kontextu na 128GB boxu.
+  kde:
+  - temata/abliterace/provoz-na-128-gb
+  priorita: P1
+  stav: prubezne
+  davka: 8
+  hledat: NVMe io_uring, vLLM PLE offload, DGX Spark
+  poznamka: 'NVIDIA udává 1M tokenů FP8 KV cache s offloadem; jde o tvrzení výrobce. Komunitní důkazy: tonyd2wild drží 47,68 GiB PLE na NVMe, ~76 GiB resident, 43,9 tok/s, 262k; gorbatjovy FP8 PLE 173,6→125,9 GiB, KV 2,2M tokenů na 2× Spark; vLLM PR #54070 měří disk PLE −8 % @1 stream, −17 % @32, TTFT stejné, cold cache −50 %. Chybí měření 8k/32k/128k/262k na jednom boxu.'
+  zdroj: https://github.com/vllm-project/vllm/pull/54070
+  overeno: 2026-11-11
+- id: A06
+  oblast: mereni
+  titulek: PLE z SSD na RTX Spark
+  co_chybi: Není doložené, jestli Windows ARM port vLLM umí PLE z SSD a jak se chová dělení paměti mezi VRAM a OS RAM.
+  kde:
+  - temata/abliterace/provoz-na-128-gb
+  - modely/qwen3-8-flash-next-abliterated
+  priorita: P1
+  stav: hotovo
+  davka: 8
+  hledat: vllm-for-rtx-spark, Windows ARM, NVIDIA forum
+  poznamka: 'Vyřešeno 11. 11. 2026: port vLLM pro RTX Spark N1X umí NVMe cache pro PLE (min. 32 GB volného NVMe), doporučuje 96/32 split GPU/Windows a pagefile 98 304/131 072 MB. Na fóru NVIDIA 53,2 tok/s v SPEED-Bench coding (komunita). Abliterovaný build na tomto portu zatím veřejně změřený není; váhy mají stejný FP4-Local layout, ale je to neověřené.'
+  zdroj: https://github.com/devjeonghwan/vllm-for-rtx-spark
+  overeno: 2026-11-11
+- id: Z01
+  oblast: zkusenosti
+  titulek: Zkušenosti a recenze (zrušeno)
+  co_chybi: 'Zrušeno: sekce Zkušenosti a recenze byla z webu odstraněna. Externí recenze zařízení nesledujeme, bývají zastaralé vůči referenčním enginům.'
+  kde: []
+  priorita: P2
+  stav: hotovo
+  davka: 9
+  hledat: —
+  poznamka: Sekce, data a komponenty odstraněny 26. 12. 2026.
+  zdroj: null
+  overeno: 2026-12-26
+- id: B10-01
+  oblast: mereni
+  titulek: 'RTX Spark: Basalt 0.11 a Qwen3.8 Flash Next'
+  co_chybi: Chybí upstream komunitní běh Basaltu s Qwen3.8 Flash Next na RTX Spark mini nebo notebooku (Windows 11 Arm64, N1X). Čísla z forků se do katalogu nedávají.
+  kde:
+  - zarizeni/rtx-spark-mini
+  - zarizeni/rtx-spark-notebook
+  - enginy/basalt
+  - modely/qwen3-8-flash-next
+  priorita: P0
+  stav: otevreno
+  davka: 10
+  hledat: github jesdga95/basalt docs/community/runs, RTX Spark N1X, Windows on Arm
+  poznamka: Basalt je na Windows Arm64 oficiálně podporovaný, ale kvalita na Windows není změřená.
+  zdroj: null
+  overeno: 2026-12-26
+- id: B10-02
+  oblast: mereni
+  titulek: Basalt 0.11 na DGX Spark
+  co_chybi: Qwen3.8 Flash Next má veřejný běh Basaltu 0.11.0 na DGX Sparku, ale v kvantizaci IQ2_XS (není referenční NVFP4-DQ6_K). Chybí běh 0.11.0 v referenčním balíku a běhy 0.11.0 pro Qwen4-35B-A3B a Qwen3.8-27B.
+  kde:
+  - zarizeni/dgx-spark
+  - enginy/basalt
+  - modely/qwen3-8-flash-next
+  - modely/qwen4-35b-a3b
+  - modely/qwen3-8-27b
+  priorita: P1
+  stav: otevreno
+  davka: 10
+  hledat: basalt community runs GB10 0.11.0
+  poznamka: Vydání Basaltu mění výkon modelů i o desítky procent.
+  zdroj: null
+  overeno: 2026-12-26
+- id: B10-03
+  oblast: mereni
+  titulek: 'Gufo 0.45.0 na Strix Halo: nezávislé ověření'
+  co_chybi: V datech jsou výrobcem publikované benchmarky Gufa 0.45.0 (commity f1e62536, 33cb475f, b6f963cf, 24. 12. 2026) na Strix Halo 128 GB; chybí nezávislý test třetí strany na aktuální verzi. K dispozici je jen starší lab LLMKube (Gufo 0.5.0, 2. 10. 2026) na 262K kontextu.
+  kde:
+  - zarizeni/strix-halo
+  - enginy/gufo
+  - modely/qwen3-8-flash-next
+  - modely/qwen4-35b-a3b
+  - modely/qwen3-8-27b
+  - modely/inkling-2-mini
+  priorita: P1
+  stav: otevreno
+  davka: 10
+  hledat: nezávislé benchmarky Gufo 0.45, LLMKube labs, Reddit r/LocalLLaMA, komunitní měření Strix Halo
+  zdroj: null
+  overeno: 2026-12-26
+  poznamka: Výrobce = Gufo (gufo-org). Benchmarky jsou veřejné s commitem, ale jsou to stále čísla výrobce.
+- id: B10-04
+  oblast: mereni
+  titulek: 'Gufo 0.45.0 na Gorgon Halo: nezávislé ověření'
+  co_chybi: Gufo 0.45.0 má výrobcem publikované benchmarky na Gorgon Halo 192 GB (AR tabulky 18.–19. 12. 2026 pro Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini), chybí nezávislé ověření třetí stranou.
+  kde:
+  - zarizeni/gorgon-halo
+  - enginy/gufo
+  - modely/qwen3-8-flash-next
+  priorita: P1
+  stav: otevreno
+  davka: 10
+  hledat: nezávislé měření Gufo 0.45 na Gorgon Halo 192 GB, Reddit, komunitní benchmarky
+  zdroj: null
+  overeno: 2026-12-26
+  poznamka: Stejná gfx1151 jako Strix Halo; čísla výrobce jsou na Gorgon Halo k dispozici.
+- id: B10-05
+  oblast: mereni
+  titulek: oMLX 0.8.9 na M5 Max 128 GB
+  co_chybi: 'Hotovo: komunitní oMLX 0.8.9 session na M5 Max 40c / 128 GB přidány pro Qwen3.8 Flash Next (16K 97,5 tok/s, peak 72,4 GB), Qwen4-35B-A3B (16K 223,1, 64K 139,9) a Qwen3.8-27B (4K 68,3).'
+  kde:
+  - zarizeni/mac-studio
+  - zarizeni/macbook-pro
+  - enginy/omlx
+  - modely/qwen3-8-flash-next
+  - modely/qwen4-35b-a3b
+  - modely/qwen3-8-27b
+  priorita: P1
+  stav: hotovo
+  davka: 10
+  hledat: omlx.ai/benchmarks/performance 0.8.9 oQ4e-mtp M5 Max 128 GB
+  zdroj: null
+  overeno: 2026-12-26
+- id: B10-06
+  oblast: obsah
+  titulek: 'Druhá vlna modelů: zbývající modely'
+  co_chybi: Přidány jsou Gemma 4 26B A4B, Mistral 5 Nano, Muse Glimmer 1.5 30B a Inkling 2 Mini. Kandidati na dalsi modely jsou v data/objevy.yaml (O-008 Hy4-flash, O-009 Hy4.1-flash, O-010 ERNIE-5.5-Flash, O-011 GLM-5.3-Flash, O-012 DeepSeek-V4.1-Flash, O-013 MiniMax M3) a varianty (Gemma 4 31B/12B, Mistral 5 NemoChonk Flash). U kazdeho se sleduje podpora v Basaltu/Gufu/oMLX a rychlosti na 64/128GB zarizenich.
+  kde:
+  - modely/index
+  priorita: P2
+  stav: prubezne
+  davka: 10
+  hledat: Basalt docs/models, oMLX releases, Gufo docs/models a releases
+  zdroj: null
+  overeno: 2026-12-26
+- id: B10-07
+  oblast: mereni
+  titulek: 'Druhá vlna modelů: chybějící měření'
+  co_chybi: Chybí Basalt GB10 komunitní běh pro Gemma 4 26B A4B na DGX Sparku a novější měření Gemma 4 na oMLX 0.8.9 (na 128 GB je jen starší 12-08 session). Mistral 5 Nano už má RTX Spark notebook běh Basaltu 0.9.0; Muse Glimmer a Inkling 2 Mini mají nové oMLX 0.8.9 session. Chybí 0.11 běhy na RTX Sparku pro ostatní nové modely.
+  kde:
+  - modely/gemma-4-26b-a4b
+  - modely/mistral-5-nano
+  - modely/muse-glimmer-1-5-30b
+  - modely/inkling-2-mini
+  priorita: P2
+  stav: otevreno
+  davka: 10
+  hledat: basalt docs/community/runs, omlx.ai/benchmarks/performance, jacar.es
+  zdroj: null
+  overeno: 2026-12-26
+- id: B11-01
+  oblast: mereni
+  titulek: '64 GB tier: Basalt na RTX Sparku 64 GB a Gufo na Strix Halu 64 GB'
+  co_chybi: 'Chybi verejna mereni na 64GB konfiguraci: Basalt (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B, Inkling 2 Mini) na RTX Spark mini/notebooku 64 GB a Gufo (Qwen4-35B-A3B, Qwen3.8-27B, Inkling 2 Mini) na Strix Halu 64 GB; overit i UMA/GTT nastaveni a nizsi KV pool. oMLX 64 GB mereni existuji.'
+  kde:
+  - zarizeni/64gb
+  - zarizeni/rtx-spark-mini
+  - zarizeni/rtx-spark-notebook
+  - zarizeni/strix-halo
+  - zarizeni/rtx-spark-mini-64
+  - zarizeni/rtx-spark-notebook-64
+  - zarizeni/strix-halo-64
+  - modely/qwen4-35b-a3b
+  - modely/qwen3-8-27b
+  - modely/gemma-4-26b-a4b
+  - modely/muse-glimmer-1-5-30b
+  - modely/inkling-2-mini
+  priorita: P1
+  stav: otevreno
+  davka: 11
+  hledat: basalt community runs 64GB RTX Spark; gufo benchmarky 64GB Strix Halo; omlx benchmarks 64GB
+  zdroj: null
+  overeno: 2026-12-26
+- id: B11-02
+  oblast: mereni
+  titulek: '64 GB tier: MacBook Pro 64 GB a Gemma 4 na oMLX 0.8.9'
+  co_chybi: Chybi vlastni mereni MacBook Pro 16 M5 Max 64 GB (jen orientacne z Mac Studia 64 GB, stejny cip) a oMLX 0.8.9 mereni Gemma 4 26B A4B na 128 GB/64 GB (64 GB session je zatim jen 0.8.6rc2).
+  kde:
+  - zarizeni/64gb
+  - zarizeni/macbook-pro-64
+  - zarizeni/mac-studio-64
+  - modely/gemma-4-26b-a4b
+  - modely/qwen4-35b-a3b
+  - modely/qwen3-8-27b
+  - modely/muse-glimmer-1-5-30b
+  - modely/inkling-2-mini
+  priorita: P2
+  stav: otevreno
+  davka: 11
+  hledat: omlx.ai/benchmarks/performance 0.8.9 Gemma 4 26B A4B 128 GB 64 GB; MacBook Pro M5 Max 64 GB benchmark
+  zdroj: null
+  overeno: 2026-12-26

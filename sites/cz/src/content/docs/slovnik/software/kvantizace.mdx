@@ -17,19 +17,19 @@ Legacy Qwen3.8 Flash Next má 180 miliard parametrů. V plné přesnosti by
 potřeboval stovky gigabajtů. Ve 4bitové kvantizaci se vejde zhruba
 do **95–101 GB**, takže na 128GB boxu zbyde místo na
 [KV cache](/slovnik/pamet/kv-cache/) a kontext. Na 64 GB stačí menší
-modely: Qwen4-35B-A3B v NVFP4 má kolem 20 GB, Qwen3.8-27B v `ht4`
-~12,8 GiB a Gemma 4 26B A4B v Basalt NVFP4-F8 ~18,5 GB.
+modely: Qwen4-35B-A3B v NVFP4 má kolem 20 GB, Qwen3.8-27B v UD-Q4_K_XL
+17,7 GB a Gemma 4 26B A4B v Basalt NVFP4-F8 ~18,5 GB.
 
 ## Jaké formáty se používají
 
 - **NVFP4** — 4bitový formát NVIDIA pro [CUDA](/slovnik/software/cuda/)
   stroje; referenční balík `NVFP4-DQ6_K` používá [Basalt](/enginy/basalt/)
   na DGX Spark a RTX Spark.
-- **Halogen v2 `.hgn`** — vlastní formát [Halogenu](/enginy/halogen/)
-  na AMD gfx1151 (průměrně 4,16 bpw), `ht43` opt-in.
+- **GGUF UD-Q4_K_XL** — referenční balík [Gufa](/enginy/gufo/)
+  na AMD gfx1151 (Q4, ~4,8 bpw) s DFlash2 drafterem; MTP je volitelný.
 - **MLX oQ4e-mtp** — referenční balík [oMLX](/enginy/omlx/) na Apple Silicon.
-- [**GGUF**](/slovnik/software/gguf/) — formát pro
-  [llama.cpp](/slovnik/software/llamacpp/) (starší, nereferenční cesta),
+- **GGUF v llama.cpp** — stejný formát, ale jiné kvantizace a nastavení
+  ([llama.cpp](/slovnik/software/llamacpp/), starší, nereferenční cesta),
   nejčastěji Q4_K_M.
 - **FP8** — 8bitová kvantizace, větší a přesnější, vhodná pro servery.
 
@@ -46,7 +46,7 @@ potřebuje maximální kvalitu, volí 8bitovou a počítá s větší pamětí.
 
 ## Kudy dál
 
-- [Co je GGUF](/slovnik/software/gguf/) — formát starších enginů.
+- [Co je GGUF](/slovnik/software/gguf/) — formát vah; referenční balíky Gufa.
 - [Co je NVFP4](/slovnik/software/nvfp4/) — referenční formát Basaltu.
 - [Co je KV cache](/slovnik/pamet/kv-cache/) — co ještě bere paměť.
 - [Modely](/modely/) — tabulky paměti a balíků pro 64 a 128 GB.

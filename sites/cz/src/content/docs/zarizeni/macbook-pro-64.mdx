@@ -1,0 +1,284 @@
+---
+title: "MacBook Pro 64 GB: cena, oMLX 0.8.9 a orientační výkon"
+description: "MacBook Pro M5 Max 64 GB za 247 990 Kč vč. DPH (8 TB SSD): 614 GB/s, oMLX 0.8.9, orientační čísla z Mac Studia 64 GB, throttling; Qwen3.8 Flash Next a Mistral 5 Nano chtějí 128 GB."
+last_verified: 2026-12-26
+sidebar:
+  label: MacBook Pro 64 GB
+  order: 9
+---
+
+import RozcestnikZarizeni from '../../../components/RozcestnikZarizeni.astro';
+
+import RychlaFakta from '../../../components/RychlaFakta.astro';
+import AlzaCena from '../../../components/AlzaCena.astro';
+
+**Verdikt:** Stejný čip M5 Max s 40jádrovou GPU, 64 GB unified paměti
+a 614 GB/s jako Mac Studio 64 GB, ale v 16" notebooku. Referenční engine je
+[oMLX](/enginy/omlx/) 0.8.9. Vlastní měření MacBooku nejsou — čísla
+z Mac Studia 64 GB platí jen orientačně a notebook může
+[throttlovat](/slovnik/provoz/throttling/). Na pět menších modelů katalogu
+je 64 GB dost; [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) (legacy)
+a [Mistral 5 Nano](/modely/mistral-5-nano/) potřebují **128 GB**.
+
+**První spuštění:** [návod pro Mac](/navody/mac/) — od instalace oMLX po
+první chat s modelem.
+
+> **Toto jsou převzatá data, ne naše měření.** Cena je z Alza.cz
+> k 26. 12. 2026, parametry z oficiálních specifikací Apple. Orientační
+> výkon přebíráme z komunitních oMLX 0.8.9 session na Mac Studiu 64 GB
+> (stejný čip); **žádné z čísel není měření MacBooku Pro**. Vlastní testy
+> neděláme; podrobnosti jsou v [metodice](/o-webu/metodika/).
+
+<RozcestnikZarizeni navod="/navody/mac/" />
+
+## Rychlá odpověď
+
+- **Cena:** 247 990 Kč vč. DPH za 64 GB / 8 TB (Alza.cz, 26. 12. 2026,
+  na objednávku, kód `NL271f2i`); Alza.cz (26. 12. 2026) uvádí M5 Max
+  s 18jádrovým CPU a 40jádrovou GPU a k tomuto modelu jen tuto 64GB
+  konfiguraci.
+- **Rychlost (jen orientační; tok/s = tokenů za sekundu, 4K = kontext
+  4 096 tokenů):** vlastní měření MacBooku chybí. Z Mac
+  Studia 64 GB (oMLX 0.8.9, 4K): Qwen4-35B-A3B 124,7 tok/s, Inkling 2 Mini
+  107,4, Muse Glimmer 1.5 30B 91,6, Qwen3.8-27B 58,6; Gemma 4 26B A4B jen
+  ze starší 0.8.6rc2 133,4 tok/s (archiv). Nejsou to čísla MacBooku.
+- **Pro koho:** práce u klienta, demo, cesty a záloha při výpadku proudu
+  s menšími modely.
+- **Kde je limit:** throttling a baterie, 64 GB (Qwen3.8 Flash Next legacy
+  a Mistral 5 Nano se nevejdou), cena 247 990 Kč za 8TB konfiguraci, žádná
+  CUDA ani NVFP4.
+
+## Rychlá fakta
+
+<RychlaFakta id="macbook-pro-64" />
+
+## Co to znamená v praxi
+
+- **Pro jaké úlohy:** přenosný stroj na chat, psaní, kód, dokumenty a RAG
+  u klienta nebo na cestách; doma na stole jako záloha ke stolnímu Macu.
+- **Kolik lidí obslouží:** jednoho uživatele pro menší modely. Na stálý
+  server pro tým je vhodnější stolní [Mac Studio 64 GB](/zarizeni/mac-studio-64/).
+- **Co to stojí:** 247 990 Kč vč. DPH (Alza.cz, 26. 12. 2026) za 64 GB /
+  8 TB. Na 128 GB je [MacBook Pro](/zarizeni/macbook-pro/) od 197 490 Kč
+  vč. DPH za 14" 128 GB / 2 TB (Alza.cz, 21. 12. 2026); ceny se mění
+  a jde o jinou konfiguraci.
+- **Kde narazíte:** v tenkém těle výkon po delší zátěži klesá (throttling),
+  dlouhý běh na baterii zkracuje výdrž. Čísla throttlingu ani výdrže
+  baterie při inferenci data nemáme.
+- **Hmotnost a napájení:** 2,15 kg, 140 W napájecí adaptér (specifikace
+  Apple). Při práci s modelem počítejte s napájením ze sítě.
+
+## Technologie Applu, které rozhodují
+
+- **Unified memory.** Procesor i grafika sdílejí jeden paměťový pool,
+  takže model se nemusí vejít do samostatné VRAM. Vysvětlení je
+  u pojmu [unified memory](/slovnik/pamet/unified-memory/).
+- **Propustnost 614 GB/s** u M5 Max s 40jádrovou GPU. Propustnost rozhoduje
+  o rychlosti [decode](/slovnik/vykon/decode/) (generování tokenů); stejnou
+  hodnotu má i Mac Studio 64 GB.
+- **Metal a MLX.** Metal je grafické API Applu, na kterém běží MLX;
+  MLX je framework Applu pro modely na Apple Silicon. Referenční engine
+  webu je [oMLX](/enginy/omlx/) postavený na MLX.
+- **Neural Engine** se u velkých jazykových modelů katalogu neuplatní —
+  rozhoduje GPU a unified paměť.
+- **MTP a draftery.** Balík `oQ4e-mtp` je 4bitové kvantování oQe s MTP
+  (model generuje víc tokenů na krok); u Muse Glimmeru 1.5 30B jede
+  referenční `oQ4e` s DFlash.
+- **Baterie jako záloha.** Při výpadku proudu notebook nespadne, což se
+  hodí v terénu. Jak dlouho při tom inference vydrží, změřené nemáme.
+
+## Co na něm poběží
+
+MacBook Pro 64 GB má stejný čip a stejnou unified paměť jako Mac Studio
+64 GB, takže platí stejná matice referenčního [oMLX](/enginy/omlx/)
+0.8.9 (Apache-2.0, macOS 15+): podporuje všech sedm modelů katalogu,
+na 64 GB se s referenčními balíky vejde **pět menších** —
+[Qwen4-35B-A3B](/modely/qwen4-35b-a3b/),
+[Qwen3.8-27B](/modely/qwen3-8-27b/),
+[Gemma 4 26B A4B](/modely/gemma-4-26b-a4b/),
+[Muse Glimmer 1.5 30B](/modely/muse-glimmer-1-5-30b/) a
+[Inkling 2 Mini](/modely/inkling-2-mini/).
+[Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) (legacy) a
+[Mistral 5 Nano](/modely/mistral-5-nano/) potřebují **128 GB**.
+
+| Model | Referenční balík oMLX 0.8.9 | Nativní max / doporučený kontext | Na 64 GB | Orientačně z Mac Studia 64 GB (ne MacBook) |
+|---|---|---|---|---|
+| [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) | `oQ4e-mtp` (4bit) | 1 048 576 / 131 072 | **ano, měřeno na Mac Studiu** | 4K: 124,7 tok/s, peak 22,3 GB (0.8.9) |
+| [Qwen3.8-27B](/modely/qwen3-8-27b/) | `oQ4e-mtp` (4bit) | 262 144 / 131 072 | **ano, měřeno na Mac Studiu** | 4K: 58,6 tok/s, peak 19,6 GB (0.8.9) |
+| [Gemma 4 26B A4B](/modely/gemma-4-26b-a4b/) | `oQ4e-mtp` (4bit) | 262 144 / 131 072 | **ano; jen starší 0.8.6rc2** | 4K: 133,4 tok/s, peak 17,6 GB (archiv; 0.8.9 chybí) |
+| [Muse Glimmer 1.5 30B](/modely/muse-glimmer-1-5-30b/) | `oQ4e` (4bit, DFlash) | 1 048 576 / 131 072 | **ano, měřeno na Mac Studiu** | 4K: 91,6 tok/s, peak 23,9 GB (0.8.9) |
+| [Inkling 2 Mini](/modely/inkling-2-mini/) | `oQ4e-mtp` (4bit) | 1 048 576 / 131 072 | **ano, měřeno na Mac Studiu** | 4K: 107,4 tok/s, peak 19,5 GB (0.8.9) |
+| [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) (legacy) | `Qwen3.8-Flash-Next-oQ4e-mtp` | 262 144 / 131 072 | **ne** (balík 100,275 GiB ≈ 107,7 GB) | potřebuje 128 GB |
+| [Mistral 5 Nano](/modely/mistral-5-nano/) | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | 1 048 576 / 131 072 | **ne** (balík ~58,4 GB, peak ~56–62 GB) | potřebuje 128 GB |
+
+**Kontexty:** nativní maximum je strop modelu, ne doporučený provozní bod;
+doporučený kontext vychází z katalogu modelů. U Qwen3.8 Flash Next je
+nativní maximum 262 144 a 1M je jen opt-in přes YaRN.
+
+**Licence:** Qwen modely mají Qwen Community License 1.0; Gemma 4 26B A4B,
+Muse Glimmer 1.5 30B a Inkling 2 Mini Apache-2.0; Mistral 5 Nano
+Mistral 5 Ecosystem Open-Weight License (modifikovaná MIT).
+
+**Jiné možnosti mimo referenční cestu:** llama.cpp, Ollama a LM Studio
+na Macu fungují, ale nejsou referenční engine; jejich čísla se do katalogu
+nebereme. vLLM na Macu vyžaduje CUDA, takže nepřipadá v úvahu.
+
+## Jak rychle běží modely na MacBooku Pro 64 GB (orientačně)
+
+MacBook Pro 64 GB má stejný čip M5 Max s 40jádrovou GPU (40c), 64 GB
+unified paměti a 614 GB/s jako Mac Studio 64 GB. **Vlastní měření MacBooku
+Pro 64 GB v katalogu nemáme.** Následující čísla jsou převzatá
+z komunitních oMLX 0.8.9 session na **Mac Studiu 64 GB**; jsou zde jen
+jako orientace, ne jako měření notebooku. V notebooku může výkon po delší zátěži klesnout
+kvůli throttlingu a na baterii je nižší.
+
+**Orientační čísla z Mac Studia 64 GB (oMLX 0.8.9), ne měření MacBooku:**
+
+| Model | Balík, oMLX | Datum | Kontext | Decode | Prefill | TTFT | Peak MLX | Zdroj (omlx.ai) |
+|---|---|---|---|---:|---:|---:|---:|---|
+| [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) | `oQ4e-mtp`, 0.8.9 | 26. 12. 2026 | 4K | 124,7 tok/s | 4 194 tok/s | 0,98 s | 22,3 GB | [p21yw112](https://omlx.ai/benchmarks/performance/p21yw112) |
+| [Qwen3.8-27B](/modely/qwen3-8-27b/) | `oQ4e-mtp`, 0.8.9 | 26. 12. 2026 | 4K | 58,6 tok/s | 998,7 tok/s | 4,10 s | 19,6 GB | [db1n201o](https://omlx.ai/benchmarks/performance/db1n201o) |
+| [Muse Glimmer 1.5 30B](/modely/muse-glimmer-1-5-30b/) | `oQ4e`, 0.8.9 | 26. 12. 2026 | 4K | 91,6 tok/s | 1 655 tok/s | 2,48 s | 23,9 GB | [b1sj5du0](https://omlx.ai/benchmarks/performance/b1sj5du0) |
+| [Inkling 2 Mini](/modely/inkling-2-mini/) | `oQ4e-mtp`, 0.8.9 | 26. 12. 2026 | 4K | 107,4 tok/s | 1 972 tok/s | 2,08 s | 19,5 GB | [fumi6ar0](https://omlx.ai/benchmarks/performance/fumi6ar0) |
+| [Gemma 4 26B A4B](/modely/gemma-4-26b-a4b/) | `oQ4e-mtp`, 0.8.6rc2 (starší) | 21. 12. 2026 | 4K | 133,4 tok/s | 2 204 tok/s | 1,86 s | 17,6 GB | [ahvgrhke](https://omlx.ai/benchmarks/performance/ahvgrhke) |
+
+Všechny řádky jsou převzatá komunitní měření z Mac Studia 64 GB, typ
+`naměřeno`, důvěryhodnost **nízká**, fixtura kód (úloha na kódu v Pythonu),
+teplota 0, jeden proud. Nastavení: Qwen4 s Affine8 KV cache 8-bit
+(KV cache je pomocná paměť pro přečtený kontext) a Lightning MTP;
+Qwen3.8-27B, Inkling 2 Mini a starší Gemma s Lightning MTP; Muse Glimmer
+s DFlash a INT8 Activation Prefill. Peak MLX je nejvyšší paměť procesu
+uvedená v session. **Gemma 4 26B A4B na aktuální 0.8.9 nemá měření** —
+řádek 0.8.6rc2 je jen starší archiv.
+
+**Co z toho plyne:** dokud notebook nezačne throttlovat, lze u krátkých
+dotazů očekávat podobný řádový výkon jako u Mac Studia 64 GB. Delší dávka
+nebo hodinový přepis narazí na teplo a baterii; konkrétní čísla
+throttlingu ani výdrže baterie pro MacBook Pro 64 GB nemáme.
+
+## Kontext, který zařízení reálně udrží
+
+Měřené session jsou **4K** a byly pořízené na Mac Studiu 64 GB, ne na
+notebooku. Na 64 GB je menší rezerva na
+[KV cache](/slovnik/pamet/kv-cache/) (pomocná paměť pro už přečtený
+kontext) než na 128GB stroji: roste s délkou kontextu a počtem
+souběžných požadavků.
+
+| Kontext | Co čekat na MacBooku Pro 64 GB |
+|---|---|
+| 4K | orientační čísla z Mac Studia 64 GB; vlastní měření MacBooku chybí |
+| 32K–64K | praktický strop na vyzkoušení; záleží na modelu, KV cache a aplikacích, navíc v notebooku hřeje a bere baterii |
+| 128K a víc | nativní maximum některých modelů je 262K nebo 1M, ale na 64 GB to není slib; ověřte pomalu a nespoléhejte na maximum |
+
+Doporučený provozní kontext v katalogu modelů je 128K (131 072 tokenů);
+to je doporučení pro model, ne záruka pro 64 GB. Qwen3.8 Flash Next
+(legacy) a Mistral 5 Nano na 64 GB nespustíte
+s referenčním balíkem — potřebují 128 GB. Pro dlouhé dokumenty je
+rozumnější kratší dotaz nebo [RAG](/temata/rag/) než tlačit model na
+maximum. Chování notebooku na dlouhém kontextu data nepopisují.
+
+## Kdy notebook a kdy box
+
+| Situace | MacBook Pro 64 GB | Mac Studio 64 GB |
+|---|---|---|
+| Práce u klienta | **ano** | ne |
+| Demo a prezentace | **ano** | ne |
+| Stálý server pro tým | ne | **ano** |
+| Hodinová dávka | omezeně (throttling) | **ano** |
+| Výpadek proudu | **ano** (baterie jako záloha) | ne |
+| Cena za výkon | vyšší | **nižší** |
+
+Notebook není horší stroj, jen jiný kompromis. MacBook Pro 64 GB stojí
+247 990 Kč vč. DPH (Alza.cz, 26. 12. 2026) za 64 GB / 8 TB, Mac Studio
+64 GB 108 990 Kč vč. DPH (Alza.cz, 26. 12. 2026) za 64 GB / 1 TB. Rozdíl
+**139 000 Kč** je výpočet z těchto dvou cen k 26. 12. 2026; část rozdílu
+dělá 8 TB SSD místo 1 TB a mobilita. Pokud stroj nenosíte, platíte za
+mobilitu, kterou nevyužijete.
+
+## Pro koho ano a pro koho ne
+
+- **Zvládne:** menší modely katalogu na cestách, práci u klienta, demo,
+  prezentace a zálohu při výpadku proudu.
+- **Nezvládne:** Qwen3.8 Flash Next (legacy) a Mistral 5 Nano na 64 GB;
+  CUDA a NVFP4; dlouhou zátěž bez poklesu výkonu; stálý server pro tým.
+- **Nejlepší využití:** přenosný stroj na občasné dotazy a konzultace,
+  doma na stole s napájením.
+- **Kde narazí:** throttling, baterie, jediná 64GB konfigurace na Alze
+  s 8 TB SSD, 64GB strop a připájená paměť.
+
+## Kde koupit
+
+| Konfigurace | Cena vč. DPH | Poznámka |
+|---|---:|---|
+| 16" 64 GB / 8 TB, M5 Max 18j CPU / 40j GPU | 247 990 Kč | Alza.cz, 26. 12. 2026, na objednávku, kód `NL271f2i` |
+
+Cena je maloobchodní vč. DPH, bez dopravy, k 26. 12. 2026 a mění se.
+Alza.cz k 26. 12. 2026 neuvádí jinou 64GB konfiguraci tohoto modelu.
+Před nákupem ověřte, že jde opravdu o 64GB variantu — řada se prodává
+i s jinou pamětí; na 128 GB viz
+[MacBook Pro 128 GB](/zarizeni/macbook-pro/). Odkazy na prodejce jsou
+jen na [rozcestníku](/kde-koupit/).
+
+<AlzaCena kategorie="macbooky" />
+
+## Na co si dát pozor
+
+- **Throttling.** Tenké tělo a dlouhá zátěž znamenají pokles výkonu;
+  konkrétní čísla pro MacBook Pro 64 GB data nemají. Krátký test neukáže
+  sustained výkon.
+- **Baterie.** Dlouhý běh na baterii zkracuje výdrž; počítejte
+  s 140 W adaptérem. Čísla výdrže při inferenci nemáme.
+- **Qwen3.8 Flash Next a Mistral 5 Nano se na 64 GB nevejdou.** Jejich
+  referenční balíky s použitelnou KV cache potřebují 128 GB.
+- **Cena za 64 GB v 16" je vysoká.** Na Alze je jen s 8 TB SSD za
+  247 990 Kč; 128GB MacBook Pro začíná na 197 490 Kč za 14" s 2 TB
+  (Alza.cz, 21. 12. 2026). Ceny se mění.
+- **Žádné vlastní měření MacBooku.** Všechna orientační čísla jsou z Mac
+  Studia 64 GB, které má stejný čip; Gemma 4 26B A4B na 0.8.9 a dlouhý
+  kontext na 64 GB chybí.
+- **Žádná CUDA ani NVFP4.** Referenční engine je oMLX na MLX; paměť je
+  připájená a nejde rozšířit.
+
+## Kudy dál
+
+- [MacBook Pro 128 GB](/zarizeni/macbook-pro/) — varianta, na kterou se
+  vejdou i Qwen3.8 Flash Next (legacy) a Mistral 5 Nano.
+- [Mac Studio 64 GB](/zarizeni/mac-studio-64/) — stejný čip a 64 GB na
+  stole; tam jsou i vlastní měření, z kterých tahle stránka vychází.
+- [GMKtec EVO-X2 64 GB](/zarizeni/strix-halo-64/) — Strix Halo s Gufem
+  (MIT) a třemi menšími modely.
+- [RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/) — stolní Windows 11
+  Arm64 s Basaltem a CUDA.
+- [RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/) — přenosný
+  RTX Spark se stejným čipem N1X a Windows 11 Arm64.
+- [64 GB zařízení](/zarizeni/64gb/) — přehled celého tieru a matice modelů.
+- [128 GB unified memory](/temata/128gb-unified-memory/) — kdy se vyplatí
+  větší paměť a co se na ni vejde.
+- [Stolní vs notebook](/vyber/stolni-vs-notebook/) — kdy se hodí notebook
+  a kdy stolní box.
+- [Kolik lidí zvládne lokální model](/vyber/kolik-uzivatelu/) — kapacita pro
+  jednoho uživatele.
+- [Lokální AI pro firmy](/temata/lokalni-ai-pro-firmy/) — práce u klienta
+  a demo.
+- [Cena lokální AI](/temata/cena-lokalni-ai/) — pořizovací i provozní náklady.
+- [Srovnání zařízení](/zarizeni/srovnani/) — všechny 64, 128 a 192GB stroje.
+- [Enginy: oMLX](/enginy/omlx/) — referenční engine pro Apple Silicon.
+- [Návod pro Mac](/navody/mac/) — první spuštění krok za krokem.
+- [Modely katalogu](/modely/) — všech sedm modelů a co který zvládne.
+- [Měření](/zdroje/mereni/) — podmínky a zdroje všech čísel.
+- [Co nevíme](/zdroje/co-nevime/) — otevřené mezery v datech.
+- [Throttling](/slovnik/provoz/throttling/) — proč výkon po čase klesá.
+- [Kde koupit](/kde-koupit/) — ceny a odkazy na prodejce.
+
+## Zdroje
+
+- [Apple — MacBook Pro specifikace](https://www.apple.com/macbook-pro/specs/)
+- [Apple CZ — koupit MacBook Pro](https://www.apple.com/cz/shop/buy-mac/macbook-pro)
+- [oMLX — repozitář a dokumentace](https://github.com/jundot/omlx) — licence Apache-2.0, aktuální v0.8.9.
+- [oMLX — kvantizace oQ](https://github.com/jundot/omlx/blob/main/docs/oQ_Quantization.md)
+- [MLX — dokumentace](https://ml-explore.github.io/mlx/)
+- [oMLX — orientační benchmark Qwen4-35B-A3B (Mac Studio 64 GB, 0.8.9, 4k)](https://omlx.ai/benchmarks/performance/p21yw112) — ne měření MacBooku.
+- [oMLX — orientační benchmark Qwen3.8-27B (Mac Studio 64 GB, 0.8.9, 4k)](https://omlx.ai/benchmarks/performance/db1n201o) — ne měření MacBooku.
+- [oMLX — orientační benchmark Muse Glimmer 1.5 30B (Mac Studio 64 GB, 0.8.9, 4k)](https://omlx.ai/benchmarks/performance/b1sj5du0) — ne měření MacBooku.
+- [oMLX — orientační benchmark Inkling 2 Mini (Mac Studio 64 GB, 0.8.9, 4k)](https://omlx.ai/benchmarks/performance/fumi6ar0) — ne měření MacBooku.
+- [oMLX — orientační benchmark Gemma 4 26B A4B (Mac Studio 64 GB, starší 0.8.6rc2, 4k)](https://omlx.ai/benchmarks/performance/ahvgrhke) — archiv, ne aktuální 0.8.9 a ne měření MacBooku.

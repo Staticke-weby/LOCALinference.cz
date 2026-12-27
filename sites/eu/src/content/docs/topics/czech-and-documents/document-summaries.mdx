@@ -17,8 +17,8 @@ formal style on top of that.
   what it must contain.
 - **Check facts, numbers and names** against the source.
 - **64 GB or 128 GB is enough** for document work on the five smaller
-  models (with Basalt or oMLX; on the 64 GB Halogen machine only
-  Qwen4-35B-A3B and Qwen3.8-27B fit); legacy Qwen3.8 Flash Next and
+  models (with Basalt or oMLX; on the 64 GB Gufo machine, [GMKtec EVO-X2](/devices/strix-halo-64/), only
+  Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini fit); the five 64 GB machines are the [Mac Studio M5 Max 64 GB](/devices/mac-studio-64/), [MacBook Pro 16" M5 Max 64 GB](/devices/macbook-pro-64/), [RTX Spark mini 64 GB](/devices/rtx-spark-mini-64/), [RTX Spark notebook 64 GB](/devices/rtx-spark-notebook-64/) and [GMKtec EVO-X2 64 GB](/devices/strix-halo-64/). Legacy Qwen3.8 Flash Next and
   Mistral 5 Nano need 128 GB. The
   limit is context and quality.
 
@@ -161,10 +161,10 @@ go through them against the document.
 
 - **Model:** any catalogue model that fits your device: five smaller
   models on 64 GB with Basalt or oMLX (Qwen4-35B-A3B and Qwen3.8-27B on
-  the 64 GB Halogen machine), legacy Qwen3.8 Flash Next or Mistral 5 Nano
-  on 128 GB (Mistral has no Halogen support).
+  the 64 GB Gufo machine, [GMKtec EVO-X2](/devices/strix-halo-64/)), legacy Qwen3.8 Flash Next or Mistral 5 Nano
+  on 128 GB (Mistral has no Gufo support).
   See [models](/models/).
-- **Engine:** the reference engine for your platform — Basalt on NVIDIA (DGX Spark, RTX Spark), Halogen on Strix/Gorgon Halo (native Linux only) or oMLX on Mac.
+- **Engine:** the reference engine for your platform — Basalt on NVIDIA (DGX Spark, RTX Spark), Gufo on Strix/Gorgon Halo (Linux; native Windows dev target) or oMLX on Mac.
 - **Context:** 32k for ordinary documents, 128k for longer ones.
 - **A check:** a person who knows the document.
 
@@ -190,5 +190,5 @@ go through them against the document.
 
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
 - [Lost in the Middle — arXiv](https://arxiv.org/abs/2307.03172)
-- [Engines](/engines/) — Basalt, Halogen and oMLX.
+- [Engines](/engines/) — Basalt, Gufo and oMLX.
 - [Methodology](/about/methodology/)

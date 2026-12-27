@@ -1,7 +1,7 @@
 ---
 title: "Qwen3.8 Flash Next: výkon na 128 GB, kontext a provoz"
-description: "Qwen3.8 Flash Next (legacy): MoE model s 180B / 6B aktivních parametrů, 262k kontextem a vision. Co umí, kolik potřebuje paměti a jak rychle běží na Basaltu, Halogenu a oMLX."
-last_verified: 2026-12-26
+description: "Qwen3.8 Flash Next (legacy): MoE model s 180B / 6B aktivních parametrů, 262k kontextem a vision. Co umí, kolik potřebuje paměti a jak rychle běží na Basaltu, Gufu a oMLX."
+last_verified: 2026-12-27
 sidebar:
   label: Qwen3.8 Flash Next
   order: 1
@@ -100,7 +100,7 @@ nejsou referenční cesta ani zdroj čísel v katalogu.
 | Platforma | Referenční engine | Referenční balík |
 |---|---|---|
 | NVIDIA (DGX Spark, RTX Spark) | [Basalt](/enginy/basalt/) | `Qwen3.8-Flash-Next` `NVFP4-DQ6_K` + `--kv int8` |
-| AMD gfx1151 (Strix Halo, Gorgon Halo) | [Halogen](/enginy/halogen/) | výchozí `v2` checkpoint (`qwen38-flash-next-v2.hgn` + ngram + drafter) |
+| AMD gfx1151 (Strix Halo, Gorgon Halo) | [Gufo](/enginy/gufo/) | GGUF `UD-Q4_K_XL` + DFlash2 drafter (MTP volitelný) |
 | Apple Silicon (Mac Studio, MacBook Pro) | [oMLX](/enginy/omlx/) | `Qwen3.8-Flash-Next-oQ4e-mtp` |
 
 ### Matice podpory
@@ -108,7 +108,7 @@ nejsou referenční cesta ani zdroj čísel v katalogu.
 | Engine | Platforma | Podpora | Balík | Minimální verze / ověřeno |
 |---|---|---|---|---|
 | [Basalt](/enginy/basalt/) | NVIDIA | ano | `NVFP4-DQ6_K`, `NVFP4-DQ8` | ověřeno 0.11.0 |
-| [Halogen](/enginy/halogen/) | AMD gfx1151, nativní Linux | ano | výchozí `v2`, `ht43` | ověřeno 0.24.2 |
+| [Gufo](/enginy/gufo/) | AMD gfx1151, Linux + Windows (vývojový cíl) | ano | `UD-Q4_K_XL` + DFlash2 (MTP volitelný) | od 0.1.0, ověřeno 0.45.0 |
 | [oMLX](/enginy/omlx/) | Apple Silicon, macOS 15+ | ano | `oQ4e-mtp` (`oQ4h`, `oQ5e`) | ověřeno 0.8.9 |
 
 ## Kolik paměti potřebuje Qwen3.8 Flash Next
@@ -116,7 +116,7 @@ nejsou referenční cesta ani zdroj čísel v katalogu.
 | Engine | Balík | Váhy a paměť | Minimální zařízení | Poznámka |
 |---|---|---|---|---|
 | [Basalt](/enginy/basalt/) | `Qwen3.8-Flash-Next` `NVFP4-DQ6_K` | velikost podle karty balíku | 128 GB | referenční; výchozí `--kv int8` a drafter MTP |
-| [Halogen](/enginy/halogen/) | výchozí `v2` | 62,1 GiB váhy + 47,7 GiB ngram tabulka (paged) + 1,39 GiB drafter; průměrně 4,16 bpw | 128 GB | referenční; `ht43` je jen opt-in varianta |
+| [Gufo](/enginy/gufo/) | `UD-Q4_K_XL` + DFlash2 | 111,3 GB váhy (UD-Q4_K_XL, 4 shardy) + DFlash2 drafter; peak 86–91 GiB při 128K kontextu | 128 GB | referenční; DFlash2 výchozí, MTP volitelný (~2,8 GB) |
 | [oMLX](/enginy/omlx/) | `oQ4e-mtp` | 100,275 GiB (107,67 GB), 4bit, 4,785 bpw včetně n-gram tabulky | 128 GB | referenční; standardní MLX formát |
 
 **Alternativy (nejsou referenční):**
@@ -124,19 +124,20 @@ nejsou referenční cesta ani zdroj čísel v katalogu.
 - **Basalt:** `NVFP4-DQ8` je pomalejší a má nižší KLD než výchozí
   `NVFP4-DQ6_K`; balík vydává Basalt na
   [Hugging Face](https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt).
-- **Halogen:** `ht43` je paměťově úspornější varianta (~53,7 GiB,
-  zhruba o 8 GiB méně) s prefillem o 6–10 % pomalejším. Výchozí `v2`
-  zůstává referenční.
+- **Gufo:** MTP (`--speculative mtp`, `mtp-...-shared-Q8_0.gguf`, ~2,8 GB) je
+  volitelná alternativa k DFlash2; v benchmarku 24. 12. 2026 byl na novém
+  textu pro jednoho uživatele o 8 % rychlejší a pro 4–8 uživatelů o 3–7 %
+  rychlejší, pro dva uživatele o 2 % pomalejší. Referenční zůstává DFlash2.
 - **oMLX:** `oQ4h` je trellis balík jen pro oMLX (stejná velikost, nižší
   KL, decode o několik procent pomalejší). `oQ5e` je kvalitnější a větší
   (~5,5–5,7 bpw).
 
 Na 128GB zařízení zbývá po načtení vah místo na KV cache, aktivace a
-pracovní paměť enginu. U Halogenu se ngram tabulka čte z disku a drží
-se v page cache, ne v paměti celá; u oMLX z 128 GB zabírá samotný balík
-přes 107 GB, takže na dlouhý kontext a víc souběžných session zbývá
-výrazně méně. Plánujte podle konkrétního balíku a délky kontextu, ne
-podle jednoho čísla „vejde se“.
+pracovní paměť enginu. U Gufa má UD-Q4_K_XL váhy ~111 GB a peak 86–91 GiB
+při 128K kontextu; delší kontext a KV cache jdou nad rámec tohoto peaku.
+U oMLX z 128 GB zabírá samotný balík přes 107 GB, takže na dlouhý kontext
+a víc souběžných session zbývá výrazně méně. Plánujte podle konkrétního
+balíku a délky kontextu, ne podle jednoho čísla „vejde se“.
 
 ## Jak rychle běží Qwen3.8 Flash Next
 
@@ -153,16 +154,16 @@ podle jednoho čísla „vejde se“.
   prózu 58,9–62,7, konverzaci 62,3–69,5 a JSON 107,6–123,9; prefill 16k
   2 433–2 663 a 64k 2 552–2 900 tok/s. Jsou to starší verze enginu, vážený
   decode není próza.
-- **Halogen / Strix Halo a Gorgon Halo:** dostupná měření jsou ze starších
-  verzí (0.20.7–0.23.4); aktuální 0.24.2 zatím nemá veřejné měření.
-  Výrobce pro 0.20.7 (výchozí `v2`, greedy, thinking off) uvádí kód 100
-  a prózu 70 tok/s, prefill 1 983 / 1 876 / 1 796 tok/s na 8k / 32k / 131k;
-  v 0.22.0 potvrzuje stejnou kvalitu i rychlost. Nezávislý test Petronella
-  na Gorgon Halo 192 GB (0.20.7) naměřil 89,9 kód / 69,4 próza.
-  Nezávislý test Pondhouse Data na Strix Halo 128 GB (0.23.4, 22. 12. 2026)
-  naměřil editaci kódu 125,5, nový kód 94,7 a německou prózu 66,3 tok/s;
-  4 uživatelé 107,1 celkem (29,1 na stream, TTFT 0,51 s), 131 tisíc
-  tokenů přečteno za 79,1 s (1 658 tok/s).
+- **Gufo / Strix Halo a Gorgon Halo:** benchmark výrobce 0.45.0 (24. 12. 2026,
+  UD-Q4_K_XL + DFlash2, prompt 2 048 tokenů, teplota 0, thinking off) dává na
+  Strix Halo 128 GB decode **51,4 tok/s** na mixu úloh při 4K (AR bez drafteru
+  34,4 tok/s) a 58,8 tok/s @252K; prefill AR 1 683 tok/s @8K a 1 742 tok/s
+  @131K; 8 souběžných uživatelů 181,5 tok/s celkem. Na Gorgon Halo 192 GB
+  uvádí 48–59 tok/s (DFlash2, nový text), 8 uživatelů 182 tok/s celkem a
+  prefill 1 683 tok/s @8K (AR). Nezávislý test není k dispozici pro aktuální
+  verzi; starší lab LLMKube na Gufu 0.5.0 (2. 10. 2026) naměřil na 262K
+  kontextu agentní decode 33,5 tok/s, dva souběžné streamy 54,6 tok/s celkem
+  a cold prefill 1 184 tok/s. Čísla jsou jiné verze, proto se nesčítají.
 - **oMLX / M5 Max 40c, 128 GB:** starší komunitní benchmarky (0.7.0–0.8.6rc2)
   se podle balíku a nastavení pohybují zhruba mezi 60 a 113 tok/s na
   jednom streamu; peak paměti systému dosahuje 73–91 GB a u systémového
@@ -187,8 +188,8 @@ rozsahu.
 - **Doporučený provozní bod:** 128K (131 072 tokenů).
 - **Strop modelu:** 262 144 tokenů nativně, 1M s YaRN je jiná
   konfigurace, ne výchozí stav.
-- **Kde to drží zařízení:** záleží na KV cache a balíku; u Halogenu
-  je kvantizovaná KV cache (KV8) volba, u Basaltu `--kv int8` šetří
+- **Kde to drží zařízení:** záleží na KV cache a balíku; Gufo drží kontext
+  v KV cache podle `--context` a délky session, Basalt `--kv int8` šetří
   paměť na úkor přesnosti a u oMLX rozhoduje nastavení KV a MTP.
   Delší kontext znamená nižší rychlost a méně souběžných session.
 
@@ -204,7 +205,7 @@ rozsahu.
 
 ## Kde Qwen3.8 Flash Next nestačí
 
-- Menší zařízení než 128 GB: na 64 GB se tento model nevejde, tam běží pět menších modelů katalogu.
+- Menší zařízení než 128 GB: na 64 GB se tento model nevejde, tam běží pět menších modelů katalogu ([64 GB zařízení](/zarizeni/64gb/)).
 - Na zařízeních bez dostatečného prefillu bude první token trvat dlouho.
 - Na RTX Sparku chybí upstream měření; podpora je doložená, čísla ne.
 - Na české úlohy nemáme veřejný test, kvalitu je potřeba ověřit vlastní sadou.
@@ -212,13 +213,14 @@ rozsahu.
 ## Kudy dál
 
 - [Modely katalogu](/modely/) — sedm modelů a jejich balíky.
-- [Enginy: Basalt, Halogen, oMLX](/enginy/) — referenční enginy podle platformy.
+- [Enginy: Basalt, Gufo, oMLX](/enginy/) — referenční enginy podle platformy.
 - [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) — rychlý MoE s 1M kontextem.
 - [Qwen3.8-27B](/modely/qwen3-8-27b/) — dense kompromis s nižší souběžností.
+- [64 GB zařízení](/zarizeni/64gb/) — pět menších modelů na 64GB strojích; Qwen3.8 Flash Next se na ně nevejde.
 - [Abliterovaná varianta](/modely/qwen3-8-flash-next-abliterated/) —
   co je doložené a co ne.
 - [Data: Qwen3.8 FN na Strix Halo](/data/qwen3-8-flash-next-strix-halo/) —
-  rozptyl a podmínky staršího měření Halogenu 0.23.4 na Strix Halo.
+  rozptyl a podmínky měření Gufa 0.45.0 na Strix Halo.
 - [Kvantizace v praxi](/temata/kvantizace-v-praxi/) — jak vybrat formát.
 - [Jak čteme data](/zaciname/jak-cteme-data/) — TTFT, prefill a rozpětí.
 - [Metodika](/o-webu/metodika/) — proč neodhadujeme.
@@ -232,10 +234,10 @@ rozsahu.
 - [Basalt — Qwen3.8-Flash-Next (dokumentace balíku a paměti)](https://github.com/jesdga95/basalt/blob/main/docs/models/qwen38-flash-next.md)
 - [Basalt — komunitní běhy](https://github.com/jesdga95/basalt/tree/main/docs/community/runs)
 - [Basalt — běh 0.11.0 na GB10 (IQ2_XS)](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/qwen3.8-flash-next/adb8289a1099.json)
-- [Halogen — měření a podmínky](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
-- [Halogen — repozitář a dokumentace](https://github.com/peonist-ai/halogen-flash-server)
-- [Petronella — benchmarky Ryzen AI Max+ 395 (Gorgon Halo)](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/)
-- [Pondhouse Data — Qwen3.8 Flash Next na Strix Halo (Halogen 0.23.4)](https://www.pondhouse-data.com/blog/qwen38-flash-next-benchmark-strix-halo)
+- [Gufo — benchmark Qwen3.8 Flash Next](https://gufo.blog/benchmarks/qwen3-8-flash-next)
+- [Gufo — model page Qwen3.8 Flash Next](https://github.com/gufo-org/gufo/blob/main/docs/models/qwen3.8-flash-next.md)
+- [Gufo — repozitář a dokumentace](https://github.com/gufo-org/gufo)
+- [LLMKube lab — Qwen3.8 Flash Next s Gufem 0.5.0 na Strix Halo (starší verze)](https://llmkube.com/docs/labs/qwen38-flash-next-gufo-on-strix-halo)
 - [oMLX — benchmarky](https://omlx.ai/benchmarks/performance)
 - [oMLX — benchmark Qwen3.8 Flash Next (0.8.9, 16k)](https://omlx.ai/benchmarks/performance/2xm0l5a9)
 - [oMLX — repozitář](https://github.com/jundot/omlx)

@@ -21,7 +21,7 @@ A když je zařazený, ale chybí mu data, založí se položka v **registru mez
 |---|---|---|
 | [Hugging Face trending](https://huggingface.co/models?sort=trending) | nové modely, licence, model cards, balíky | týdně |
 | [Qwen blog](https://qwen.ai/blog) a model cards na HF | nové verze modelů, které už v katalogu jsou | týdně |
-| Releases, changelog a seznamy modelů referenčních enginů | **Basalt** (`docs/models/index.md`, releases), **oMLX** (releases, oQ supported models), **Halogen** (README, changelog, tagy) | týdně |
+| Releases, changelog a seznamy modelů referenčních enginů | **Basalt** (`docs/models/index.md`, releases), **oMLX** (releases, oQ supported models), **Gufo** (GitHub releases, `docs/models/*`, benchmarky) | týdně |
 | Vlastní nástroj [Dropcord](https://dropcord.localinference.eu/) | releases na GitHubu, verze, funkce, testované enginy, bezpečnost (`dropcord-*` v `data/zdroje.yaml`) | týdně |
 | [r/LocalLLaMA](https://www.reddit.com/r/LocalLLaMA/) | komunitní měření, zkušenosti, varování | týdně |
 | GitHub trending a releases | nástroje, ComfyUI a generativní ekosystém | týdně |
@@ -48,10 +48,10 @@ Nový model se sleduje ve **třech vrstvách** a každá se zapisuje zvlášť:
 1. **Je venku a co to je** — datum, model card (Hugging Face / blog výrobce),
    licence (včetně licence základního modelu), parametry celkem/aktivní,
    nativní a doporučený kontext, vision/modality, velikost vah.
-2. **Jak ho už zpracovaly referenční enginy** — matice Basalt / Halogen /
+2. **Jak ho už zpracovaly referenční enginy** — matice Basalt / Gufo /
    oMLX: `ano/ne`, balík (název a velikost), minimální verze enginu a datum
    ověření. Zdroje: `basalt-models-docs` (`docs/models/index.md`),
-   `basalt-models-json`, `halogen-readme` + `docs/performance.md` a changelog,
+   `basalt-models-json`, `gufo-repo` + `gufo-docs-models` a changelog,
    `omlx-benchmarks` + releases. Když engines model ještě nemají, je to
    kandidát v `data/objevy.yaml`, ne stránka v katalogu.
 3. **Rychlosti na cílových zařízeních** — hledají se jen běhy na zařízeních
@@ -79,7 +79,7 @@ gfx1151 64/128/192 GB). Díky tomu lze:
 ## Rytmus
 
 - **Týdně 30 minut** — projít trending, Qwen blog, seznamy modelů a releases
-  Basaltu/Halogenu/oMLX a r/LocalLLaMA. Cílem je zachytit nové modely a jejich
+  Basaltu/Gufa/oMLX a r/LocalLLaMA. Cílem je zachytit nové modely a jejich
   podporu v enginech, ne je hned zpracovat.
 - **Měsíčně 60 minut** — OEM stránky, české ceny, nová měření na cílových
   zařízeních, Search Console. Zapsat změny a rozhodnout, co jde do další
@@ -105,7 +105,7 @@ Tvrdá pravidla z `AGENTS.md`:
   pro menší modely katalogu; Qwen3.8 Flash Next a Mistral 5 Nano potřebují
   128 GB. Žádné whiteboxy, racky ani modely na dvou boxech.
 - **Katalogové modely:** kterýkoli model snadno dostupný s alespoň jedním
-  referenčním enginem (Basalt / Halogen / oMLX), který se vejde na 64 GB
+  referenčním enginem (Basalt / Gufo / oMLX), který se vejde na 64 GB
   (menší modely) nebo 128 GB zařízení včetně KV cache. U kandidáta ověřit
   matici podpory ve všech třech enginech (ano/ne + balík + minimální verze
   enginu) a veřejné rychlosti na cílových zařízeních; kde nejsou, zapsat
@@ -143,7 +143,7 @@ Nový nápad
   ├─ zařízení ≥64 GB, turnkey? ── ne → zamítnout
   │     └─ ano → nová OEM varianta / 64GB nebo 128GB tier → stránka zařízení
   ├─ LLM? ── ano → podporuje ho alespoň jeden referenční engine (Basalt /
-  │                Halogen / oMLX) a vejde se na 64 GB (menší) nebo 128 GB?
+  │                Gufo / oMLX) a vejde se na 64 GB (menší) nebo 128 GB?
   │     ├─ ne → zamítnout (nebo jen výklad mimo katalog)
   │     └─ ano → data/modely.yaml (balíky, podpora, stránka) + měření
   │                na cílových zařízeních; chybějící → data/chybi.yaml
@@ -160,7 +160,7 @@ Nový nápad
 |---|---|---|
 | Zařízení | `data/objevy.yaml`, po schválení `data/zarizeni.yaml` | stránka, cena, referenční engine, měření |
 | Generativní model | `data/objevy.yaml`, po schválení `data/generativni-modely.yaml` | licence, nároky, čas |
-| Nový model nebo nová verze modelu | `data/objevy.yaml`, po schválení `data/modely.yaml` | model card, balíky pro Basalt/Halogen/oMLX, matice podpory, měření, changelog |
+| Nový model nebo nová verze modelu | `data/objevy.yaml`, po schválení `data/modely.yaml` | model card, balíky pro Basalt/Gufo/oMLX, matice podpory, měření, changelog |
 | Nová verze referenčního enginu | `data/enginy.yaml`, `data/mereni.yaml` | changelog, reverifikace čísel, `zmeny.yaml` |
 | Téma | `data/temata.yaml` | stránka, interní odkazy |
 | Zdroj | `data/zdroje.yaml` | co sledovat, frekvence |
@@ -197,7 +197,7 @@ neřešil znovu.
 - Je pod 64 GB (nebo 64 GB tier nezvládá žádný katalogový model), whitebox, rack nebo cloud.
 - Vyžaduje pool, tensor parallel mezi boxy nebo offload.
 - Je to dense model, který na boxu poběží nepoužitelně.
-- Model nepodporuje žádný referenční engine (Basalt / Halogen / oMLX) nebo je
+- Model nepodporuje žádný referenční engine (Basalt / Gufo / oMLX) nebo je
   jen pro starý engine.
 - Nemá veřejný zdroj nebo jen marketingové číslo.
 - Je to historický model, který nemá co říct dnešnímu čtenáři.

@@ -1,0 +1,263 @@
+---
+title: "RTX Spark notebook 64 GB: cena, parametry a co na něm poběží"
+description: "Notebook RTX Spark s 64 GB unified paměti: Microsoft Surface Laptop Ultra 64 GB / 2 TB za 133 990 Kč vč. DPH, referenční Basalt 0.11.0 na Windows 11 Arm64, throttling a pět menších modelů, které se na 64 GB vejdou. Měření zatím chybí."
+last_verified: 2026-12-26
+typ: zarizeni
+id: rtx-spark-notebook-64
+sidebar:
+  label: RTX Spark notebook 64 GB
+---
+
+import RozcestnikZarizeni from '../../../components/RozcestnikZarizeni.astro';
+
+import AlzaCena from '../../../components/AlzaCena.astro';
+
+import RychlaFakta from '../../../components/RychlaFakta.astro';
+
+**Verdikt:** Notebook s N1X, 64 GB unified paměti a CUDA na cesty — pro
+jednoho člověka a pět menších modelů katalogu. Microsoft Surface Laptop
+Ultra 64 GB / 2 TB stojí **133 990 Kč vč. DPH** (Alza.cz, 26. 12. 2026,
+na objednávku, bez adaptéru). Referenční engine je
+[Basalt](/enginy/basalt/) 0.11.0;
+[Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) a
+[Mistral 5 Nano](/modely/mistral-5-nano/) potřebují **128 GB**.
+
+<aside class="tip">
+**Pro koho:** jeden člověk, práce na cestách, offline chat a citlivá data,
+která nesmí opustit stroj — s menšími modely.
+**Pro koho ne:** sdílený pool, batch přes noc, dlouhá trvalá zátěž,
+Qwen3.8 Flash Next nebo Mistral 5 Nano.
+**Modely:** na 64 GB se vejdou Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B,
+Muse Glimmer 1.5 30B a Inkling 2 Mini; Qwen3.8 Flash Next (legacy)
+a Mistral 5 Nano potřebují 128 GB.
+</aside>
+
+**První spuštění:** [návod krok za krokem](/navody/rtx-spark/) — od
+Windows po první chat s modelem.
+
+> **Toto jsou převzatá data, ne naše měření.** Parametry pocházejí
+> z oficiální dokumentace NVIDIA a Microsoftu, ceny z nabídky Alza.cz
+> k 26. 12. 2026. Výkon v referenčním Basaltu na 64GB notebooku
+> nemá k 26. 12. 2026 veřejný upstream běh v aktuální verzi 0.11.0.
+> Podrobnosti v [metodice](/o-webu/metodika/).
+
+<RozcestnikZarizeni navod="/navody/rtx-spark/" />
+
+## Co to znamená v praxi
+
+- **Pro jaké úlohy:** práce na cestách, offline chat, dokumenty a kód
+  u klienta, kde data nesmí opustit stroj.
+- **Kolik lidí obslouží:** jednoho náročného uživatele; není to sdílený
+  server.
+- **Co to stojí:** 133 990 Kč vč. DPH za Microsoft Surface Laptop Ultra
+  64 GB / 2 TB (Alza.cz, 26. 12. 2026, na objednávku, bez adaptéru).
+  Oficiální americkou cenu této 64GB konfigurace nemáme doloženou, proto
+  ji neuvádíme.
+- **Kde narazíte:** [throttling](/slovnik/provoz/throttling/) (snížení výkonu kvůli teplu), baterie,
+  spánek a zavření víka, jen pět menších modelů a chybějící měření.
+
+## Rychlá fakta
+
+<RychlaFakta id="rtx-spark-notebook-64" />
+
+<AlzaCena kategorie="notebooky" />
+
+## Co na RTX Spark notebook 64 GB poběží
+
+**Hardware:** notebook používá stejný N1X jako stolní
+[RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/): 20 jader Grace,
+GPU Blackwell RTX a 64 GB [unified paměti](/slovnik/pamet/unified-memory/) (jedna paměť společná pro procesor
+i GPU) s propustností 300 GB/s, systém Windows 11 Arm64. Příkon SoC je
+45–80 W a hmotnost 2 kg. V notebooku výkon omezuje teplo a baterie.
+
+**Referenční engine:** [Basalt](/enginy/basalt/) 0.11.0 (upstream,
+licence MIT). Basalt oficiálně podporuje Windows 11 Arm64 na N1X
+(`sm_121`) a vyžaduje CUDA 13.4+ a ovladač R616+. [CUDA](/slovnik/software/cuda/) je NVIDIA vrstva
+pro výpočty na GPU. Basalt podporuje všech sedm modelů katalogu
+([přehled](/modely/)); na 64 GB se ale vejdou jen menší modely, protože
+váhy, [KV cache](/slovnik/pamet/kv-cache/) (mezivýsledky kontextu uložené v paměti) a systém se musí
+vejít dohromady.
+
+| Model | Referenční balík Basaltu | Velikost | Na 64 GB |
+|---|---|---|---:|
+| [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) | `Qwen4-35B-A3B-NVFP4` | ~20 GB | ano |
+| [Qwen3.8-27B](/modely/qwen3-8-27b/) | `Qwen3.8-27B QUASAR-NVFP4` | neuvedeno | ano |
+| [Gemma 4 26B A4B](/modely/gemma-4-26b-a4b/) | `Gemma-4-26B-A4B-it-NVFP4-F8` | 17,2 GiB s vision | ano |
+| [Muse Glimmer 1.5 30B](/modely/muse-glimmer-1-5-30b/) | `Muse-Glimmer-1.5-30B-NVFP4` | 17,98 GiB s vision | ano |
+| [Inkling 2 Mini](/modely/inkling-2-mini/) | `Inkling-2-Mini-NVFP4-MX8` | 19,6 GB | ano |
+| [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) (legacy) | `Qwen3.8-Flash-Next NVFP4-DQ6_K` | 101 GB | ne, potřebuje 128 GB |
+| [Mistral 5 Nano](/modely/mistral-5-nano/) | `Mistral-5-Nano-Preview-MXFP4` | 55,15 GiB s vision | ne, potřebuje 128 GB |
+
+**Co z toho plyne:** pět menších modelů se na 64 GB vejde s rezervou
+na systém a přiměřenou KV cache. Referenční balík Qwen3.8 Flash Next
+(legacy) je `NVFP4-DQ6_K` s `--kv int8` (KV cache v 8bitové přesnosti),
+výchozím MTP drafterem (pomáhá navrhovat víc tokenů dopředu) a thinking
+off — na 64 GB se ale nevejde. Totéž platí pro Mistral 5 Nano: jeho balíky
+zaberou skoro celou 64GB paměť a na KV cache ani systém nezbývá místo.
+Jsou to data z model cardů a balíků, ne měření rychlosti.
+
+## Jak rychle běží modely na RTX Spark notebook 64 GB
+
+**Zatím bez čísel.** Ke 26. 12. 2026 nemá upstream Basalt žádný
+komunitní běh v aktuální verzi 0.11.0 v referenčním balíku na N1X
+(RTX Spark notebook ani mini). Na 64GB notebooku tedy chybí vůbec první
+veřejné číslo. Čísla z 128GB konfigurace, z mini ani z forků nepřenášíme
+— liší se paměť, [kvantizace](/slovnik/software/kvantizace/) (zmenšení vah na méně bitů) i verze enginu.
+
+Existuje jen **starší** běh Mistral 5 Nano na Basaltu 0.9.0 na tomto
+notebooku (Surface Laptop Ultra, MXFP4), který je v archivu Starší měření;
+není to číslo aktuální 0.11.0 a na 64 GB se navíc Mistral 5 Nano nevejde.
+
+| Metrika (Basalt 0.11.0, referenční balíky menších modelů) | Stav pro RTX Spark notebook 64 GB |
+|---|---|
+| [Decode](/slovnik/vykon/decode/) (generování odpovědi) | data zatím nejsou |
+| [Prefill](/slovnik/vykon/prefill/) (zpracování vstupu) 8k / 32k / 64k | data zatím nejsou |
+| [TTFT](/slovnik/vykon/ttft/) (doba do prvního tokenu) | data zatím nejsou |
+| Souběžnost 4+ streamů | data zatím nejsou |
+
+**Proč to není hned:** ovladače i referenční balíky jsou známé, ale
+v upstream datech Basaltu chybí běh na N1X a správci uvádějí, že kvalita
+na Windows on Arm není změřená. Je to otevřená mezera v
+[registru mezer](/zdroje/co-nevime/) (položka B11-01). Měření na 64GB
+konfiguraci chybí k 26. 12. 2026; současná čísla na N1X nejsou ani
+pro 128 GB.
+
+## Jak si rychlost změřit sám
+
+Majitel notebooku může mezeru zaplnit komunitním během podle stejné
+metodiky, jakou používají běhy na DGX Sparku. Použijte upstream Basalt a
+`basalt-bench --community` (preset `community-1`), ne fork.
+
+| Údaj | Proč ho zapsat |
+|---|---|
+| model a referenční balík | jiný balík znamená jiná čísla |
+| verze Basaltu | výkon se mezi verzemi mění |
+| KV cache (`--kv int8`) a drafter | mění čísla i kvalitu |
+| kontext | delší kontext zpomaluje prefill |
+| teplota, power limit a napájení | throttling a baterie zkreslí výsledek |
+| opakování | alespoň 3 běhy |
+
+Výsledek zveřejněte v komunitních bězích Basaltu s celou konfigurací.
+Číslo bez konfigurace se nedá srovnat a do katalogu nepatří.
+
+## Kontext, souběžnost a dlouhý běh na notebooku
+
+Měřená data pro Basalt na 64GB notebooku nejsou. Na 64 GB se vejdou menší
+modely; jejich karty modelů uvádějí nativní maximum 262K až 1M a doporučený
+provozní kontext 128K. To je ale maximum nebo doporučení pro model,
+ne slib, že se na 64 GB vejde i s KV cache. KV cache roste s délkou
+kontextu a ubírá z menší paměťové rezervy.
+
+| Kontext | Co od něj na 64 GB notebooku čekat |
+|---|---|
+| 32K | bezpečný start pro chat, dokumenty a kód; čísla nejsou |
+| 64K | praktický strop na vyzkoušení delších dokumentů; čísla nejsou |
+| 128K | doporučený provozní kontext modelů, na 64 GB nezměřený a nejistý |
+| 262K–1M | nativní maximum modelu; na 64 GB jen teorie, ne praxe |
+
+**Co z toho plyne:** 32K–64K je praktický rozsah na vyzkoušení, ne slib
+128K. Windows navíc dělí unified paměť na část pro GPU a část pro systém;
+podíl se nastavuje ručně. V notebooku je limitem i baterie a teplota:
+dlouhý kontext a dlouhé generování znamenají trvalou zátěž a throttling.
+Kolik kontextu Basalt na 64GB notebooku skutečně udrží, ukáží až měření.
+
+## Pro koho je RTX Spark notebook 64 GB
+
+| Situace | Doporučení |
+|---|---|
+| Jeden člověk, práce na cestách, menší modely | **Ano** |
+| Doma u stolu, stálý provoz, 1–2 lidé | Spíš [RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/) |
+| Qwen3.8 Flash Next nebo Mistral 5 Nano | Ne, potřebujete 128 GB |
+| Dlouhá trvalá zátěž bez kabelu | Ne, počítejte s throttlingem a baterií |
+
+## Windows on Arm: co potřebujete vědět
+
+- **CUDA na Windows Arm:** referenční Basalt vyžaduje Windows 11 Arm64,
+  CUDA 13.4+ a ovladač R616+ (`sm_121`).
+- **Python stack:** knihovny potřebují ARM64 kola. Bez nich se nespustí,
+  i když na Linuxu fungují.
+- **Smart App Control:** může blokovat nepodepsané nástroje.
+- **Starší x86 aplikace:** běží přes emulaci; nemusí být kompatibilní
+  a bývají pomalejší.
+- **Paměť:** Windows dělí unified paměť na část pro systém a část pro
+  GPU; podíl se nastavuje ručně.
+- **Kvalita a měření:** správci Basaltu uvádějí, že kvalita na Windows
+  on Arm není změřená; v upstream datech není ani komunitní běh na N1X.
+- **Jiné možnosti mimo referenční cestu:** komunitní enginy na Windows
+  Arm64 existují, ale nejsou referenční a jejich čísla do katalogu nebereme.
+
+Víc o provozu na Windows najdete v tématech [lokální AI na Windows 11](/temata/lokalni-ai-na-windows-11/) a [RTX Spark](/temata/rtx-spark/).
+
+## Na co si dát pozor
+
+- **Throttling:** 45–80 W SoC v tenkém šasi znamená vyšší povrchovou
+  teplotu a nižší trvalý výkon. Notebook je
+  stavěný na kratší špičky, ne na osm hodin plné zátěže. Hlučnost
+  a teploty pro tento notebook data zatím nejsou.
+- **Baterie:** výdrž při běžné práci ani při trvalé inferenci data zatím
+  nejsou. Delší agentní úloha pravděpodobně znamená být na kabelu;
+  konkrétní čísla neuvádíme, dokud nebudou podložená.
+- **Spánek a zavření víka:** dlouhý běh modelu se přeruší uspáním
+  notebooku; pro stálý provoz se hodí spíš stolní mini.
+- **Jen menší modely:** Qwen3.8 Flash Next (legacy) a Mistral 5 Nano
+  potřebují 128 GB; na 64GB notebooku je nespustíte s použitelnou KV cache.
+- **Bez měření:** na 64GB konfiguraci nemá Basalt žádný veřejný běh;
+  výkon ani udržitelný kontext nelze slíbit.
+- **Windows/Arm:** referenční Basalt je na Windows 11 Arm64 oficiálně
+  podporovaný (CUDA 13.4+, R616+), ale bez veřejného měření na N1X.
+  Část ekosystému může chybět; není to „menší DGX Spark“.
+- **Cena:** Surface Laptop Ultra 64 GB / 2 TB stojí 133 990 Kč vč. DPH
+  (Alza.cz, 26. 12. 2026); nejlevnější 128GB notebook RTX Spark v Alza.cz
+  stál 21. 12. 2026 144 989 Kč (Lenovo Yoga Pro 9 128GB/2TB). Za příplatek
+  kolem 11 tis. Kč dostanete dvojnásobnou paměť a všech sedm modelů.
+
+## Ceny a kde koupit
+
+V českém maloobchodě k 26. 12. 2026: Microsoft Surface Laptop Ultra
+64 GB / 2 TB stojí **133 990 Kč vč. DPH** (Alza.cz, 26. 12. 2026,
+na objednávku, kód `MCS266a24`, bez adaptéru). Jiné 64GB notebooky
+RTX Spark Alza.cz k 26. 12. 2026 neuvádí. Ceny jsou bez dopravy. Odkazy
+na prodejce jsou jen na [rozcestníku](/kde-koupit/).
+
+<AlzaCena kategorie="notebooky" />
+
+## Kudy dál
+
+- [RTX Spark notebook 128 GB](/zarizeni/rtx-spark-notebook/) — stejný čip,
+  dvojnásobná paměť a všech sedm modelů.
+- [RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/) — stolní varianta
+  se stejným čipem a pamětí.
+- [64 GB zařízení](/zarizeni/64gb/) — přehled celého tieru a pět modelů,
+  které se na něj vejdou.
+- [Enginy: Basalt](/enginy/basalt/) — referenční engine pro NVIDIA
+  zařízení.
+- [Návod pro RTX Spark](/navody/rtx-spark/) — první spuštění krok za krokem.
+- [Modely katalogu](/modely/) — všech sedm modelů, co který zvládne.
+- [Srovnání zařízení](/zarizeni/srovnani/) — všechny 64GB, 128GB
+  a 192GB stroje.
+- [Co nevíme](/zdroje/co-nevime/) — chybějící měření na 64 GB (B11-01).
+
+**Další 64GB konfigurace:**
+
+- [RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/) — stolní varianta se stejným čipem N1X a stejným referenčním Basaltem.
+- [GMKtec EVO-X2 64 GB](/zarizeni/strix-halo-64/) — stejná 64GB kapacita, ale AMD Strix Halo a referenční engine Gufo.
+- [Mac Studio M5 Max 64 GB](/zarizeni/mac-studio-64/) — stolní Mac se stejným 64GB tierem a referenčním enginem oMLX.
+- [MacBook Pro 16" M5 Max 64 GB](/zarizeni/macbook-pro-64/) — přenosný Mac se stejným 64GB tierem a enginem oMLX.
+
+## Zdroje
+
+- [NVIDIA RTX Spark — oficiální stránka](https://www.nvidia.com/en-us/products/rtx-spark/) — specifikace, 45–80 W, Windows 11, CUDA.
+- [NVIDIA RTX Spark porting guide](https://docs.nvidia.com/rtx-spark/rtx-spark-porting-guide/latest/overview.html) — 64 GB unified paměti, 300 GB/s, Windows 11 Arm64.
+- [Microsoft Store — Surface Laptop Ultra](https://www.microsoft.com/en-us/store/configure/surface-laptop-ultra/8wg5vqp0x4b8) — specifikace a konfigurace notebooku.
+- [Basalt — repozitář a dokumentace](https://github.com/jesdga95/basalt) — licence MIT, aktuální v0.11.0, podpora Windows 11 Arm64 / sm_121, CUDA 13.4+, R616+.
+- [Basalt — releases](https://github.com/jesdga95/basalt/releases)
+- [Basalt — komunitní běhy Qwen3.8 Flash Next](https://github.com/jesdga95/basalt/tree/main/docs/community/runs/qwen3.8-flash-next) — k 26. 12. 2026 bez běhu v 0.11.0 na N1X.
+- [Basalt — starší běh na RTX Spark notebooku (Mistral 5 Nano, 0.9.0)](https://github.com/jesdga95/basalt/blob/main/docs/community/runs/mistral-5-nano/a4a01f293677.json) — archiv, není to číslo aktuální 0.11.0.
+- [Basalt — komunitní měření](https://basaltllm.com/community/)
+- [Basalt — Qwen4-35B-A3B](https://github.com/jesdga95/basalt/blob/main/docs/models/qwen4-35b-a3b.md)
+- [Basalt — Qwen3.8-27B](https://github.com/jesdga95/basalt/blob/main/docs/models/qwen38-27b.md)
+- [Basalt — Gemma 4](https://github.com/jesdga95/basalt/blob/main/docs/models/gemma4.md)
+- [Basalt — Muse Glimmer 1.5](https://github.com/jesdga95/basalt/blob/main/docs/models/museglimmer.md)
+- [Basalt — Inkling 2 Mini](https://github.com/jesdga95/basalt/blob/main/docs/models/inkling2.md)
+- [Basalt — Qwen3.8 Flash Next](https://github.com/jesdga95/basalt/blob/main/docs/models/qwen38-flash-next.md)
+- [Basalt — Mistral 5 Nano](https://github.com/jesdga95/basalt/blob/main/docs/models/mistral5.md)

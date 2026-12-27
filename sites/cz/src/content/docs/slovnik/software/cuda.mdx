@@ -19,7 +19,7 @@ a open-source projektů. Když se řekne „ten stroj má CUDA“, znamená to,
 - **Pro lokální AI je důležitá proto**, že na ní stojí referenční
   [Basalt](/enginy/basalt/), NVFP4 a FlashAttention.
 - **Není to záruka rychlosti.** O tok/s rozhoduje propustnost paměti
-  a software, ne logo. Na Strix Halo je referenční Halogen nad ROCm,
+  a software, ne logo. Na Strix Halo je referenční Gufo nad ROCm,
   na Macu oMLX nad Metal.
 
 ## K čemu to je
@@ -36,7 +36,7 @@ Pro lokální AI to znamená tři věci:
   legacy Qwen3.8 Flash Next se se ~101 GB vejde na DGX Spark (128 GB)
   a zbyde místo na kontext.
 - **Nové nástroje** vycházejí nejdřív pro CUDA. Podpora AMD nebo Applu
-  přichází později a bývá méně úplná (na AMD je referenční Halogen,
+  přichází později a bývá méně úplná (na AMD je referenční Gufo,
   na Macu oMLX).
 
 ## CUDA, ROCm, Metal a Vulkan
@@ -50,7 +50,7 @@ Pro lokální AI to znamená tři věci:
 
 Rozdíl není v tom, že by CUDA byla „rychlejší“. Rozdíl je v tom, že na
 CUDA stroji je hotový recept, který funguje, a při problému najdete
-odpověď. Na Strix Halo je potřeba nativní Linux s Halogenem; starší
+odpověď. Na Strix Halo je potřeba Linux s Gufem (nativní Windows je vývojový cíl); starší
 cesty přes Vulkan nejsou referenční.
 
 ## Kde ji v katalogu potkáte
@@ -58,7 +58,7 @@ cesty přes Vulkan nejsou referenční.
 - **DGX Spark** — GB10 Grace Blackwell, CUDA, DGX OS, referenční Basalt.
 - **RTX Spark mini a notebook** — Blackwell RTX, CUDA na Windows Arm64,
   referenční Basalt (CUDA 13.4+ / R616).
-- **Strix Halo** — CUDA nemá, referenční je [Halogen](/enginy/halogen/)
+- **Strix Halo** — CUDA nemá, referenční je [Gufo](/enginy/gufo/)
   nad [ROCm](/slovnik/software/rocm/).
 - **Mac** — CUDA nemá, referenční je [oMLX](/enginy/omlx/) nad MLX/Metal.
 
@@ -77,7 +77,7 @@ DGX Spark s Linuxem.
 - **CUDA není záruka rychlosti.** O tok/s rozhoduje propustnost paměti
   a počet aktivních parametrů, ne logo na krabici.
 - **CUDA není podmínka pro lokální AI.** Modely katalogu běží i bez ní:
-  na Strix Halo s Halogenem a na Macu s oMLX.
+  na Strix Halo s Gufem a na Macu s oMLX.
 - **CUDA neznamená uzamčení navždy.** Model i váhy jsou přenositelné;
   mění se jen engine a balík, kterým je spustíte.
 - **CUDA není totéž co Tensor Cores.** Tensor Cores jsou hardware;
@@ -93,7 +93,7 @@ DGX Spark s Linuxem.
 
 ## Kdy se bez ní obejdete
 
-- **Strix Halo s Halogenem** — velká unified paměť za rozumnou cenu.
+- **Strix Halo s Gufem** — velká unified paměť za rozumnou cenu.
 - **Mac s oMLX** — pokud vám stačí Apple ekosystém.
 - **Jednoduché generování obrázků** — ComfyUI funguje i na ROCm
   a Vulkanu, i když s většími kompromisy.

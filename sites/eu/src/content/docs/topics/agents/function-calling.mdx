@@ -15,7 +15,7 @@ validation decide the outcome, not the model alone.
   call anything directly without validation.
 - **Keep the schema narrow** — fewer fields, clear types, required
   values.
-- **Switch on the tool parser in your reference engine** (Basalt, Halogen or oMLX) and verify that the output is structured.
+- **Switch on the tool parser in your reference engine** (Basalt, Gufo or oMLX) and verify that the output is structured.
 - **Log every call** and require confirmation for sensitive actions.
 
 ## The schema
@@ -47,7 +47,7 @@ Example:
 ## The reference engines
 
 The reference engines for this site — [Basalt](/engines/basalt/) on
-NVIDIA, [Halogen](/engines/halogen/) on AMD gfx1151 (native Linux
+NVIDIA, [Gufo](/engines/gufo/) on AMD gfx1151 (Linux; native Windows
 only) and [oMLX](/engines/omlx/) on Apple Silicon — serve an
 OpenAI-compatible API with tool calling. Exact switches and
 configuration keys differ by engine and version; check the engine's
@@ -176,6 +176,6 @@ that it went round in circles.
 
 - [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
 - [Basalt — documentation](https://github.com/jesdga95/basalt/tree/main/docs)
-- [Halogen — repository](https://github.com/peonist-ai/halogen-flash-server)
+- [Gufo — repository](https://github.com/gufo-org/gufo)
 - [oMLX — repository](https://github.com/jundot/omlx)
 - [OWASP — LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/)

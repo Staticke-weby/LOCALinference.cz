@@ -1,0 +1,98 @@
+---
+title: "Gufo: referenční engine pro AMD Strix Halo a Gorgon Halo"
+description: "Gufo je open-source (MIT) inference engine pro AMD gfx1151 (Strix Halo, Gorgon Halo), Linux i nativní Windows. Verze 0.45.0, balíky UD-Q4_K_XL s DFlash2 a měření."
+last_verified: 2026-12-27
+---
+
+**Verdikt:** **Gufo** je referenční engine webu pro AMD zařízení s gfx1151 —
+Strix Halo (128 GB) a Gorgon Halo (192 GB). Je to **otevřený engine pod MIT**
+(aktuální verze **0.45.0**, 24. 12. 2026), který běží na **Linuxu** a **nativně
+na Windows** (Windows je vývojový cíl, plně testovaná je Linuxová cesta).
+Na gfx1151 zvládne Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B a Inkling
+2 Mini; ostatní tři modely katalogu (Gemma 4, Mistral 5 Nano, Muse Glimmer)
+nepodporuje.
+
+> **Toto jsou převzatá data, ne naše měření.** Čísla pocházejí z výrobcem
+> (gufo-org) publikovaných benchmarků s datem a commitem (Strix Halo a Gorgon
+> Halo, 18.–24. 12. 2026) a z jednoho staršího nezávislého labu LLMKube
+> (Gufo 0.5.0, 2. 10. 2026). Podrobnosti v [metodice](/o-webu/metodika/).
+
+## Co Gufo umí
+
+- **Jádra pro RDNA 3.5 (gfx1151)** a oficiální modely: Qwen3.8 Flash Next,
+  Qwen4-35B-A3B, Qwen3.8-27B, Inkling 2 Mini, dále DeepSeek V4.1 Flash,
+  NemoChonk Nano a multimodální řady (embedding, přepis řeči, TTS, obrázky,
+  video, hudba). Na jednom stroji může běžet víc modelů vedle sebe.
+- **OpenAI kompatibilní API** (Chat Completions, Responses i Messages),
+  nástroje, strukturovaný výstup, reasoning ovládání, prompt cache pro
+  agentní konverzace a souběžné session (`--sessions`).
+- **Referenční balíky:** GGUF **UD-Q4_K_XL** s **DFlash2** drafterem
+  (výchozí; MTP je volitelný). Greedy výstup je shodný s autoregresním.
+  Vision je součástí balíků (`mmproj`).
+- **Licence:** kód Gufa je **MIT**; váhy modelů mají licence svých vydavatelů.
+- **Rozsah:** 32–192 GiB unified paměti, gfx1151 (Strix Halo, Gorgon Halo)
+  a gfx1150 (Strix Point, Gorgon Point); Krackan Point je rozpracovaný.
+  Dva stroje lze spojit přes USB4.
+
+## Požadavky
+
+- **Linux x86-64:** kernel 6.18.4+ a firmware 20260110+; BIOS **UMA
+  carve-out na minimum** (512 MiB), GTT přes `amdgpu.gttsize` a
+  `ttm.pages_limit`, `memlock unlimited`; `gufo diagnose` ověří nastavení.
+  Instalace je kontejner (`gufo-runtime`), `.deb`, Nix, archiv nebo build ze
+  zdrojů; ROCm je součástí image/balíčku.
+- **Windows x86-64:** nativní release ZIP z GitHub Releases (vedle `gufo.exe`
+  nechat DLL a složky jader); v AMD Adrenalinu nastavit **Variable Graphics
+  Memory na maximum**. Je to **vývojový cíl** (development target), ne plně
+  testovaná platforma.
+- **Paměť:** Qwen3.8 Flash Next má peak 86–91 GiB při 128K kontextu → jen
+  128 GB. Qwen4-35B-A3B (35–39 GiB), Qwen3.8-27B (36–39 GiB při 256K) a
+  Inkling 2 Mini (32–34 GiB) se vejdou i na 64 GB.
+
+## Jak rychle (Qwen3.8 Flash Next, UD-Q4_K_XL + DFlash2)
+
+Benchmarky výrobce, 24. 12. 2026, commit f1e62536 (Strix Halo) / Gorgon Halo;
+prompt 2 048 tokenů, 128 tokenů odpovědi, teplota 0, thinking off:
+
+| Metrika | Strix Halo 128 GB | Gorgon Halo 192 GB |
+|---|---:|---:|
+| Decode, DFlash2, mix úloh @4K | 51,4 tok/s | 48–59 tok/s |
+| Decode, AR (bez drafteru) @4K | 34,4 tok/s | — |
+| Decode, DFlash2 @252K | 58,8 tok/s | — |
+| Prefill, AR @8K / @131K | 1 683 / 1 742 tok/s | 1 683 / 1 742 tok/s |
+| Agregát 8 uživatelů, DFlash2 | 181,5 tok/s | 182 tok/s |
+
+**Ostatní modely na Strix Halo (benchmark 24. 12. 2026):**
+
+| Model | Decode DFlash2 @4K | Prefill AR @8K | 8 uživatelů |
+|---|---:|---:|---:|
+| Qwen4-35B-A3B (Q4) | 96,6 tok/s | 3 537 tok/s | 363,5 tok/s |
+| Inkling 2 Mini (Q4) | 69,1 tok/s | 2 550 tok/s | 198,4 tok/s |
+| Qwen3.8-27B (Q4) | 25,6 tok/s | 605 tok/s | 74,3 tok/s |
+
+Na Gorgon Halo jsou v benchmarku k dispozici AR tabulky (bez DFlash2):
+Qwen4-35B-A3B 55,4 tok/s @4K (prefill 3 432 tok/s @8K), Inkling 2 Mini
+49,6 tok/s @4K (2 655 tok/s @8K) a Qwen3.8-27B 11,8 tok/s @4K (595 tok/s @8K).
+Raw hodnoty, hloubky 4K–1M a podmínky jsou v [měřeních](/zdroje/mereni/).
+
+**Co z toho plyne pro denní použití:** Qwen4-35B-A3B je na Gufu nejrychlejší
+volba (~97 tok/s single, ~364 tok/s pro 8 lidí); Flash Next drží ~51 tok/s a
+na 252K ~59 tok/s; dense 27B je s DFlash2 ~26 tok/s a bez něj ~12 tok/s.
+Starší lab **LLMKube** (Gufo 0.5.0, 2. 10. 2026, Strix Halo 128 GB) naměřil
+na 262K kontextu agentní decode 33,5 tok/s, dva souběžné streamy 54,6 tok/s
+celkem a cold prefill 1 184 tok/s; je to historická verze, ne 0.45.0.
+
+## Kudy dál
+
+- [Návod: Strix Halo](/navody/strix-halo/) · [Strix Halo](/zarizeni/strix-halo/) · [Gorgon Halo](/zarizeni/gorgon-halo/)
+- [Modely katalogu](/modely/) — všech sedm modelů; Gufo podporuje Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini
+- [Data: Qwen3.8 Flash Next na Strix Halo](/data/qwen3-8-flash-next-strix-halo/) — rozptyl a podmínky měření
+
+## Zdroje
+
+- [Gufo — web](https://gufo.blog/) a [dokumentace](https://gufo.blog/docs)
+- [GitHub gufo-org/gufo](https://github.com/gufo-org/gufo) a [release v0.45.0](https://github.com/gufo-org/gufo/releases/tag/v0.45.0)
+- [Benchmarky Gufo](https://gufo.blog/benchmarks) — [Qwen3.8 Flash Next](https://gufo.blog/benchmarks/qwen3-8-flash-next), [Qwen4-35B-A3B](https://gufo.blog/benchmarks/qwen4-35b-a3b), [Qwen3.8-27B](https://gufo.blog/benchmarks/qwen3-8-27b), [Inkling 2 Mini](https://gufo.blog/benchmarks/inkling-2-mini)
+- [Příprava hostitele (Linux)](https://github.com/gufo-org/gufo/blob/main/docs/install/host.md) a [Windows](https://github.com/gufo-org/gufo/blob/main/docs/install/windows.md)
+- [Modely a paměť](https://github.com/gufo-org/gufo/blob/main/docs/models/README.md)
+- [LLMKube lab — Qwen3.8 Flash Next s Gufem 0.5.0 na Strix Halo](https://llmkube.com/docs/labs/qwen38-flash-next-gufo-on-strix-halo) (starší verze)

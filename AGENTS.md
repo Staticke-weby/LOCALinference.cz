@@ -10,7 +10,7 @@ pro každé hotové zařízení ukazuje, které současné modely na něm pobě�
 a co od nich čtenář může čekat.
 
 > **Strategie od 26. 12. 2026:** tři referenční enginy podle platformy —
-> **Basalt** pro NVIDIA (DGX Spark, RTX Spark), **Halogen** pro AMD gfx1151
+> **Basalt** pro NVIDIA (DGX Spark, RTX Spark), **Gufo** pro AMD gfx1151
 > (Strix Halo, Gorgon Halo) a **oMLX** pro Apple Silicon (Mac Studio, MacBook
 > Pro). Katalog je multi-modelový. Podrobná pravidla, rozhodnutí a plán
 > migrace jsou v [`plan-nove-strategie.md`](plan-nove-strategie.md), ověření
@@ -29,7 +29,7 @@ a co od nich čtenář může čekat.
   Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B, Inkling 2 Mini);
   Qwen3.8 Flash Next a Mistral 5 Nano vyžadují 128 GB.
 - **Tři referenční enginy podle platformy:** **Basalt** (jen upstream, ne
-  forky) pro NVIDIA — DGX Spark, RTX Spark mini a notebook; **Halogen** pro
+  forky) pro NVIDIA — DGX Spark, RTX Spark mini a notebook; **Gufo** pro
   AMD gfx1151 (Strix Halo, Gorgon Halo); **oMLX** pro Apple Silicon (Mac
   Studio, MacBook Pro). Každé zařízení má jeden referenční engine; čísla
   v katalogu jsou jen z něj. Ostatní enginy (Ollama, LM Studio, vLLM,
@@ -44,7 +44,7 @@ a co od nich čtenář může čekat.
   Next je starší model (legacy) a jeden ze sedmi — není výchozí benchmark
   použitelnosti ani důvod, proč by web měl vyžadovat 128 GB.
   Model musí podporovat alespoň jeden referenční engine; u každého modelu je
-  matice podpory Basalt / Halogen / oMLX (ano/ne + balík + minimální verze
+  matice podpory Basalt / Gufo / oMLX (ano/ne + balík + minimální verze
   enginu) a „ne“ se nezamlčuje.
 - **Každé číslo v katalogu je vázané na verzi enginu, modelu a balík.**
   Verze enginu mění výkon i o desítky procent; měření bez `engine_verze`,
@@ -103,7 +103,7 @@ ML inženýři ani lidé, kteří chtějí benchmarky.
   nemusí být strojař. Každý odborný pojem při prvním výskytu vysvětli jednou větou.
 - Krátké věty, činný rod, oslovování čtenáře („zjistíte“, „vyberte“).
 - Technické názvy nech v originále: DGX Spark, RTX Spark, Strix Halo, Basalt,
-  Halogen, oMLX, MoE, TTFT, prefill, tok/s. Vysvětli je, ale nepřekládej.
+  Gufo, oMLX, MoE, TTFT, prefill, tok/s. Vysvětli je, ale nepřekládej.
   Staré enginy (vLLM, llama.cpp, Ollama, LM Studio…) jen jako výklad, ne
   doporučení.
 - Čísla piš po česku: desetinná čárka, tisíce s mezerou (6 950 USD, 70 tok/s).
@@ -131,7 +131,7 @@ Toto je nejdůležitější pravidlo projektu.
   - `namereno` — měření **převzaté od zdroje**, ne naše. Vždy uveď
     `mereno_kym` (`vyrobce` / `nezavisle` / `komunita`), zařízení, model
     (+ verzi/revizi modelu), kvantizaci/balík, referenční engine (`basalt` /
-    `halogen` / `omlx`) a jeho verzi, délku kontextu, souběžnost, fixturu
+    `gufo` / `omlx`) a jeho verzi, délku kontextu, souběžnost, fixturu
     (kód / próza / JSON / konverzace / agregát) a další nastavení, které
     výsledek ovlivňuje (MTP/drafter, KV cache, prompt cache, flash
     attention, teplota, power limit).
@@ -223,7 +223,7 @@ Toto je nejdůležitější pravidlo projektu.
 |---|---|
 | Qwen a další modely: model cards, benchmarky, balíky | `qwen.ai/blog`, Hugging Face `Qwen/*` a další vydavatelé |
 | Basalt (NVIDIA): engine, balíky, komunitní běhy | `basaltllm.com`, GitHub `jesdga95/basalt`, `docs/community/runs/` |
-| Halogen (AMD gfx1151): engine, měření, balíky | GitHub `peonist-ai/halogen-flash-server`, `docs/performance.md`, Hugging Face `peonist-ai/*` |
+| Gufo (AMD gfx1151): engine, měření, balíky | GitHub `gufo-org/gufo`, `docs/models/*`, `gufo.blog/benchmarks`, Hugging Face `gufo-org/*` |
 | oMLX (Apple Silicon): engine, oQ kvantizace, benchmarky | GitHub `jundot/omlx`, `docs/oQ_Quantization.md`, `omlx.ai/benchmarks` |
 | Nezávislé inference benchmarky | `inferencex.semianalysis.com`, nezávislé benchmarky přímo na referenčních enginech |
 | NVIDIA DGX Spark / Station | `nvidia.com`, dokumentace, GTC |
@@ -253,12 +253,12 @@ vlastní evidenci:
   Při nové verzi nebo změně testovaných enginů aktualizovat homepage
   (`DropcordHero` na CZ i EN) a odkazy z podstránek; hlásí to `hlidac`.
 - **`data/kurzy.yaml`** — kurzy ČNB a ECB s datem a zdrojem.
-- **`data/enginy.yaml`** — tři referenční enginy (basalt, halogen, omlx):
+- **`data/enginy.yaml`** — tři referenční enginy (basalt, gufo, omlx):
   platforma, aktuální verze a datum vydání, licence, požadavky, stránka,
   zdroje, datum ověření.
 - **`data/modely.yaml`** — více modelů; každý nese `verze`/`revizi`, `baliky`
   (engine × balík: název, velikost, bpw, min. RAM, zdroj, `referencni`) a
-  `podpora` (basalt / halogen / omlx: ano/ne, minimální verze enginu,
+  `podpora` (basalt / gufo / omlx: ano/ne, minimální verze enginu,
   poznámka).
 - **`data/mereni.yaml`** — každé měření s konfigurací (viz níže); jen
   referenční engine daného zařízení, s `engine_verze`, modelem/verzí, balíkem
@@ -273,7 +273,7 @@ vlastní evidenci:
 - **`scripts/hlidac.mjs`** — pravidelná kontrola zdrojů. Umí RSS/Atom,
   GitHub releases, změny model card na Hugging Face a hash klíčové části
   HTML stránky. Hlídá vydání enginů (Basalt a oMLX přes GitHub releases,
-  Halogen přes tagy / `CHANGELOG.md`) a změny seznamů dostupných modelů
+  Gufo přes GitHub releases a `CHANGELOG.md`) a změny seznamů dostupných modelů
   enginů. Nové verze a modely reportuje jako podnět k reverifikaci čísel
   (Basalt mezi verzemi mění výkon modelů i o desítky procent). U RSS ukládá
   položky a reportuje nové titulky s odkazy; bere posledních 90 dní.
@@ -359,7 +359,7 @@ vlastní cestu: `data/objevy.yaml` a postup v `postup-objevovani.md`.
 - **Filtr:** jen 64 GB+ turnkey zařízení (64GB tier jen na menší modely),
   generativní modely zvlášť, vše s veřejným zdrojem. **Modely:** katalogový
   model = kterýkoli model snadno dostupný s alespoň jedním referenčním
-  enginem (Basalt / Halogen / oMLX), který se vejde na 64 GB (nebo 128 GB)
+  enginem (Basalt / Gufo / oMLX), který se vejde na 64 GB (nebo 128 GB)
   zařízení včetně KV cache. U kandidáta ověřit
   podporu ve všech třech enginech (matice `podpora`), balíky, licenci a
   minimální verzi enginu. Katalog je multi-modelový (sedm modelů); Qwen3.8
@@ -424,8 +424,8 @@ Povinné části:
 5. **Kontext, který zařízení reálně udrží** — 32k / 128k / 262k a co to
    udělá se souběžností.
 6. **Co od toho čekat** — pro koho ano, pro koho ne, kde je limit.
-7. **Na co si dát pozor** — throttling, omezení enginu (Halogen jen nativní
-   Linux; Basalt Windows Arm64 vyžaduje CUDA 13.4+ / R616; oMLX macOS 15+),
+7. **Na co si dát pozor** — throttling, omezení enginu (Gufo plně testovaný na Linuxu,
+   nativní Windows je vývojový cíl; Basalt Windows Arm64 vyžaduje CUDA 13.4+ / R616; oMLX macOS 15+),
    uzavřený stack, cena paměti…
 8. Zdroje + `last_verified`.
 
@@ -444,7 +444,7 @@ forků.
    výchozí), licence, velikost vah při kvantizacích podle balíků.
 3. **Co umí** — benchmarky, čeština, nástroje, vidění, silné a slabé stránky.
 4. **Kolik potřebuje paměti a na čem poběží** — tabulka balíků podle
-   referenčních enginů (`basalt` / `halogen` / `omlx`), minimální zařízení;
+   referenčních enginů (`basalt` / `gufo` / `omlx`), minimální zařízení;
    **matice podpory** s „ano/ne“ pro všechny tři enginy + minimální verze
    enginu; „ne“ se nezamlčuje.
 5. **Jak rychle na zařízeních** — naměřeno vs. vypočteno, včetně verze
@@ -458,14 +458,14 @@ forků.
 
 Pro každou platformu jeden návod „první spuštění“:
 
-1. **Co budete potřebovat** — OS, ovladače, místo na disku, účet; u Halogenu
-   nativní Linux + UMA carve-out na minimu + jádro se SVM, u Basaltu CUDA
-   13+ / R580+ (Windows Arm64 CUDA 13.4+ / R616), u oMLX macOS 15+.
+1. **Co budete potřebovat** — OS, ovladače, místo na disku, účet; u Gufa
+   Linux (kernel 6.18.4+, firmware 20260110+, UMA carve-out na minimum 512 MiB, GTT, memlock;
+   nativní Windows ZIP jako vývojový cíl), u Basaltu CUDA 13+ / R580+ (Windows Arm64 CUDA 13.4+ / R616), u oMLX macOS 15+.
 2. **Krok 1: první boot / aktualizace** — přesné příkazy nebo odkazy.
 3. **Krok 2: ověření GPU** — `nvidia-smi`, `rocminfo` nebo ekvivalent.
 4. **Krok 3: rychlý test** — menší model, ať uživatel do 30 minut vidí
    odpověď.
-5. **Krok 4: plný model** — postup na referenčním enginu (Basalt / Halogen /
+5. **Krok 4: plný model** — postup na referenčním enginu (Basalt / Gufo /
    oMLX), oficiální příkazy, varování na velikost a dobu načtení.
 6. **Krok 5: připojení z jiného zařízení** — API, port, bezpečnost.
 7. **Když to nefunguje** — tabulka příznaků a kontrol podle enginu.
@@ -483,9 +483,9 @@ Každý záznam musí mít:
 - datum, zařízení, model (+ verze/revize modelu),
 - **kdo měřil** (`mereno_kym`: vyrobce / nezavisle / komunita),
 - **důvěryhodnost** (`vysoka` / `stredni` / `nizka`) a proč,
-- referenční engine zařízení (`basalt` / `halogen` / `omlx`) a jeho verzi
+- referenční engine zařízení (`basalt` / `gufo` / `omlx`) a jeho verzi
   (`engine_verze`),
-- balík (`balik`) a kvantizaci (NVFP4-DQ6_K, Halogen v2, oMLX oQ4e-mtp…),
+- balík (`balik`) a kvantizaci (NVFP4-DQ6_K, Gufo UD-Q4_K_XL + DFlash2, oMLX oQ4e-mtp…),
 - fixturu (`fixtura`: kód / próza / JSON / konverzace / agregát),
 - kontext (délku promptu a kontextový strop),
 - TTFT, prefill tok/s, decode tok/s, agregát a souběžnost,
@@ -511,22 +511,26 @@ výslovně označený výklad mimo katalog.
 
 ## Kde je 64 GB tier a co na něm běží
 
-- **Stránka:** [64 GB zařízení](/zarizeni/64gb/) — Mac Studio M5 Max 64 GB,
-  MacBook Pro 16" M5 Max 64 GB, RTX Spark mini 64 GB, RTX Spark notebook
-  64 GB a GMKtec EVO-X2 64 GB (Strix Halo).
+- **Stránka:** [64 GB zařízení](/zarizeni/64gb/) je přehled tieru. Každá
+  64GB konfigurace má vlastní stránku zařízení:
+  [Mac Studio 64 GB](/zarizeni/mac-studio-64/),
+  [MacBook Pro 16" M5 Max 64 GB](/zarizeni/macbook-pro-64/),
+  [RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/),
+  [RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/) a
+  [GMKtec EVO-X2 64 GB](/zarizeni/strix-halo-64/).
 - **Modely:** Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer
   1.5 30B a Inkling 2 Mini (podle matice podpory enginu). To je pět ze sedmi
   modelů katalogu.
 - **Potřebují 128 GB:** Qwen3.8 Flash Next (legacy) a Mistral 5 Nano — jejich
   referenční balíky se na 64 GB s rozumnou KV cache nevejdou.
 - **Zobrazení měření:** výchozí tabulky a přehledy ukazují jen měření na
-  aktuální verzi referenčního enginu (Basalt 0.11.0, Halogen 0.24.2, oMLX
+  aktuální verzi referenčního enginu (Basalt 0.11.0, Gufo 0.45.0, oMLX
   0.8.9) a v referenčním balíku daného modelu. Starší verze enginů a
   ne-referenční balíky patří jen do sbaleného archivu s výslovným označením.
 - **Měření:** veřejné jsou zatím jen oMLX session na M5 Max 40c / 64 GB
   (Qwen4 4K 124,7; Qwen3.8-27B 4K 58,6; Gemma 4 4K 133,4; Muse Glimmer
   4K 91,6; Inkling 2 Mini 4K 107,4 tok/s). Basalt na RTX Sparku 64 GB a
-  Halogen na Strix Halu 64 GB jsou otevřené mezery B11-01/B11-02.
+  Gufo na Strix Halu 64 GB jsou otevřené mezery B11-01/B11-02 (Gufo 0.45.0).
 
 ## Hardwarová podobnost (`hw_skupina`)
 
@@ -551,7 +555,7 @@ výslovně označený výklad mimo katalog.
   (11ty bylo zvažováno, ale záměr „stejná šablona jako OpenWork“ převážil.)
 - **Node 22+** je potřeba pro build. **Python 3.12+** doporučujeme na
   pomocné skripty agenta, měření, zpracování dat a práci s modely
-  (Basalt, Halogen, oMLX, convertory). Není potřeba pro samotný běh webu.
+  (Basalt, Gufo, oMLX, convertory). Není potřeba pro samotný běh webu.
 - Výstup: čistě statický web, žádný JavaScript, který není nutný.
   Povolené výjimky: vyhledávání (Pagefind, součást Starlightu), filtr tabulek,
   kalkulačka — vše musí fungovat i bez JS, jen s omezenou funkcí.
@@ -616,7 +620,7 @@ výslovně označený výklad mimo katalog.
   „Qwen4-35B-A3B“, „Qwen3.8-27B“, „Gemma 4 26B A4B“, „Mistral 5 Nano“,
   „Muse Glimmer 1.5 30B“, „Inkling 2 Mini“, „Qwen3.8 Flash Next“,
   „64 GB unified paměť“, „128 GB unified paměť“,
-  „Basalt“, „Halogen“, „oMLX“, „jak rychle běží lokální model“.
+  „Basalt“, „Gufo“, „oMLX“, „jak rychle běží lokální model“.
 - Interní prolinkování mezi zařízením, modelem a vysvětlením rychlosti.
 - Žádné přeplňování klíčovými slovy na úkor čitelnosti.
 
@@ -649,7 +653,7 @@ výslovně označený výklad mimo katalog.
       `0f31f779-c9bd-4e31-9745-19b8b425be0b`, EN =
       `94da2420-aa54-4b76-a614-ca06835a2138`. Skript je v `head`
       `astro.config.mjs`; EN ID se vloží při vzniku `sites/eu`.
-- [x] Strategie od 26. 12. 2026: tři referenční enginy (Basalt / Halogen /
+- [x] Strategie od 26. 12. 2026: tři referenční enginy (Basalt / Gufo /
       oMLX), jen upstream Basalt, multi-modelový katalog, bez YouTube
       pipeline. Rozhodnutí R1–R6 a plán migrace: `plan-nove-strategie.md`,
       ověření: `overeni-nove-strategie.md`.

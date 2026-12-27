@@ -9,7 +9,8 @@ sidebar:
 
 Cíl projektu jsou **malé 64GB a 128GB boxy za dosažitelnou cenu**. Pro víc
 uživatelů se škáluje **počtem boxů**, ne nákupem dražšího stroje.
-Na 64 GB (pět menších modelů katalogu) počítejte spíš s jedním až dvěma
+Na 64 GB (pět menších modelů katalogu, viz [64 GB zařízení](/zarizeni/64gb/))
+počítejte spíš s jedním až dvěma
 uživateli; 128 GB je potřeba na Qwen3.8 Flash Next a Mistral 5 Nano.
 
 ## Rychlá odpověď
@@ -25,19 +26,17 @@ uživateli; 128 GB je potřeba na Qwen3.8 Flash Next a Mistral 5 Nano.
 Co je [souběžnost](/slovnik/vykon/soubeznost/) a proč ji omezuje paměť, je vysvětlené samostatně.
 
 - **1–4 souběžní uživatelé** na jeden 128GB box.
-- **Na 64GB boxu** s pěti menšími modely katalogu počítejte spíš s 1–2 uživateli.
+- **Na 64GB boxu** s pěti menšími modely katalogu (viz [64 GB zařízení](/zarizeni/64gb/)) počítejte spíš s 1–2 uživateli.
 - **4+ uživatelů** = další box, ne větší model.
 - **Fronta a priority** patří do gatewaye, ne do jednotlivých boxů.
 
-Doložená čísla souběžnosti pro aktuální referenční verze jsou zatím
-hlavně u oMLX 0.8.9 a jen pro jednotlivé konfigurace. U Halogenu jsou
-k dispozici jen **starší měření na 0.20.6 (výrobce) a 0.20.7 (Petronella)**;
-aktuální **0.24.2 zatím nemá veřejné měření souběžnosti**. Historická
-data: 4 souběžné streamy kódu ~113 tok/s celkem (výrobce 0.20.6) a na
-Gorgon Halo 192 GB 4 streamy 115 tok/s, 16 streamů 163 tok/s
-(Petronella, Halogen 0.20.7). U Basaltu na DGX Spark a u oMLX je širší
-matice souběžnosti veřejná mezera ([Co nevíme](/zdroje/co-nevime/));
-plánujte konzervativně a měřte vlastní provoz.
+Doložená čísla souběžnosti pro aktuální referenční verze jsou hlavně u oMLX 0.8.9
+a u Gufa 0.45.0 (benchmark 24. 12. 2026, Strix Halo): **Qwen3.8 Flash Next** 8 uživatelů
+181,5 tok/s celkem (~23 tok/s na stream), **Qwen4-35B-A3B** 8 uživatelů 363,5 tok/s
+(~45 tok/s na stream), **Inkling 2 Mini** 198,4 a **Qwen3.8-27B** 74,3 tok/s. Jsou to čísla
+výrobce, nezávislé ověření chybí; pro Gorgon Halo je jen 8 uživatelů Flash Next (182 tok/s).
+U Basaltu na DGX Spark a u oMLX je širší matice souběžnosti veřejná mezera
+([Co nevíme](/zdroje/co-nevime/)); plánujte konzervativně a měřte vlastní provoz.
 
 ## Co znamená „souběžný uživatel“
 
@@ -55,24 +54,23 @@ Deset lidí v kanceláři, kteří se ptají občas, tedy neznamená deset
 souběžných požadavků. Jeden analytik, který pustí noční dávku na
 tisíc dokumentů, znamená víc práce než celá kancelář.
 
-## Výpočet: kolik tok/s zbude na uživatele (ilustrace na starším měření)
+## Kolik tok/s zbude na uživatele (Gufo 0.45.0, Qwen4-35B-A3B)
 
-Z **historického** agregátu při čtyřech streamech (~113 tok/s na Strix Halo
-s Halogenem 0.20.6, dnes už jen archiv; aktuální 0.24.2 čeká na měření)
-vychází **výpočet** průměru:
+Z benchmarku Gufa 0.45.0 (24. 12. 2026) pro Qwen4-35B-A3B: **jeden uživatel
+96,6 tok/s** (DFlash2), **8 uživatelů 363,5 tok/s celkem** = ~45 tok/s na stream
+(výpočet 363,5 / 8). Pro Flash Next je to 181,5 / 8 = ~23 tok/s na stream.
 
-| Souběžné požadavky | Agregát | Na požadavek |
+| Souběžní uživatelé (měřeno) | Agregát | Na stream (výpočet) |
 |---:|---:|---:|
-| 1 | ~113 tok/s (kód) | ~113 tok/s |
-| 2 | ~113 tok/s | ~56 tok/s |
-| 4 | ~113 tok/s | ~28 tok/s |
+| 1 (Qwen4) | 96,6 tok/s | 96,6 tok/s |
+| 8 (Qwen4) | 363,5 tok/s | ~45 tok/s |
+| 8 (Flash Next) | 181,5 tok/s | ~23 tok/s |
 
-Je to zjednodušení: agregát není konstantní a při vyšší souběžnosti
-roste i TTFT. Pro praxi ale platí, že **čtyři lidé najednou znamenají
-zhruba čtvrtinu rychlosti na hlavu**. Pokud je pro vás 25–28 tok/s málo,
-není řešením větší model, ale druhý box. Pro jiné enginy (Basalt, oMLX)
-agregát při 4 streamech chybí — neberte čísla z jednoho enginu jako
-univerzální.
+Při vyšší souběžnosti roste i TTFT. Pro praxi platí, že **čtyři lidé najednou
+znamenají zhruba čtvrtinu rychlosti na hlavu**. Pokud je pro vás 25–28 tok/s
+málo, není řešením větší model, ale druhý box. Agregát při 4 streamech
+v jednotné konfiguraci chybí; berte čísla výrobce s rezervou a měřte vlastní
+provoz.
 
 Pro pohodlnou práci s agentem, který generuje dlouhé odpovědi, je
 25 tok/s na uživatele spíš minimum. Pro chat a hledání v dokumentech
@@ -91,11 +89,11 @@ Zjednodušeně: **dvojnásobný kontext znamená dvojnásobnou KV cache**
 a čtyři požadavky místo jednoho znamenají čtyřikrát víc cache.
 Do 128 GB se musí vejít váhy modelu, KV cache i rezerva pro systém.
 
-Každý referenční engine omezuje souběžnost jinak: Basalt přes KV pool
-a `--kv int8`, Halogen přes KV pool/slots a délku kontextu, oMLX přes
-nastavení paměti a KV cache. Když limity nastavíte vysoko, box začne
-odmítat nebo zpomalovat dřív, než čekáte. Podrobnosti jsou u
-[batch size](/slovnik/vykon/batch-size/) a v návodech pro jednotlivá
+Každý referenční engine omezuje souběžnost jinak: Basalt přes KV pool a
+`--kv int8`, Gufo přes `--context` a `--sessions` (KV cache pro každou
+session), oMLX přes nastavení paměti a KV cache. Když limity nastavíte
+vysoko, box začne odmítat nebo zpomalovat dřív, než čekáte. Podrobnosti
+jsou u [batch size](/slovnik/vykon/batch-size/) a v návodech pro jednotlivá
 zařízení.
 
 ## Škálování počtem boxů
@@ -158,6 +156,7 @@ pro 20 lidí — na tu pořád platí další box.
 
 - [Výběr podle rozpočtu](/vyber/rozpocet/) — co za co dostanete.
 - [Srovnání zařízení](/zarizeni/srovnani/) — všechny 64GB, 128GB a 192GB stroje.
+- [64 GB zařízení](/zarizeni/64gb/) — pět 64GB strojů: [Mac Studio 64 GB](/zarizeni/mac-studio-64/), [MacBook Pro 64 GB](/zarizeni/macbook-pro-64/), [RTX Spark mini 64 GB](/zarizeni/rtx-spark-mini-64/), [RTX Spark notebook 64 GB](/zarizeni/rtx-spark-notebook-64/) a [GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/).
 - [Monitoring](/temata/provoz/monitoring/) — jak měřit provoz.
 - [Modely katalogu](/modely/) — kolik modelů se vejde na 64 a 128 GB.
 - [Souběžnost](/slovnik/vykon/soubeznost/) — co to je.
@@ -166,6 +165,6 @@ pro 20 lidí — na tu pořád platí další box.
 
 ## Zdroje
 
-- [Halogen — výkonové parametry](https://github.com/peonist-ai/halogen-flash-server/blob/main/docs/performance.md)
-- [Petronella — Gorgon Halo, Halogen 0.20.7 (historické měření)](https://petronellatech.com/ai/llm-benchmarks/hardware/ryzen-ai-max-pro-495/)
+- [Gufo — výkonové parametry](https://gufo.blog/benchmarks)
+- [Gufo - benchmarky (8 uživatelů, Strix Halo i Gorgon Halo)](https://gufo.blog/benchmarks)
 - [NVIDIA DGX Spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/)
