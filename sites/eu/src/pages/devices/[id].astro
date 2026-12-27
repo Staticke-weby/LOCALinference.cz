@@ -143,10 +143,10 @@ const sourozenci = getZarizeni().filter(
     <p>
       {engine ? `${engine.name} supports all seven catalogue models. ` : ''}
       On 128 GB all seven fit: the five smaller models{' '}
-      <a href="/models/qwen4-35b-a3b/">Qwen4-35B-A3B</a>,
-      <a href="/models/qwen3-8-27b/">Qwen3.8-27B</a>,
-      <a href="/models/gemma-4-26b-a4b/">Gemma 4 26B A4B</a>,
-      <a href="/models/muse-glimmer-1-5-30b/">Muse Glimmer 1.5 30B</a> and
+      <a href="/models/qwen4-35b-a3b/">Qwen4-35B-A3B</a>,{' '}
+      <a href="/models/qwen3-8-27b/">Qwen3.8-27B</a>,{' '}
+      <a href="/models/gemma-4-26b-a4b/">Gemma 4 26B A4B</a>,{' '}
+      <a href="/models/muse-glimmer-1-5-30b/">Muse Glimmer 1.5 30B</a> and{' '}
       <a href="/models/inkling-2-mini/">Inkling 2 Mini</a>, plus{' '}
       <strong>Qwen3.8 Flash Next (legacy) and Mistral 5 Nano</strong>, which
       need 128 GB and also have reference packs here. Use 128K tokens as the
@@ -156,11 +156,11 @@ const sourozenci = getZarizeni().filter(
   ) : (
     <>
       <p>
-        On <strong>64 GB</strong> the models that fit with reference packs are
-        <a href="/models/qwen4-35b-a3b/">Qwen4-35B-A3B</a>,
-        <a href="/models/qwen3-8-27b/">Qwen3.8-27B</a>,
-        <a href="/models/gemma-4-26b-a4b/">Gemma 4 26B A4B</a>,
-        <a href="/models/muse-glimmer-1-5-30b/">Muse Glimmer 1.5 30B</a> and
+        On <strong>64 GB</strong> the models that fit with reference packs are{' '}
+        <a href="/models/qwen4-35b-a3b/">Qwen4-35B-A3B</a>,{' '}
+        <a href="/models/qwen3-8-27b/">Qwen3.8-27B</a>,{' '}
+        <a href="/models/gemma-4-26b-a4b/">Gemma 4 26B A4B</a>,{' '}
+        <a href="/models/muse-glimmer-1-5-30b/">Muse Glimmer 1.5 30B</a> and{' '}
         <a href="/models/inkling-2-mini/">Inkling 2 Mini</a>.{' '}
         {engine ? `${engine.name} supports all seven catalogue models; ` : ''}
         start at 32K context and test longer contexts: memory headroom is
@@ -169,7 +169,7 @@ const sourozenci = getZarizeni().filter(
       <p>
         <strong>Qwen3.8 Flash Next (legacy) and Mistral 5 Nano need 128 GB.</strong>
         Their reference packs do not fit on 64 GB with usable KV cache.
-        See the <a href="/devices/64gb/">64 GB tier</a> and
+        See the <a href="/devices/64gb/">64 GB tier</a> and{' '}
         <a href="/models/">model overview</a> for the comparison.
       </p>
     </>
@@ -197,7 +197,7 @@ const sourozenci = getZarizeni().filter(
         Measurements stay attributed to the device that was actually tested.
         Sibling devices share the chip and memory bandwidth, so the same model
         should land in a similar range when it fits; thermal and power limits
-        (especially laptops) can lower sustained speed. See the
+        (especially laptops) can lower sustained speed. See the{' '}
         <a href="/sources/measurements/">measurement table</a> for the measured
         device and settings.
       </p>
@@ -343,13 +343,13 @@ const sourozenci = getZarizeni().filter(
       <h2>Memory on 128 GB</h2>
       <p>
         oMLX supports all seven catalogue models, and on 128 GB all seven fit.
-        The largest legacy model, Qwen3.8 Flash Next, uses the
+        The largest legacy model, Qwen3.8 Flash Next, uses the{' '}
         <code>Qwen3.8-Flash-Next-oQ4e-mtp</code> pack at about 100 GiB
         (107.7 GB), so on 128 GB keep the operating context at 128K and close
         memory-hungry apps before a long run. Mistral 5 Nano is the other
         128 GB model. The five smaller catalogue models — Qwen4-35B-A3B,
         Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B and Inkling 2 Mini
-        — need much less memory and also fit on 64 GB. See the
+        — need much less memory and also fit on 64 GB. See the{' '}
         <a href="/models/">model overview</a> for current 0.8.9 measurements.
       </p>
     </>
@@ -388,8 +388,8 @@ const sourozenci = getZarizeni().filter(
             this device's speed.
           </>
         )}{' '}
-        Basalt and Gufo measurements on 64 GB are still missing; see the
-        <a href="/devices/64gb/">64 GB tier</a> and
+        Basalt and Gufo measurements on 64 GB are still missing; see the{' '}
+        <a href="/devices/64gb/">64 GB tier</a> and{' '}
         <a href="/sources/what-we-dont-know/">open gaps</a>.
       </p>
     </>
@@ -409,9 +409,9 @@ const sourozenci = getZarizeni().filter(
 
   <p>
     Reference measurements on the current reference engine version and pack
-    are in the <a href="/sources/measurements/">measurement table</a> and on the
+    are in the <a href="/sources/measurements/">measurement table</a> and on the{' '}
     <a href="/models/">model pages</a>. Older engine versions are archived
-    separately. The engine's licence, supported models and sources are on the
+    separately. The engine's licence, supported models and sources are on the{' '}
     {engine ? <a href={`/engines/${engine.slug}/`}>{engine.name} page</a> : 'engine page'}.
   </p>
 
