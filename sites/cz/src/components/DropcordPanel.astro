@@ -1,0 +1,126 @@
+---
+const url = 'https://dropcord.localinference.eu/';
+---
+
+<aside class="li-dropcord-panel" aria-label="Dropcord">
+  <div class="li-dropcord-panel__inner">
+    <span class="li-dropcord-panel__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 12h6"/>
+        <path d="M7 8.5H5.5a3.5 3.5 0 0 0 0 7H7"/>
+        <path d="M17 8.5h1.5a3.5 3.5 0 0 1 0 7H17"/>
+        <path d="M8.5 4.5v2.2M15.5 4.5v2.2M8.5 17.3v2.2M15.5 17.3v2.2"/>
+      </svg>
+    </span>
+    <p class="li-dropcord-panel__text">
+      <strong>Dropcord:</strong> sdílejte lokální model šifrovaně a bez otevírání portů.<span class="li-dropcord-panel__extra"> Zdarma a open source, i na cestách.</span>
+    </p>
+    <a class="li-dropcord-panel__btn" href={url} target="_blank" rel="noopener noreferrer">
+      Otevřít Dropcord
+      <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+    </a>
+  </div>
+</aside>
+
+<style>
+  :global(body) {
+    padding-bottom: var(--li-promo-h, 4.75rem);
+  }
+  .li-dropcord-panel {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 40;
+    border-top: 1px solid var(--sl-color-gray-5);
+    border-bottom: 0;
+    background: var(--sl-color-bg);
+    box-shadow: 0 -10px 28px -18px rgba(0, 0, 0, 0.55);
+    color: var(--sl-color-text);
+  }
+  .li-dropcord-panel__inner {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0.55rem clamp(0.75rem, 2vw, 1.5rem);
+  }
+  .li-dropcord-panel__mark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.5rem;
+    background: var(--sl-color-accent);
+    color: var(--li-btn-text);
+  }
+  .li-dropcord-panel__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    font-size: var(--sl-text-sm);
+    line-height: 1.35;
+  }
+  .li-dropcord-panel__text strong {
+    color: var(--sl-color-accent-high);
+  }
+  .li-dropcord-panel__btn {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid var(--sl-color-accent);
+    border-radius: 0.5rem;
+    background: var(--sl-color-accent);
+    color: var(--li-btn-text);
+    font-size: var(--sl-text-sm);
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: filter 150ms ease;
+  }
+  .li-dropcord-panel__btn:hover {
+    filter: brightness(1.08);
+  }
+  .li-dropcord-panel__btn:focus-visible {
+    outline: 2px solid var(--sl-color-accent-high);
+    outline-offset: 2px;
+  }
+  @media (max-width: 40rem) {
+    .li-dropcord-panel__extra {
+      display: none;
+    }
+    .li-dropcord-panel__mark {
+      display: none;
+    }
+    .li-dropcord-panel__text {
+      font-size: var(--sl-text-xs);
+    }
+    .li-dropcord-panel__btn {
+      padding: 0.45rem 0.7rem;
+      font-size: var(--sl-text-xs);
+    }
+  }
+</style>
+
+<script>
+  const panel = document.querySelector<HTMLElement>('.li-dropcord-panel');
+  if (panel) {
+    const setHeight = () => {
+      document.documentElement.style.setProperty(
+        '--li-promo-h',
+        `${Math.ceil(panel.getBoundingClientRect().height)}px`,
+      );
+    };
+    setHeight();
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(setHeight).observe(panel);
+    } else {
+      window.addEventListener('resize', setHeight);
+    }
+  }
+</script>

@@ -23,7 +23,7 @@ záhadou.
 - **Kvantizace ho zmenší.** 4 bity jsou dnes standard pro lokální provoz.
 - **Rychlost určuje propustnost paměti**, ne jen počet parametrů.
 - **Na 64 GB se vejdou menší modely**; **128 GB** potřebují Qwen3.8 Flash
-  Next (legacy) a Mistral 5 Nano včetně rozumného kontextu.
+  Next a Mistral 5 Nano včetně rozumného kontextu.
 - **Engine rozhoduje:** každá platforma má jeden referenční — Basalt pro
   NVIDIA, Gufo pro AMD gfx1151, oMLX pro Apple Silicon.
 
@@ -73,7 +73,7 @@ spadne řádově, často na jednotky tokenů za sekundu.
 Menší modely katalogu ([Qwen4-35B-A3B](/modely/qwen4-35b-a3b/), Qwen3.8-27B, Gemma 4 26B A4B,
 Muse Glimmer 1.5 30B a Inkling 2 Mini) se vejdou na **64 GB**
 ([64 GB zařízení](/zarizeni/64gb/)). Větší
-model **Qwen3.8 Flash Next** (legacy) potřebuje kolem 101 GB na váhy
+model **Qwen3.8 Flash Next** potřebuje kolem 101 GB na váhy
 v NVFP4. Z 128 GB pak zbývá zhruba 27 GB na KV cache a aktivace.
 Vejde se na 128 GB, na 64GB stroje ne. Stejně tak **[Mistral 5 Nano](/modely/mistral-5-nano/)**
 potřebuje 128 GB. Menší zařízení do katalogu nezařazujeme.
@@ -168,7 +168,7 @@ počítají s **thinking off**.
   [RTX Sparku mini 64 GB](/zarizeni/rtx-spark-mini-64/),
   [RTX Sparku notebook 64 GB](/zarizeni/rtx-spark-notebook-64/) a
   [GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/).
-  **128 GB** potřebují Qwen3.8 Flash Next (legacy) a Mistral 5 Nano.
+  **128 GB** potřebují Qwen3.8 Flash Next a Mistral 5 Nano.
 - **MoE s malým počtem aktivních parametrů** je jediná cesta, jak na
   omezené propustnosti paměti dostat rozumnou kvalitu i rychlost.
 - **4bitová kvantizace** je standard; kvalitu si ověřte na svých úlohách.
@@ -204,7 +204,7 @@ počítají s **thinking off**.
   svoje zařízení.
 - [Modely katalogu](/modely/) — sedm modelů a jejich skutečné nároky.
 - [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — jeden ze sedmi
-  modelů (legacy) a jeho nároky.
+  modelů a jeho nároky.
 - [Basalt](/enginy/basalt/), [Gufo](/enginy/gufo/), [oMLX](/enginy/omlx/) — referenční enginy.
 
 ## Zdroje

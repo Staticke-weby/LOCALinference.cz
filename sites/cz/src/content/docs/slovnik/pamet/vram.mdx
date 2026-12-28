@@ -45,8 +45,7 @@ paměti a rychlost spadne, nebo se model vůbec nespustí.
 
 U boxu s 64 nebo 128 GB tedy neřešíte „vejde se do 16 GB VRAM“, ale
 **kolik zůstane po načtení modelu**. Na 64 GB se vejde Qwen4-35B-A3B
-v NVFP4 (~20 GB) nebo Qwen3.8-27B. Na 128 GB se přidá i legacy
-Qwen3.8 Flash Next s ~101 GB v NVFP4, po kterém zbývá kolem 27 GB
+v NVFP4 (~20 GB) nebo Qwen3.8-27B. Na 128 GB se přidá i Qwen3.8 Flash Next s ~101 GB v NVFP4, po kterém zbývá kolem 27 GB
 na [KV cache](/slovnik/pamet/kv-cache/), aktivace a systém.
 
 ## Příklad
@@ -56,7 +55,7 @@ je to na hraně. Na DGX Spark se vejde do 128 GB unified paměti
 a ještě zbyde na delší kontext nebo druhý model. Na Strix Halo je
 pool menší, protože část zabírá systém a BIOS.
 
-U Qwen3.8 Flash Next (legacy) je rozdíl ještě větší: na 16GB kartě
+U Qwen3.8 Flash Next je rozdíl ještě větší: na 16GB kartě
 neběží v použitelné kvalitě vůbec, na 128GB boxu běží celý. Menší
 modely katalogu se přitom vejdou už do 64 GB unified paměti. To je
 důvod, proč tento web nezačíná u grafických karet, ale u hotových

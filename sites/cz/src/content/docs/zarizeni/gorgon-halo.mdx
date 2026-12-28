@@ -14,7 +14,7 @@ import TabulkaZarizeni from '../../../components/TabulkaZarizeni.astro';
 k nejvyšší kvantizaci. 192 GB je prostor navíc pro **modely katalogu**
 s delším kontextem a víc souběžných požadavků přes referenční
 [Gufo](/enginy/gufo/) 0.45.0 (MIT, Linux + nativní Windows jako vývojový
-cíl): Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B
+cíl): Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B
 nebo Inkling 2 Mini. Model, který 192 GB potřebuje v rozumné kvalitě,
 patří do serverovny.
 
@@ -24,11 +24,11 @@ nebo pro víc lidí naráz — na Linuxu (nebo na Windows jako vývojovém cíli
 **Pro koho ne:** kdo hledá „nějaký velký model“ (na ten je potřeba
 server, ne stolní box), kdo potřebuje ověřený Windows stack (ten je RTX Spark),
 nebo kdo potřebuje Gemma 4, Mistral 5 Nano či Muse Glimmer.
-**Modely:** Gufo podporuje čtyři modely katalogu (Qwen3.8 Flash Next (legacy),
+**Modely:** Gufo podporuje čtyři modely katalogu (Qwen3.8 Flash Next,
 Qwen4-35B-A3B, Qwen3.8-27B, Inkling 2 Mini); ostatní tři modely katalogu
 (Gemma 4 26B A4B, Mistral 5 Nano, Muse Glimmer 1.5 30B) Gufo nepodporuje.
 Na 64GB [GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/) se s Gufem vejdou Qwen4-35B-A3B,
-Qwen3.8-27B a Inkling 2 Mini; Qwen3.8 Flash Next (legacy) potřebuje 128 GB.
+Qwen3.8-27B a Inkling 2 Mini; Qwen3.8 Flash Next potřebuje 128 GB.
 </aside>
 
 > **Toto jsou převzatá data, ne naše měření.** Specifikace jsou
@@ -63,7 +63,7 @@ BIOS UMA carve-out na minimum 512 MiB, GTT a `memlock unlimited`) a nativní
 Windows x86-64 jako vývojový cíl. Referenční balíky jsou GGUF **UD-Q4_K_XL**
 s **DFlash2** drafterem (MTP volitelný).
 
-**Qwen3.8 Flash Next (legacy)** se vejde i na 128 GB. Rozdíl je v tom,
+**Qwen3.8 Flash Next** se vejde i na 128 GB. Rozdíl je v tom,
 co s pamětí navíc uděláte:
 
 | Provoz | Co získáte | Co to stojí |
@@ -95,7 +95,7 @@ i DFlash2:
 
 | Model | Decode | Prefill | Poznámka |
 |---|---:|---:|---|
-| Qwen3.8 Flash Next (legacy) | 48–59 tok/s (DFlash2, nový text) | 1 683 tok/s @8K; 1 647 tok/s @252K | 8 uživatelů 182 tok/s celkem |
+| Qwen3.8 Flash Next | 48–59 tok/s (DFlash2, nový text) | 1 683 tok/s @8K; 1 647 tok/s @252K | 8 uživatelů 182 tok/s celkem |
 | Qwen4-35B-A3B | 55,4 tok/s @4K (AR) | 3 432 tok/s @8K; 2 936 tok/s @131K | 8 uživatelů a DFlash2 pro Gorgon nejsou změřené |
 | Inkling 2 Mini | 49,6 tok/s @4K (AR) | 2 655 tok/s @8K; 1 335 tok/s @131K | DFlash2 pro Gorgon není změřený |
 | Qwen3.8-27B | 11,8 tok/s @4K (AR) | 595 tok/s @8K; 285 tok/s @131K | DFlash2 pro Gorgon není změřený |
@@ -165,7 +165,7 @@ najdete na stránce [GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/)
 
 - [Strix Halo](/zarizeni/strix-halo/) — 128 GB, stejný engine, nižší cena; 64GB [GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/) (Gufo: Qwen4-35B-A3B, Qwen3.8-27B, Inkling 2 Mini).
 - [Enginy: Gufo](/enginy/gufo/) — referenční engine pro gfx1151.
-- [Modely katalogu](/modely/) — všech sedm modelů; Gufo podporuje Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini.
+- [Modely katalogu](/modely/) — všech sedm modelů; Gufo podporuje Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini.
 - [Srovnání zařízení](/zarizeni/srovnani/) — všechny stroje v katalogu.
 - [Kvantizace](/slovnik/software/kvantizace/) — co která ztrácí.
 

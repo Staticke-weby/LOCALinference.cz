@@ -8,15 +8,13 @@ If you want the least risk, choose **128 GB, the reference engine for
 your platform and the reference pack for the model**. Everything else
 is a trade-off. On Basalt and oMLX, a [64 GB device](/devices/64gb/) is
 enough for the five smaller models; on Gufo (AMD gfx1151) only
-Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini fit 64 GB, and **Qwen3.8 Flash Next
-(legacy)** needs 128 GB. **Mistral 5 Nano** needs 128 GB and has no
+Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini fit 64 GB, and **Qwen3.8 Flash Next** needs 128 GB. **Mistral 5 Nano** needs 128 GB and has no
 Gufo support at all.
 
 ## The safe starting point
 
 - **128 GB unified memory** — all seven catalogue models fit with 128K
-  context on Basalt and oMLX; Gufo supports Qwen3.8 Flash Next
-  (legacy), Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini. **64 GB** fits Qwen4-35B-A3B,
+  context on Basalt and oMLX; Gufo supports Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini. **64 GB** fits Qwen4-35B-A3B,
   Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B and Inkling 2 Mini
   on Basalt and oMLX (on Gufo 64 GB Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini).
   Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB. See [models](/models/).
@@ -38,7 +36,7 @@ the reference engine you can run.
 |---|---|---|---|
 | Windows and one machine for work and AI | **RTX Spark 128 GB** | Basalt | full Windows, CUDA and drivers; upstream Basalt performance data on RTX Spark not available yet |
 | Linux and the fewest surprises | **DGX Spark** | Basalt | DGX OS and official engine; but you maintain a second system |
-| The lowest price for 128 GB | **Strix Halo** | Gufo | chat, RAG and code on Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini; Linux with native Windows as a development target, weaker prefill and no NPU path; three catalogue models unsupported |
+| The lowest price for 128 GB | **Strix Halo** | Gufo | chat, RAG and code on Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini; Linux with native Windows as a development target, weaker prefill and no NPU path; three catalogue models unsupported |
 | The lowest price overall, four Gufo models | **[GMKtec EVO-X2 64 GB](/devices/strix-halo-64/)** | Gufo | from $2,199.99; Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini fit; Qwen3.8 Flash Next needs 128 GB, and Gemma 4, Mistral 5 Nano and Muse Glimmer are unsupported; Linux with native Windows as a development target |
 | Silence and efficiency | **Mac Studio / MacBook Pro** | oMLX | quiet, 614 GB/s, all seven models supported (five fit 64 GB); on 128 GB the Flash Next pack is tight |
 
@@ -46,7 +44,7 @@ Two caveats so this is not naive advice:
 
 - **RTX Spark** is the youngest platform. Basalt supports Windows 11
   Arm64 from 0.7.2 (CUDA 13.4+, driver R616+), but there is no upstream
-  community run of legacy Qwen3.8 Flash Next as of 26 December 2026, so
+  community run of Qwen3.8 Flash Next as of 26 December 2026, so
   performance data is not yet available.
 - **Strix Halo** uses Linux for Gufo (native Windows is a development target, no
   WSL2). On Windows there is no reference-quality path; community
@@ -55,7 +53,7 @@ Two caveats so this is not naive advice:
 
 ## What to avoid
 
-- **64 GB for legacy Qwen3.8 Flash Next or Mistral 5 Nano** — those two
+- **64 GB for Qwen3.8 Flash Next or Mistral 5 Nano** — those two
   need 128 GB. A 64 GB device is a valid budget tier for the five smaller
   models on Basalt and oMLX (on the 64 GB Gufo machine Qwen4-35B-A3B,
   Qwen3.8-27B and Inkling 2 Mini fit); see the [64 GB devices](/devices/64gb/): [Mac Studio M5 Max 64 GB](/devices/mac-studio-64/), [MacBook Pro 16" M5 Max 64 GB](/devices/macbook-pro-64/), [RTX Spark mini 64 GB](/devices/rtx-spark-mini-64/), [RTX Spark notebook 64 GB](/devices/rtx-spark-notebook-64/) and [GMKtec EVO-X2 64 GB](/devices/strix-halo-64/).

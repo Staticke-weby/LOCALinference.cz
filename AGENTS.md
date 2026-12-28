@@ -41,7 +41,7 @@ a co od nich čtenář může čekat.
   zařízení: na 64 GB tieru běží pět menších modelů (Qwen4-35B-A3B,
   Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B, Inkling 2 Mini) a na
   128 GB se k nim přidají Qwen3.8 Flash Next a Mistral 5 Nano. Qwen3.8 Flash
-  Next je starší model (legacy) a jeden ze sedmi — není výchozí benchmark
+  Next je starší model a jeden ze sedmi — není výchozí benchmark
   použitelnosti ani důvod, proč by web měl vyžadovat 128 GB.
   Model musí podporovat alespoň jeden referenční engine; u každého modelu je
   matice podpory Basalt / Gufo / oMLX (ano/ne + balík + minimální verze
@@ -364,7 +364,7 @@ vlastní cestu: `data/objevy.yaml` a postup v `postup-objevovani.md`.
   zařízení včetně KV cache. U kandidáta ověřit
   podporu ve všech třech enginech (matice `podpora`), balíky, licenci a
   minimální verzi enginu. Katalog je multi-modelový (sedm modelů); Qwen3.8
-  Flash Next je legacy jeden ze sedmi, výchozí doporučení se řídí úlohou,
+  Flash Next je jeden ze sedmi, výchozí doporučení se řídí úlohou,
   pamětí (64/128 GB) a podporou enginů.
 - **Triage:** patří to na web? je to nové? dá se to doložit? má to
   hodnotu pro čtenáře?
@@ -522,7 +522,7 @@ výslovně označený výklad mimo katalog.
 - **Modely:** Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer
   1.5 30B a Inkling 2 Mini (podle matice podpory enginu). To je pět ze sedmi
   modelů katalogu.
-- **Potřebují 128 GB:** Qwen3.8 Flash Next (legacy) a Mistral 5 Nano — jejich
+- **Potřebují 128 GB:** Qwen3.8 Flash Next a Mistral 5 Nano — jejich
   referenční balíky se na 64 GB s rozumnou KV cache nevejdou.
 - **Zobrazení měření:** výchozí tabulky a přehledy ukazují jen měření na
   aktuální verzi referenčního enginu (Basalt 0.11.0, Gufo 0.45.0, oMLX
@@ -646,9 +646,9 @@ výslovně označený výklad mimo katalog.
 - [x] GitHub organizace: **Staticke-weby** —
       `LOCALinference.cz` (zdroj + build) a `LOCALinference.eu` (EN, později).
       Publikace přes GitHub Actions artifact, ne přes commit do výstupní větve.
-- [x] Provozovatel: **ESHOpino s.r.o.**, Roháčova 145/14, 130 00 Praha 3,
-      IČO 03223485, DIČ CZ03223485 — viz `/o-webu/pravni/`.
-- [DOPLNIT: kontaktní e-mail pro veřejnost]
+- [x] Provozovatel: **Hell Solutions s.r.o.**, Budějovická 601, 140 00 Praha 4,
+      IČO 28697278, DIČ CZ28697278 — viz `/o-webu/pravni/`.
+- [x] Kontaktní e-mail pro veřejnost: info@hellsolutions.cz
 - [x] Analytics: **Umami** (`https://navstevnost.pikapod.net/script.js`),
       bez cookies. CZ `data-website-id` =
       `0f31f779-c9bd-4e31-9745-19b8b425be0b`, EN =

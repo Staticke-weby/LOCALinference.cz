@@ -17,7 +17,7 @@ model i jeho [kontext](/slovnik/pamet/kontext/) se do něj musí vejít oba. Ref
 [Gufo](/enginy/gufo/) 0.45.0, open source (MIT), který běží na **Linuxu**
 (plně testovaná cesta) a nativně na **Windows x86-64** (vývojový cíl).
 Na 64 GB zvládne Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini;
-[Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) (legacy) potřebuje 128 GB
+[Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) potřebuje 128 GB
 a [Gemma 4 26B A4B](/modely/gemma-4-26b-a4b/), [Mistral 5 Nano](/modely/mistral-5-nano/)
 a [Muse Glimmer 1.5 30B](/modely/muse-glimmer-1-5-30b/) Gufo nepodporuje.
 Veřejné měření Gufa na 64 GB Strix Halu chybí.
@@ -26,12 +26,12 @@ Veřejné měření Gufa na 64 GB Strix Halu chybí.
 **Pro koho:** jeden uživatel nebo malý tým, který zvládne Linux (nebo
 akceptuje Windows jako vývojový cíl), chce Qwen4-35B-A3B, Qwen3.8-27B nebo
 Inkling 2 Mini a hledá nejnižší cenu za 64 GB unified paměti.
-**Pro koho ne:** kdo potřebuje Qwen3.8 Flash Next (legacy), Gemmu 4,
+**Pro koho ne:** kdo potřebuje Qwen3.8 Flash Next, Gemmu 4,
 Mistral 5 Nano nebo Muse Glimmer, ověřená 64GB měření, nejrychlejší prefill
 nebo bezproblémový Windows stack.
-**Modely:** Gufo podporuje čtyři modely katalogu (Qwen3.8 Flash Next (legacy),
+**Modely:** Gufo podporuje čtyři modely katalogu (Qwen3.8 Flash Next,
 Qwen4-35B-A3B, Qwen3.8-27B, Inkling 2 Mini); na 64 GB se vejdou Qwen4-35B-A3B,
-Qwen3.8-27B a Inkling 2 Mini, Qwen3.8 Flash Next (legacy) potřebuje 128 GB.
+Qwen3.8-27B a Inkling 2 Mini, Qwen3.8 Flash Next potřebuje 128 GB.
 </aside>
 
 **První spuštění:** [návod krok za krokem](/navody/strix-halo/) — od
@@ -80,7 +80,7 @@ součástí balíků (`mmproj`).
 | [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) | UD-Q4_K_XL + DFlash2 | ~37 GB na disku; peak 35–39 GiB při 128K | **ano** (nižší KV pool) |
 | [Qwen3.8-27B](/modely/qwen3-8-27b/) | UD-Q4_K_XL + DFlash2 | 16,45 GiB; peak 36–39 GiB při 256K | **ano** |
 | [Inkling 2 Mini](/modely/inkling-2-mini/) | UD-Q4_K_XL + DFlash2, `mmproj` | peak 32–34 GiB při 128K | **ano** |
-| [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) (legacy) | UD-Q4_K_XL + DFlash2 | ~111 GB; peak 86–91 GiB při 128K | **ne** — potřebuje 128 GB |
+| [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) | UD-Q4_K_XL + DFlash2 | ~111 GB; peak 86–91 GiB při 128K | **ne** — potřebuje 128 GB |
 | [Gemma 4 26B A4B](/modely/gemma-4-26b-a4b/), [Mistral 5 Nano](/modely/mistral-5-nano/), [Muse Glimmer 1.5 30B](/modely/muse-glimmer-1-5-30b/) | — | — | **ne** — Gufo je nepodporuje |
 
 Peak je nejvyšší obsazená paměť při daném kontextu; hodnoty jsou změřené
@@ -88,7 +88,7 @@ na 128GB Strix Halu (benchmark Gufa, 24. 12. 2026). Na 64 GB se tři menší
 modely vejdou, ale s menší rezervou na systém, kontext a [souběžnost](/slovnik/vykon/soubeznost/) (více požadavků najednou).
 
 **Co z toho plyne pro denní použití:** na 64 GB máte tři modely katalogu
-s referenčními balíky Gufa; Qwen3.8 Flash Next (legacy) potřebuje 128 GB
+s referenčními balíky Gufa; Qwen3.8 Flash Next potřebuje 128 GB
 a Gemmu 4, Muse Glimmer ani Mistral 5 Nano Gufo nepodporuje.
 
 ## Jak rychle
@@ -128,7 +128,7 @@ kontext a víc session, tím dřív dojde paměť.
   je změřený na 128GB stroji; na 64 GB počítejte s menší rezervou.
 - **32K–64K je praktický rozsah na vyzkoušení**, ne slib 128K nebo 256K.
   Delší kontext zhoršuje kvalitu i rychlost.
-- **Qwen3.8 Flash Next (legacy) potřebuje 128 GB** (peak 86–91 GiB při
+- **Qwen3.8 Flash Next potřebuje 128 GB** (peak 86–91 GiB při
   128K); Mistral 5 Nano Gufo nepodporuje.
 
 ## Pro koho je a kde je limit
@@ -137,7 +137,7 @@ kontext a víc session, tím dřív dojde paměť.
 |---|---|
 | Jeden uživatel nebo malý tým, Linux, Qwen4-35B-A3B, Qwen3.8-27B nebo Inkling 2 Mini | **Ano** — nejnižší cena za 64 GB |
 | Bezproblémový Windows stack | **Ne** — Gufo na Windows je vývojový cíl; ověřený Windows stack je RTX Spark |
-| Qwen3.8 Flash Next (legacy) | **Ne** — potřebuje 128 GB → [Strix Halo 128 GB](/zarizeni/strix-halo/) |
+| Qwen3.8 Flash Next | **Ne** — potřebuje 128 GB → [Strix Halo 128 GB](/zarizeni/strix-halo/) |
 | Gemma 4 26B A4B, Mistral 5 Nano, Muse Glimmer 1.5 30B | **Ne** — Gufo je nepodporuje |
 | Ověřená 64GB měření a nejrychlejší prefill | **Ne** — měření chybí, prefill je slabší než u CUDA |
 
@@ -174,13 +174,13 @@ kontext a víc session, tím dřív dojde paměť.
   LLM engine; na Strix Halu tyto úlohy běží přes ComfyUI a difuzní nástroje
   na [ROCm](/slovnik/software/rocm/) nebo Vulkan, ne přes Gufo.
 - **Paměť je připájená.** 64 GB nejde rozšířit; kdo potřebuje Qwen3.8 Flash
-  Next (legacy), musí na 128 GB.
+  Next, musí na 128 GB.
 - **Prefill je slabší** než u CUDA strojů; dlouhé dokumenty znamenají delší
   čekání na první token, tedy vyšší [TTFT](/slovnik/vykon/ttft/).
 
 ## Kudy dál
 
-- [Strix Halo 128 GB](/zarizeni/strix-halo/) — stejný čip a engine, 128 GB; vejde se i Qwen3.8 Flash Next (legacy).
+- [Strix Halo 128 GB](/zarizeni/strix-halo/) — stejný čip a engine, 128 GB; vejde se i Qwen3.8 Flash Next.
 - [Gorgon Halo 192 GB](/zarizeni/gorgon-halo/) — stejný engine, delší kontext.
 - [64 GB zařízení](/zarizeni/64gb/) — přehled celého tieru.
 - [Gufo](/enginy/gufo/) — referenční engine pro gfx1151, licence MIT.

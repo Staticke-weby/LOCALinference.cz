@@ -37,7 +37,7 @@ notebooku chybí; detaily na stránce
 **Pro koho:** jeden náročný uživatel, práce offline, data nesmí opustit stroj.
 **Pro koho ne:** sdílený pool, batch přes noc, tým s požadavkem na audit.
 **Modely:** všech sedm modelů katalogu (Basalt je podporuje); pět menších
-se vejde i na 64 GB, Qwen3.8 Flash Next (legacy) a Mistral 5 Nano potřebují
+se vejde i na 64 GB, Qwen3.8 Flash Next a Mistral 5 Nano potřebují
 128 GB.
 </aside>
 
@@ -103,9 +103,9 @@ displejem, úložištěm, zárukou a tím, jestli je adaptér v balení.
 **Referenční engine:** [Basalt](/enginy/basalt/) 0.11.0 (upstream, MIT).
 Basalt oficiálně podporuje Windows 11 Arm64 na N1X (`sm_121`) a vyžaduje
 CUDA 13.4+ a ovladač R616+. Podporuje všech sedm modelů katalogu
-([přehled](/modely/)): Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B,
+([přehled](/modely/)): Qwen3.8 Flash Next, Qwen4-35B-A3B,
 Qwen3.8-27B, Gemma 4 26B A4B, Mistral 5 Nano, Muse Glimmer 1.5 30B
-a Inkling 2 Mini; referenční balík pro Qwen3.8 Flash Next (legacy) je
+a Inkling 2 Mini; referenční balík pro Qwen3.8 Flash Next je
 `NVFP4-DQ6_K` s `--kv int8`, výchozím drafterem (MTP) a thinking off.
 
 **Aktuální čísla pro N1X zatím nejsou.** V upstream repozitáři Basaltu
@@ -116,7 +116,7 @@ Mistral 5 Nano na Basaltu 0.9.0 (Surface Laptop Ultra, MXFP4), který je
 v archivu Starší měření; není to číslo aktuální 0.11.0.
 
 **Co víme:** na 128 GB se vejdou všechny modely katalogu včetně Qwen3.8
-Flash Next (legacy) a Mistral 5 Nano, jejichž referenční balíky zaberou
+Flash Next a Mistral 5 Nano, jejichž referenční balíky zaberou
 kolem 60–100 GB. Zbytek paměti je na kontext a systém. Je to z model cardů
 a dat balíků, ne z měření aktuálního enginu.
 

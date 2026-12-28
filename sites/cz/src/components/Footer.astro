@@ -1,5 +1,6 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro';
+import DropcordPanel from './DropcordPanel.astro';
 ---
 
 <Default {...Astro.props}><slot /></Default>
@@ -26,9 +27,11 @@ import Default from '@astrojs/starlight/components/Footer.astro';
     <a href="/o-webu/pravni/">Právní informace</a>
   </p>
   <p class="li-provozovatel">
-    Provozovatel: ESHOpino s.r.o., IČO 03223485.
+    Provozovatel: Hell Solutions s.r.o., IČO 28697278.
   </p>
 </div>
+
+<DropcordPanel />
 
 <style>
   .li-nezavislost {

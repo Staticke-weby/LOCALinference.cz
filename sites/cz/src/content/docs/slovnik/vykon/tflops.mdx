@@ -43,7 +43,7 @@ Základní kontrola je jednoduchá:
 
 > **teoretické tok/s ≈ propustnost paměti / bajty na token**
 
-Legacy Qwen3.8 Flash Next má **6B aktivních parametrů**. Při 4bitových
+Qwen3.8 Flash Next má **6B aktivních parametrů**. Při 4bitových
 vahách se na jeden token čte řádově **3 GB** (6 miliard × 0,5 B).
 DGX Spark má propustnost **273 GB/s**, takže teoretický strop vychází
 kolem **90 tok/s**. Reálná měření zůstávají pod stropem a liší se podle
@@ -119,4 +119,4 @@ Bez těchto tří údajů je TFLOPS jen orientační číslo do marketingu.
 - [NVIDIA — DGX Spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/)
 - [Roofline](/rychlost/roofline/)
 - [Qwen4-35B-A3B — model card](https://huggingface.co/Qwen/Qwen4-35B-A3B)
-- [Qwen3.8 Flash Next — model card (legacy)](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
+- [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)

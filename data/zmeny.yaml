@@ -1403,7 +1403,7 @@
 - datum: 2026-12-26
   typ: obsah
   titulek: Multi-modelový katalog bez výchozího Flash Next a jen aktuální měření
-  co_se_zmenilo: 'Web přestal stavět Qwen3.8 Flash Next jako výchozí, jediný a dostupnostní benchmark. Katalog je sedm modelů: na 64 GB pět menších (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B, Inkling 2 Mini), na 128 GB se přidají Qwen3.8 Flash Next (legacy) a Mistral 5 Nano. Upraveny všechny české i anglické stránky, tabulky, šablony konfigurací, sitemap, přesměrování a datové overlaye; měřicí tabulky a přehled výchozí zobrazují jen měření na aktuální referenční verzi enginu a v referenčním balíku (Basalt 0.11.0, Halogen 0.24.2, oMLX 0.8.9) a starší měření jsou oddělená v archivu. Odebrány staré vLLM/llama.cpp zdroje z dat zařízení.'
+  co_se_zmenilo: 'Web přestal stavět Qwen3.8 Flash Next jako výchozí, jediný a dostupnostní benchmark. Katalog je sedm modelů: na 64 GB pět menších (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B, Inkling 2 Mini), na 128 GB se přidají Qwen3.8 Flash Next a Mistral 5 Nano. Upraveny všechny české i anglické stránky, tabulky, šablony konfigurací, sitemap, přesměrování a datové overlaye; měřicí tabulky a přehled výchozí zobrazují jen měření na aktuální referenční verzi enginu a v referenčním balíku (Basalt 0.11.0, Halogen 0.24.2, oMLX 0.8.9) a starší měření jsou oddělená v archivu. Odebrány staré vLLM/llama.cpp zdroje z dat zařízení.'
   dotcene_stranky:
   - index
   - modely
@@ -1469,4 +1469,20 @@
   - vyber/kolik-uzivatelu
   - zdroje/zdroje
   - index
+  zdroj: https://dropcord.localinference.eu/
+- datum: 2026-12-28
+  typ: obsah
+  titulek: 'Provozovatel webu je Hell Solutions s.r.o.'
+  co_se_zmenilo: 'Údaje o provozovateli v právních informacích, redakčních pravidlech, patičce a schema.org (CZ i EN) změněny z ESHOpino s.r.o. na Hell Solutions s.r.o.: Budějovická 601, 140 00 Praha 4, IČO 28697278, DIČ CZ28697278, spisová značka C 185581 u Městského soudu v Praze, kontakt info@hellsolutions.cz a telefon +420 605 540 167; korespondenční adresa Tuřany 77, 273 79 Tuřany. Ze stránky právních informací odebrán odkaz na OpenWork.cz jako stejného provozovatele a doplněn odkaz na hellsolutions.cz.'
+  dotcene_stranky:
+  - o-webu/pravni
+  - o-webu/jak-piseme
+  zdroj: https://www.hellsolutions.cz
+- datum: 2026-12-28
+  typ: obsah
+  titulek: 'Přilepený panel s promem na Dropcord na každé stránce'
+  co_se_zmenilo: 'Na každou stránku CZ i EN mutace přibyl panel přilepený ke spodní hraně prohlížeče s promem na Dropcord a odkazem https://dropcord.localinference.eu/. Stránka si dynamicky doplňuje spodní odsazení, aby panel nezakrýval obsah; na úzkých displejích se zkrátí text.'
+  dotcene_stranky:
+  - index
+  - temata/dropcord
   zdroj: https://dropcord.localinference.eu/

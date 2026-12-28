@@ -23,7 +23,7 @@ a pak odpovídá pomalu. Nebo naopak.
 
 ## Proč je decode pomalý
 
-Například u legacy Qwen3.8 Flash Next se na každý token načte z paměti
+Například u Qwen3.8 Flash Next se na každý token načte z paměti
 přibližně 6 miliard aktivních parametrů v dané kvantizaci. Na stroji
 s 273 GB/s to dává teoretický strop kolem 90 tok/s; reálně se dostanete
 níž podle verze enginu, kontextu a [throttlingu](/slovnik/provoz/throttling/).
@@ -59,7 +59,7 @@ naměřeno. Jinak je to číslo bez kontextu.
 - [Slovník](/slovnik/) — všechny pojmy na jednom místě.
 - [Prefill](/slovnik/vykon/prefill/) — první fáze dotazu.
 - [KV cache](/slovnik/pamet/kv-cache/) — paměť, která roste s kontextem.
-- [Qwen3.8 Flash Next (legacy)](/modely/qwen3-8-flash-next/) — model z příkladu.
+- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — model z příkladu.
 - [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) — menší MoE s nižším čtením.
 - [Měření](/zdroje/mereni/) — naměřená data a konfigurace.
 

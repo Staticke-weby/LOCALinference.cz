@@ -26,35 +26,35 @@
 - slug: strix-halo
   title: 'Strix Halo: price and performance'
   description: 'Strix Halo 128 GB: the cheapest route to 128 GB, the Gufo reference engine on Linux and natively on Windows, and OEM variants.'
-  intro: 'Strix Halo is the cheapest route to 128 GB of unified memory. Decode is good for the price; prefill is weaker than on CUDA. Gufo (MIT, 0.45.0) is the reference engine; it runs on Linux and natively on Windows (Windows is a development target). Gufo supports four of the seven catalogue models: Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini; the other three have no Gufo support. Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini also fit the 64 GB GMKtec EVO-X2.'
+  intro: 'Strix Halo is the cheapest route to 128 GB of unified memory. Decode is good for the price; prefill is weaker than on CUDA. Gufo (MIT, 0.45.0) is the reference engine; it runs on Linux and natively on Windows (Windows is a development target). Gufo supports four of the seven catalogue models: Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini; the other three have no Gufo support. Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini also fit the 64 GB GMKtec EVO-X2.'
   points:
   - Lowest price for 128 GB
   - Open-source Gufo (MIT) on Linux and natively on Windows
-  - Runs Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini; three models unsupported
+  - Runs Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini; three models unsupported
   - Image, video and 3D use ComfyUI/diffusion, not Gufo
 - slug: rtx-spark
   title: 'RTX Spark: mini and notebook'
   description: 'RTX Spark 64 GB and 128 GB: Windows on Arm, CUDA, the Basalt reference engine and the limits of the platform.'
-  intro: RTX Spark puts an N1X chip into Windows on Arm devices in mini and notebook form. CUDA works; some Python packages do not have Arm64 wheels yet. Basalt is the reference engine on Windows 11 Arm64 and supports all seven catalogue models; the five smaller models fit 64 GB, while Qwen3.8 Flash Next (legacy) and Mistral 5 Nano need 128 GB.
+  intro: RTX Spark puts an N1X chip into Windows on Arm devices in mini and notebook form. CUDA works; some Python packages do not have Arm64 wheels yet. Basalt is the reference engine on Windows 11 Arm64 and supports all seven catalogue models; the five smaller models fit 64 GB, while Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB.
   points:
   - CUDA on Windows on Arm
   - 64 GB and 128 GB in a laptop or mini
   - Basalt supports all seven catalogue models on Windows 11 Arm64
 - slug: qwen3-8-flash-next
-  title: Qwen3.8 Flash Next (legacy) on 128 GB
-  description: 'One of seven catalogue models, kept as a legacy 128 GB option: context, memory, speed, tools and limits.'
-  intro: Qwen3.8 Flash Next (legacy) is a Mixture-of-Experts model with 6B active parameters and 180B in total, including its n-gram table and MTP head. It fits on a 128 GB device at 4-bit with a recommended 128K context and is labelled legacy in the catalogue.
+  title: Qwen3.8 Flash Next on 128 GB
+  description: 'One of seven catalogue models, a 128 GB option: context, memory, speed, tools and limits.'
+  intro: Qwen3.8 Flash Next is a Mixture-of-Experts model with 6B active parameters and 180B in total, including its n-gram table and MTP head. It fits on a 128 GB device at 4-bit with a recommended 128K context.
   points:
   - 262K native context; 1M with YaRN
   - Qwen Community License 1.0
   - Vision and tool use
 - slug: 128gb-unified-memory
   title: '128 GB unified memory: 64 GB vs 128 GB'
-  description: Why five smaller catalogue models fit on 64 GB, while Qwen3.8 Flash Next (legacy) and Mistral 5 Nano need 128 GB, and where Gufo limits the list.
-  intro: The catalogue has seven models. Five smaller models fit on a 64 GB machine; Qwen3.8 Flash Next (legacy) and Mistral 5 Nano have reference packs too large for 64 GB and need 128 GB. On Basalt and oMLX all seven work on 128 GB and the five smaller models on 64 GB; Gufo supports Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini, of which Qwen4, Qwen3.8-27B and Inkling 2 Mini fit 64 GB. Memory is one shared pool for CPU and GPU, so weights, KV cache and the system all draw from it.
+  description: Why five smaller catalogue models fit on 64 GB, while Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB, and where Gufo limits the list.
+  intro: The catalogue has seven models. Five smaller models fit on a 64 GB machine; Qwen3.8 Flash Next and Mistral 5 Nano have reference packs too large for 64 GB and need 128 GB. On Basalt and oMLX all seven work on 128 GB and the five smaller models on 64 GB; Gufo supports Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini, of which Qwen4, Qwen3.8-27B and Inkling 2 Mini fit 64 GB. Memory is one shared pool for CPU and GPU, so weights, KV cache and the system all draw from it.
   points:
   - Five smaller models on 64 GB (all five on Basalt and oMLX)
-  - Qwen3.8 Flash Next (legacy) and Mistral 5 Nano need 128 GB
+  - Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB
   - Gufo supports four models; on 64 GB only Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini fit
   - Weights and KV cache share one pool
 - slug: local-ai-on-windows-11

@@ -8,19 +8,17 @@ RTX Spark is a Windows 11 on Arm machine available with **64 GB or
 128 GB** of unified memory. Its reference engine is
 **[Basalt](/engines/basalt/)** on Windows Arm64 (upstream, MIT, version
 0.11.0 as of 26 December 2026). Basalt supports all seven catalogue
-models: the five smaller ones fit 64 GB, while Qwen3.8 Flash Next
-(legacy) and Mistral 5 Nano need 128 GB.
+models: the five smaller ones fit 64 GB, while Qwen3.8 Flash Next and Mistral 5 Nano need 128 GB.
 
 > **What you need:** Windows 11 Arm64, an NVIDIA driver R616 or newer
-> with CUDA 13.4+, space for the model pack (about 100 GB for the legacy
+> with CUDA 13.4+, space for the model pack (about 100 GB for the
 > Qwen3.8 Flash Next reference pack on 128 GB; the five smaller models
 > use less on 64 GB or 128 GB) and a stable power connection on a
 > notebook.
 
 **Read this first:** Basalt officially supports Windows on Arm64 for
 RTX Spark (N1X, `sm_121`) from version 0.7.2. However, as of
-**26 December 2026 there is no upstream community run of the legacy
-Qwen3.8 Flash Next model on RTX Spark** in the Basalt repository, and the
+**26 December 2026 there is no upstream community run of the Qwen3.8 Flash Next model on RTX Spark** in the Basalt repository, and the
 maintainers say Windows quality has not been measured. **Performance data for this
 combination is therefore not yet available.** Numbers from forks or
 community builds are a different engine and are not used in this
@@ -42,7 +40,7 @@ Windows splits the 64 GB or 128 GB unified pool into GPU-dedicated
 memory and system memory. Set the GPU share according to the Basalt
 Windows documentation and leave enough for Windows; do not assume the
 full 64 GB or 128 GB is available to the model. On 64 GB only the five
-smaller models fit; the 64 GB machines are the [RTX Spark mini 64 GB](/devices/rtx-spark-mini-64/) and [RTX Spark notebook 64 GB](/devices/rtx-spark-notebook-64/). Qwen3.8 Flash Next (legacy) and Mistral 5 Nano need
+smaller models fit; the 64 GB machines are the [RTX Spark mini 64 GB](/devices/rtx-spark-mini-64/) and [RTX Spark notebook 64 GB](/devices/rtx-spark-notebook-64/). Qwen3.8 Flash Next and Mistral 5 Nano need
 128 GB.
 
 ## Step 2: install Basalt for Windows Arm64
@@ -66,7 +64,7 @@ CPU fallback or an old driver, fix that before downloading weights.
 
 ## Step 3: download the reference pack
 
-The reference pack for **Qwen3.8 Flash Next (legacy)** is
+The reference pack for **Qwen3.8 Flash Next** is
 `Qwen3.8-Flash-Next` in `NVFP4-DQ6_K`, with `--kv int8`, the default
 MTP drafter and thinking off; it needs a 128 GB machine. On 64 GB use
 the reference packs of the five smaller catalogue models instead; all

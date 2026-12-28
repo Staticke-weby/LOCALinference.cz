@@ -1,7 +1,7 @@
 ---
 title: "Jak píšeme"
 description: "Redakční pravidla LOCALinference: zdroj u každého čísla, vázání na referenční enginy a verze, žádné odhady, rozpory na světlo a čeština pro technicky zvídavé čtenáře."
-last_verified: 2026-12-26
+last_verified: 2026-12-28
 sidebar:
   order: 2
 ---
@@ -50,18 +50,18 @@ jestli se mu to vyplatí.
 
 - **Ano:** hotová zařízení, současné modely katalogu (sedm modelů: Qwen4-35B-A3B,
   Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B, Inkling 2 Mini,
-  Mistral 5 Nano a Qwen3.8 Flash Next legacy; přehled na [katalogu modelů](/modely/)), rychlost,
+  Mistral 5 Nano a Qwen3.8 Flash Next; přehled na [katalogu modelů](/modely/)), rychlost,
   TTFT, prefill, kontext, ceny, zdroje.
 - **Ne:** stavba PC, trénink modelů, historické modely jako doporučení,
   obecné AI novinky, návody na stavbu z komponent.
 
 ## Kdo za tím stojí
 
-**ESHOpino s.r.o.**
-Roháčova 145/14
-130 00 Praha 3
+**Hell Solutions s.r.o.**
+Budějovická 601
+140 00 Praha 4
 
-IČO: 03223485 · DIČ: CZ03223485
+IČO: 28697278 · DIČ: CZ28697278
 
 LOCALinference je **informační web**, ne zákaznická podpora. Neprodáváme
 hardware ani modely a nejsme spojeni s jejich výrobci. Podrobnosti v

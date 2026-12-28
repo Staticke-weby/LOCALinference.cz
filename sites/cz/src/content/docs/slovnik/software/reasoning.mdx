@@ -8,7 +8,7 @@ sidebar:
 ---
 
 **Reasoning** je režim, kdy model nejdřív generuje vnitřní úvahu a
-teprve pak odpověď. U legacy Qwen3.8 Flash Next je myšlení ve výchozím
+teprve pak odpověď. U Qwen3.8 Flash Next je myšlení ve výchozím
 stavu zapnuté a lze ho ovládat přes `enable_thinking` a
 `reasoning_effort`; u ostatních modelů se přepínače řídí model cardem.
 Pomáhá u složitých úloh, ale stojí čas a tokeny.
@@ -24,8 +24,7 @@ Pomáhá u složitých úloh, ale stojí čas a tokeny.
 ## Jak to funguje
 
 Model generuje posloupnost myšlenek, pak odpověď. Některé enginy
-myšlenky skryjí, jiné je vrátí v `reasoning_content`. Legacy
-Qwen3.8 Flash Next umí:
+myšlenky skryjí, jiné je vrátí v `reasoning_content`. Qwen3.8 Flash Next umí:
 
 - **thinking on/off**,
 - **reasoning_effort** (low, medium, high, xhigh),
@@ -69,13 +68,13 @@ Qwen3.8 Flash Next umí:
 - [TTFT](/slovnik/vykon/ttft/) — čekání.
 - [Agentní úlohy](/slovnik/software/agentni-ulohy/) — plánování.
 - [Function calling](/slovnik/software/function-calling/) — nástroje.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — legacy model v katalogu.
+- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — model v katalogu.
 - [Qwen4-35B-A3B](/modely/qwen4-35b-a3b/) — menší model pro 64 GB.
 - [Teplota a vzorkování](/slovnik/software/teplota-vzorkovani/) — jak ovlivnit myšlení.
 - [Structured output](/slovnik/software/structured-output/) — validní JSON místo volného textu.
 
 ## Zdroje
 
-- [Qwen3.8 Flash Next — model card (legacy)](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
+- [Qwen3.8 Flash Next — model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
 - [Qwen blog — Qwen3.8-Flash-Next](https://qwen.ai/blog?id=qwen3.8-flash-next)
 - [vLLM — dokumentace (výklad, není referenční engine)](https://docs.vllm.ai/)

@@ -19,7 +19,7 @@ import GenerovaniNaZarizeni from '../../../components/GenerovaniNaZarizeni.astro
 **Verdikt:** Nejlevnější cesta k 128 GB unified paměti. Referenční
 engine je [Gufo](/enginy/gufo/) 0.45.0 — **open source (MIT)**, běží na
 **Linuxu** a nativně na **Windows** (Windows je vývojový cíl). Gufo na
-tomto čipu zvládne Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B
+tomto čipu zvládne Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B
 a Inkling 2 Mini; prefill je slabší než u CUDA strojů — dlouhé dokumenty
 znamenají delší čekání na první token.
 
@@ -27,7 +27,7 @@ znamenají delší čekání na první token.
 2 199,99 USD bez DPH a dopravy; česká cena není doložená a přepočet
 ČNB je **≈ 50 193 Kč odhad** bez DPH. S Gufem se na ni vejdou
 Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini (peak 32–39 GiB), ne však
-Qwen3.8 Flash Next (legacy) (peak 86–91 GiB) — ten potřebuje 128 GB.
+Qwen3.8 Flash Next (peak 86–91 GiB) — ten potřebuje 128 GB.
 Gemma 4 26B A4B, Mistral 5 Nano a Muse Glimmer 1.5 30B Gufo nepodporuje.
 Gufo na 64 GB nemá veřejné měření — výrobce testoval na 128GB strojích.
 Detaily na stránce [GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/).
@@ -36,11 +36,11 @@ Detaily na stránce [GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/)
 **Pro koho:** 1–4 lidé, kteří chtějí data u sebe, nepotřebují CUDA
 a chtějí otevřený engine na Linuxu (nebo s výhradou na Windows).
 **Pro koho ne:** nejrychlejší prefill, nejzralejší stack, 20+ uživatelů, bezpodmínečně Windows bez rizika.
-**Modely:** s Gufem čtyři modely katalogu (Qwen3.8 Flash Next (legacy),
+**Modely:** s Gufem čtyři modely katalogu (Qwen3.8 Flash Next,
 Qwen4-35B-A3B, Qwen3.8-27B, Inkling 2 Mini); zbývající tři modely katalogu
 Gufo nepodporuje (Gemma 4 26B A4B, Mistral 5 Nano, Muse Glimmer 1.5 30B).
 Na 64 GB (GMKtec EVO-X2) se s Gufem vejdou Qwen4-35B-A3B, Qwen3.8-27B
-a Inkling 2 Mini; Qwen3.8 Flash Next (legacy) potřebuje 128 GB.
+a Inkling 2 Mini; Qwen3.8 Flash Next potřebuje 128 GB.
 </aside>
 
 **První spuštění:** [návod krok za krokem](/navody/strix-halo/) — od
@@ -74,7 +74,7 @@ přípravy Linuxu po první chat s modelem.
 Strix Halo má v katalogu **dvě konfigurace**: 128GB OEM boxy (Acemagic A10A,
 Acer Veriton RA110) a 64GB GMKtec EVO-X2, který má vlastní stránku
 [GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/). Na 64 GB se s Gufem vejdou
-Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini; Qwen3.8 Flash Next (legacy)
+Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini; Qwen3.8 Flash Next
 (peak 86–91 GiB) potřebuje 128 GB a Mistral 5 Nano Gufo nepodporuje.
 Gemma 4 a Muse Glimmer Gufo také nepodporuje. Paměť je připájená a GPU
 u 128GB verze vidí zhruba **96 GB** ze 128GB poolu. Pro Gufo na Linuxu
@@ -114,7 +114,7 @@ Windows je vývojový cíl).
 **Referenční balíky** jsou GGUF **UD-Q4_K_XL** s **DFlash2** drafterem
 (výchozí; MTP je volitelný):
 
-- **Qwen3.8 Flash Next (legacy):** `UD-Q4_K_XL` (~111 GB, 4 shardy) +
+- **Qwen3.8 Flash Next:** `UD-Q4_K_XL` (~111 GB, 4 shardy) +
   DFlash2; peak 86–91 GiB při 128K kontextu. MTP (`--speculative mtp`,
   shared-Q8_0 ~2,8 GB) je volitelný; DFlash2 v benchmarku 24. 12. 2026
   vycházel pro 1–8 uživatelů srovnatelně nebo lépe.
@@ -166,7 +166,7 @@ zváží [RTX Spark](/zarizeni/rtx-spark-mini/) nebo [DGX Spark](/zarizeni/dgx-s
 Obrázky, video a 3D (Z-Image-Turbo, FLUX, Wan, LTX, TRELLIS.2 a další)
 běží na Strix Halu přes **ComfyUI a difuzní nástroje** (na Linuxu nebo
 Windows s ROCm), **ne přes Gufo**. Gufo je referenční LLM engine pro
-čtyři modely katalogu: Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B,
+čtyři modely katalogu: Qwen3.8 Flash Next, Qwen4-35B-A3B,
 Qwen3.8-27B a Inkling 2 Mini. Níže uvedené časy jsou převzatá měření
 generativních modelů, ne výkon Gufa.
 
@@ -241,7 +241,7 @@ Na Alza.cz k 21. 12. 2026: Acemagic A10A i Acer Veriton RA110 jsou na cestě (> 
 
 - [DGX Spark](/zarizeni/dgx-spark/) — CUDA varianta.
 - [Enginy: Gufo](/enginy/gufo/) — referenční engine pro gfx1151.
-- [Modely katalogu](/modely/) — všech sedm modelů; Gufo podporuje Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini.
+- [Modely katalogu](/modely/) — všech sedm modelů; Gufo podporuje Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini.
 - [Strix Halo 128 GB OEM a české ceny](/zarizeni/strix-halo/#ceny-a-varianty) — 128GB varianty s českou cenou.
 - [GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/) — 64GB varianta s Gufem, ≈ 50 193 Kč odhad bez DPH.
 - [RTX Spark notebook](/zarizeni/rtx-spark-notebook/) — mobilní varianta.

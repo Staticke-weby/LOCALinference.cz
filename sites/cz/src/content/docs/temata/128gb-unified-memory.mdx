@@ -1,6 +1,6 @@
 ---
 title: "128 GB unified memory: proč je potřeba pro větší modely"
-description: "Proč 128 GB unified paměti potřebují Qwen3.8 Flash Next (legacy) a Mistral 5 Nano, co se do ní vejde, jak souvisí s kontextem, a co naopak zvládne 64 GB pro pět menších modelů."
+description: "Proč 128 GB unified paměti potřebují Qwen3.8 Flash Next a Mistral 5 Nano, co se do ní vejde, jak souvisí s kontextem, a co naopak zvládne 64 GB pro pět menších modelů."
 last_verified: 2026-12-26
 sidebar:
   label: 128 GB paměti
@@ -10,7 +10,7 @@ sidebar:
 import AlzaCena from '../../../components/AlzaCena.astro';
 
 **128 GB unified paměti** potřebují dva náročnější modely katalogu —
-Qwen3.8 Flash Next (legacy) a Mistral 5 Nano. Qwen3.8 Flash Next má
+Qwen3.8 Flash Next a Mistral 5 Nano. Qwen3.8 Flash Next má
 přes 100 GB vah a k tomu potřebuje místo na [KV cache](/slovnik/pamet/kv-cache/).
 **64 GB** je tier pro pět menších modelů katalogu (Qwen4-35B-A3B,
 Qwen3.8-27B, Gemma 4 26B A4B, Muse Glimmer 1.5 30B a Inkling 2 Mini) —
@@ -51,7 +51,7 @@ model „vejde“.
 
 ## Co se do 128 GB vejde
 
-- **Qwen3.8 Flash Next (legacy)** v referenčním balíku platformy (Basalt
+- **Qwen3.8 Flash Next** v referenčním balíku platformy (Basalt
   NVFP4-DQ6_K, Gufo GGUF `UD-Q4_K_XL` + DFlash2, oMLX oQ4e-mtp) - ano, vejde se.
 - **Mistral 5 Nano** v referenčním balíku platformy (Basalt MXFP4,
   oMLX oQ4e-mtp) — ano, ~55–60 GB vah.
@@ -68,7 +68,7 @@ model „vejde“.
 | Paměť | Co umožní | Kde je limit |
 |---|---|---|
 | **64 GB** | pět menších modelů katalogu (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4, Muse Glimmer, Inkling 2 Mini); Qwen3.8 Flash Next a Mistral 5 Nano ne | Qwen3.8 Flash Next a Mistral 5 Nano potřebují 128 GB |
-| **128 GB** | Qwen3.8 Flash Next (legacy) a Mistral 5 Nano, 128k kontext, 1–4 uživatelé | delší kontext a víc lidí naráží |
+| **128 GB** | Qwen3.8 Flash Next a Mistral 5 Nano, 128k kontext, 1–4 uživatelé | delší kontext a víc lidí naráží |
 | **192 GB** | delší kontext, víc souběžných požadavků | pořád neobslouží obří modely rychle |
 
 192 GB není „lepší verze 128 GB“ za každou cenu. Je to jiný kompromis:

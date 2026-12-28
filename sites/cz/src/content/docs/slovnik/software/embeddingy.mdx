@@ -20,7 +20,7 @@ o „zhotoviteli a objednateli“, aniž by obsahoval přesnou frázi.
   najdi relevantní části dokumentu, které se mají dostat do kontextu.
 - **Není to chat model.** Embedding model je menší a běží i na CPU;
   na 64 nebo 128GB boxu ho lze provozovat vedle chat modelu (např.
-  Qwen4-35B-A3B na 64 GB, legacy Qwen3.8 Flash Next na 128 GB).
+  Qwen4-35B-A3B na 64 GB, Qwen3.8 Flash Next na 128 GB).
 
 ## Jak to funguje
 
@@ -52,7 +52,7 @@ podle klíčových slov. S nimi posíláte jen relevantní části.
 - **Paměť** — vektory a index zabírají místo; u velkých archivů
   sledujte RAM i disk.
 
-Chat modely katalogu (včetně legacy Qwen3.8 Flash Next) nejsou
+Chat modely katalogu (včetně Qwen3.8 Flash Next) nejsou
 embedding modely. Pro hledání se používá samostatný model; někteří
 poskytovatelé nabízejí obojí, ale nejsou to stejné váhy.
 

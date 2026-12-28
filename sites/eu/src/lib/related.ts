@@ -41,7 +41,7 @@ const LINK = {
   mGemma: model('gemma-4-26b-a4b', 'Gemma 4 26B A4B'),
   mMuse: model('muse-glimmer-1-5-30b', 'Muse Glimmer 1.5 30B'),
   mInkling: model('inkling-2-mini', 'Inkling 2 Mini'),
-  mFlash: model('qwen3-8-flash-next', 'Qwen3.8 Flash Next (legacy)'),
+  mFlash: model('qwen3-8-flash-next', 'Qwen3.8 Flash Next'),
   mMistral: model('mistral-5-nano', 'Mistral 5 Nano'),
 
   tDgx: topic('dgx-spark', 'DGX Spark: price and performance'),
@@ -51,7 +51,7 @@ const LINK = {
   tCost: topic('cost-of-local-ai', 'What local AI costs'),
   tBusiness: topic('local-ai-for-business', 'Local AI for business'),
   tWindows: topic('local-ai-on-windows-11', 'Local AI on Windows 11'),
-  tQwen: topic('qwen3-8-flash-next', 'Qwen3.8 Flash Next (legacy) on 128 GB'),
+  tQwen: topic('qwen3-8-flash-next', 'Qwen3.8 Flash Next on 128 GB'),
 
   dUnified: l('/dictionary/memory/unified-memory/', 'Unified memory'),
   dBandwidth: l('/dictionary/performance/memory-bandwidth/', 'Memory bandwidth'),
@@ -287,7 +287,7 @@ export function topicRelated(slug: string): RelatedLink[] {
       ];
     case 'qwen3-8-flash-next':
       return [
-        l('/models/qwen3-8-flash-next/', 'Qwen3.8 Flash Next (legacy) model page'),
+        l('/models/qwen3-8-flash-next/', 'Qwen3.8 Flash Next model page'),
         LINK.mMistral,
         LINK.mQwen4,
         LINK.devStrix,

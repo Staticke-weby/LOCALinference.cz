@@ -6,7 +6,7 @@ last_verified: 2026-12-26
 
 **Qwen3.8-27B** is the dense compromise in the seven-model catalogue.
 Every token uses all **27 billion parameters**, so it is simpler to run
-and much smaller in memory than the 180B MoE Qwen3.8 Flash Next (legacy),
+and much smaller in memory than the 180B MoE Qwen3.8 Flash Next,
 but it serves fewer concurrent users at speed. It is one of five models
 that fit on 64 GB; see [models](/models/).
 
@@ -105,14 +105,14 @@ Qwen3.8-27B fits on the [64 GB devices](/devices/64gb/): the [Mac Studio M5 Max 
 peaks at 36–39 GiB at 256K context and the oMLX pack peaks at 19.6 GB. On **oMLX, M5 Max 40c /
 64 GB, 0.8.9**, the 4K session measured **58.6 tok/s decode** and peak
 MLX **19.6 GB**. Basalt on RTX Spark 64 GB and Gufo on Strix Halo
-64 GB have no public measurements yet. Qwen3.8 Flash Next (legacy) and
+64 GB have no public measurements yet. Qwen3.8 Flash Next and
 Mistral 5 Nano need 128 GB and do not fit on 64 GB.
 
 ## Where it pays off, and where it does not
 
 - **Best for:** one person doing interactive work with a modest memory
   footprint (peak MLX about 28 GB on Mac), and users who want a small
-  dense model rather than the 180B MoE Qwen3.8 Flash Next (legacy).
+  dense model rather than the 180B MoE Qwen3.8 Flash Next.
 - **Not for:** a team of many concurrent users; a dense model uses all
   parameters for every token, so aggregate throughput is lower than a
   MoE. On Mac it is also much weaker on prefill — long documents are
@@ -122,7 +122,7 @@ Mistral 5 Nano need 128 GB and do not fit on 64 GB.
 ## Where next
 
 - [Models](/models/) - all seven models in the catalogue; [Why MoE](/models/why-moe/) contrasts dense models with sparse MoE models.
-- **Related models:** [Qwen4-35B-A3B](/models/qwen4-35b-a3b/) (the fast MoE), [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) (legacy 180B MoE), [Muse Glimmer 1.5 30B](/models/muse-glimmer-1-5-30b/) (dense multimodal).
+- **Related models:** [Qwen4-35B-A3B](/models/qwen4-35b-a3b/) (the fast MoE), [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) (180B MoE), [Muse Glimmer 1.5 30B](/models/muse-glimmer-1-5-30b/) (dense multimodal).
 - **Engines:** [Basalt](/engines/basalt/) on NVIDIA, [Gufo](/engines/gufo/) on AMD gfx1151, [oMLX](/engines/omlx/) on Apple Silicon; see the [engines overview](/engines/).
 - **64 GB devices:** [Mac Studio M5 Max 64 GB](/devices/mac-studio-64/), [MacBook Pro 16" M5 Max 64 GB](/devices/macbook-pro-64/), [RTX Spark mini 64 GB](/devices/rtx-spark-mini-64/), [RTX Spark notebook 64 GB](/devices/rtx-spark-notebook-64/), [GMKtec EVO-X2 64 GB](/devices/strix-halo-64/); the [64 GB tier](/devices/64gb/) compares them.
 - **128/192 GB devices:** [DGX Spark](/devices/dgx-spark/), [RTX Spark mini](/devices/rtx-spark-mini/), [RTX Spark notebook](/devices/rtx-spark-notebook/), [Strix Halo](/devices/strix-halo/), [Gorgon Halo](/devices/gorgon-halo/), [Mac Studio](/devices/mac-studio/), [MacBook Pro](/devices/macbook-pro/).

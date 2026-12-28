@@ -92,7 +92,7 @@ export type Model = {
     poznamka?: string;
   }[];
   podpora: Record<'basalt' | 'gufo' | 'omlx', { ano: boolean; balik?: string | null; od_verze?: string | null; poznamka?: string }>;
-  role: 'minimum' | 'legacy' | 'vyssi' | 'special';
+  role: 'minimum' | 'vyssi' | 'special';
   stav: 'doporuceny' | 'pod-hranici' | 'jen-pro-velke' | 'referencni';
   stranka?: string;
   zdroje: string[];

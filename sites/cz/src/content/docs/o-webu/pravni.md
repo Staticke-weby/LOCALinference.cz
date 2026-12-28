@@ -1,20 +1,24 @@
 ---
 title: "Právní informace"
 description: "Provozovatel LOCALinference, odpovědnost za obsah, autorská práva, affiliate odkazy a zpracování údajů. Právní informace k webu."
-last_verified: 2026-11-10
+last_verified: 2026-12-28
 sidebar:
   order: 3
 ---
 
 ## Provozovatel
 
-**ESHOpino s.r.o.**
-Roháčova 145/14
-130 00 Praha 3
+**Hell Solutions s.r.o.**
+Budějovická 601
+140 00 Praha 4
 
-IČO: 03223485 · DIČ: CZ03223485
+IČO: 28697278 · DIČ: CZ28697278
 
-**Kontakt:** [info@eshopino.cz](mailto:info@eshopino.cz)
+Společnost je vedená u Městského soudu v Praze, spisová značka C 185581.
+
+**Kontakt:** [info@hellsolutions.cz](mailto:info@hellsolutions.cz), tel. +420 605 540 167 (Petr Baloun, jednatel)
+
+Korespondenční adresa a kancelář: Tuřany 77, 273 79 Tuřany (sídlo firmy není kancelář).
 
 :::note
 LOCALinference je **informační web**, ne zákaznická podpora. Neprodáváme
@@ -56,13 +60,13 @@ výslovně uvedeno.
 
 ## Autorská práva
 
-Obsah webu © ESHOpino s.r.o. Všechna práva vyhrazena. Přebírání celých
+Obsah webu © Hell Solutions s.r.o. Všechna práva vyhrazena. Přebírání celých
 textů bez souhlasu není dovoleno; krátké citace s odkazem na zdroj ano.
 
 ## Chyby a opravy
 
 Když najdete chybu v čísle, zdroji nebo odkazu, napište na
-[info@eshopino.cz](mailto:info@eshopino.cz). Uveďte stránku, tvrzení
+[info@hellsolutions.cz](mailto:info@hellsolutions.cz). Uveďte stránku, tvrzení
 a zdroj, který máte. Opravy zapisujeme do [novinek](/zdroje/novinky/)
 a u údaje měníme datum ověření.
 
@@ -87,6 +91,6 @@ nepotřebujeme k němu cookie lištu.
 
 ## Zdroje
 
-- [OpenWork.cz — právní informace](https://www.openwork.cz/o-webu/pravni/) — stejný provozovatel.
+- [Hell Solutions s.r.o.](https://www.hellsolutions.cz) — provozovatel webu.
 - [Metodika](/o-webu/metodika/) — pravidla práce s daty.
 

@@ -45,7 +45,7 @@ reference route on this site.
 | [oMLX](/engines/omlx/) | Apple Silicon, macOS 15+ | yes | `Qwen4-35B-A3B-oQ4e-mtp` | about 30 GB weights; peak MLX ~22–40 GB by context (about 36 GB at 32k) | 64 GB | 0.8.5 (verified 0.8.9) |
 
 All three engines support it; the fit on 64 GB and 128 GB has plenty of
-room compared with legacy Qwen3.8 Flash Next. On 64 GB the oMLX pack peaks at
+room compared with Qwen3.8 Flash Next. On 64 GB the oMLX pack peaks at
 22.3 GB in the measured 4K session. Basalt uses an NVFP4 `.basalt` pack
 with MTP/DFlash drafters (two drafters), vision and 1M context. Gufo
 ships `UD-Q4_K_XL` (Q4, ~37 GB on disk) with DFlash2 by default and MTP
@@ -113,13 +113,13 @@ NVFP4 pack is about 20 GB and Gufo `UD-Q4_K_XL` peaks at 35–39 GiB at 128K
 context, so both fit by pack size. On **oMLX, M5 Max 40c / 64 GB, 0.8.9**, the 4K session measured
 **124.7 tok/s decode**, prefill **4,194 tok/s** and peak MLX **22.3 GB**.
 Basalt on RTX Spark 64 GB and Gufo on Strix Halo 64 GB have no public
-measurements yet. Qwen3.8 Flash Next (legacy) and Mistral 5 Nano need
+measurements yet. Qwen3.8 Flash Next and Mistral 5 Nano need
 128 GB and do not fit on 64 GB.
 
 ## Where it pays off, and where it does not
 
 - **Best for:** users who want the fastest MoE in the catalogue and
-  can trade some quality against Qwen3.8 Flash Next (legacy). It also
+  can trade some quality against Qwen3.8 Flash Next. It also
   leaves more memory for long context and multiple sessions.
 - **Not for:** tasks that need the strongest general quality; check the
   model card and engine docs for benchmarks before choosing.
@@ -130,7 +130,7 @@ measurements yet. Qwen3.8 Flash Next (legacy) and Mistral 5 Nano need
 ## Where next
 
 - [Models](/models/) - all seven models in the catalogue; [Why MoE](/models/why-moe/) explains why sparse models fit on one box.
-- **Related models:** [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) (legacy 128 GB MoE), [Qwen3.8-27B](/models/qwen3-8-27b/) (dense compromise), [Inkling 2 Mini](/models/inkling-2-mini/) (looped MoE).
+- **Related models:** [Qwen3.8 Flash Next](/models/qwen3-8-flash-next/) (128 GB MoE), [Qwen3.8-27B](/models/qwen3-8-27b/) (dense compromise), [Inkling 2 Mini](/models/inkling-2-mini/) (looped MoE).
 - **Engines:** [Basalt](/engines/basalt/) on NVIDIA, [Gufo](/engines/gufo/) on AMD gfx1151, [oMLX](/engines/omlx/) on Apple Silicon; see the [engines overview](/engines/).
 - **64 GB devices:** [Mac Studio M5 Max 64 GB](/devices/mac-studio-64/), [MacBook Pro 16" M5 Max 64 GB](/devices/macbook-pro-64/), [RTX Spark mini 64 GB](/devices/rtx-spark-mini-64/), [RTX Spark notebook 64 GB](/devices/rtx-spark-notebook-64/), [GMKtec EVO-X2 64 GB](/devices/strix-halo-64/); the [64 GB tier](/devices/64gb/) compares them.
 - **128/192 GB devices:** [DGX Spark](/devices/dgx-spark/), [RTX Spark mini](/devices/rtx-spark-mini/), [RTX Spark notebook](/devices/rtx-spark-notebook/), [Strix Halo](/devices/strix-halo/), [Gorgon Halo](/devices/gorgon-halo/), [Mac Studio](/devices/mac-studio/), [MacBook Pro](/devices/macbook-pro/).

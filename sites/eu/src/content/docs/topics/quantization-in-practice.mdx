@@ -50,9 +50,9 @@ An illustrative **calculation**: a 180B model at 4 bits is about
 90 GB, at 8 bits about 180 GB. The real size is higher because of
 scales, embeddings and KV cache.
 
-## Example: legacy Qwen3.8 Flash Next on 128 GB
+## Example: Qwen3.8 Flash Next on 128 GB
 
-Qwen3.8 Flash Next (legacy) has 180 billion parameters in total and
+Qwen3.8 Flash Next has 180 billion parameters in total and
 6 billion active per token (MoE). The reference packs for the catalogue
 size it as follows; on Basalt and oMLX the five smaller models fit on
 64 GB and their packs are on [models](/models/). The 64 GB machines are the
@@ -60,7 +60,7 @@ size it as follows; on Basalt and oMLX the five smaller models fit on
 [RTX Spark mini 64 GB](/devices/rtx-spark-mini-64/), [RTX Spark notebook 64 GB](/devices/rtx-spark-notebook-64/) and
 [GMKtec EVO-X2 64 GB](/devices/strix-halo-64/). On the 64 GB Gufo
 machine ([GMKtec EVO-X2](/devices/strix-halo-64/)) Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini fit, and Gufo
-supports Qwen3.8 Flash Next (legacy), Qwen4-35B-A3B, Qwen3.8-27B and
+supports Qwen3.8 Flash Next, Qwen4-35B-A3B, Qwen3.8-27B and
 Inkling 2 Mini; image, video and 3D generation uses ComfyUI/diffusion,
 not Gufo.
 

@@ -63,9 +63,9 @@
   chybi: Chybí první veřejné měření RTX Spark mini.
   overeno: 2026-11-04
 - id: qwen3-8-flash-next
-  nazev: Qwen3.8 Flash Next (legacy)
+  nazev: Qwen3.8 Flash Next
   hledany_vyraz: Qwen3.8 Flash Next
-  popis: 'Jeden ze sedmi modelů katalogu (legacy, 128 GB): kolik potřebuje paměti, kde běží a co od něj čekat.'
+  popis: 'Jeden ze sedmi modelů katalogu (128 GB): kolik potřebuje paměti, kde běží a co od něj čekat.'
   priorita: vysoka
   stav: hotovo
   stranky:
@@ -253,7 +253,7 @@
 - id: abliterace
   nazev: Abliterované modely
   hledany_vyraz: abliterovaný model
-  popis: Co je abliterace a odmítání, jak se modely upravují, jaká je cena v kvalitě a bezpečnosti a které buildy Qwen3.8 Flash Next (legacy) se vejdou na 128 GB.
+  popis: Co je abliterace a odmítání, jak se modely upravují, jaká je cena v kvalitě a bezpečnosti a které buildy Qwen3.8 Flash Next se vejdou na 128 GB.
   priorita: vysoka
   stav: hotovo
   stranky:

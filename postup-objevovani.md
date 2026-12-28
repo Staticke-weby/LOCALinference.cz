@@ -110,7 +110,7 @@ Tvrdá pravidla z `AGENTS.md`:
   matici podpory ve všech třech enginech (ano/ne + balík + minimální verze
   enginu) a veřejné rychlosti na cílových zařízeních; kde nejsou, zapsat
   mezeru. Katalog je multi-modelový (sedm modelů): na 64 GB pět menších
-  modelů, na 128 GB všechny včetně Qwen3.8 Flash Next (legacy) a Mistral 5
+  modelů, na 128 GB všechny včetně Qwen3.8 Flash Next a Mistral 5
   Nano. Žádný model není výchozí benchmark použitelnosti.
 - **Ostatní enginy (Ollama, LM Studio, vLLM, llama.cpp, TensorFold, forky…)
   nejsou referenční.** Web je může vysvětlit ve slovníku, ale nedoporučuje je

@@ -141,7 +141,7 @@ Pokud chcete vlastní číslo:
 - [Metodika](/o-webu/metodika/) — jak přebíráme a srovnáváme data.
 - [Co nevíme](/zdroje/co-nevime/) — kde data chybí.
 - [Modely katalogu](/modely/) — konkrétní čísla podle modelu.
-- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — jeden ze sedmi modelů (legacy).
+- [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) — jeden ze sedmi modelů.
 - [Mistral 5 Nano](/modely/mistral-5-nano/) — druhý model, který potřebuje 128 GB.
 - [Všechna měření](/zdroje/mereni/) — převzaté tabulky s konfigurací a zdrojem.
 

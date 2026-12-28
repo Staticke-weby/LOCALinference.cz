@@ -18,7 +18,7 @@ import RychlaFakta from '../../../components/RychlaFakta.astro';
 pro pět menších modelů katalogu. Za **129 990 Kč vč. DPH** dostanete ASUS
 ProArt GR1X s čipem N1X, 64 GB unified paměti a propustností 300 GB/s;
 referenční engine je [Basalt](/enginy/basalt/) 0.11.0. Na
-[Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) (legacy) a
+[Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) a
 [Mistral 5 Nano](/modely/mistral-5-nano/) potřebujete **128 GB**.
 
 <aside class="tip">
@@ -26,7 +26,7 @@ referenční engine je [Basalt](/enginy/basalt/) 0.11.0. Na
 **Pro koho ne:** kdo chce pouštět Qwen3.8 Flash Next nebo Mistral 5 Nano,
 nebo kdo potřebuje doložená měření Basaltu na 64 GB.
 **Modely:** na 64 GB se vejdou Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B,
-Muse Glimmer 1.5 30B a Inkling 2 Mini; Qwen3.8 Flash Next (legacy)
+Muse Glimmer 1.5 30B a Inkling 2 Mini; Qwen3.8 Flash Next
 a Mistral 5 Nano potřebují 128 GB.
 </aside>
 
@@ -81,12 +81,11 @@ se musí vejít dohromady.
 | [Gemma 4 26B A4B](/modely/gemma-4-26b-a4b/) | `Gemma-4-26B-A4B-it-NVFP4-F8` | 17,2 GiB s vision | ano |
 | [Muse Glimmer 1.5 30B](/modely/muse-glimmer-1-5-30b/) | `Muse-Glimmer-1.5-30B-NVFP4` | 17,98 GiB s vision | ano |
 | [Inkling 2 Mini](/modely/inkling-2-mini/) | `Inkling-2-Mini-NVFP4-MX8` | 19,6 GB | ano |
-| [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) (legacy) | `Qwen3.8-Flash-Next NVFP4-DQ6_K` | 101 GB | ne, potřebuje 128 GB |
+| [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) | `Qwen3.8-Flash-Next NVFP4-DQ6_K` | 101 GB | ne, potřebuje 128 GB |
 | [Mistral 5 Nano](/modely/mistral-5-nano/) | `Mistral-5-Nano-Preview-MXFP4` | 55,15 GiB s vision | ne, potřebuje 128 GB |
 
 **Co z toho plyne:** pět menších modelů se na 64 GB vejde s rezervou
-na systém a přiměřenou KV cache. Referenční balík Qwen3.8 Flash Next
-(legacy) je `NVFP4-DQ6_K` s `--kv int8` (KV cache v 8bitové přesnosti),
+na systém a přiměřenou KV cache. Referenční balík Qwen3.8 Flash Next je `NVFP4-DQ6_K` s `--kv int8` (KV cache v 8bitové přesnosti),
 výchozím MTP drafterem (pomáhá navrhovat víc tokenů dopředu) a thinking
 off — na 64 GB se ale nevejde. Totéž platí pro Mistral 5 Nano: jeho balíky
 zaberou skoro celou 64GB paměť a na KV cache ani systém nezbývá místo.
@@ -182,7 +181,7 @@ Víc o provozu na Windows najdete v tématech [lokální AI na Windows 11](/tema
 
 ## Na co si dát pozor
 
-- **Jen menší modely.** Qwen3.8 Flash Next (legacy) a Mistral 5 Nano
+- **Jen menší modely.** Qwen3.8 Flash Next a Mistral 5 Nano
   potřebují 128 GB; na 64GB mini je nespustíte s použitelnou KV cache.
 - **Porty.** Čtyři USB-C (jeden z nich je napájení), HDMI 2.1 a 10G LAN.
   Žádný USB-A, žádný audio jack a vše jen na zadní straně. Klávesnici

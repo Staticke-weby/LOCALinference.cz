@@ -33,11 +33,11 @@ this site and their numbers are not used in the catalogue.
   Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini fit. The five 64 GB machines are the
   [Mac Studio M5 Max 64 GB](/devices/mac-studio-64/), [MacBook Pro 16" M5 Max 64 GB](/devices/macbook-pro-64/),
   [RTX Spark mini 64 GB](/devices/rtx-spark-mini-64/), [RTX Spark notebook 64 GB](/devices/rtx-spark-notebook-64/) and
-  [GMKtec EVO-X2 64 GB](/devices/strix-halo-64/). Qwen3.8 Flash Next (legacy) and
+  [GMKtec EVO-X2 64 GB](/devices/strix-halo-64/). Qwen3.8 Flash Next and
   Mistral 5 Nano need 128 GB. See [models](/models/).
 - A stable internet connection for drivers and model weights.
 - Disk space for the reference pack (around 100 GB for the Qwen3.8
-  Flash Next legacy pack on 128 GB; the smaller 64 GB models need less).
+  Flash Next pack on 128 GB; the smaller 64 GB models need less).
 - A Hugging Face account where a model or pack is gated.
 - Patience: the first model load takes minutes.
 
@@ -45,12 +45,12 @@ this site and their numbers are not used in the catalogue.
 
 - **Basalt** — upstream engine for NVIDIA DGX Spark and RTX Spark,
   MIT, version 0.11.0 (23 December 2026). The reference pack for
-  Qwen3.8 Flash Next (legacy) is `NVFP4-DQ6_K` with int8 KV cache and
+  Qwen3.8 Flash Next is `NVFP4-DQ6_K` with int8 KV cache and
   MTP; each model has its own pack on [models](/models/).
 - **Gufo** - engine for AMD gfx1151 (Strix Halo, Gorgon Halo),
   MIT licence, version 0.45.0. Linux; native Windows is a development target.
-  The reference pack for Qwen3.8 Flash Next (legacy) is GGUF `UD-Q4_K_XL`
-  with a DFlash2 drafter; Gufo supports Qwen3.8 Flash Next (legacy),
+  The reference pack for Qwen3.8 Flash Next is GGUF `UD-Q4_K_XL`
+  with a DFlash2 drafter; Gufo supports Qwen3.8 Flash Next,
   Qwen4-35B-A3B, Qwen3.8-27B and Inkling 2 Mini in the catalogue (Qwen4,
   Qwen3.8-27B and Inkling 2 Mini also fit 64 GB in the [GMKtec EVO-X2 64 GB](/devices/strix-halo-64/); Gemma 4, Mistral 5 Nano
   and Muse Glimmer are unsupported).
@@ -58,7 +58,7 @@ this site and their numbers are not used in the catalogue.
   ROCm/Vulkan, not Gufo.
 - **oMLX** — engine for Apple Silicon, Apache-2.0, version 0.8.9
   (23 December 2026), macOS 15+. The reference pack is
-  `Qwen3.8-Flash-Next-oQ4e-mtp` for Qwen3.8 Flash Next (legacy).
+  `Qwen3.8-Flash-Next-oQ4e-mtp` for Qwen3.8 Flash Next.
 
 ## A note on numbers
 

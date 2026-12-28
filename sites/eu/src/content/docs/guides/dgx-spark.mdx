@@ -1,6 +1,6 @@
 ---
 title: "DGX Spark first run: Basalt from unboxing to the first query"
-description: "DGX Spark first run on Basalt: DGX OS updates, GPU check, Basalt Linux Arm64 setup, legacy Qwen3.8 Flash Next NVFP4 pack, other models and API access from another machine."
+description: "DGX Spark first run on Basalt: DGX OS updates, GPU check, Basalt Linux Arm64 setup, Qwen3.8 Flash Next NVFP4 pack, other models and API access from another machine."
 last_verified: 2026-12-26
 ---
 
@@ -14,7 +14,7 @@ working model on Basalt.
 - DGX Spark with 128 GB unified memory (GB10, Linux Arm64).
 - Network access and a Hugging Face account.
 - Free NVMe space for the reference pack: the `NVFP4-DQ6_K` pack for
-  the legacy Qwen3.8 Flash Next model is about 101 GB, plus room for the
+  the Qwen3.8 Flash Next model is about 101 GB, plus room for the
   OS and KV cache. The smaller catalogue models use smaller packs; see
   [models](/models/) for their packs and minimum versions.
 
@@ -50,7 +50,7 @@ release notes and documentation.
 
 ## Step 4: download the reference pack and configure it
 
-The reference pack for **Qwen3.8 Flash Next (legacy)** is
+The reference pack for **Qwen3.8 Flash Next** is
 `Qwen3.8-Flash-Next` in `NVFP4-DQ6_K`, run with `--kv int8`, the
 default MTP drafter and thinking off. For another catalogue model use
 its own reference pack from [models](/models/). The pack is published on Hugging
@@ -86,7 +86,7 @@ Then point clients at `http://127.0.0.1:8000/v1` through the tunnel.
 
 ## What to expect
 
-Public upstream community runs of Qwen3.8 Flash Next (legacy) on DGX
+Public upstream community runs of Qwen3.8 Flash Next on DGX
 Spark (`basalt-bench --community`, NVFP4, int8 KV, December 2026) are
 from **older Basalt versions**; the current 0.11.0 reference-pack run is
 missing. They measured:

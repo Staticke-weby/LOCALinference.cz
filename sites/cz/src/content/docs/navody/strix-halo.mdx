@@ -1,6 +1,6 @@
 ---
 title: "Strix Halo a Gorgon Halo: jak spustit lokální AI s Gufem (návod)"
-description: "První spuštění modelu na AMD gfx1151 (ukázka s Qwen3.8 Flash Next legacy) s Gufem 0.45.0: Linux (kernel 6.18.4+, UMA carve-out na minimum, GTT a memlock), Podman, kontejner, ověření API a připojení klienta. Katalog má sedm modelů."
+description: "První spuštění modelu na AMD gfx1151 (ukázka s Qwen3.8 Flash Next) s Gufem 0.45.0: Linux (kernel 6.18.4+, UMA carve-out na minimum, GTT a memlock), Podman, kontejner, ověření API a připojení klienta. Katalog má sedm modelů."
 last_verified: 2026-12-27
 sidebar:
   label: Strix Halo
@@ -15,7 +15,7 @@ EVO-X2 nebo Framework Desktop, i pro **Gorgon Halo** s 192 GB. Oba čipy
 mají stejné GPU gfx1151 a stejný postup. Na 64GB konfiguraci
 [GMKtec EVO-X2 64 GB (Strix Halo)](/zarizeni/strix-halo-64/) se z modelů
 podporovaných Gufem vejdou Qwen4-35B-A3B, Qwen3.8-27B a Inkling 2 Mini;
-Qwen3.8 Flash Next (legacy) potřebuje 128 GB.
+Qwen3.8 Flash Next potřebuje 128 GB.
 
 **Referenční cesta je Linux + Gufo (0.45.0, licence MIT).** Gufo
 umí i nativní Windows (release ZIP, vývojový cíl), ale plně testovaná je
@@ -99,7 +99,7 @@ nebo build ze zdrojů — viz [instalace](https://github.com/gufo-org/gufo/blob/
 
 ## Krok 4: Spuštění modelu
 
-**Ukázkový model v tomto návodu je Qwen3.8 Flash Next (legacy)** s ID
+**Ukázkový model v tomto návodu je Qwen3.8 Flash Next** s ID
 `flash-next-q4`. První start stáhne UD-Q4_K_XL (4 shardy, ~111 GB), DFlash2
 drafter a `mmproj` pro obrázky do `~/.local/share/gufo/models` a ověří každý
 soubor velikostí a SHA-256; přerušené stahování pokračuje dalším startem.

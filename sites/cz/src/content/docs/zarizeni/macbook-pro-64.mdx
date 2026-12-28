@@ -17,7 +17,7 @@ a 614 GB/s jako Mac Studio 64 GB, ale v 16" notebooku. Referenční engine je
 [oMLX](/enginy/omlx/) 0.8.9. Vlastní měření MacBooku nejsou — čísla
 z Mac Studia 64 GB platí jen orientačně a notebook může
 [throttlovat](/slovnik/provoz/throttling/). Na pět menších modelů katalogu
-je 64 GB dost; [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) (legacy)
+je 64 GB dost; [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/)
 a [Mistral 5 Nano](/modely/mistral-5-nano/) potřebují **128 GB**.
 
 **První spuštění:** [návod pro Mac](/navody/mac/) — od instalace oMLX po
@@ -44,7 +44,7 @@ první chat s modelem.
   ze starší 0.8.6rc2 133,4 tok/s (archiv). Nejsou to čísla MacBooku.
 - **Pro koho:** práce u klienta, demo, cesty a záloha při výpadku proudu
   s menšími modely.
-- **Kde je limit:** throttling a baterie, 64 GB (Qwen3.8 Flash Next legacy
+- **Kde je limit:** throttling a baterie, 64 GB (Qwen3.8 Flash Next
   a Mistral 5 Nano se nevejdou), cena 247 990 Kč za 8TB konfiguraci, žádná
   CUDA ani NVFP4.
 
@@ -98,7 +98,7 @@ na 64 GB se s referenčními balíky vejde **pět menších** —
 [Gemma 4 26B A4B](/modely/gemma-4-26b-a4b/),
 [Muse Glimmer 1.5 30B](/modely/muse-glimmer-1-5-30b/) a
 [Inkling 2 Mini](/modely/inkling-2-mini/).
-[Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) (legacy) a
+[Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) a
 [Mistral 5 Nano](/modely/mistral-5-nano/) potřebují **128 GB**.
 
 | Model | Referenční balík oMLX 0.8.9 | Nativní max / doporučený kontext | Na 64 GB | Orientačně z Mac Studia 64 GB (ne MacBook) |
@@ -108,7 +108,7 @@ na 64 GB se s referenčními balíky vejde **pět menších** —
 | [Gemma 4 26B A4B](/modely/gemma-4-26b-a4b/) | `oQ4e-mtp` (4bit) | 262 144 / 131 072 | **ano; jen starší 0.8.6rc2** | 4K: 133,4 tok/s, peak 17,6 GB (archiv; 0.8.9 chybí) |
 | [Muse Glimmer 1.5 30B](/modely/muse-glimmer-1-5-30b/) | `oQ4e` (4bit, DFlash) | 1 048 576 / 131 072 | **ano, měřeno na Mac Studiu** | 4K: 91,6 tok/s, peak 23,9 GB (0.8.9) |
 | [Inkling 2 Mini](/modely/inkling-2-mini/) | `oQ4e-mtp` (4bit) | 1 048 576 / 131 072 | **ano, měřeno na Mac Studiu** | 4K: 107,4 tok/s, peak 19,5 GB (0.8.9) |
-| [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) (legacy) | `Qwen3.8-Flash-Next-oQ4e-mtp` | 262 144 / 131 072 | **ne** (balík 100,275 GiB ≈ 107,7 GB) | potřebuje 128 GB |
+| [Qwen3.8 Flash Next](/modely/qwen3-8-flash-next/) | `Qwen3.8-Flash-Next-oQ4e-mtp` | 262 144 / 131 072 | **ne** (balík 100,275 GiB ≈ 107,7 GB) | potřebuje 128 GB |
 | [Mistral 5 Nano](/modely/mistral-5-nano/) | `NemoChonk-Nano-95B-A7B-Preview-oQ4e-mtp` | 1 048 576 / 131 072 | **ne** (balík ~58,4 GB, peak ~56–62 GB) | potřebuje 128 GB |
 
 **Kontexty:** nativní maximum je strop modelu, ne doporučený provozní bod;
@@ -171,8 +171,7 @@ souběžných požadavků.
 | 128K a víc | nativní maximum některých modelů je 262K nebo 1M, ale na 64 GB to není slib; ověřte pomalu a nespoléhejte na maximum |
 
 Doporučený provozní kontext v katalogu modelů je 128K (131 072 tokenů);
-to je doporučení pro model, ne záruka pro 64 GB. Qwen3.8 Flash Next
-(legacy) a Mistral 5 Nano na 64 GB nespustíte
+to je doporučení pro model, ne záruka pro 64 GB. Qwen3.8 Flash Next a Mistral 5 Nano na 64 GB nespustíte
 s referenčním balíkem — potřebují 128 GB. Pro dlouhé dokumenty je
 rozumnější kratší dotaz nebo [RAG](/temata/rag/) než tlačit model na
 maximum. Chování notebooku na dlouhém kontextu data nepopisují.
@@ -199,7 +198,7 @@ mobilitu, kterou nevyužijete.
 
 - **Zvládne:** menší modely katalogu na cestách, práci u klienta, demo,
   prezentace a zálohu při výpadku proudu.
-- **Nezvládne:** Qwen3.8 Flash Next (legacy) a Mistral 5 Nano na 64 GB;
+- **Nezvládne:** Qwen3.8 Flash Next a Mistral 5 Nano na 64 GB;
   CUDA a NVFP4; dlouhou zátěž bez poklesu výkonu; stálý server pro tým.
 - **Nejlepší využití:** přenosný stroj na občasné dotazy a konzultace,
   doma na stole s napájením.
@@ -242,7 +241,7 @@ jen na [rozcestníku](/kde-koupit/).
 ## Kudy dál
 
 - [MacBook Pro 128 GB](/zarizeni/macbook-pro/) — varianta, na kterou se
-  vejdou i Qwen3.8 Flash Next (legacy) a Mistral 5 Nano.
+  vejdou i Qwen3.8 Flash Next a Mistral 5 Nano.
 - [Mac Studio 64 GB](/zarizeni/mac-studio-64/) — stejný čip a 64 GB na
   stole; tam jsou i vlastní měření, z kterých tahle stránka vychází.
 - [GMKtec EVO-X2 64 GB](/zarizeni/strix-halo-64/) — Strix Halo s Gufem

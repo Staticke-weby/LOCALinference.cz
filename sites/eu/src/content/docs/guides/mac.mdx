@@ -9,17 +9,17 @@ on unified memory, on 64 GB or 128 GB Macs. Its reference engine is
 **[oMLX](/engines/omlx/)** (Apache-2.0, version 0.8.9 as of 23 December
 2026). The stack is MLX and Metal; no CUDA. oMLX supports all seven
 catalogue models: the five smaller ones fit 64 GB, while Qwen3.8 Flash
-Next (legacy) and Mistral 5 Nano need 128 GB.
+Next and Mistral 5 Nano need 128 GB.
 
 ## What you need
 
 - Apple Silicon Mac with 64 GB or 128 GB unified memory (Mac Studio or
   MacBook Pro), M1-M5. oMLX supports all seven catalogue models: 64 GB
   fits the five smaller ones (Qwen4-35B-A3B, Qwen3.8-27B, Gemma 4 26B A4B,
-  Muse Glimmer 1.5 30B and Inkling 2 Mini); Qwen3.8 Flash Next (legacy)
+  Muse Glimmer 1.5 30B and Inkling 2 Mini); Qwen3.8 Flash Next
   and Mistral 5 Nano need 128 GB.
 - **macOS 15 or newer.**
-- Free disk for the Qwen3.8 Flash Next legacy reference pack: about
+- Free disk for the Qwen3.8 Flash Next reference pack: about
   **107.7 GB** (100.275 GiB); smaller models need less. See
   [models](/models/).
 
@@ -33,7 +33,7 @@ and sees the Apple Silicon GPU and memory.
 
 ## Step 2: download the reference pack
 
-The reference pack for **Qwen3.8 Flash Next (legacy)** is
+The reference pack for **Qwen3.8 Flash Next** is
 **`Qwen3.8-Flash-Next-oQ4e-mtp`**: oQe 4-bit, 4.785 bpw including the
 n-gram table, 100.275 GiB (107.67 GB), MTP preserved, standard MLX
 format. Set the model directory in oMLX and let it download the pack.
@@ -68,7 +68,7 @@ than the 262K ceiling.
 
 On a **64 GB** Mac, the five smaller catalogue models fit; use their
 reference packs from [models](/models/) and expect less headroom for long
-context or several concurrent sessions. The 64 GB Macs are the [Mac Studio M5 Max 64 GB](/devices/mac-studio-64/) and the [MacBook Pro 16" M5 Max 64 GB](/devices/macbook-pro-64/). Qwen3.8 Flash Next (legacy) and
+context or several concurrent sessions. The 64 GB Macs are the [Mac Studio M5 Max 64 GB](/devices/mac-studio-64/) and the [MacBook Pro 16" M5 Max 64 GB](/devices/macbook-pro-64/). Qwen3.8 Flash Next and
 Mistral 5 Nano do not fit on 64 GB.
 
 ## What to expect
@@ -78,13 +78,13 @@ current oMLX **0.8.9** community sessions give these figures:
 
 | Model | Context | Decode, 1 stream | Prefill |
 |---|---:|---:|---:|
-| Qwen3.8 Flash Next (legacy) | 16K | 97.5 tok/s | 3,128 tok/s |
+| Qwen3.8 Flash Next | 16K | 97.5 tok/s | 3,128 tok/s |
 | Qwen4-35B-A3B | 16K | 223.1 tok/s | 6,575 tok/s |
 | Qwen4-35B-A3B | 64K | 139.9 tok/s | 6,164 tok/s |
 | Qwen3.8-27B | 4K | 68.3 tok/s | 1,024 tok/s |
 
 **Older oMLX versions (not current):** a 0.7.0 benchmark put Qwen3.8
-Flash Next (legacy) at ~67–87 tok/s at 32k–128k; Qwen4-35B-A3B was
+Flash Next at ~67–87 tok/s at 32k–128k; Qwen4-35B-A3B was
 ~145–179 tok/s across 0.8.5 and older sessions, and Qwen3.8-27B ~50–73
 tok/s. Prefill is in the low thousands of tokens per second (around
 2,000–2,700 tok/s at 8k–32k for Qwen3.8 Flash Next across oQ4e/oQ4h
