@@ -16,9 +16,7 @@ IČO: 28697278 · DIČ: CZ28697278
 
 Společnost je vedená u Městského soudu v Praze, spisová značka C 185581.
 
-**Kontakt:** [info@hellsolutions.cz](mailto:info@hellsolutions.cz), tel. +420 605 540 167 (Petr Baloun, jednatel)
-
-Korespondenční adresa a kancelář: Tuřany 77, 273 79 Tuřany (sídlo firmy není kancelář).
+**Kontakt:** [info@hellsolutions.cz](mailto:info@hellsolutions.cz)
 
 :::note
 LOCALinference je **informační web**, ne zákaznická podpora. Neprodáváme
