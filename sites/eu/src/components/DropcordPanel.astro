@@ -23,6 +23,12 @@ const url = 'https://www.dropcord.net/';
 </aside>
 
 <style>
+  /* Starlight keeps .main-pane in an isolated stacking context, so on
+     subpages the fixed transparent right sidebar covers the panel. */
+  :global(.main-pane) {
+    position: relative;
+    z-index: 10;
+  }
   :global(body) {
     padding-bottom: var(--li-promo-h, 4.75rem);
   }

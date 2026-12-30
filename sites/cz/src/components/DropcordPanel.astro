@@ -23,6 +23,12 @@ const url = 'https://www.dropcord.net/';
 </aside>
 
 <style>
+  /* Starlight drží .main-pane v izolovaném stacking kontextu, takže na
+     podstránkách panel překrývá průhledný pevný pravý sloupec s obsahem. */
+  :global(.main-pane) {
+    position: relative;
+    z-index: 10;
+  }
   :global(body) {
     padding-bottom: var(--li-promo-h, 4.75rem);
   }
