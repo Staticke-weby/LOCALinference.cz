@@ -1538,3 +1538,12 @@
   - temata/dropcord
   - data
   zdroj: https://www.localinference.cz/temata/dropcord/
+- datum: 2026-12-30
+  typ: obsah
+  titulek: 'Spodní odsazení levého menu nad panelem Dropcord'
+  co_se_zmenilo: 'Levé sidebar menu i pravý sloupec Na této stránce dostaly padding-bottom a scroll-padding-bottom o výšce panelu plus 1 rem, aby při rolování na spodní konec nezůstávaly poslední položky schované za přilepeným panelem Dropcord. Platí pro CZ i EN.'
+  dotcene_stranky:
+  - index
+  - temata/dropcord
+  - data
+  zdroj: https://www.localinference.cz/temata/dropcord/
