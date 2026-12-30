@@ -246,7 +246,7 @@ vlastní evidenci:
 - **`data/zdroje.yaml`** — registr zdrojů. U každého: `id`, `nazev`, `url`,
   `typ` (`rss`, `github`, `hf`, `html`, `api`), `co_sledujeme`, `frekvence`,
   `priorita`, `posledni_kontrola`, `stav`.
-- **Vlastní nástroj Dropcord** (`https://dropcord.localinference.eu/`, open
+- **Vlastní nástroj Dropcord** (`https://www.dropcord.net/`, open
   source MIT): hlídá se `dropcord-web`, `dropcord-repo` (GitHub release a
   změny), `dropcord-download` (verze a platformy), `dropcord-security`
   (šifrování a relay) a `dropcord-basalt` (testovaná integrace s Basaltem).

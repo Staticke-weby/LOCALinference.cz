@@ -1356,7 +1356,7 @@
   - temata/provoz/bezpecnost-provozu
   - vyber/kolik-uzivatelu
   - temata/agenti
-  zdroj: https://dropcord.localinference.eu/
+  zdroj: https://www.dropcord.net/
 - datum: 2026-12-26
   typ: zdroj
   titulek: Sledování vlastního nástroje Dropcord
@@ -1365,14 +1365,14 @@
   - index
   - zdroje/zdroje
   - data
-  zdroj: https://github.com/LOCALinference-eu/Dropcord/releases/tag/v0.1.0
+  zdroj: https://github.com/Dropcord-net/Dropcord/releases
 - datum: 2026-12-26
   typ: obsah
   titulek: Oprava panelu Dropcord a odstranění cenového tlačítka z homepage
   co_se_zmenilo: Panel Dropcord na CZ i EN homepage přestylován (hlavička s ikonou, dvousloupcový seznam vlastností, kontrastní tlačítka, tmavý i světlý motiv) a odstraněno cenové tlačítko AlzaCena z CZ homepage.
   dotcene_stranky:
   - index
-  zdroj: https://dropcord.localinference.eu/
+  zdroj: https://www.dropcord.net/
 - datum: 2026-12-26
   typ: obsah
   titulek: Přepis textů o Dropcordu pro běžné čtenáře
@@ -1384,7 +1384,7 @@
   - temata/agenti
   - vyber/kolik-uzivatelu
   - zdroje/zdroje
-  zdroj: https://dropcord.localinference.eu/
+  zdroj: https://www.dropcord.net/
 - datum: 2026-12-26
   typ: obsah
   titulek: Odstranění externích recenzí zařízení
@@ -1469,7 +1469,7 @@
   - vyber/kolik-uzivatelu
   - zdroje/zdroje
   - index
-  zdroj: https://dropcord.localinference.eu/
+  zdroj: https://www.dropcord.net/
 - datum: 2026-12-28
   typ: obsah
   titulek: 'Provozovatel webu je Hell Solutions s.r.o.'
@@ -1481,8 +1481,43 @@
 - datum: 2026-12-28
   typ: obsah
   titulek: 'Přilepený panel s promem na Dropcord na každé stránce'
-  co_se_zmenilo: 'Na každou stránku CZ i EN mutace přibyl panel přilepený ke spodní hraně prohlížeče s promem na Dropcord a odkazem https://dropcord.localinference.eu/. Stránka si dynamicky doplňuje spodní odsazení, aby panel nezakrýval obsah; na úzkých displejích se zkrátí text.'
+  co_se_zmenilo: 'Na každou stránku CZ i EN mutace přibyl panel přilepený ke spodní hraně prohlížeče s promem na Dropcord a odkazem https://www.dropcord.net/. Stránka si dynamicky doplňuje spodní odsazení, aby panel nezakrýval obsah; na úzkých displejích se zkrátí text.'
   dotcene_stranky:
   - index
   - temata/dropcord
-  zdroj: https://dropcord.localinference.eu/
+  zdroj: https://www.dropcord.net/
+- datum: 2026-12-30
+  typ: obsah
+  titulek: 'Dropcord má novou adresu www.dropcord.net'
+  co_se_zmenilo: 'Všechny odkazy na oficiální web nástroje Dropcord na CZ i EN mutacích, v panelech a homepage, v tématech, na stránkách provozu, agentů a výběru uživatelů, v registru zdrojů a v interních dokumentech byly přepnuty na novou adresu https://www.dropcord.net/. Cesty stránek zůstávají stejné, ověřeno 30. 12. 2026.'
+  dotcene_stranky:
+  - index
+  - temata/dropcord
+  - temata/dropcord/jak-funguje
+  - temata/dropcord/bezpecnost
+  - temata/dropcord/pro-agenty
+  - temata/dropcord/tym
+  - temata/dropcord/srovnani
+  - temata/provoz
+  - temata/provoz/api-server
+  - temata/provoz/bezpecnost-provozu
+  - temata/agenti
+  - vyber/kolik-uzivatelu
+  - zdroje/zdroje
+  - data
+  zdroj: https://www.dropcord.net/
+- datum: 2026-12-30
+  typ: zdroj
+  titulek: 'Dropcord na GitHubu míří do Dropcord-net/Dropcord'
+  co_se_zmenilo: 'Odkazy na repozitář Dropcordu na CZ i EN stránkách, v homepage, v registru zdrojů a v interních odkazech byly přepnuty z původního archivovaného repozitáře na aktivní https://github.com/Dropcord-net/Dropcord. Odkazy na vydání míří na přehled releases nového repozitáře, protože staré vydání v0.2.3 v něm nemá vlastní tag.'
+  dotcene_stranky:
+  - index
+  - temata/dropcord
+  - temata/dropcord/jak-funguje
+  - temata/dropcord/bezpecnost
+  - temata/dropcord/pro-agenty
+  - temata/dropcord/tym
+  - temata/dropcord/srovnani
+  - zdroje/zdroje
+  - data
+  zdroj: https://github.com/Dropcord-net/Dropcord

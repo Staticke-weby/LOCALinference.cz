@@ -2016,7 +2016,7 @@
   stav: ok
 - id: dropcord-web
   nazev: Dropcord - oficiální web nástroje
-  url: https://dropcord.localinference.eu/
+  url: https://www.dropcord.net/
   typ: html
   co_sledujeme:
   - funkce
@@ -2025,11 +2025,11 @@
   - pozadavky
   frekvence: tydne
   priorita: vysoka
-  posledni_kontrola: 2026-12-26
+  posledni_kontrola: 2026-12-30
   stav: ok
 - id: dropcord-repo
   nazev: Dropcord - GitHub repozitář (release a změny)
-  url: https://github.com/LOCALinference-eu/Dropcord
+  url: https://github.com/Dropcord-net/Dropcord
   typ: github
   co_sledujeme:
   - verze
@@ -2038,11 +2038,11 @@
   - licence
   frekvence: tydne
   priorita: vysoka
-  posledni_kontrola: 2026-12-26
+  posledni_kontrola: 2026-12-30
   stav: ok
 - id: dropcord-download
   nazev: Dropcord - stažení a podporované systémy
-  url: https://dropcord.localinference.eu/download/
+  url: https://www.dropcord.net/download/
   typ: html
   co_sledujeme:
   - verze
@@ -2050,11 +2050,11 @@
   - pozadavky
   frekvence: tydne
   priorita: stredni
-  posledni_kontrola: 2026-12-26
+  posledni_kontrola: 2026-12-30
   stav: ok
 - id: dropcord-security
   nazev: Dropcord - bezpečnost a šifrování
-  url: https://dropcord.localinference.eu/security/
+  url: https://www.dropcord.net/security/
   typ: html
   co_sledujeme:
   - bezpecnost
@@ -2062,11 +2062,11 @@
   - relay
   frekvence: mesicne
   priorita: vysoka
-  posledni_kontrola: 2026-12-26
+  posledni_kontrola: 2026-12-30
   stav: ok
 - id: dropcord-basalt
   nazev: Dropcord - testovaná integrace s Basaltem
-  url: https://dropcord.localinference.eu/basalt-remote-access/
+  url: https://www.dropcord.net/basalt-remote-access/
   typ: html
   co_sledujeme:
   - testovane-enginy
@@ -2074,7 +2074,7 @@
   - konfigurace
   frekvence: tydne
   priorita: vysoka
-  posledni_kontrola: 2026-12-26
+  posledni_kontrola: 2026-12-30
   stav: ok
 - id: gufo-repo
   nazev: Gufo – GitHub
