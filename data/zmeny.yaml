@@ -1521,3 +1521,11 @@
   - zdroje/zdroje
   - data
   zdroj: https://github.com/Dropcord-net/Dropcord
+- datum: 2026-12-30
+  typ: obsah
+  titulek: 'Tlačítko v přilepeném panelu Dropcord otevírá odkaz ve stejném okně'
+  co_se_zmenilo: 'Odkaz v přilepeném panelu na CZ i EN mutaci už nemá target="_blank" a otevírá https://www.dropcord.net/ přímo ve stejné kartě. Prohlížeče a vložené panely, které blokují nové karty, tak tlačítko vždy prokliknou; přidán výslovný cursor: pointer.'
+  dotcene_stranky:
+  - index
+  - temata/dropcord
+  zdroj: https://www.dropcord.net/
